@@ -1,0 +1,11 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "current",
+  "newLinkFormat": "absolute",
+  "useMarkdownLinks": false,
+  "showFrontmatter": true,
+  "attachmentFolderPath": "99-Files/Images",
+  "userIgnoreFilters": [
+    "Knowledge-Dashboard.html"
+  ]
+}

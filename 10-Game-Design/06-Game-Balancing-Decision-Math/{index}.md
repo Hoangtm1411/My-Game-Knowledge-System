@@ -1,0 +1,58 @@
+---
+title: Game Balancing & Decision Math
+type: moc
+section: 10-Game-Design
+pillar: 06
+status: seed
+tags: [moc, game-design, balancing, math]
+created: 2026-11-29
+updated: 2026-11-29
+---
+
+# ⚖️ 06 · Game Balancing & Decision Math
+
+> [!abstract] Phạm vi
+> Bản đồ toán học cân bằng game, lý thuyết quyết định và dữ liệu thời gian thực theo **Jesse Schell**, **Sakurai** và **Core-A Gaming**.
+
+↑ [[10-Game-Design/{index}|Game Design MOC]]
+
+```mermaid
+graph TD
+    A["Transitive vs. Intransitive"] --> B["Dominant Strategies & Counterplay"]
+    C["Triangularity & Meaningful Risk"] --> B
+    D["Progression Curves"] --> B
+    E["Frame Data & Priority"] --> F["Yomi & Imperfect Information"]
+    F --> B
+    G["Dynamic Difficulty Adjustment"]
+```
+
+## ❓ Câu hỏi then chốt
+1. Thiết kế ma trận tương khắc đa phần tử để triệt tiêu dominant strategies?
+2. Dùng hàm sigmoid/logistic xếp chồng để kiểm soát diminishing returns?
+3. Cân bằng an toàn/thưởng thấp vs. rủi ro/thưởng lớn để tối ưu expected value?
+
+Hàm tiến trình logistic tham chiếu:
+
+$$P(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+
+## 📄 Ghi chú trong nhánh
+
+| Ghi chú | Nội dung cốt lõi | Trực quan hóa |
+| :--- | :--- | :--- |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/transitive-vs-intransitive-relationships\|Transitive vs. Intransitive]] | Tiến hóa tuyến tính vs. kéo – búa – bao | Sơ đồ ngũ giác tương khắc |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/triangularity-and-meaningful-risk\|Triangularity & Meaningful Risk]] | Đánh đổi an toàn vs. rủi ro | Risk vs. Reward plot |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/progression-curves-and-diminishing-returns\|Progression Curves]] | Tuyến tính, mũ, sigmoid | Công thức LaTeX |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/frame-data-and-animation-priority\|Frame Data & Animation Priority]] | Startup, Active, Recovery, cancel | Frame bar |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/yomi-and-imperfect-information-play\|Yomi & Imperfect Information]] | Đọc vị, mind games | Payoff matrix |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/dominant-strategies-and-counterplay\|Dominant Strategies & Counterplay]] | Degenerate strategies & phản đòn | Bảng chiến thuật vs. khắc chế |
+| [[10-Game-Design/06-Game-Balancing-Decision-Math/dynamic-difficulty-adjustment-mechanisms\|Dynamic Difficulty Adjustment]] | DDA ẩn duy trì kênh Flow | Sơ đồ luồng DDA |
+
+## 🔗 Liên kết nội ngành
+- [[10-Game-Design/03-Player-Psychology-Behavior/loss-aversion-and-endowment-effect]]
+- [[10-Game-Design/03-Player-Psychology-Behavior/flow-channel-and-anxiety-boredom-balance]]
+- [[10-Game-Design/02-Game-Feel-Kinesthetics/hitstop-and-screen-shake]]
+
+## 🎯 Case study liên quan
+- [[70-Field-Notes-Reviews/case-study-street-fighter-ii]]
+- [[70-Field-Notes-Reviews/case-study-dark-souls]]
+- [[70-Field-Notes-Reviews/case-study-celeste]]

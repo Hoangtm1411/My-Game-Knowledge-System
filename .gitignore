@@ -1,0 +1,16 @@
+# Obsidian local state (keep app.json & templates.json synced)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Quartz / Node (nếu chạy local)
+node_modules/
+public/
+.quartz-cache/
+_quartz/

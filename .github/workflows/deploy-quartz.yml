@@ -1,0 +1,81 @@
+name: Deploy Quartz Digital Garden to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Vault
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone Quartz v4
+        run: git clone --depth 1 --branch v4 https://github.com/jackyzha0/quartz.git _quartz
+
+      - name: Prepare Quartz content & config
+        run: |
+          rm -rf _quartz/content/*
+          for dir in 00-Meta 10-Game-Design 20-Psychology-Cognitive-Science 30-Economics-Market-Systems 40-Cybernetics-Systems-Theory 50-Narratology-Dramaturgy 60-Physics-Ergonomics-HCI 70-Field-Notes-Reviews; do
+            if [ -d "$dir" ]; then
+              cp -r "$dir" _quartz/content/
+            fi
+          done
+          if [ -d "99-Files/Images" ]; then
+            mkdir -p _quartz/content/99-Files
+            cp -r "99-Files/Images" _quartz/content/99-Files/
+          fi
+          # Trang chủ Quartz lấy từ 00-Meta/{index}.md
+          if [ -f "00-Meta/{index}.md" ]; then
+            cp "00-Meta/{index}.md" _quartz/content/index.md
+          fi
+          # Áp dụng cấu hình Quartz của repo
+          if [ -f "quartz.config.ts" ]; then
+            cp quartz.config.ts _quartz/quartz.config.ts
+          fi
+          if [ -f "quartz.layout.ts" ]; then
+            cp quartz.layout.ts _quartz/quartz.layout.ts
+          fi
+
+      - name: Install Quartz dependencies
+        working-directory: _quartz
+        run: npm ci
+
+      - name: Build Quartz
+        working-directory: _quartz
+        run: npx quartz build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _quartz/public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

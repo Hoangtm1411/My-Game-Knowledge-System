@@ -1,0 +1,11 @@
+---
+title: "Tactile Metaphors & Proprioception"
+type: concept
+section: 10-Game-Design
+pillar: "02"
+status: seed
+tags: [game-design, game-feel, kinesthetics]
+sources: []
+created: 2026-11-29
+updated: 2026-11-29
+---

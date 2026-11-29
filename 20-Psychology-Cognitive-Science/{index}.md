@@ -1,0 +1,35 @@
+---
+title: Psychology & Cognitive Science
+type: moc
+section: 20-Psychology-Cognitive-Science
+status: seed
+tags: [moc, psychology, cognitive-science]
+created: 2026-11-29
+updated: 2026-11-29
+---
+
+# 🧬 20 · Psychology & Cognitive Science
+
+> [!abstract] Phạm vi
+> Mục lục tổng hợp các nguyên lý tâm lý học hành vi và nhận thức được phát hiện từ dữ liệu game — giải phóng khỏi ngữ cảnh trò chơi để trở thành **atomic notes** phổ quát.
+
+↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Game-Design/03-Player-Psychology-Behavior/{index}|Player Psychology (Game Design)]]
+
+```mermaid
+graph LR
+    A["Self-Determination Theory"] --- B["Flow & Optimal Arousal"]
+    B --- C["Cognitive Load & Attention"]
+    A --- D["Operant Conditioning"]
+```
+
+## 📄 Ghi chú nguyên lý
+
+| Ghi chú | Nội dung cốt lõi | Ứng dụng trong game |
+| :--- | :--- | :--- |
+| [[20-Psychology-Cognitive-Science/self-determination-theory\|Self-Determination Theory]] | Deci & Ryan – động lực nội tại từ 3 nhu cầu cơ bản | [[10-Game-Design/03-Player-Psychology-Behavior/self-determination-theory-in-games]] |
+| [[20-Psychology-Cognitive-Science/cognitive-load-and-attentional-budget\|Cognitive Load & Attentional Budget]] | Giới hạn working memory (Miller), tải nhận thức (Sweller) | [[10-Game-Design/03-Player-Psychology-Behavior/attentional-hierarchy-and-cognitive-load]] |
+| [[20-Psychology-Cognitive-Science/flow-state-and-optimal-arousal\|Flow State & Optimal Arousal]] | Csikszentmihalyi, định luật Yerkes-Dodson | [[10-Game-Design/03-Player-Psychology-Behavior/flow-channel-and-anxiety-boredom-balance]] |
+| [[20-Psychology-Cognitive-Science/operant-conditioning-and-reinforcement-schedules\|Operant Conditioning]] | B.F. Skinner – 4 chế độ củng cố hành vi | [[10-Game-Design/03-Player-Psychology-Behavior/operant-conditioning-and-reward-schedules]] |
+
+## 🔭 Hướng mở rộng
+- Thiết kế giao diện số (UX), năng suất cá nhân (Deep Work), quản trị sự chú ý xã hội.
