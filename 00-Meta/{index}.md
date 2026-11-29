@@ -13,6 +13,11 @@ updated: 2026-11-29
 > [!abstract] Về khu vườn này
 > Đây là **Digital Garden** về Game Design và các lĩnh vực khoa học nền tảng (Tâm lý học, Kinh tế học, Điều khiển học, Tự sự học, HCI). Khu vườn bắt đầu từ thiết kế game và dần mở rộng sang các *hệ thống của thế giới thực* thông qua các ghi chú nguyên tử (atomic notes) liên kết chéo.
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ## 🗺️ Bản đồ nhánh cấp cao
 
 ```mermaid

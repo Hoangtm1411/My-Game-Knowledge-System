@@ -15,6 +15,11 @@ updated: 2026-11-29
 
 ↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Game-Design/04-Narrative-Architecture/{index}|Narrative Architecture (Game Design)]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph LR
     A["Narrative Gap & Turning Points"] --- B["Value Charges & Scene Beats"]

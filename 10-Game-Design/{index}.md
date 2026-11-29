@@ -17,6 +17,11 @@ updated: 2026-11-29
 
 ↑ Về [[00-Meta/{index}|Cổng chào]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     GD["Game Design"] --> P1["01 · Systems Thinking & Economy"]

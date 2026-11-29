@@ -16,6 +16,11 @@ updated: 2026-11-29
 
 ↑ [[10-Game-Design/{index}|Game Design MOC]] · ↔ [[40-Cybernetics-Systems-Theory/{index}|Cybernetics MOC]] · ↔ [[30-Economics-Market-Systems/{index}|Economics MOC]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     A["System Dynamics & Parts"] --> B["State Space & Emergence"]

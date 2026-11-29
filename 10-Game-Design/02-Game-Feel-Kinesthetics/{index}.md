@@ -16,6 +16,11 @@ updated: 2026-11-29
 
 ↑ [[10-Game-Design/{index}|Game Design MOC]] · ↔ [[60-Physics-Ergonomics-HCI/{index}|HCI MOC]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     A["Real-time Interactivity Loop"] --> B["Perceptual Processor Latency"]

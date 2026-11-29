@@ -15,6 +15,11 @@ updated: 2026-11-29
 
 ↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Game-Design/01-Systems-Thinking-Economy/{index}|Systems Thinking & Economy (Game Design)]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph LR
     A["Feedback Dynamics (+/-)"] --- B["Complex Adaptive Systems"]

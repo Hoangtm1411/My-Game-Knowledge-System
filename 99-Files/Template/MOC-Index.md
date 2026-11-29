@@ -15,6 +15,11 @@ updated: {{date}}
 
 ↑ [[00-Meta/{index}|Cổng chào]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     A["{{title}}"]

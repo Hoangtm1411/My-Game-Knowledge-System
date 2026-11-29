@@ -15,6 +15,11 @@ updated: 2026-11-29
 
 ↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Game-Design/02-Game-Feel-Kinesthetics/{index}|Game Feel & Kinesthetics (Game Design)]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph LR
     A["Information Processing Thresholds"] --- B["Input Transposition & Mapping"]

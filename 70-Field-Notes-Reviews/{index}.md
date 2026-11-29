@@ -15,6 +15,11 @@ updated: 2026-11-29
 
 ↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Game-Design/{index}|Game Design MOC]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     FN["Field Notes"] --> M64["Super Mario 64"]

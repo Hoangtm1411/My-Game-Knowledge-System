@@ -15,6 +15,11 @@ updated: 2026-11-29
 
 ↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Game-Design/03-Player-Psychology-Behavior/{index}|Player Psychology (Game Design)]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph LR
     A["Self-Determination Theory"] --- B["Flow & Optimal Arousal"]

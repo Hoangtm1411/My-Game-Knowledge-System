@@ -16,6 +16,11 @@ updated: 2026-11-29
 
 ↑ [[10-Game-Design/{index}|Game Design MOC]] · ↔ [[20-Psychology-Cognitive-Science/{index}|Psychology MOC]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     A["Self-Determination Theory"] --> B["Player Agency & Autotelic Goals"]

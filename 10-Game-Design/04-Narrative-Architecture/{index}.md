@@ -16,6 +16,11 @@ updated: 2026-11-29
 
 ↑ [[10-Game-Design/{index}|Game Design MOC]] · ↔ [[50-Narratology-Dramaturgy/{index}|Narratology MOC]]
 
+## 🎯 Định nghĩa & Vai trò
+
+- **Định nghĩa:** 
+- **Vai trò:** 
+
 ```mermaid
 graph TD
     A["Beats, Scenes & Value Charges"] --> B["Expectation–Reality Gap"]
