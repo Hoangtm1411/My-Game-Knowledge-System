@@ -13,7 +13,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "vi-VN",
-    baseUrl: "hoangtm1411.github.io/My-Game-Knowledge-System",
+    baseUrl: "hoangtm1411.github.io/My-Game-Knowledge-System/garden",
     ignorePatterns: [
       "private",
       "templates",

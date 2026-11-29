@@ -1,4 +1,4 @@
-name: Deploy Quartz Digital Garden to GitHub Pages
+name: Deploy Dashboard + Quartz to GitHub Pages
 
 on:
   push:
@@ -44,11 +44,9 @@ jobs:
             mkdir -p _quartz/content/99-Files
             cp -r "99-Files/Images" _quartz/content/99-Files/
           fi
-          # Trang chủ Quartz lấy từ 00-Meta/{index}.md
           if [ -f "00-Meta/{index}.md" ]; then
             cp "00-Meta/{index}.md" _quartz/content/index.md
           fi
-          # Áp dụng cấu hình Quartz của repo
           if [ -f "quartz.config.ts" ]; then
             cp quartz.config.ts _quartz/quartz.config.ts
           fi
@@ -64,10 +62,43 @@ jobs:
         working-directory: _quartz
         run: npx quartz build
 
+      - name: Assemble combined site (Dashboard at / + Quartz at /garden/)
+        run: |
+          rm -rf _site
+          mkdir -p _site/garden
+          cp Knowledge-Dashboard.html _site/index.html
+          cp -r _quartz/public/. _site/garden/
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const skip = new Set(["99-Files", "_quartz", "_site", "node_modules"]);
+            const files = [];
+            function walk(dir, pre) {
+              for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (e.name.startsWith(".") || skip.has(e.name)) continue;
+                const full = path.join(dir, e.name);
+                if (e.isDirectory()) walk(full, pre + e.name + "/");
+                else if (/\.md$/i.test(e.name)) {
+                  files.push({
+                    path: pre + e.name,
+                    text: fs.readFileSync(full, "utf8"),
+                    modified: fs.statSync(full).mtimeMs
+                  });
+                }
+              }
+            }
+            walk(".", "");
+            fs.writeFileSync("_site/vault-data.json", JSON.stringify({
+              vault: "Knowledge System",
+              generatedAt: Date.now(),
+              files
+            }));
+            console.log("Generated vault-data.json with", files.length, "markdown files");
+          '
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _quartz/public
+          path: _site
 
   deploy:
     needs: build

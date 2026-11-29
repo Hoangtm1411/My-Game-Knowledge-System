@@ -35,6 +35,8 @@ button.primary:hover{opacity:.9}
 button.ghost{border-color:transparent;background:transparent}
 button:disabled{opacity:.45;cursor:not-allowed}
 a{color:inherit}
+a.btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:var(--panel);padding:7px 12px;border-radius:8px;white-space:nowrap;text-decoration:none;font-size:13.5px}
+a.btn:hover{background:var(--soft)}
 
 /* ---------- Top bar ---------- */
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -241,6 +243,7 @@ a.wl.missing{color:var(--faint);text-decoration-style:dashed}
   </div>
   <div class="search"><input id="search" placeholder="Tìm theo tiêu đề, đường dẫn, tag…  (phím /)"></div>
   <div class="actions">
+    <a id="btnGarden" class="btn" href="./garden/" title="Chuyển sang giao diện đọc Quartz Digital Garden">🌿 Quartz</a>
     <button id="btnOpen" class="primary" title="Chọn thư mục vault Obsidian">📂 Mở thư mục vault</button>
     <button id="btnRefresh" title="Quét lại các file .md">⟳ Làm mới</button>
     <label class="toggle" title="Tự quét lại mỗi 4 giây (Chrome/Edge)"><input type="checkbox" id="autoRefresh"> Tự động</label>
@@ -578,11 +581,27 @@ $("#dirInput").addEventListener("change", async e => {
   e.target.value = "";
 });
 
+async function loadFromWeb(){
+  if (!/^https?:$/i.test(location.protocol)) return false;
+  try{
+    const res = await fetch("./vault-data.json?t=" + Date.now(), {cache:"no-store"});
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (!data?.files?.length) return false;
+    state.vaultName = data.vault || state.vaultName;
+    loadFiles(data.files, "web");
+    if (data.generatedAt){ state.lastScan = data.generatedAt; renderScanInfo(); }
+    return true;
+  }catch(e){ return false; }
+}
+
 async function refresh(){
   if (state.dirHandle){
     const p = await state.dirHandle.queryPermission?.({mode:"read"});
     if (p && p !== "granted"){ const r = await state.dirHandle.requestPermission({mode:"read"}); if (r!=="granted") return; }
     await scanHandle();
+  } else if (state.source === "web"){
+    await loadFromWeb();
   } else openVault();
 }
 
@@ -596,6 +615,13 @@ $("#autoRefresh").addEventListener("change", e => {
 });
 
 async function boot(){
+  // Nếu mở local bằng file://, trỏ nút Quartz sang bản online
+  if (location.protocol === "file:"){
+    const g = $("#btnGarden");
+    if (g){ g.href = "https://hoangtm1411.github.io/My-Game-Knowledge-System/garden/"; g.target = "_blank"; g.rel = "noopener"; }
+  }
+  // 0) Nếu đang chạy trên web (GitHub Pages), tự tải vault-data.json
+  if (await loadFromWeb()) return;
   // 1) dữ liệu lưu tạm của lần quét trước
   try{
     const c = JSON.parse(localStorage.getItem("ks-cache")||"null");
@@ -777,7 +803,7 @@ $("#nav").addEventListener("click", e => {
 });
 
 function renderScanInfo(){
-  const src = {handle:"Thư mục (đọc trực tiếp)", input:"Thư mục (tải lên)", cache:"Dữ liệu lưu tạm"}[state.source] || "—";
+  const src = {web:"GitHub Pages (tự động)", handle:"Thư mục (đọc trực tiếp)", input:"Thư mục (tải lên)", cache:"Dữ liệu lưu tạm"}[state.source] || "—";
   $("#scanInfo").innerHTML = state.notes.length
     ? `<div><b>${esc(state.vaultName)}</b></div><div>Nguồn: ${src}</div><div>Quét lúc: ${fmtDate(state.lastScan)}</div><div>${state.notes.length} file .md · ${state.planned.size} kế hoạch</div>`
     : "Chưa có dữ liệu. Bấm <b>Mở thư mục vault</b>.";
