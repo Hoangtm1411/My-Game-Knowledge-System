@@ -4,7 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knowledge System · Dashboard</title>
-<link rel="stylesheet" href="Cyberpunk.css">
+<link id="themeStylesheet" rel="stylesheet" href="Cyberpunk.css">
+<script>
+/* Xoay vòng theme mỗi lần reload/refresh trừ khi người dùng bấm Khóa UI */
+(function(){
+  const THEMES = [
+    { file: "Cyberpunk.css", label: "Cyberpunk" },
+    { file: "royal-fantasy.css", label: "Royal Fantasy" },
+    { file: "monochromatic-pixel-UI.css", label: "Pixel UI" }
+  ];
+  let idx = 0, locked = false;
+  try {
+    locked = localStorage.getItem("ks-theme-lock") === "1";
+    const last = parseInt(localStorage.getItem("ks-theme-idx") || "-1", 10);
+    if (locked && !isNaN(last) && last >= 0 && last < THEMES.length) idx = last;
+    else {
+      idx = (isNaN(last) ? 0 : (last + 1)) % THEMES.length;
+      localStorage.setItem("ks-theme-idx", String(idx));
+    }
+  } catch (e) {}
+  window.__KS_THEMES__ = THEMES;
+  window.__KS_THEME_IDX__ = idx;
+  window.__KS_THEME_LOCKED__ = locked;
+  document.getElementById("themeStylesheet").href = THEMES[idx].file;
+})();
+</script>
 </head>
 <body>
 
@@ -15,6 +39,8 @@
   </div>
   <div class="search"><input id="search" placeholder="Tìm theo tiêu đề, đường dẫn, tag…  (phím /)"></div>
   <div class="actions">
+    <button id="btnThemeNext" title="Bấm để chuyển nhanh sang giao diện tiếp theo">UI</button>
+    <button id="btnThemeLock" title="Khóa giao diện hiện tại (không tự đổi khi F5)">🔓</button>
     <a id="btnGarden" class="btn" href="./quartz/" title="Chuyển sang giao diện đọc Quartz Digital Garden"><span class="ico ico-garden" aria-hidden="true"></span> Quartz</a>
     <button id="btnOpen" class="primary" title="Chọn thư mục vault Obsidian"><span class="ico ico-folder" aria-hidden="true"></span> Mở thư mục vault</button>
     <button id="btnRefresh" title="Quét lại các file .md"><span class="ico ico-refresh" aria-hidden="true"></span> Làm mới</button>
@@ -1047,6 +1073,41 @@ $("#tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); 
 let searchT; $("#search").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(()=>{ state.search = e.target.value; renderAll(); }, 150); });
 $("#btnOpen").onclick = openVault;
 $("#btnRefresh").onclick = refresh;
+
+/* ---------- Chọn & Khóa UI ---------- */
+function syncThemeButtons(){
+  const list = window.__KS_THEMES__ || [];
+  const cur = list[window.__KS_THEME_IDX__ || 0];
+  const locked = !!window.__KS_THEME_LOCKED__;
+  const bn = $("#btnThemeNext"), bl = $("#btnThemeLock");
+  if (bn && cur) bn.textContent = "UI: " + cur.label;
+  if (bl){
+    bl.textContent = locked ? "🔒" : "🔓";
+    bl.title = locked
+      ? `Đang khóa giao diện "${cur ? cur.label : ""}" — bấm để mở khóa (tự đổi khi F5)`
+      : "Chưa khóa — bấm để giữ cố định giao diện hiện tại khi F5";
+  }
+}
+function applyTheme(idx){
+  const list = window.__KS_THEMES__ || [];
+  if (!list.length) return;
+  window.__KS_THEME_IDX__ = (idx + list.length) % list.length;
+  const cur = list[window.__KS_THEME_IDX__];
+  try { localStorage.setItem("ks-theme-idx", String(window.__KS_THEME_IDX__)); } catch (e) {}
+  const link = $("#themeStylesheet");
+  if (link){
+    link.onload = () => { renderAll(); Graph.draw(); };
+    link.href = cur.file;
+  }
+  syncThemeButtons();
+}
+$("#btnThemeNext").onclick = () => applyTheme((window.__KS_THEME_IDX__ || 0) + 1);
+$("#btnThemeLock").onclick = () => {
+  window.__KS_THEME_LOCKED__ = !window.__KS_THEME_LOCKED__;
+  try { localStorage.setItem("ks-theme-lock", window.__KS_THEME_LOCKED__ ? "1" : "0"); } catch (e) {}
+  syncThemeButtons();
+};
+syncThemeButtons();
 function toggleSidebar(v){
   state.sidebarCollapsed = typeof v === "boolean" ? v : !state.sidebarCollapsed;
   localStorage.setItem("ks-side", state.sidebarCollapsed ? "1" : "0");
