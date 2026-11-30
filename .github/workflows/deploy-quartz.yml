@@ -67,6 +67,7 @@ jobs:
           rm -rf _site
           mkdir -p _site/quartz _site/garden
           cp Knowledge-Dashboard.html _site/index.html
+          cp Cyberpunk.css _site/Cyberpunk.css
           cp -r _quartz/public/. _site/quartz/
           # Chuyển hướng link cũ /garden/ -> /quartz/
           cat > _site/garden/index.html <<'EOF'

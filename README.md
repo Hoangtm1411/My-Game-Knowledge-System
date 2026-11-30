@@ -25,6 +25,7 @@ Vault Obsidian (sẵn sàng xuất bản bằng **Quartz**) tổ chức tri th�
 Knowledge System/
 ├── README.md                     ← file này
 ├── Knowledge-Dashboard.html      ← dashboard trực quan (mở bằng trình duyệt)
+├── Cyberpunk.css                 ← giao diện của dashboard (để cùng thư mục)
 ├── 00-Meta/                      ← cổng chào, triết lý, hướng dẫn đọc
 ├── 10-Game-Design/               ← trục trung tâm
 │   ├── 01-Systems-Thinking-Economy/
@@ -85,9 +86,9 @@ Dashboard dạng mockup đọc trực tiếp các file `.md` trong vault:
 1. Mở `Knowledge-Dashboard.html` bằng **Chrome / Edge**.
 2. Bấm **"Mở thư mục vault"** → chọn thư mục `Knowledge System`.
 3. Dashboard hiển thị: tổng quan tiến độ, danh sách ghi chú, đồ thị liên kết, danh sách ghi chú đang lên kế hoạch (liên kết chưa có file).
-4. Bấm **"Làm mới"** (hoặc bật *Tự động làm mới*) sau khi chỉnh sửa trong Obsidian.
+4. Bấm **"Làm mới"** sau khi chỉnh sửa trong Obsidian.
 
-Dashboard đọc các trường `title`, `type`, `status`, `tags`, `section` trong frontmatter, cùng mọi `[[wikilink]]`. Màu sắc từng nhánh hiện là thang xám mặc định — chỉnh trong khối `SECTION_COLORS` ở đầu thẻ `<script>`.
+Dashboard đọc các trường `title`, `type`, `status`, `tags`, `section` trong frontmatter, cùng mọi `[[wikilink]]`. Toàn bộ giao diện nằm trong `Cyberpunk.css`; chỉnh màu từng nhánh ở các biến `--branch-*` đầu file.
 
 ## 🕳️ Lỗ hổng tri thức cần bổ sung
 - Toán xác suất & kinh tế lượng game (Poisson, Markov, Gini).
