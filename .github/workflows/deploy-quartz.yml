@@ -68,8 +68,7 @@ jobs:
           mkdir -p _site/quartz _site/garden
           cp Knowledge-Dashboard.html _site/index.html
           cp Cyberpunk.css _site/Cyberpunk.css
-          cp royal-fantasy.css _site/royal-fantasy.css
-          cp monochromatic-pixel-UI.css _site/monochromatic-pixel-UI.css
+          cp stanley-parable.css _site/stanley-parable.css
           cp -r _quartz/public/. _site/quartz/
           # Chuyển hướng link cũ /garden/ -> /quartz/
           cat > _site/garden/index.html <<'EOF'

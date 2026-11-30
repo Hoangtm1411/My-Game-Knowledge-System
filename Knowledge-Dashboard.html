@@ -9,9 +9,8 @@
 /* Xoay vòng theme mỗi lần reload/refresh trừ khi người dùng bấm Khóa UI */
 (function(){
   const THEMES = [
-    { file: "Cyberpunk.css", label: "Cyberpunk" },
-    { file: "royal-fantasy.css", label: "Royal Fantasy" },
-    { file: "monochromatic-pixel-UI.css", label: "Pixel UI" }
+    { file: "Cyberpunk.css", label: "Cyberpunk 2077" },
+    { file: "stanley-parable.css", label: "The Stanley Parable" }
   ];
   let idx = 0, locked = false;
   try {
@@ -41,9 +40,6 @@
   <div class="actions">
     <button id="btnThemeNext" title="Bấm để chuyển nhanh sang giao diện tiếp theo">UI</button>
     <button id="btnThemeLock" title="Khóa giao diện hiện tại (không tự đổi khi F5)">🔓</button>
-    <a id="btnGarden" class="btn" href="./quartz/" title="Chuyển sang giao diện đọc Quartz Digital Garden"><span class="ico ico-garden" aria-hidden="true"></span> Quartz</a>
-    <button id="btnOpen" class="primary" title="Chọn thư mục vault Obsidian"><span class="ico ico-folder" aria-hidden="true"></span> Mở thư mục vault</button>
-    <button id="btnRefresh" title="Quét lại các file .md"><span class="ico ico-refresh" aria-hidden="true"></span> Làm mới</button>
   </div>
   <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
 </header>
@@ -1071,8 +1067,8 @@ function switchView(v){
 }
 $("#tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) switchView(t.dataset.view); });
 let searchT; $("#search").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(()=>{ state.search = e.target.value; renderAll(); }, 150); });
-$("#btnOpen").onclick = openVault;
-$("#btnRefresh").onclick = refresh;
+if ($("#btnOpen")) $("#btnOpen").onclick = openVault;
+if ($("#btnRefresh")) $("#btnRefresh").onclick = refresh;
 
 /* ---------- Chọn & Khóa UI ---------- */
 function syncThemeButtons(){
