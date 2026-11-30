@@ -62,12 +62,20 @@ jobs:
         working-directory: _quartz
         run: npx quartz build
 
-      - name: Assemble combined site (Dashboard at / + Quartz at /garden/)
+      - name: Assemble combined site (Dashboard at / + Quartz at /quartz/)
         run: |
           rm -rf _site
-          mkdir -p _site/garden
+          mkdir -p _site/quartz _site/garden
           cp Knowledge-Dashboard.html _site/index.html
-          cp -r _quartz/public/. _site/garden/
+          cp -r _quartz/public/. _site/quartz/
+          # Chuyển hướng link cũ /garden/ -> /quartz/
+          cat > _site/garden/index.html <<'EOF'
+          <!DOCTYPE html><html><head><meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=../quartz/">
+          <link rel="canonical" href="../quartz/">
+          <script>location.replace("../quartz/" + location.hash);</script>
+          </head><body><a href="../quartz/">Chuyển tới Quartz</a></body></html>
+          EOF
           node -e '
             const fs = require("fs"), path = require("path");
             const skip = new Set(["99-Files", "_quartz", "_site", "node_modules"]);

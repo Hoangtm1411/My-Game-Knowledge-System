@@ -243,7 +243,7 @@ a.wl.missing{color:var(--faint);text-decoration-style:dashed}
   </div>
   <div class="search"><input id="search" placeholder="Tìm theo tiêu đề, đường dẫn, tag…  (phím /)"></div>
   <div class="actions">
-    <a id="btnGarden" class="btn" href="./garden/" title="Chuyển sang giao diện đọc Quartz Digital Garden">🌿 Quartz</a>
+    <a id="btnGarden" class="btn" href="./quartz/" title="Chuyển sang giao diện đọc Quartz Digital Garden">🌿 Quartz</a>
     <button id="btnOpen" class="primary" title="Chọn thư mục vault Obsidian">📂 Mở thư mục vault</button>
     <button id="btnRefresh" title="Quét lại các file .md">⟳ Làm mới</button>
     <label class="toggle" title="Tự quét lại mỗi 4 giây (Chrome/Edge)"><input type="checkbox" id="autoRefresh"> Tự động</label>
@@ -618,7 +618,7 @@ async function boot(){
   // Nếu mở local bằng file://, trỏ nút Quartz sang bản online
   if (location.protocol === "file:"){
     const g = $("#btnGarden");
-    if (g){ g.href = "https://hoangtm1411.github.io/My-Game-Knowledge-System/garden/"; g.target = "_blank"; g.rel = "noopener"; }
+    if (g){ g.href = "https://hoangtm1411.github.io/My-Game-Knowledge-System/quartz/"; g.target = "_blank"; g.rel = "noopener"; }
   }
   // 0) Nếu đang chạy trên web (GitHub Pages), tự tải vault-data.json
   if (await loadFromWeb()) return;

@@ -28,7 +28,7 @@ updated: 2026-11-30
 ↑ [[10-Game-Design/03-Player-Psychology-Behavior/{index}|03 · Player Psychology & Behavior]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Vòng tròn Ma thuật (The Magic Circle)** là đường biên tâm lý và quy ước xã hội tách biệt trải nghiệm chơi game khỏi thế giới thực, nơi các quy tắc đời thường tạm thời bị đình chỉ để nhường chỗ cho luật lệ của trò chơi. Bên trong không gian khép kín này, hệ thống sản sinh ra **Giá trị Nội sinh (Endogenous Value)** — ý nghĩa, tầm quan trọng và giá trị tinh thần mà người chơi tự nguyện gán cho các đối tượng, hành động và tài nguyên vốn dĩ vô nghĩa hoặc vô giá trị ở thế giới bên ngoài.
+> **Vòng tròn Ma thuật (The Magic Circle)** là ranh giới tách biệt tâm lý, quy ước xã hội và trải nghiệm chơi game ra khỏi thế giới thực, nơi các quy tắc đời thường tạm thời bị đình chỉ để nhường chỗ cho luật lệ của trò chơi. Bên trong không gian khép kín này, hệ thống sản sinh ra **Giá trị Nội sinh (Endogenous Value)** — ý nghĩa, tầm quan trọng và giá trị tinh thần mà người chơi tự nguyện gán cho các đối tượng, hành động và tài nguyên vốn dĩ vô nghĩa hoặc vô giá trị ở thế giới bên ngoài.
 
 ---
 
@@ -40,26 +40,25 @@ updated: 2026-11-30
 > Đội ngũ thiết kế rơi vào bế tắc: Làm thế nào để những viên pha lê ảo này thực sự khiến người chơi thèm muốn và sẵn sàng chấp nhận mạo hiểm tính mạng để thu thập chúng?
 
 ---
-
 ## Cơ chế / Nguyên lý
 
 ### 1. Bản chất của Vòng tròn Ma thuật (The Magic Circle)
 * **Nguồn gốc khái niệm:** Bắt nguồn từ nhà sử học Hà Lan Johan Huizinga (*Homo Ludens*, 1938) và được các nhà lý thuyết Katie Salen & Eric Zimmerman (*Rules of Play*, 2003) đưa vào game design hiện đại. Huizinga chỉ ra rằng trò chơi diễn ra trong một không gian tách biệt: đấu trường, sới bạc, sân khấu, màn hình hay một chiếc bàn cờ.
 * **Đặc tính phi hệ quả (Nonconsequential Context):** Bên trong Magic Circle, hành động của người chơi không để lại hậu quả vật chất thực tế lên đời sống hàng ngày (bạn có thể "phá sản" trong Monopoly mà không mất nhà cửa ngoài đời; nhân vật có thể chết hàng trăm lần mà người chơi vẫn an toàn).
 * **Tái định nghĩa chuẩn mực hành vi:** Magic Circle cho phép các hành vi vốn bị cấm đoán ngoài đời thực trở nên hợp lệ và đáng tôn vinh:
-  * Lừa dối và ngụy tạo danh tính trong *The Resistance* hay *Among Us*.
-  * Cướp bóc và phản bội chính trị quy mô lớn trong *EVE Online*.
-  * Chấp nhận sự kém hiệu quả có chủ đích: Người chơi cờ vua không với tay giật vua đối thủ để thắng, người chơi bài không tự tiện lật cả cỗ bài lên để tìm cây bài mạnh nhất.
+	* Lừa dối và ngụy tạo danh tính trong *The Resistance* hay *Among Us*.
+	* Cướp bóc và phản bội chính trị quy mô lớn trong *EVE Online*. 
+	* Chấp nhận sự kém hiệu quả có chủ đích: Người chơi cờ vua không với tay giật vua đối thủ để thắng, người chơi bài không tự tiện lật cả cỗ bài lên để tìm cây bài mạnh nhất.
 * **Tính thẩm thấu (Porous Boundary):** Ranh giới của Magic Circle không phải là bức tường bất biến mà có dạng "màng lọc xốp". Cảm xúc, danh tiếng xã hội, tiền tệ (RMT - Real Money Trading), hoặc các giải đấu eSports chuyên nghiệp luôn có xu hướng thẩm thấu qua lại giữa thế giới thực và thế giới game.
 
 ### 2. Sự hình thành Giá trị Nội sinh (Endogenous Value)
 * **Định nghĩa của Greg Costikyan:** Game là một cấu trúc tương tác của ý nghĩa nội sinh (*endogenous meaning*). "Endogenous" (nguồn gốc sinh học) có nghĩa là *"được sinh ra từ bên trong hệ thống"*.
 * **Cơ chế kiến tạo giá trị:** Một vật thể ảo không có giá trị nội tại tự nhiên. Giá trị của nó được cấu thành hoàn toàn từ **mối quan hệ cấu trúc giữa các biến số và luật chơi**:
-  * 1.000 USD tiền giấy Monopoly là tờ giấy lộn ngoài đời thực, nhưng bên trong Magic Circle, nó là lằn ranh quyết định thắng bại và sống còn.
-  * Theo Steve Swink (*Game Feel*), đồng tiền vàng trong *Super Mario 64* tự thân chỉ là cụm pixel vô nghĩa. Nó chỉ có giá trị khi được nối vào hệ thống: *1 đồng xu hồi 1 vạch máu; 100 đồng xu đổi 1 Ngôi sao; các Ngôi sao mở khóa cửa lâu đài mới*. Hệ thống quan hệ này biến hành động điều khiển Mario nhảy nhót thu thập tiền xu thành trải nghiệm thỏa mãn.
+	* 1.000 USD tiền giấy Monopoly là tờ giấy lộn ngoài đời thực, nhưng bên trong Magic Circle, nó là lằn ranh quyết định thắng bại và sống còn.
+	* Theo Steve Swink (*Game Feel*), đồng tiền vàng trong *Super Mario 64* tự thân chỉ là cụm pixel vô nghĩa. Nó chỉ có giá trị khi được nối vào hệ thống: *1 đồng xu hồi 1 vạch máu; 100 đồng xu đổi 1 Ngôi sao; các Ngôi sao mở khóa cửa lâu đài mới*. Hệ thống quan hệ này biến hành động điều khiển Mario nhảy nhót thu thập tiền xu thành trải nghiệm thỏa mãn.
 * **Thấu kính Giá trị Nội sinh (Lens #7 - Jesse Schell):**
-  * Sự thành công của trò chơi phụ thuộc vào **sự tự nguyện giả vờ rằng trò chơi là quan trọng** từ phía người chơi.
-  * Nếu vật phẩm không liên kết chặt chẽ với động lực cốt lõi của người chơi (vượt màn, sống sót, nâng cấp năng lực), giá trị nội sinh của nó sẽ sụp đổ về mức zero.
+	* Sự thành công của trò chơi phụ thuộc vào **sự tự nguyện giả vờ rằng trò chơi là quan trọng** từ phía người chơi.
+	* Nếu vật phẩm không liên kết chặt chẽ với động lực cốt lõi của người chơi (vượt màn, sống sót, nâng cấp năng lực), giá trị nội sinh của nó sẽ sụp đổ về mức zero.
 
 ### 3. Sự cố triệt tiêu giá trị nội sinh (Case study: Bubsy)
 * Tựa game *Bubsy* (SNES/Genesis) yêu cầu nhân vật mèo đi nhặt các cuộn len để lấy điểm số cao.

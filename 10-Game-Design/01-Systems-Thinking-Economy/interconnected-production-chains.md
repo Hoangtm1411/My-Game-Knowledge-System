@@ -15,7 +15,6 @@ sources:
 created: 2026-11-29
 updated: 2026-11-30
 ---
-
 # Interconnected Production Chains (Chuỗi sản xuất liên kết)
 
 ↑ [[10-Game-Design/01-Systems-Thinking-Economy/{index}|01 · Systems Thinking & Economy]]
@@ -34,7 +33,6 @@ updated: 2026-11-30
 > *→ Xem cách giải quyết trọn vẹn ở mục **[[#🛠️ Xử lý tình huống|Xử lý tình huống]]** cuối bài sau khi nắm các nguyên lý bên dưới.*
 
 ---
-
 ## 1. Bản chất & Định nghĩa Cốt lõi
 
 - **Chuỗi sản xuất liên kết (Interconnected Production Chains)** là cấu trúc hệ thống gồm một chuỗi các **Bộ chuyển đổi (Converters)**, **Kho chứa (Stocks)** và **Dòng chảy tài nguyên (Flows)** ghép nối tuần tự hoặc phân nhánh.
@@ -107,15 +105,15 @@ Một chuỗi sản xuất hoàn chỉnh hiếm khi chỉ là phép cộng trừ
 
 **Michael Sellers** đề xuất nguyên lý **Unfolding Complexity** (*mở rộng dần độ phức tạp*) qua 3 bước:
 
-1. **Giai đoạn 1 — Vòng lặp cơ sở (Baseline Economy):**
+#### 1. **Giai đoạn 1 — Vòng lặp cơ sở (Baseline Economy):**
    - Người chơi chỉ làm quen với 2 khái niệm: *Gỗ thô* và *Bánh mì*.
    - Chặt 1 khúc gỗ tốn 1 ổ bánh mì; đổi 1 khúc gỗ lấy 2 ổ bánh mì.
    - Mục đích: giúp người chơi xây dựng **mô hình tư duy (mental model)** nền tảng thật chắc.
-2. **Giai đoạn 2 — Xuất hiện Bộ chuyển đổi bậc cao (The Converter Threshold):**
+#### 2. **Giai đoạn 2 — Xuất hiện Bộ chuyển đổi bậc cao (The Converter Threshold):**
    - Khi đã có thặng dư, game mở khóa công trình *Xưởng cưa (Sawmill)* và tài nguyên mới là *Gỗ xẻ (Lumber)*.
    - 1 khúc gỗ qua xưởng cưa thành 1 gỗ xẻ, đổi được tới **4 ổ bánh mì** — lợi ích tăng vọt **phi tuyến tính**.
    - Cái giá phải trả: bỏ gỗ xây xưởng, phân bổ nhân công vận hành và chờ thời gian cưa xẻ.
-3. **Giai đoạn 3 — Chuỗi sản xuất đa nhánh (Interconnected Chains):**
+#### 3. **Giai đoạn 3 — Chuỗi sản xuất đa nhánh (Interconnected Chains):**
    - Khi người chơi đã thuần thục nhánh gỗ, game mở tiếp nhánh khai thác quặng, luyện thép, đào tạo thợ và rèn vũ khí.
    - Mỗi nhánh nhỏ đóng vai trò như một **giàn giáo nhận thức (scaffolding)** giúp người chơi tiếp thu chiều sâu (*depth*) một cách tự nhiên.
 
