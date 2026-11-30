@@ -9,3 +9,6 @@ sources: []
 created: 2026-11-29
 updated: 2026-11-29
 ---
+# 🎯 Định nghĩa & Vai trò
+- **Định nghĩa:** 
+- **Vai trò:** 
