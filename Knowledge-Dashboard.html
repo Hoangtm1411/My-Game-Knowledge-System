@@ -12,6 +12,9 @@
     { file: "Cyberpunk.css", label: "Cyberpunk 2077" },
     { file: "stanley-parable.css", label: "The Stanley Parable" }
   ];
+  // DMC5 chỉ dùng trên máy local, không đưa lên web (xem .agents/rules/dmc5-local-only.md)
+  const IS_LOCAL = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  if (IS_LOCAL) THEMES.push({ file: "dmc5.css", label: "Devil May Cry 5" });
   let idx = 0, locked = false;
   try {
     locked = localStorage.getItem("ks-theme-lock") === "1";
@@ -25,7 +28,17 @@
   window.__KS_THEMES__ = THEMES;
   window.__KS_THEME_IDX__ = idx;
   window.__KS_THEME_LOCKED__ = locked;
-  document.getElementById("themeStylesheet").href = THEMES[idx].file;
+  const link = document.getElementById("themeStylesheet");
+  link.onerror = () => {            // máy không có dmc5.css → bỏ theme này, quay về Cyberpunk
+    const i = THEMES.findIndex(t => t.file === "dmc5.css");
+    if (i < 0 || window.__KS_THEME_IDX__ !== i) return;
+    THEMES.splice(i, 1);
+    window.__KS_THEME_IDX__ = 0;
+    try { localStorage.setItem("ks-theme-idx", "0"); } catch (e) {}
+    link.href = THEMES[0].file;
+    if (typeof syncThemeButtons === "function") syncThemeButtons();
+  };
+  link.href = THEMES[idx].file;
 })();
 </script>
 </head>
@@ -298,7 +311,7 @@ const IDB = {
   async set(k,v){ const db=await this.db(); return new Promise(res=>{ const tx=db.transaction("kv","readwrite"); tx.objectStore("kv").put(v,k); tx.oncomplete=()=>res(); tx.onerror=()=>res(); }); }
 };
 const fileCache = new Map(); // path -> {modified, text}
-const IGNORED_DIRS = new Set(["99-Files"]);
+const IGNORED_DIRS = new Set(["99-Files", "_staging"]);
 
 async function readDirHandle(dir, prefix=""){
   const files = [];

@@ -5,7 +5,7 @@ section: root
 status: sprout
 tags: [meta, readme]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-02
 ---
 
 # 🌿 Knowledge System – Digital Garden về Game Design & Khoa học Hệ thống
@@ -40,9 +40,10 @@ Knowledge System/
 ├── 50-Narratology-Dramaturgy/
 ├── 60-Physics-Ergonomics-HCI/
 ├── 70-Field-Notes-Reviews/
-└── 99-Files/                     ← tài nguyên nội bộ (ẩn trên HTML dashboard)
-    ├── Template/                 ← các mẫu ghi chú cho Obsidian Templates
-    └── Images/                   ← ảnh reference game (Obsidian tự lưu vào đây)
+├── 99-Files/                     ← tài nguyên nội bộ (ẩn trên HTML dashboard)
+│   ├── Template/                 ← các mẫu ghi chú cho Obsidian Templates
+│   └── Images/                   ← ảnh reference game (Obsidian tự lưu vào đây)
+└── _staging/                     ← (chỉ local, KHÔNG commit) dữ liệu thô chưa qua xử lý
 ```
 
 | Nhánh | Nội dung | MOC |
@@ -69,7 +70,7 @@ section: 10-Game-Design
 status: seed         # seed | sprout | evergreen
 tags: [game-feel, latency]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-02
 ---
 ```
 
@@ -80,6 +81,11 @@ updated: 2026-11-29
 - Dùng wikilink với **đường dẫn đầy đủ** để tránh trùng tên `index`: `[[10-Game-Design/02-Game-Feel-Kinesthetics/{index}|Game Feel]]`.
 - Mỗi ghi chú nên có ít nhất 1 liên kết lên MOC cha và 1–2 liên kết cầu nối đa ngành.
 - Trực quan hóa ưu tiên: Mermaid (sơ đồ luồng), LaTeX (công thức), bảng Markdown (ma trận).
+
+### 📥 Quy tắc với thư mục `_staging` (Dữ liệu chưa qua xử lý)
+- Thư mục `_staging/` (đổi tên từ `00-Meta/Inbox/`) dùng để gom **dữ liệu thô chưa qua xử lý** trên máy local (bản nháp, ghi chú nhanh từ sách/video, tài liệu đang trích xuất).
+- **Không commit hoặc push thư mục `_staging/` lên hệ thống (GitHub / Quartz / Dashboard).** Thư mục này đã được chặn trong `.gitignore`, `quartz.config.ts` và `Knowledge-Dashboard.html`.
+- Quy trình chuẩn: ghi nháp / gom nguồn trong `_staging/` → tinh chế, chuẩn hóa frontmatter & liên kết theo template trong `99-Files/Template/` → đưa vào đúng nhánh chính (`10`–`70`) rồi mới commit.
 
 ## 📊 Dashboard (`Knowledge-Dashboard.html`)
 Dashboard dạng mockup đọc trực tiếp các file `.md` trong vault:

@@ -14,3 +14,10 @@ node_modules/
 public/
 .quartz-cache/
 _quartz/
+
+# Dữ liệu thô chưa qua xử lý (chỉ dùng local, không commit lên hệ thống)
+_staging/
+
+# DMC5: chỉ dùng local, không đưa lên GitHub (xem .agents/rules/dmc5-local-only.md)
+[Dd][Mm][Cc]5*.css
+[Dd][Mm][Cc]5[Ff]ont*

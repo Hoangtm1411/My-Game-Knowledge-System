@@ -19,6 +19,7 @@ const config: QuartzConfig = {
       "templates",
       ".obsidian",
       "99-Files/Template",
+      "_staging",
     ],
     defaultDateType: "modified",
     theme: {
