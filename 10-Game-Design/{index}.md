@@ -5,7 +5,7 @@ section: 10-Game-Design
 status: sprout
 tags: [moc, game-design]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # 🎮 Game Design – Map of Content
@@ -30,6 +30,7 @@ graph TD
     GD --> P4["04 · Narrative Architecture"]
     GD --> P5["05 · Level Design & Spatial Aesthetics"]
     GD --> P6["06 · Game Balancing & Decision Math"]
+    GD --> P7["07 · Genres Taxonomy (Assembly Layer)"]
     P1 -.-> CYB["40 · Cybernetics"]
     P1 -.-> ECO["30 · Economics"]
     P2 -.-> HCI["60 · HCI"]
@@ -62,6 +63,10 @@ Không gian & tứ diện nguyên tố: Kishōtenketsu, metrics, landmarks, puzz
 ### 6. [[10-Game-Design/06-Game-Balancing-Decision-Math/{index}|Game Balancing & Decision Math]]
 Cân bằng game & toán học ra quyết định: transitive/intransitive, đường cong tiến trình, frame data.
 - *Câu hỏi then chốt:* Triệt tiêu chiến thuật thống trị (dominant strategies) bằng ma trận tương khắc ra sao?
+
+### 7. [[10-Game-Design/07-Genres-Taxonomy/{index}|Genres Taxonomy]] *(Assembly Layer)*
+Phân loại & giải phẫu thể loại game (Metroidvania, Roguelike/Roguelite, Immersive Sim, Character Action, Soulslike) như những bản vẽ lắp ráp từ 6 trụ cột nguyên lý.
+- *Câu hỏi then chốt:* Mỗi thể loại được cấu thành từ tổ hợp cơ chế lõi nào và biến thể hiện đại giải quyết điểm yếu gốc ra sao?
 
 ## 🌉 Điểm giao thoa đa ngành
 

@@ -33,7 +33,8 @@ Knowledge System/
 │   ├── 03-Player-Psychology-Behavior/
 │   ├── 04-Narrative-Architecture/
 │   ├── 05-Level-Design-Spatial-Aesthetics/
-│   └── 06-Game-Balancing-Decision-Math/
+│   ├── 06-Game-Balancing-Decision-Math/
+│   └── 07-Genres-Taxonomy/
 ├── 20-Psychology-Cognitive-Science/
 ├── 30-Economics-Market-Systems/
 ├── 40-Cybernetics-Systems-Theory/
