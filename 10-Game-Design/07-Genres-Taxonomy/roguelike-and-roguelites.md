@@ -102,6 +102,7 @@ graph TD
 * **Dead Cells & Rogue Legacy (Roguelite Mẫu mực):** Cơ chế tế bào (*Cells*) trong *Dead Cells* buộc người chơi phải sống sót qua từng khu vực mới có thể nạp điểm nâng cấp bình máu hoặc tỉ lệ rớt đồ xịn.
 * **Slay the Spire (Deckbuilder Roguelike):** Tận dụng tính ngẫu nhiên đầu vào (*Input Randomness*): game đưa ra bài ngẫu nhiên và hiển thị rõ ràng ý định tấn công của quái vật (*telegraphed intent*). Người chơi đóng vai trò là nhà chiến thuật giải bài toán rủi ro.
 * **Darkest Dungeon (Permadeath cấp Tổ đội):** Nhân vật có thể phát điên vì căng thẳng (*Stress*) hoặc chết vĩnh viễn, nhưng căn cứ Hamlet và các bản nâng cấp công trình vẫn trường tồn, cân bằng giữa mất mát cá nhân và sự phát triển của cả chiến dịch.
+* **BlazBlue Entropy Effect (Evotype Inheritance & Fighting-Game Roguelite):** Tách biệt rõ *Potential* (mở rộng moveset đối kháng) và *Tactics* (hiệp đồng nguyên tố), đồng thời biến kết quả mỗi run thành một *Evotype* có thể lắp ghép cho nhân vật khác ở run sau kết hợp hệ thống *Entropy* tự điều chỉnh độ khó — giải quyết hiệu quả nghịch lý đường cong độ khó đảo ngược.
 
 ---
 
@@ -139,5 +140,6 @@ graph TD
   - `[[Mathematics - Stochastic Systems & Markov Chains]]`
   - [[20-Psychology-Cognitive-Science/operant-conditioning-and-reinforcement-schedules|Operant Conditioning]]
 - **Case study phân tích:**
+  - [[70-Field-Notes-Reviews/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect (Evotype Inheritance & Fighting-Game Roguelite)]]
   - `[[Case Study - Spelunky (The Geometry of Pure Mastery)]]`
   - `[[Case Study - Hades (Narrative Subsidy in Meta-progression)]]`

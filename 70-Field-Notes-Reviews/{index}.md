@@ -5,7 +5,7 @@ section: 70-Field-Notes-Reviews
 status: seed
 tags: [moc, case-study, field-notes]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # 🔍 70 · Field Notes & Reviews
@@ -28,6 +28,7 @@ graph TD
     FN --> HK["Hollow Knight"]
     FN --> SF["Street Fighter II"]
     FN --> BOTW["Zelda: Breath of the Wild"]
+    FN --> BBEE["BlazBlue Entropy Effect"]
 ```
 
 ## 📄 Case Studies
@@ -40,6 +41,7 @@ graph TD
 | [[70-Field-Notes-Reviews/case-study-hollow-knight\|Hollow Knight]] | Khóa kỹ năng Metroidvania, benches, pogo | [[10-Game-Design/03-Player-Psychology-Behavior/flow-channel-and-anxiety-boredom-balance\|Flow]], [[10-Game-Design/02-Game-Feel-Kinesthetics/hitstop-and-screen-shake\|Hitstop]] |
 | [[70-Field-Notes-Reviews/case-study-street-fighter-ii\|Street Fighter II]] | Frame data, cancel, yomi | [[10-Game-Design/06-Game-Balancing-Decision-Math/frame-data-and-animation-priority\|Frame Data]], [[10-Game-Design/06-Game-Balancing-Decision-Math/yomi-and-imperfect-information-play\|Yomi]] |
 | [[70-Field-Notes-Reviews/case-study-zelda-breath-of-the-wild\|Zelda: Breath of the Wild]] | Chemistry Engine, emergence, dẫn dắt tam giác | [[10-Game-Design/01-Systems-Thinking-Economy/system-engines-economies-ecologies\|Engines]], [[10-Game-Design/05-Level-Design-Spatial-Aesthetics/visual-landmarks-and-weaning-guidance\|Landmarks]] |
+| [[70-Field-Notes-Reviews/case-study-blazblue-entropy-effect\|BlazBlue Entropy Effect]] | Evotype Inheritance, Potential vs. Tactics, hệ thống Entropy | [[10-Game-Design/07-Genres-Taxonomy/roguelike-and-roguelites\|Roguelike & Roguelites]], [[10-Game-Design/06-Game-Balancing-Decision-Math/frame-data-and-animation-priority\|Frame Data]] |
 
 ## 💡 Đề xuất bổ sung
 - [[70-Field-Notes-Reviews/case-study-resident-evil-4|Resident Evil 4]] — được tham chiếu trong ghi chú DDA nhưng chưa có trong cây thư mục.

@@ -77,3 +77,4 @@ graph TD
 ## 🎯 Case study liên quan
 - [[70-Field-Notes-Reviews/case-study-hollow-knight]]
 - [[70-Field-Notes-Reviews/case-study-dark-souls]]
+- [[70-Field-Notes-Reviews/case-study-blazblue-entropy-effect]]
