@@ -30,7 +30,7 @@ graph TD
     GD --> P4["04 · Narrative Architecture"]
     GD --> P5["05 · Level Design & Spatial Aesthetics"]
     GD --> P6["06 · Game Balancing & Decision Math"]
-    GD --> P7["07 · Genres Taxonomy (Assembly Layer)"]
+    GD --> P7["07 · Gaming Evolution & History"]
     P1 -.-> CYB["40 · Cybernetics"]
     P1 -.-> ECO["30 · Economics"]
     P2 -.-> HCI["60 · HCI"]
@@ -64,9 +64,9 @@ Không gian & tứ diện nguyên tố: Kishōtenketsu, metrics, landmarks, puzz
 Cân bằng game & toán học ra quyết định: transitive/intransitive, đường cong tiến trình, frame data.
 - *Câu hỏi then chốt:* Triệt tiêu chiến thuật thống trị (dominant strategies) bằng ma trận tương khắc ra sao?
 
-### 7. [[10-Game-Design/07-Genres-Taxonomy/{index}|Genres Taxonomy]] *(Assembly Layer)*
-Phân loại & giải phẫu thể loại game (Metroidvania, Roguelike/Roguelite, Immersive Sim, Character Action, Soulslike) như những bản vẽ lắp ráp từ 6 trụ cột nguyên lý.
-- *Câu hỏi then chốt:* Mỗi thể loại được cấu thành từ tổ hợp cơ chế lõi nào và biến thể hiện đại giải quyết điểm yếu gốc ra sao?
+### 7. [[10-Game-Design/07-Gaming-Evolution-History/{index}|Gaming Evolution & History]] *(Cuộn phim tiến hóa động)*
+Lịch sử & tiến trình tiến hóa ngành game qua 4 trục: Kỷ nguyên & Bước ngoặt (`01-Eras-and-Pivots`), Phả hệ Thể loại (`02-Genre-Lineages`), Hệ hình Công nghệ & Điều khiển (`03-Paradigms-and-Shifts`), và Tác giả & Studio (`04-Auteurs-and-Studios`).
+- *Câu hỏi then chốt:* Những giới hạn phần cứng, biến động văn hóa và đột phá tư duy nào đã định hình nên các thể loại và ngôn ngữ thiết kế ngày nay?
 
 ## 🌉 Điểm giao thoa đa ngành
 

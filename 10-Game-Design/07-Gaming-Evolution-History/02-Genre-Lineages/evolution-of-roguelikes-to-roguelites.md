@@ -1,6 +1,7 @@
 ---
-title: "Roguelike & Roguelites"
+title: "Evolution of Roguelikes to Roguelites"
 aliases:
+  - Roguelike & Roguelites
   - Thể loại Roguelike và Roguelite
   - Roguelike vs Roguelite
   - Procedural Permadeath Loops
@@ -10,7 +11,7 @@ pillar: "07"
 status: evergreen
 tags:
   - game-design
-  - genre-taxonomy
+  - genre-evolution
   - systems-thinking
   - game-economy
 sources:
@@ -21,25 +22,20 @@ sources:
 created: 2026-12-03
 updated: 2026-12-03
 ---
-
-# Roguelike & Roguelites
-
-↑ [[10-Game-Design/07-Genres-Taxonomy/{index}|07 · Genres Taxonomy]]
+# Evolution of Roguelikes to Roguelites
+↑ [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}|02 · Genre Lineages]]
 
 > [!abstract] Tóm tắt cốt lõi
 > Khởi nguồn từ tựa game *Rogue* (1980), thể loại này vận hành dựa trên hai cột trụ không thể tách rời: **Bản đồ tạo ngẫu nhiên theo thủ tục (Procedural Generation)** và **Cái chết vĩnh viễn (Permadeath)**. Điểm khác biệt sống còn nằm ở cấu trúc tiến trình: **Roguelike thuần túy** đòi hỏi người chơi làm chủ cơ chế và tích lũy tri thức nội tại (*Knowledge-based mastery*) với độ khó phẳng; trong khi **Roguelite** tích hợp hệ thống tiến trình vĩnh viễn (*Persistent Meta-progression*), biến đổi thời gian cày cuốc thành chỉ số để kéo độ khó của game giảm dần theo từng lượt chơi.
-
 ---
+## 💡Tình huống áp dụng (Ví dụ mở đầu)
 
-## 💡 Tình huống áp dụng (Ví dụ mở đầu)
-
-> [!example] Bài toán đặt ra
-> Một studio độc lập phát triển một game hành động chặt chém ngẫu nhiên. Sau mỗi lần chết, nhân vật bị xóa sạch đồ và bắt đầu lại từ phòng số 1. Sau một tuần thử nghiệm, studio nhận thấy tỷ lệ người chơi từ bỏ game (*drop rate*) lên tới 80% ngay ở giờ chơi thứ hai. Người chơi than phiền: *"Mỗi lần chết cảm giác như vừa bị cướp mất 40 phút cuộc đời mà chẳng đọng lại được gì, quá bất công và vô nghĩa"*.
+>[!example] Bài toán đặt ra
+>Một studio độc lập phát triển một game hành động chặt chém. Sau mỗi lần chết, nhân vật bị xóa sạch đồ và bắt đầu lại từ đầu. Sau một tuần playtest, dev nhận thấy tỷ lệ người chơi từ bỏ game (*drop rate*) lên tới 80% ngay ở giờ chơi thứ hai. Người chơi than phiền: *"Mỗi lần chết cảm giác như vừa bị cướp mất 40 phút cuộc đời mà chẳng đọng lại được gì, quá bất công và vô nghĩa"*.
 >
-> Nhóm thiết kế tranh cãi kịch liệt: Nên giữ nguyên sự trừng phạt nghiệt ngã của Roguelike truyền thống để tôn vinh kỹ năng thuần túy, hay thêm cơ chế nâng cấp chỉ số vĩnh viễn (*Meta-progression*) của Roguelite? Và làm thế nào để việc nâng cấp chỉ số không biến game thành một cái máy cày cuốc vô hồn?
+>Nhóm thiết kế tranh cãi kịch liệt: Nên giữ nguyên sự trừng phạt nghiệt ngã của Roguelike truyền thống để tôn vinh kỹ năng thuần túy, hay thêm cơ chế nâng cấp chỉ số vĩnh viễn (*Meta-progression*) của Roguelite? Và làm thế nào để việc nâng cấp chỉ số không biến game thành một cái máy cày cuốc vô hồn?
 
 ---
-
 ## Cơ chế / Nguyên lý
 
 ### 1. Nguồn gốc & Bản sắc "Berlin Interpretation" (1980 – 2008)
@@ -49,14 +45,12 @@ updated: 2026-12-03
   * Cái chết vĩnh viễn, không điểm lưu game (*Permadeath*).
   * Di chuyển theo ô lưới (*Grid-based*) và hành động theo lượt (*Turn-based*).
   * Quản lý tài nguyên sinh tồn ngặt nghèo (đói khát, máu, trang bị hỏng).
-
 ### 2. Sự Tiến hóa: Vụ nổ Spelunky & Sự trỗi dậy của Roguelite
 * Năm 2008, Derek Yu tạo ra *Spelunky*: tác phẩm mang tính cách mạng khi ghép nối cấu trúc Permadeath + Procedural Generation của *Hack/Rogue* vào thể loại đi cảnh hành động thời gian thực (*Platformer*) của *Super Mario Bros*.
 * Từ hạt giống *Spelunky*, thể loại này bùng nổ sang mọi phân nhánh: *The Binding of Isaac* (Shooter), *FTL* (Không gian), *Slay the Spire* (Deckbuilder).
 * **Roguelike vs. Roguelite:**
   * **Roguelike thuần túy:** Mỗi lượt chơi (*run*) đều bắt đầu từ con số không tròn trĩnh. Tiến trình duy nhất được lưu giữ nằm trong **não bộ người chơi** (thuộc lòng hành vi quái, hiểu sâu hiệp đồng trang bị).
   * **Roguelite:** Cung cấp "lưới an toàn". Tiền vàng nhặt được sau mỗi run thất bại được dùng để mua vĩnh viễn: tăng lượng máu khởi đầu, sát thương cơ bản hoặc mở khóa kỹ năng nội tại.
-
 ### 3. Vấn đề Nghịch lý Độ khó của Roguelite (Reverse Difficulty Curve)
 Theo phân tích của Mark Brown (GMTK) và Adam Millard:
 * Game thông thường có độ khó tăng dần tỉ lệ thuận với kỹ năng người chơi.
@@ -129,7 +123,7 @@ graph TD
 
 ## 🔗 Liên kết liên quan
 
-- **MOC:** [[10-Game-Design/07-Genres-Taxonomy/{index}|07 · Genres Taxonomy]]
+- **MOC:** [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}|02 · Genre Lineages]]
 - **Cơ chế liên quan trong Game Design:**
   - [[10-Game-Design/01-Systems-Thinking-Economy/system-dynamics-and-parts|System Dynamics & Parts]]
   - [[10-Game-Design/01-Systems-Thinking-Economy/positive-and-negative-feedback-loops|Feedback Loops]]

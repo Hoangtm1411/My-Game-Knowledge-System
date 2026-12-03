@@ -34,7 +34,11 @@ Knowledge System/
 │   ├── 04-Narrative-Architecture/
 │   ├── 05-Level-Design-Spatial-Aesthetics/
 │   ├── 06-Game-Balancing-Decision-Math/
-│   └── 07-Genres-Taxonomy/
+│   └── 07-Gaming-Evolution-History/
+│       ├── 01-Eras-and-Pivots/
+│       ├── 02-Genre-Lineages/
+│       ├── 03-Paradigms-and-Shifts/
+│       └── 04-Auteurs-and-Studios/
 ├── 20-Psychology-Cognitive-Science/
 ├── 30-Economics-Market-Systems/
 ├── 40-Cybernetics-Systems-Theory/
@@ -56,7 +60,7 @@ Knowledge System/
 | `40` Cybernetics | Feedback, Emergence, Stocks & Flows | [[40-Cybernetics-Systems-Theory/{index}]] |
 | `50` Narratology | Narrative Gap, Value Charges, Dilemma | [[50-Narratology-Dramaturgy/{index}]] |
 | `60` HCI | Processing Thresholds, Input Mapping, Sensory Illusions | [[60-Physics-Ergonomics-HCI/{index}]] |
-| `70` Field Notes | 6 case study game kinh điển | [[70-Field-Notes-Reviews/{index}]] |
+| `70` Field Notes | Case studies các tựa game kinh điển | [[70-Field-Notes-Reviews/{index}]] |
 
 **Hiện trạng:** 81 file Markdown theo cấu trúc (14 `{index}.md` + 67 ghi chú đã tạo sẵn properties, chờ điền nội dung). Thư mục `99-Files/` được ẩn khỏi dashboard HTML; khi xuất bản lên Quartz, thêm `"99-Files/Template"` vào `ignorePatterns` trong `quartz.config.ts` (giữ lại `99-Files/Images` để ảnh hiển thị).
 

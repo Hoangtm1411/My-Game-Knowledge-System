@@ -1,6 +1,7 @@
 ---
-title: "Metroidvania"
+title: "Evolution of Metroidvania"
 aliases:
+  - Metroidvania
   - Thể loại Metroidvania
   - Ability-Gated Progression
   - Metroid-like
@@ -10,7 +11,7 @@ pillar: "07"
 status: evergreen
 tags:
   - game-design
-  - genre-taxonomy
+  - genre-evolution
   - level-design
   - spatial-design
 sources:
@@ -22,19 +23,18 @@ created: 2026-12-03
 updated: 2026-12-03
 ---
 
-# Metroidvania
+# Evolution of Metroidvania
 
-↑ [[10-Game-Design/07-Genres-Taxonomy/{index}|07 · Genres Taxonomy]]
+↑ [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}|02 · Genre Lineages]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Metroidvania** là thể loại game hành động – phiêu lưu phi tuyến tính đặc trưng bởi một thế giới rộng lớn, liên kết chặt chẽ (*interconnected map*), nơi lộ trình di chuyển bị phong tỏa bởi các chướng ngại vật đòi hỏi **kỹ năng hoặc công cụ nâng cấp đặc thù (Ability-Gating)**. Khác với việc nhặt chìa khóa thông thường, chìa khóa trong Metroidvania chính là sự mở rộng trực tiếp vào bộ cơ chế động học (*kinesthetic moveset*) của nhân vật, biến việc quay lại khu vực cũ (**Backtracking**) thành hành trình tái khám phá giàu giá trị.
+> **Metroidvania** là thể loại game hành động – phiêu lưu phi tuyến tính (hợp lưu giữa *Metroid* và *Castlevania: Symphony of the Night*) đặc trưng bởi một thế giới rộng lớn, liên kết chặt chẽ (*interconnected map*), nơi lộ trình di chuyển bị phong tỏa bởi các chướng ngại vật đòi hỏi **kỹ năng hoặc công cụ nâng cấp đặc thù (Ability-Gating)**. Khác với việc nhặt chìa khóa thông thường, chìa khóa trong Metroidvania chính là sự mở rộng trực tiếp vào bộ cơ chế động học (*kinesthetic moveset*) của nhân vật, biến việc quay lại khu vực cũ (**Backtracking**) thành hành trình tái khám phá giàu giá trị.
 
 ---
-
 ## 💡 Tình huống áp dụng (Ví dụ mở đầu)
 
 > [!example] Bài toán đặt ra
-> Một nhà làm game thiết kế một màn chơi lớn theo phong cách phiêu lưu. Để kéo dài thời lượng, anh ta yêu cầu người chơi đi từ Làng A sang Hầm ngục B ở cuối bản đồ để lấy một chiếc "Chìa khóa Đồng", sau đó bắt người chơi chạy bộ ngược toàn bộ quãng đường dài 15 phút về lại Làng A để mở một cánh cửa gỗ.
+> Một nhà làm game thiết kế một game theo phong cách phiêu lưu. Để kéo dài thời lượng, game yêu cầu người chơi đi từ Làng A sang Hầm ngục B ở cuối bản đồ để lấy một chiếc "Chìa khóa", sau đó bắt player ==chạy ngược lại== toàn bộ quãng đường dài 15 phút về lại Làng A để mở một cánh cửa gỗ.
 >
 > Trong buổi chơi thử, người chơi vô cùng bực bội, gọi trải nghiệm này là *"nhiệm vụ chạy vặt tẻ nhạt (tedious fetch quest)"* và muốn bỏ game. Nhà thiết kế tự hỏi: *Làm thế nào để cơ chế quay lui (Backtracking) vốn dĩ bị ghét bỏ lại có thể trở thành linh hồn gây nghiện của dòng game Metroidvania?*
 
@@ -117,7 +117,7 @@ flowchart TD
 
 ## 🔗 Liên kết liên quan
 
-- **MOC:** [[10-Game-Design/07-Genres-Taxonomy/{index}|07 · Genres Taxonomy]]
+- **MOC:** [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}|02 · Genre Lineages]]
 - **Cơ chế liên quan trong Game Design:**
   - [[10-Game-Design/05-Level-Design-Spatial-Aesthetics/spatial-metrics-and-avatar-kinetics|Spatial Metrics & Avatar Kinetics]]
   - [[10-Game-Design/05-Level-Design-Spatial-Aesthetics/puzzle-design-and-lock-key-logic|Puzzle Design & Lock-Key Logic]]
