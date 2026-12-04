@@ -109,21 +109,112 @@ flowchart TD
 
 ### 2. Biểu đồ Ma trận Ngưỡng Nhận thức (Quantic Foundry)
 
-```text
-MỨC ĐỘ HƯNG PHẤN
-(Action / Reflexive)
-      ▲
-  Cao │  [Counter-Strike]
-      │  [League of Legends]            VÙNG BẤT KHẢ THI
-      │                                (Vượt ngưỡng nhận thức)
-      │          [StarCraft]                 [TRỐNG RỖNG]
-      │
-      │                  [Civilization]
-      │                  [Europa Universalis]
-  Thấp│  [Candy Crush]   [Cities: Skylines]
-      └────────────────────────────────────────► MỨC ĐỘ CHIẾN THUẬT
-        Thấp                                Cao   (Strategy / Executive)
-```
+<div class="html-viz" style="margin:14px 0;padding:16px 18px;background:var(--panel-2,#12141a);border:1px solid var(--line,rgba(255,255,255,0.14));border-radius:4px;">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <strong style="font-size:13.5px;color:var(--text,#f3f4f6);letter-spacing:.02em;">Ma trận Ngưỡng Nhận thức: Hưng phấn (Reflexive) vs. Chiến thuật (Executive)</strong>
+    <span style="font-size:11.5px;color:var(--muted,#9ca3af);">Nguồn: Quantic Foundry (~300.000 game thủ)</span>
+  </div>
+  <svg viewBox="0 0 680 400" role="img" aria-label="Biểu đồ scatter Ma trận Ngưỡng Nhận thức Quantic Foundry" style="width:100%;height:auto;display:block;font-family:var(--font-body,system-ui,sans-serif);">
+    <defs>
+      <pattern id="qf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,88,85,0.22)" stroke-width="2"/>
+      </pattern>
+      <linearGradient id="qf-danger" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="rgba(255,88,85,0.04)"/>
+        <stop offset="100%" stop-color="rgba(255,88,85,0.20)"/>
+      </linearGradient>
+    </defs>
+    <!-- Grid lines -->
+    <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+      <line x1="80" y1="50" x2="630" y2="50"/>
+      <line x1="80" y1="120" x2="630" y2="120"/>
+      <line x1="80" y1="190" x2="630" y2="190"/>
+      <line x1="80" y1="260" x2="630" y2="260"/>
+      <line x1="190" y1="30" x2="190" y2="330"/>
+      <line x1="300" y1="30" x2="300" y2="330"/>
+      <line x1="410" y1="30" x2="410" y2="330"/>
+      <line x1="520" y1="30" x2="520" y2="330"/>
+    </g>
+    <!-- Impossible zone (top-right above cognitive threshold) -->
+    <path d="M 275 30 L 630 30 L 630 245 Q 480 220 395 140 Q 335 85 275 30 Z" fill="url(#qf-danger)"/>
+    <path d="M 275 30 L 630 30 L 630 245 Q 480 220 395 140 Q 335 85 275 30 Z" fill="url(#qf-hatch)"/>
+    <!-- Cognitive Threshold frontier curve -->
+    <path d="M 275 30 Q 335 85 395 140 Q 480 220 630 245" fill="none" stroke="#ff5855" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="505" y="92" text-anchor="middle" fill="#ff7b78" font-size="13" font-weight="700" letter-spacing="0.06em">VÙNG BẤT KHẢ THI</text>
+    <text x="505" y="111" text-anchor="middle" fill="rgba(255,160,158,0.9)" font-size="11.5">(Vượt ngưỡng nhận thức · Trống rỗng)</text>
+    <text x="458" y="168" fill="#ff8f8c" font-size="10.5" font-style="italic" transform="rotate(28 458 168)">Ngưỡng Ngân sách Tương tác</text>
+    <!-- Axes -->
+    <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
+      <line x1="80" y1="330" x2="640" y2="330"/>
+      <line x1="80" y1="330" x2="80" y2="22"/>
+    </g>
+    <polygon points="644,330 634,325 634,335" fill="rgba(255,255,255,0.6)"/>
+    <polygon points="80,18 75,28 85,28" fill="rgba(255,255,255,0.6)"/>
+    <!-- Axis labels -->
+    <text x="360" y="378" text-anchor="middle" fill="var(--text,#f3f4f6)" font-size="12.5" font-weight="600">MỨC ĐỘ CHIẾN THUẬT (Strategy / Executive)</text>
+    <text x="90" y="350" fill="var(--muted,#9ca3af)" font-size="11">Thấp</text>
+    <text x="625" y="350" text-anchor="end" fill="var(--muted,#9ca3af)" font-size="11">Cao</text>
+    <text x="24" y="182" text-anchor="middle" fill="var(--text,#f3f4f6)" font-size="12.5" font-weight="600" transform="rotate(-90 24 182)">MỨC ĐỘ HƯNG PHẤN (Action / Reflexive)</text>
+    <text x="70" y="325" text-anchor="end" fill="var(--muted,#9ca3af)" font-size="11">Thấp</text>
+    <text x="70" y="42" text-anchor="end" fill="var(--muted,#9ca3af)" font-size="11">Cao</text>
+    <!-- Game data points -->
+    <!-- Counter-Strike (High Action, Low-Mid Strategy) -->
+    <g>
+      <title>Counter-Strike — Chú ý Phản xạ rất cao, chiến thuật tức thời</title>
+      <circle cx="195" cy="64" r="11" fill="rgba(255,88,85,0.22)"/>
+      <circle cx="195" cy="64" r="5.5" fill="#ff5855" stroke="#fff" stroke-width="1.5"/>
+      <text x="208" y="68" fill="var(--text,#f3f4f6)" font-size="12" font-weight="600">Counter-Strike</text>
+    </g>
+    <!-- League of Legends (High Action, Mid Strategy) -->
+    <g>
+      <title>League of Legends — Cận ngưỡng: phản xạ giao tranh + chiến thuật tổ đội</title>
+      <circle cx="295" cy="96" r="11" fill="rgba(255,140,66,0.22)"/>
+      <circle cx="295" cy="96" r="5.5" fill="#ff8c42" stroke="#fff" stroke-width="1.5"/>
+      <text x="282" y="114" text-anchor="end" fill="var(--text,#f3f4f6)" font-size="12" font-weight="600">League of Legends</text>
+    </g>
+    <!-- StarCraft (Sát đường ngưỡng: APM + Macro) -->
+    <g>
+      <title>StarCraft — Đỉnh điểm cận ngưỡng nhận thức (APM phản xạ + kinh tế vĩ mô)</title>
+      <circle cx="372" cy="154" r="12" fill="rgba(243,210,79,0.22)"/>
+      <circle cx="372" cy="154" r="6" fill="#f3d24f" stroke="#fff" stroke-width="1.5"/>
+      <text x="358" y="158" text-anchor="end" fill="#f3d24f" font-size="12" font-weight="700">StarCraft</text>
+    </g>
+    <!-- Civilization (Low-Mid Action, High Strategy) -->
+    <g>
+      <title>Civilization — Theo lượt, dồn ngân sách cho Chú ý Điều hành</title>
+      <circle cx="495" cy="242" r="11" fill="rgba(92,225,230,0.20)"/>
+      <circle cx="495" cy="242" r="5.5" fill="#5ce1e6" stroke="#fff" stroke-width="1.5"/>
+      <text x="508" y="246" fill="var(--text,#f3f4f6)" font-size="12" font-weight="600">Civilization</text>
+    </g>
+    <!-- Europa Universalis (Very High Strategy, Low Action) -->
+    <g>
+      <title>Europa Universalis — Đại chiến thuật, có thể tạm dừng bất kỳ lúc nào</title>
+      <circle cx="570" cy="278" r="11" fill="rgba(92,225,230,0.20)"/>
+      <circle cx="570" cy="278" r="5.5" fill="#5ce1e6" stroke="#fff" stroke-width="1.5"/>
+      <text x="558" y="297" text-anchor="end" fill="var(--text,#f3f4f6)" font-size="12" font-weight="600">Europa Universalis</text>
+    </g>
+    <!-- Cities: Skylines (Mid-High Strategy, Very Low Action) -->
+    <g>
+      <title>Cities: Skylines — Quy hoạch hệ thống dài hạn, không áp lực phản xạ</title>
+      <circle cx="432" cy="296" r="11" fill="rgba(92,225,230,0.20)"/>
+      <circle cx="432" cy="296" r="5.5" fill="#5ce1e6" stroke="#fff" stroke-width="1.5"/>
+      <text x="418" y="300" text-anchor="end" fill="var(--text,#f3f4f6)" font-size="12" font-weight="600">Cities: Skylines</text>
+    </g>
+    <!-- Candy Crush (Low Action, Low Strategy) -->
+    <g>
+      <title>Candy Crush — Tải nhận thức thấp, chơi thư giãn</title>
+      <circle cx="165" cy="292" r="11" fill="rgba(57,229,140,0.20)"/>
+      <circle cx="165" cy="292" r="5.5" fill="#39e58c" stroke="#fff" stroke-width="1.5"/>
+      <text x="178" y="296" fill="var(--text,#f3f4f6)" font-size="12" font-weight="600">Candy Crush</text>
+    </g>
+  </svg>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:11.5px;color:var(--muted,#9ca3af);">
+    <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5855;margin-right:5px;"></i>Phản xạ cao (Action)</span>
+    <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f3d24f;margin-right:5px;"></i>Lai cận ngưỡng (RTS/MOBA)</span>
+    <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#5ce1e6;margin-right:5px;"></i>Chiến thuật sâu (Strategy)</span>
+    <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#39e58c;margin-right:5px;"></i>Thư giãn (Casual)</span>
+  </div>
+</div>
 
 ---
 

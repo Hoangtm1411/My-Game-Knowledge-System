@@ -904,6 +904,17 @@ function renderMd(src, note){
     const l = L[i];
     if (!l.trim()){ i++; continue; }
     let m;
+    if (/^<div\s+class=["']html-viz["']/.test(l.trim())){
+      const buf = [l]; i++;
+      let depth = (l.match(/<div\b/gi)||[]).length - (l.match(/<\/div>/gi)||[]).length;
+      while (i < L.length && depth > 0){
+        const x = L[i++];
+        depth += (x.match(/<div\b/gi)||[]).length - (x.match(/<\/div>/gi)||[]).length;
+        buf.push(x);
+      }
+      html += buf.join("\n");
+      continue;
+    }
     if ((m = l.match(/^```\s*(\S*)/))){
       const lang = m[1]; const buf = []; i++;
       while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]); i++;
