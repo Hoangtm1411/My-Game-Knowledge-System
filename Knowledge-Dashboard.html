@@ -41,6 +41,84 @@
   link.href = THEMES[idx].file;
 })();
 </script>
+<style>
+/* ========== IN-MAIN CHAPTER READER (thừa kế biến màu của mọi theme) ========== */
+#view-reader.active { display: flex; flex-direction: column; gap: 14px; }
+.reader-shell {
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 18px 22px; min-height: calc(100vh - 180px);
+}
+.reader-head {
+  display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px;
+}
+.reader-head-title { flex: 1; min-width: 220px; }
+.reader-head-title h2 {
+  margin: 0; font-family: var(--font-display, inherit);
+  font-size: 22px; line-height: 1.25; color: var(--text);
+}
+.reader-head-title .path {
+  display: block; margin-top: 4px; font-family: var(--font-mono, monospace);
+  font-size: 12px; color: var(--muted); word-break: break-all;
+}
+.reader-head-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.reader-meta {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding-bottom: 10px; border-bottom: 1px dashed var(--line);
+}
+.chap-strip-wrap {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--panel-2); border: 1px solid var(--line); padding: 10px 12px;
+}
+.chap-strip-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 12px; color: var(--muted);
+}
+.chap-strip {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  padding-bottom: 4px; scrollbar-width: thin;
+}
+.chap-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  padding: 6px 12px; font-size: 12.5px; cursor: pointer;
+  background: var(--panel); color: var(--muted);
+  border: 1px solid var(--line); transition: border-color .15s, color .15s, background .15s;
+}
+.chap-btn:hover { border-color: var(--line-2); color: var(--text); background: var(--soft); }
+.chap-btn.active {
+  background: var(--accent); color: var(--accent-text, #000);
+  border-color: var(--accent); font-weight: 700;
+}
+.chap-btn .cnum {
+  font-family: var(--font-mono, monospace); font-size: 11px; opacity: .82;
+}
+.chap-progress {
+  height: 3px; background: var(--track, var(--line)); overflow: hidden;
+}
+.chap-progress > i {
+  display: block; height: 100%; background: var(--accent); transition: width .2s ease;
+}
+.reader-stage {
+  flex: 1; padding: 6px 2px 12px;
+  max-width: 960px; width: 100%; margin: 0 auto;
+}
+.reader-stage .md { font-size: 14.5px; line-height: 1.72; }
+.reader-stage .md h1 { margin-top: 0; }
+.reader-links {
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+}
+.reader-links h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.reader-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 12px; border-top: 1px solid var(--line); margin-top: auto;
+}
+.reader-foot .chap-pos {
+  font-family: var(--font-mono, monospace); font-size: 12.5px; color: var(--muted);
+}
+.reader-foot button:disabled { opacity: .35; cursor: not-allowed; }
+</style>
 </head>
 <body>
 
@@ -114,25 +192,44 @@
     </section>
 
     <section class="view" id="view-plan"></section>
+
+    <section class="view" id="view-reader">
+      <div class="reader-shell">
+        <div class="reader-head">
+          <button id="rBack" title="Quay lại danh sách (Esc)">← Quay lại</button>
+          <div class="reader-head-title">
+            <h2 id="rTitle"></h2>
+          </div>
+          <div class="reader-head-acts">
+            <button id="rModeToggle" title="Chuyển giữa đọc từng chap và xem toàn bài">📖 Đọc từng chap</button>
+            <a id="rObsidian" class="pill" style="text-decoration:none;padding:6px 11px" title="Mở trong Obsidian">Mở trong Obsidian ↗</a>
+          </div>
+        </div>
+        <div class="reader-meta" id="rMeta"></div>
+        <div class="chap-strip-wrap" id="rChapWrap">
+          <div class="chap-strip-top">
+            <span id="rChapLabel">Chap 1</span>
+            <span class="muted">Phím ← / → để lật chap · Esc để quay lại</span>
+          </div>
+          <div class="chap-strip" id="rChapStrip"></div>
+          <div class="chap-progress"><i id="rChapProg" style="width:100%"></i></div>
+        </div>
+        <div class="reader-stage" id="rStage">
+          <div class="md" id="rBody"></div>
+          <div class="reader-links" id="rLinks">
+            <div><h4>Liên kết đi ↗</h4><ul class="list" id="rOut"></ul></div>
+            <div><h4>Backlinks ↙</h4><ul class="list" id="rIn"></ul></div>
+          </div>
+        </div>
+        <div class="reader-foot" id="rFoot">
+          <button id="rPrev">← Chap trước</button>
+          <span class="chap-pos" id="rPos"></span>
+          <button id="rNext">Chap sau →</button>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-head">
-    <h2 id="dTitle"></h2>
-    <a id="dObsidian" class="pill" style="text-decoration:none;padding:5px 10px" title="Mở trong Obsidian">Mở trong Obsidian ↗</a>
-    <button class="ghost" id="dClose" title="Đóng (Esc)" aria-label="Đóng"><span class="ico ico-close" aria-hidden="true"></span></button>
-  </div>
-  <div class="drawer-meta" id="dMeta"></div>
-  <div class="drawer-body">
-    <div class="md" id="dBody"></div>
-    <div class="drawer-links">
-      <div><h4>Liên kết đi ↗</h4><ul class="list" id="dOut"></ul></div>
-      <div><h4>Backlinks ↙</h4><ul class="list" id="dIn"></ul></div>
-    </div>
-  </div>
-</aside>
 
 <script>
 /* =========================================================
@@ -575,6 +672,7 @@ $("#nav").addEventListener("click", e => {
   const sec = it.dataset.sec || null;
   state.section = sec;
   expandOnly(sec);
+  if (state.view === "reader") { switchView(Drawer.prevView || "notes"); return; }
   renderAll();
 });
 
@@ -883,10 +981,55 @@ async function renderMermaid(root){
 }
 
 /* =========================================================
-   DRAWER
+   READER (thể hiện nội dung Markdown theo từng chap trong <main>)
    ========================================================= */
+function splitChapters(body, noteTitle){
+  const lines = String(body || "").replace(/\r\n?/g, "\n").split("\n");
+  const raw = [];
+  let curTitle = "Mở đầu & Tóm tắt";
+  let curLines = [];
+  let inFence = false;
+
+  const pushCurrent = () => {
+    const text = curLines.join("\n").trim();
+    if (text) raw.push({ title: curTitle, md: text });
+  };
+
+  for (const line of lines){
+    if (/^```/.test(line.trim())) inFence = !inFence;
+    const h2 = !inFence && line.match(/^##\s+(.+)$/);
+    if (h2){
+      pushCurrent();
+      curTitle = h2[1].replace(/[*_`]/g, "").trim();
+      curLines = [line];
+    } else {
+      curLines.push(line);
+    }
+  }
+  pushCurrent();
+
+  // Nếu phần mở đầu chỉ có H1 + breadcrumb (quá ngắn, không có nội dung/callout), gộp vào Chap 1
+  if (raw.length >= 2){
+    const stripped = raw[0].md
+      .split("\n")
+      .filter(l => l.trim() && !/^#\s+/.test(l) && !/^↑\s*/.test(l) && !/^-{3,}$/.test(l.trim()));
+    if (!stripped.length){
+      raw[1].md = raw[0].md + "\n\n" + raw[1].md;
+      raw.shift();
+    }
+  }
+
+  if (!raw.length) return [{ title: noteTitle || "Nội dung", md: "" }];
+  return raw;
+}
+
 const Drawer = {
   current: null,
+  prevView: "notes",
+  chapters: [],
+  chapIdx: 0,
+  mode: "chapter", // "chapter" | "full"
+
   open(id, keep){
     const n = state.byId.get(String(id).toLowerCase()); if (!n) return;
     if (isIndexBase(n.base)){
@@ -897,28 +1040,105 @@ const Drawer = {
       switchView("overview");
       return;
     }
+    const isSameNote = this.current === n.id;
+    if (state.view !== "reader") this.prevView = state.view || "notes";
     this.current = n.id;
-    $("#dTitle").innerHTML = `${esc(n.title)}<span class="path">${esc(n.path)}</span>`;
-    $("#dObsidian").href = obsidianUri("open", n.id);
+    this.chapters = n.isEmpty ? [] : splitChapters(n.body, n.title);
+    if (!keep || !isSameNote) this.chapIdx = 0; // luôn load vào trang trái cùng (Chap 1)
+    if (this.chapIdx >= this.chapters.length) this.chapIdx = 0;
+
+    state.view = "reader";
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-reader"));
+
+    $("#rTitle").innerHTML = `${esc(n.title)}<span class="path">${esc(n.path)}</span>`;
+    $("#rObsidian").href = obsidianUri("open", n.id);
     const fmExtra = Object.entries(n.fm).filter(([k])=>!["title","tags","status","type"].includes(k))
       .map(([k,v])=>`<span class="pill">${esc(k)}: ${esc(Array.isArray(v)?v.join(", "):v)}</span>`).join("");
-    $("#dMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}${fmExtra}<span class="pill">${n.words} từ</span><span class="pill">${fmtDate(n.modified)}</span>`;
-    const body = $("#dBody");
-    body.innerHTML = n.isEmpty
-      ? `<p class="empty" style="padding:18px 0">File trống — chưa có nội dung. Bấm <b>Mở trong Obsidian ↗</b> ở góc trên để bắt đầu viết.</p>`
-      : renderMd(n.body, n);
-    renderMermaid(body);
-    const li = (id,cls="") => { const t = state.byId.get(id.toLowerCase()); return `<li><span class="dot" style="background:${colorOf(t?t.section:"root")}"></span><span class="t" data-open="${esc(id)}">${esc(t?t.title:id)}</span></li>`; };
-    $("#dOut").innerHTML = n.out.map(id=>li(id)).join("") + n.outPlanned.map(k=>{ const p = state.planned.get(k); return p?`<li><span class="dot" style="border:1px dashed var(--faint);background:none"></span><a class="t wl missing" href="${obsidianUri("new",p.full)}" title="Chưa có file – bấm để tạo">${esc(prettify(p.base))}</a></li>`:""; }).join("") || `<li class="empty">Không có</li>`;
-    $("#dIn").innerHTML = n.in.map(id=>li(id)).join("") || `<li class="empty">Không có</li>`;
-    if (!keep) $(".drawer-body").scrollTop = 0;
-    $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
+    $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}${fmExtra}<span class="pill">${n.words} từ</span><span class="pill">${fmtDate(n.modified)}</span>`;
+
+    const li = (id) => { const t = state.byId.get(id.toLowerCase()); return `<li><span class="dot" style="background:${colorOf(t?t.section:"root")}"></span><span class="t" data-open="${esc(id)}">${esc(t?t.title:id)}</span></li>`; };
+    $("#rOut").innerHTML = n.out.map(id=>li(id)).join("") + n.outPlanned.map(k=>{ const p = state.planned.get(k); return p?`<li><span class="dot" style="border:1px dashed var(--faint);background:none"></span><a class="t wl missing" href="${obsidianUri("new",p.full)}" title="Chưa có file – bấm để tạo">${esc(prettify(p.base))}</a></li>`:""; }).join("") || `<li class="empty">Không có</li>`;
+    $("#rIn").innerHTML = n.in.map(id=>li(id)).join("") || `<li class="empty">Không có</li>`;
+
+    this.renderPage(n, !keep);
+    renderNav();
+    renderCrumb();
   },
-  close(){ this.current = null; $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); renderNav(); }
+
+  renderPage(n, scrollTop){
+    const note = n || (this.current ? state.byId.get(this.current.toLowerCase()) : null);
+    if (!note) return;
+    const body = $("#rBody");
+    const total = this.chapters.length;
+    const isChapterMode = this.mode === "chapter" && !note.isEmpty && total > 1;
+
+    $("#rModeToggle").style.display = (!note.isEmpty && total > 1) ? "" : "none";
+    $("#rModeToggle").textContent = this.mode === "chapter" ? "📄 Xem toàn bài" : "📖 Đọc từng chap";
+    $("#rChapWrap").style.display = isChapterMode ? "" : "none";
+    $("#rFoot").style.display = isChapterMode ? "" : "none";
+
+    if (note.isEmpty){
+      body.innerHTML = `<p class="empty" style="padding:18px 0">File trống — chưa có nội dung. Bấm <b>Mở trong Obsidian ↗</b> ở góc trên để bắt đầu viết.</p>`;
+      $("#rLinks").style.display = "";
+    } else if (isChapterMode){
+      const ch = this.chapters[this.chapIdx];
+      body.innerHTML = renderMd(ch.md, note);
+      $("#rChapLabel").textContent = `Chap ${this.chapIdx + 1} / ${total} · ${ch.title}`;
+      $("#rChapProg").style.width = `${((this.chapIdx + 1) / total) * 100}%`;
+      $("#rChapStrip").innerHTML = this.chapters.map((c, idx) =>
+        `<button class="chap-btn ${idx === this.chapIdx ? "active" : ""}" data-chap="${idx}" title="${esc(c.title)}"><span class="cnum">Ch.${idx + 1}</span><span>${esc(c.title)}</span></button>`
+      ).join("");
+      const activeBtn = $("#rChapStrip .chap-btn.active");
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      $("#rPrev").disabled = this.chapIdx === 0;
+      $("#rNext").disabled = this.chapIdx === total - 1;
+      $("#rPos").textContent = `Trang ${this.chapIdx + 1} / ${total}`;
+      // Hiện Liên kết đi & Backlinks ở chap cuối cùng
+      $("#rLinks").style.display = (this.chapIdx === total - 1) ? "" : "none";
+    } else {
+      body.innerHTML = renderMd(note.body, note);
+      $("#rLinks").style.display = "";
+    }
+
+    renderMermaid(body);
+    if (scrollTop) {
+      const mainEl = document.querySelector("main");
+      if (mainEl) mainEl.scrollTop = 0;
+      window.scrollTo({ top: 0 });
+    }
+  },
+
+  goChap(idx){
+    if (!this.chapters.length) return;
+    const clamped = Math.max(0, Math.min(this.chapters.length - 1, idx));
+    if (clamped === this.chapIdx) return;
+    this.chapIdx = clamped;
+    this.renderPage(null, true);
+  },
+
+  toggleMode(){
+    this.mode = this.mode === "chapter" ? "full" : "chapter";
+    this.renderPage(null, true);
+  },
+
+  close(){
+    const wasReader = state.view === "reader";
+    this.current = null;
+    if (wasReader) switchView(this.prevView || "notes");
+    else renderNav();
+  }
 };
-$("#drawer").addEventListener("click", e => { const op = e.target.closest("[data-open]"); if (op) Drawer.open(op.dataset.open); });
-$("#dClose").onclick = () => Drawer.close();
-$("#scrim").onclick = () => Drawer.close();
+$("#view-reader").addEventListener("click", e => {
+  const ch = e.target.closest("[data-chap]");
+  if (ch){ Drawer.goChap(Number(ch.dataset.chap)); return; }
+  const op = e.target.closest("[data-open]");
+  if (op) Drawer.open(op.dataset.open);
+});
+$("#rBack").onclick = () => Drawer.close();
+$("#rPrev").onclick = () => Drawer.goChap(Drawer.chapIdx - 1);
+$("#rNext").onclick = () => Drawer.goChap(Drawer.chapIdx + 1);
+$("#rModeToggle").onclick = () => Drawer.toggleMode();
 
 /* =========================================================
    GRAPH (force-directed, canvas)
@@ -1073,13 +1293,14 @@ const Graph = {
    UI WIRING
    ========================================================= */
 function switchView(v){
+  if (v !== "reader") Drawer.current = null;
   state.view = v;
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active", s.id==="view-"+v));
   renderAll();
 }
 $("#tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) switchView(t.dataset.view); });
-let searchT; $("#search").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(()=>{ state.search = e.target.value; renderAll(); }, 150); });
+let searchT; $("#search").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(()=>{ state.search = e.target.value; if (state.view === "reader" && state.search.trim()) switchView("notes"); else renderAll(); }, 150); });
 if ($("#btnOpen")) $("#btnOpen").onclick = openVault;
 if ($("#btnRefresh")) $("#btnRefresh").onclick = refresh;
 
@@ -1138,7 +1359,13 @@ $("#btnExpandAll").onclick = () => {
 };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") Drawer.close();
-  if (e.key === "/" && document.activeElement.tagName !== "INPUT"){ e.preventDefault(); $("#search").focus(); }
+  if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA"){
+    if (e.key === "/"){ e.preventDefault(); $("#search").focus(); }
+    if (state.view === "reader" && Drawer.mode === "chapter"){
+      if (e.key === "ArrowLeft"){ e.preventDefault(); Drawer.goChap(Drawer.chapIdx - 1); }
+      if (e.key === "ArrowRight"){ e.preventDefault(); Drawer.goChap(Drawer.chapIdx + 1); }
+    }
+  }
 });
 
 Graph.init();
