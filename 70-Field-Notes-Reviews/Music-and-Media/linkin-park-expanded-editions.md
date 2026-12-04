@@ -92,16 +92,16 @@ updated: 2026-12-04
 
 ### [GỐC] — *Hybrid Theory* (2000)
 
-1. Papercut
-2. One Step Closer
-3. With You
-4. Points of Authority
-5. Crawling
-6. Runaway
-7. By Myself
-8. In the End
-9. A Place for My Head
-10. Forgotten
+1. Papercut — [Official MV](https://www.youtube.com/watch?v=vjVkXlxsO8Q) | [YouTube Audio](https://youtu.be/84J_XmGkX48)
+2. One Step Closer — [YouTube Audio](https://youtu.be/KwN_f0fTHoE)
+3. With You — [YouTube Audio](https://youtu.be/lF4AQzguAR8)
+4. Points of Authority — [YouTube Audio](https://youtu.be/TV5vfYOiwYU)
+5. Crawling — [YouTube Audio](https://youtu.be/I6NU3kWqnDE) | [Papercuts Version](https://youtu.be/gx-fg-dMROg)
+6. Runaway — [YouTube Audio](https://youtu.be/xMyS6c2PeXU)
+7. By Myself — [YouTube Audio](https://youtu.be/E0oMYDDArhk)
+8. In the End — [YouTube Audio](https://youtu.be/BLZWkjBXfN8) | [Papercuts Version](https://youtu.be/gB9P0kpc1O4)
+9. A Place for My Head — [YouTube Audio](https://youtu.be/Th-VIM6_GSc)
+10. Forgotten — [YouTube Audio](https://youtu.be/_bOhZ4xWLvk)
 11. Cure for the Itch
 12. Pushing Me Away
 
@@ -209,13 +209,13 @@ updated: 2026-12-04
 
 1. Foreword
 2. Don't Stay
-3. Somewhere I Belong
+3. Somewhere I Belong — [Official MV](https://youtu.be/zsCD5XCu6CM) | [YouTube Audio](https://youtu.be/gx-fg-dMROg) | [Papercuts Version](https://youtu.be/9S-v2tNpDVc)
 4. Lying from You
 5. Hit the Floor
 6. Easier to Run
-7. Faint
-8. Figure.09
-9. Breaking the Habit
+7. Faint — [Papercuts Version](https://youtu.be/NU61CbO9u6o)
+8. Figure.09 — [YouTube Audio](https://youtu.be/-GOV2xYJ04M)
+9. Breaking the Habit — [Papercuts Version](https://youtu.be/RwTwd5tAq1U)
 10. From the Inside
 11. Nobody's Listening
 12. Session
@@ -353,6 +353,17 @@ updated: 2026-12-04
 3. Let You Fade
 
 **Kết luận:** Bản Deluxe gồm 11 track gốc + 3 studio track mới + 5 live version.
+
+---
+
+## 4. Các track khác đã lưu (*Minutes to Midnight* / *Singles*)
+
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2736e996745f2c7b8036abef213 | Minutes to Midnight | 2007 -->
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27319f3d7d9a8bae5b3751c11a8 | Papercuts (Singles Collection) | 2024 -->
+
+1. Given Up — [YouTube Audio](https://youtu.be/71blIL2Dnl8)
+2. What I've Done — [YouTube Audio](https://youtu.be/qu0k38VMaV4) | [Papercuts Version](https://youtu.be/IgCHFfDFivc)
+3. New Divide — [Papercuts Version](https://youtu.be/t19wM1gn1Wo)
 
 ---
 

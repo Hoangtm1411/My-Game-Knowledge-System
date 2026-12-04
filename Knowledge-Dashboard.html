@@ -168,6 +168,47 @@
   background: var(--panel-2); color: var(--text); border-color: var(--line-2); font-weight: 600;
 }
 .chap-jump-btn.secondary:hover { background: var(--soft); border-color: var(--accent); }
+/* Track YouTube Hover Popover */
+.track-wrap {
+  position: relative; display: inline-flex; align-items: center; gap: 7px;
+  cursor: pointer; border-bottom: 1px dashed var(--line-2); padding-bottom: 1px;
+}
+.track-wrap:hover .track-name, .track-wrap:focus-within .track-name { color: var(--accent); }
+.track-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 700;
+  padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent);
+  background: var(--soft); line-height: 1.3;
+}
+.track-pop {
+  display: none; position: absolute; left: 0; top: 100%; z-index: 60;
+  padding-top: 6px; min-width: 280px; max-width: 360px;
+}
+.track-wrap:hover .track-pop, .track-wrap:focus-within .track-pop { display: block; }
+.track-pop-card {
+  background: var(--panel); border: 1px solid var(--accent);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.65); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.track-pop-head {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 5px;
+}
+.track-pop-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.track-pop-row a.yt-main {
+  flex: 1; font-size: 12.5px; font-weight: 600; color: var(--text);
+  text-decoration: none; padding: 4px 7px; background: var(--panel-2);
+  border: 1px solid var(--line); transition: border-color .15s, color .15s;
+}
+.track-pop-row a.yt-main:hover { border-color: var(--accent); color: var(--accent); }
+.track-pop-row a.yt-music {
+  flex: 0 0 auto; font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 700;
+  color: var(--accent-text, #000); background: var(--accent); text-decoration: none;
+  padding: 4px 8px; border: 1px solid var(--accent); white-space: nowrap;
+}
+.track-pop-row a.yt-music:hover { filter: brightness(1.12); }
 </style>
 </head>
 <body>
@@ -953,6 +994,24 @@ function resolveFrom(t, src){
 function splitRow(line){
   return line.replace(/\\\|/g,"\u0002").trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(c=>c.replace(/\u0002/g,"\\|").trim());
 }
+function ytVideoId(url){
+  const m = String(url||"").match(/(?:youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function renderListText(t, note){
+  const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\(https?:\/\/[^)\s]+\)(?:\s*\|\s*)?)+)$/);
+  if (!m) return inline(t, note);
+  const name = m[1].trim();
+  const links = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
+  if (!links.length) return inline(t, note);
+  const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
+  const rows = links.map(lk => {
+    const vid = ytVideoId(lk.url);
+    const ytMusic = vid ? `<a class="yt-music" href="https://music.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" title="Mở trên YouTube Music">🎵 YT Music</a>` : "";
+    return `<div class="track-pop-row"><a class="yt-main" href="${esc(lk.url)}" target="_blank" rel="noopener">▶ ${esc(lk.label)}</a>${ytMusic}</div>`;
+  }).join("");
+  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head">${esc(name)} · ${links.length} link</div>${rows}</div></div></span>`;
+}
 function renderMd(src, note){
   const L = src.split("\n"); let i = 0, html = "";
   const isBlockStart = l => /^(#{1,6}\s|```|>|\s*([-*+]|\d+\.)\s|\s*\$\$|\|)/.test(l) || /^(-{3,}|\*{3,})\s*$/.test(l);
@@ -1017,20 +1076,20 @@ function renderMd(src, note){
         while (i < L.length && L[i].trim() && !isBlockStart(L[i])) { t += " " + L[i].trim(); i++; }
         if (!stack.length){
           stack.push({ ind, tag });
-          out += `<${tag}><li>${inline(t,note)}`;
+          out += `<${tag}><li>${renderListText(t,note)}`;
         } else if (ind > stack[stack.length-1].ind){
           stack.push({ ind, tag });
-          out += `<${tag}><li>${inline(t,note)}`;
+          out += `<${tag}><li>${renderListText(t,note)}`;
         } else {
           closeTo(ind);
           if (stack.length && stack[stack.length-1].tag !== tag){
-            out += `</li></${stack.pop().tag}><${tag}><li>${inline(t,note)}`;
+            out += `</li></${stack.pop().tag}><${tag}><li>${renderListText(t,note)}`;
             stack.push({ ind, tag });
           } else if (stack.length){
-            out += `</li><li>${inline(t,note)}`;
+            out += `</li><li>${renderListText(t,note)}`;
           } else {
             stack.push({ ind, tag });
-            out += `<${tag}><li>${inline(t,note)}`;
+            out += `<${tag}><li>${renderListText(t,note)}`;
           }
         }
       }
