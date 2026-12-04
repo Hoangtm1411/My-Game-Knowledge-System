@@ -70,6 +70,11 @@ updated: 2026-12-04
       <div style="font-size:10px;color:var(--muted,#9ca3af);">2017</div>
     </div>
     <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b27319f3d7d9a8bae5b3751c11a8" alt="Papercuts" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">Papercuts</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2024 · Singles</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
       <img src="https://i.scdn.co/image/ab67616d0000b2738be9eeb8f19696ef2fd3b6b4" alt="From Zero" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
       <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">From Zero</div>
       <div style="font-size:10px;color:var(--muted,#9ca3af);">2024 · Base Deluxe</div>
