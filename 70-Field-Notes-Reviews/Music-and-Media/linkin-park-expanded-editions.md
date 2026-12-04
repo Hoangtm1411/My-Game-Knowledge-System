@@ -105,6 +105,10 @@ updated: 2026-12-04
 11. Cure for the Itch
 12. Pushing Me Away
 
+> [!tip] Lưu ý về *Hybrid Theory (Deluxe / Bonus Edition)*
+> Bản **Hybrid Theory Deluxe** bổ sung thêm 2 track bonus là **My December** và **High Voltage** (2000 version — cùng phiên bản xuất hiện trong mục *B-Side Rarities* của HT20).
+> - **Phân biệt với *Hybrid Theory EP* bên dưới:** Bản **High Voltage** này là bản thu lại/hoàn chỉnh năm 2000, **khác** với bản **High Voltage (1999)** gốc trên *Hybrid Theory EP*; còn **My December** không nằm trong *Hybrid Theory EP*.
+
 ### *Reanimation* (2002), đầy đủ 20 track
 
 > [!note] Chồng chéo với *Reanimation*
