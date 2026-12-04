@@ -46,6 +46,9 @@ graph TD
 ## 💡 Đề xuất bổ sung
 - [[70-Field-Notes-Reviews/case-study-resident-evil-4|Resident Evil 4]] — được tham chiếu trong ghi chú DDA nhưng chưa có trong cây thư mục.
 
+## 🎵 Ghi chú Âm nhạc & Media (`Music-and-Media/`)
+- [[70-Field-Notes-Reviews/Music-and-Media/linkin-park-expanded-editions|Linkin Park – Đối chiếu 3 bản mở rộng]] — Đối chiếu tracklist *From Zero (Deluxe)*, *Hybrid Theory 20th* và *Meteora 20th* (gốc vs. bổ sung vs. chồng chéo *Reanimation*).
+
 ## 🧾 Mẫu case study
 ```markdown
 ---
