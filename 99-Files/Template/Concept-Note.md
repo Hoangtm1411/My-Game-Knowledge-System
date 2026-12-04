@@ -6,6 +6,7 @@ section:
 pillar: 
 status: seed
 tags: []
+cover: ""
 sources: []
 created: {{date}}
 updated: {{date}}

@@ -50,9 +50,15 @@
   padding: 18px 22px; min-height: calc(100vh - 180px);
 }
 .reader-head {
-  display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   border-bottom: 1px solid var(--line); padding-bottom: 12px;
 }
+.reader-cover {
+  width: 56px; height: 56px; object-fit: cover; flex: 0 0 56px;
+  border: 1px solid var(--line-2); background: var(--panel-2);
+  display: none;
+}
+.reader-cover.show { display: block; }
 .reader-head-title { flex: 1; min-width: 220px; }
 .reader-head-title h2 {
   margin: 0; font-family: var(--font-display, inherit);
@@ -102,6 +108,35 @@
 .reader-stage {
   flex: 1; padding: 6px 2px 12px;
   max-width: 960px; width: 100%; margin: 0 auto;
+}
+.reader-stage.has-art {
+  max-width: 1180px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 28px; align-items: start;
+}
+.reader-stage-main { min-width: 0; }
+.reader-art-rail {
+  display: none; flex-direction: column; gap: 14px;
+  position: sticky; top: 16px;
+}
+.reader-stage.has-art .reader-art-rail { display: flex; }
+.art-card {
+  background: var(--panel-2); border: 1px solid var(--line);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.art-card img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.art-card .art-cap {
+  font-size: 12px; line-height: 1.35; color: var(--text); font-weight: 600;
+}
+.art-card .art-sub {
+  font-size: 11px; color: var(--muted); font-family: var(--font-mono, monospace);
+}
+@media (max-width: 880px) {
+  .reader-stage.has-art { grid-template-columns: 1fr; }
+  .reader-art-rail { position: static; flex-direction: row; overflow-x: auto; }
+  .art-card { flex: 0 0 180px; }
 }
 .reader-stage .md { font-size: 14.5px; line-height: 1.72; }
 .reader-stage .md h1 { margin-top: 0; }
@@ -212,6 +247,7 @@
       <div class="reader-shell">
         <div class="reader-head">
           <button id="rBack" title="Quay lại danh sách (Esc)">← Quay lại</button>
+          <img id="rCover" class="reader-cover" alt="" loading="lazy">
           <div class="reader-head-title">
             <h2 id="rTitle"></h2>
           </div>
@@ -230,11 +266,14 @@
           <div class="chap-progress"><i id="rChapProg" style="width:100%"></i></div>
         </div>
         <div class="reader-stage" id="rStage">
-          <div class="md" id="rBody"></div>
-          <div class="reader-links" id="rLinks">
-            <div><h4>Liên kết đi ↗</h4><ul class="list" id="rOut"></ul></div>
-            <div><h4>Backlinks ↙</h4><ul class="list" id="rIn"></ul></div>
+          <div class="reader-stage-main">
+            <div class="md" id="rBody"></div>
+            <div class="reader-links" id="rLinks">
+              <div><h4>Liên kết đi ↗</h4><ul class="list" id="rOut"></ul></div>
+              <div><h4>Backlinks ↙</h4><ul class="list" id="rIn"></ul></div>
+            </div>
           </div>
+          <aside class="reader-art-rail" id="rArtRail" aria-label="Hình ảnh minh họa chap"></aside>
         </div>
         <div class="reader-foot" id="rFoot">
           <button id="rPrev">← Chap trước</button>
@@ -1106,8 +1145,15 @@ const Drawer = {
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-reader"));
 
     $("#rTitle").innerHTML = `${esc(n.title)}<span class="path">${esc(n.path)}</span>`;
+    const rCover = $("#rCover");
+    const coverUrl = String(n.fm.cover || "").trim();
+    if (coverUrl && /^(https?:\/\/|\/|\.)/i.test(coverUrl)){
+      rCover.src = coverUrl; rCover.alt = n.title; rCover.classList.add("show");
+    } else {
+      rCover.removeAttribute("src"); rCover.classList.remove("show");
+    }
     $("#rObsidian").href = obsidianUri("open", n.id);
-    const fmExtra = Object.entries(n.fm).filter(([k])=>!["title","tags","status","type"].includes(k))
+    const fmExtra = Object.entries(n.fm).filter(([k])=>!["title","tags","status","type","cover"].includes(k))
       .map(([k,v])=>`<span class="pill">${esc(k)}: ${esc(Array.isArray(v)?v.join(", "):v)}</span>`).join("");
     $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}${fmExtra}<span class="pill">${n.words} từ</span><span class="pill">${fmtDate(n.modified)}</span>`;
 
@@ -1132,12 +1178,25 @@ const Drawer = {
     $("#rChapWrap").style.display = isChapterMode ? "" : "none";
     $("#rFoot").style.display = isChapterMode ? "" : "none";
 
+function extractChapterArt(md){
+  const arts = [];
+  const clean = String(md || "").replace(/<!--\s*chapter-art:\s*([^\n]+?)\s*-->/gi, (_, payload) => {
+    const parts = payload.split("|").map(x => x.trim());
+    if (parts[0]) arts.push({ url: parts[0], cap: parts[1] || "", sub: parts[2] || "" });
+    return "";
+  });
+  return { clean, arts };
+}
+
     if (note.isEmpty){
       body.innerHTML = `<p class="empty" style="padding:18px 0">File trống — chưa có nội dung. Bấm <b>Mở trong Obsidian ↗</b> ở góc trên để bắt đầu viết.</p>`;
+      $("#rStage").classList.remove("has-art");
+      $("#rArtRail").innerHTML = "";
       $("#rLinks").style.display = "";
     } else if (isChapterMode){
       const ch = this.chapters[this.chapIdx];
-      let chapHtml = renderMd(ch.md, note);
+      const { clean, arts } = extractChapterArt(ch.md);
+      let chapHtml = renderMd(clean, note);
       const solIdx = this.chapters.findIndex(c => /xử lý tình huống|giải quyết|giải pháp/i.test(c.title));
       const caseIdx = this.chapters.findIndex(c => /tình huống áp dụng|ví dụ mở đầu/i.test(c.title));
       if (this.chapIdx === caseIdx && solIdx >= 0 && solIdx !== this.chapIdx){
@@ -1146,6 +1205,13 @@ const Drawer = {
         chapHtml += `<div class="chap-jump-bar"><button class="chap-jump-btn secondary" data-chap="${caseIdx}" title="Quay lại đề bài mở đầu">← Xem lại Tình huống áp dụng (Ch.${caseIdx + 1})</button></div>`;
       }
       body.innerHTML = chapHtml;
+      if (arts.length){
+        $("#rStage").classList.add("has-art");
+        $("#rArtRail").innerHTML = arts.map(a => `<figure class="art-card" style="margin:0"><img src="${esc(a.url)}" alt="${esc(a.cap)}" loading="lazy"><figcaption><div class="art-cap">${esc(a.cap)}</div>${a.sub?`<div class="art-sub">${esc(a.sub)}</div>`:""}</figcaption></figure>`).join("");
+      } else {
+        $("#rStage").classList.remove("has-art");
+        $("#rArtRail").innerHTML = "";
+      }
       $("#rChapLabel").textContent = `Chap ${this.chapIdx + 1} / ${total} · ${ch.title}`;
       $("#rChapProg").style.width = `${((this.chapIdx + 1) / total) * 100}%`;
       $("#rChapStrip").innerHTML = this.chapters.map((c, idx) =>
@@ -1159,7 +1225,15 @@ const Drawer = {
       // Hiện Liên kết đi & Backlinks ở chap cuối cùng
       $("#rLinks").style.display = (this.chapIdx === total - 1) ? "" : "none";
     } else {
-      body.innerHTML = renderMd(note.body, note);
+      const { clean, arts } = extractChapterArt(note.body);
+      body.innerHTML = renderMd(clean, note);
+      if (arts.length){
+        $("#rStage").classList.add("has-art");
+        $("#rArtRail").innerHTML = arts.map(a => `<figure class="art-card" style="margin:0"><img src="${esc(a.url)}" alt="${esc(a.cap)}" loading="lazy"><figcaption><div class="art-cap">${esc(a.cap)}</div>${a.sub?`<div class="art-sub">${esc(a.sub)}</div>`:""}</figcaption></figure>`).join("");
+      } else {
+        $("#rStage").classList.remove("has-art");
+        $("#rArtRail").innerHTML = "";
+      }
       $("#rLinks").style.display = "";
     }
 

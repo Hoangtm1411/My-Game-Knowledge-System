@@ -11,6 +11,7 @@ tags:
   - music
   - linkin-park
   - discography
+cover: "https://i.scdn.co/image/ab6761610000e5eb527d95dabbe8b8b527e8136f"
 sources:
   - "Linkin Park Official (HT20 & Meteora20 Overviews)"
   - "Warner Records (Super Deluxe Tracklists)"
@@ -24,41 +25,65 @@ updated: 2026-12-04
 ↑ [[70-Field-Notes-Reviews/{index}|70 · Field Notes & Reviews]]
 
 > [!abstract] Tóm tắt & Quy ước
-> Đối chiếu đầy đủ tracklist audio của ba bản mở rộng lớn (*From Zero Deluxe*, *Hybrid Theory 20th Anniversary*, *Meteora 20th Anniversary*) để tách bạch **nhạc gốc**, **nhạc mới**, **phát hành lại**, và **phần chồng chéo với *Reanimation***.
+> Đối chiếu đầy đủ tracklist audio của ba bản mở rộng lớn theo trình tự thời gian (*Hybrid Theory 20th Anniversary* → *Meteora 20th Anniversary* → *From Zero Deluxe*) để tách bạch **nhạc gốc**, **nhạc mới**, **phát hành lại**, và **phần chồng chéo với *Reanimation***.
 > - **[GỐC]:** đã nằm trên album standard ban đầu.
 > - **[BỔ SUNG — nhạc mới]:** bài/phiên bản không có trên album standard ban đầu.
 > - **[BỔ SUNG — phát hành lại]:** được thêm vào box set nhưng đã từng phát hành trong album/EP khác.
 > - Chỉ liệt kê audio. DVD, sách và vật phẩm vật lý không tính là track.
 
+<div class="html-viz" style="margin:16px 0;padding:14px 16px;background:var(--panel-2,#12141a);border:1px solid var(--line,rgba(255,255,255,0.14));">
+  <div style="font-size:12.5px;font-weight:700;color:var(--text,#f3f4f6);margin-bottom:10px;letter-spacing:.03em;">DÒNG THỜI GIAN DISCOGRAPHY LINKIN PARK (2000 – 2025)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;">
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb" alt="Hybrid Theory" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">Hybrid Theory</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2000 · Base HT20</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a" alt="Reanimation" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">Reanimation</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2002 · Remix</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b2735f1f51d14e8bea89484ecd1b" alt="Meteora" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">Meteora</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2003 · Base M20</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b2736e996745f2c7b8036abef213" alt="Minutes to Midnight" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">Minutes to Midnight</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2007</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d00001e02ce43845fc9e7c58cfa5fff55" alt="A Thousand Suns" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">A Thousand Suns</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2010</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b273987fb4c5ec8790e9f637a4a4" alt="Living Things" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">Living Things</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2012</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://m.media-amazon.com/images/M/MV5BNDI0ODQ1MDQtNGQ4ZS00NjVkLWExOTktOTdkMzhlY2YzMjE4XkEyXkFqcGc@._V1_.jpg" alt="One More Light" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">One More Light</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2017</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.scdn.co/image/ab67616d0000b2738be9eeb8f19696ef2fd3b6b4" alt="From Zero" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">From Zero</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2024 · Base Deluxe</div>
+    </div>
+  </div>
+</div>
+
 ---
 
-## 1. *From Zero (Deluxe Edition)* — base: 16-05-2025
+## 1. *Hybrid Theory: 20th Anniversary Edition* — base: Super Deluxe (09-10-2020)
 
-### [GỐC] — CD 1 / *From Zero* (2024)
-
-1. From Zero
-2. The Emptiness Machine
-3. Cut the Bridge
-4. Heavy Is the Crown
-5. Over Each Other
-6. Casualty
-7. Overflow
-8. Two Faced
-9. Stained
-10. IGYEIH
-11. Good Things Go
-
-### [BỔ SUNG] — CD 2 · Nhạc mới (bài studio)
-
-1. Up From the Bottom
-2. Unshatter
-3. Let You Fade
-
-**Kết luận:** Bản Deluxe gồm 11 track gốc + 3 studio track mới + 5 live version.
-
----
-
-## 2. *Hybrid Theory: 20th Anniversary Edition* — base: Super Deluxe (09-10-2020)
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27366e2ae8f422bddd8eda5b93f | Hybrid Theory (20th Anniversary Edition) | 09-10-2020 · Super Deluxe -->
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb | Hybrid Theory (Album gốc) | 2000 · 12 track chuẩn -->
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a | Reanimation (Chồng chéo trong box) | 2002 · Đầy đủ 20 track -->
 
 ### [GỐC] — *Hybrid Theory* (2000)
 
@@ -165,7 +190,11 @@ updated: 2026-12-04
 
 ---
 
-## 3. *Meteora: 20th Anniversary Edition* — base: Super Deluxe (07-04-2023)
+## 2. *Meteora: 20th Anniversary Edition* — base: Super Deluxe (07-04-2023)
+
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b273fb25458af0290a7f31ee73b5 | Meteora (20th Anniversary Edition) | 07-04-2023 · Super Deluxe -->
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2735f1f51d14e8bea89484ecd1b | Meteora (Album gốc) | 2003 · 13 track chuẩn -->
+<!-- chapter-art: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoAqCji2lMOExCQVYPOGqn_tobSbD3VtAcNVdRaoHs6R2SLIX1O4_oSR0&s=10 | Meteora 20th · Lost Demos | 2023 · 14 Demo / Studio Tracks -->
 
 ### [GỐC] — *Meteora* (2003)
 
@@ -289,9 +318,40 @@ updated: 2026-12-04
 
 ---
 
+## 3. *From Zero (Deluxe Edition)* — base: 16-05-2025
+
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27385091942613ffa9be596af76 | From Zero (Deluxe Edition) | 16-05-2025 · 2 CD Deluxe -->
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2738be9eeb8f19696ef2fd3b6b4 | From Zero (Album gốc) | 2024 · 11 track chuẩn -->
+
+### [GỐC] — CD 1 / *From Zero* (2024)
+
+1. From Zero
+2. The Emptiness Machine
+3. Cut the Bridge
+4. Heavy Is the Crown
+5. Over Each Other
+6. Casualty
+7. Overflow
+8. Two Faced
+9. Stained
+10. IGYEIH
+11. Good Things Go
+
+### [BỔ SUNG] — CD 2 · Nhạc mới (bài studio)
+
+1. Up From the Bottom
+2. Unshatter
+3. Let You Fade
+
+**Kết luận:** Bản Deluxe gồm 11 track gốc + 3 studio track mới + 5 live version.
+
+---
+
 ## Chồng chéo với *Reanimation* — Tóm tắt
 
-1. **HT20:** chứa nguyên vẹn cả 20 track *Reanimation* — xem phần 2.
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a | Reanimation | 2002 · Remix Album (20 track) -->
+
+1. **HT20:** chứa nguyên vẹn cả 20 track *Reanimation* — xem phần 1.
 2. **Meteora20:** `P5hng Me A*wy` xuất hiện trong cả hai live set (*Live in Texas* và *Live in Nottingham 2003*), nhưng là **bản biểu diễn live**, không phải đưa lại bản studio *Reanimation*.
 3. Không có track *Reanimation* studio nào nằm trong *From Zero (Deluxe Edition)*.
 

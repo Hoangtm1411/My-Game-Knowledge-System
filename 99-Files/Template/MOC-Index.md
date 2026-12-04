@@ -4,6 +4,7 @@ type: moc
 section: 
 status: seed
 tags: [moc]
+cover: ""
 created: {{date}}
 updated: {{date}}
 ---

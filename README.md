@@ -74,6 +74,7 @@ type: concept        # concept | moc | matrix | case-study | meta
 section: 10-Game-Design
 status: seed         # seed | sprout | evergreen
 tags: [game-feel, latency]
+cover: ""            # link hình đại diện (team dev / game / band / album…)
 created: 2026-11-29
 updated: 2026-12-02
 ---

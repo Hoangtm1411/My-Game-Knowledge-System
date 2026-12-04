@@ -4,6 +4,7 @@ type: matrix
 section: 
 status: seed
 tags: [matrix]
+cover: ""
 sources: []
 created: {{date}}
 updated: {{date}}

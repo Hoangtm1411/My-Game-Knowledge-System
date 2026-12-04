@@ -4,6 +4,7 @@ type: meta
 section: 00-Meta
 status: seed
 tags: [meta]
+cover: ""
 created: {{date}}
 updated: {{date}}
 ---

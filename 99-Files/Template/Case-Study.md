@@ -5,6 +5,7 @@ section: 70-Field-Notes-Reviews
 status: seed
 tags: [case-study]
 game: 
+cover: ""
 sources: []
 created: {{date}}
 updated: {{date}}
