@@ -182,33 +182,74 @@
 }
 .track-pop {
   display: none; position: absolute; left: 0; top: 100%; z-index: 60;
-  padding-top: 6px; min-width: 280px; max-width: 360px;
+  padding-top: 8px; width: max-content; max-width: min(560px, 92vw);
 }
 .track-wrap:hover .track-pop, .track-wrap:focus-within .track-pop { display: block; }
 .track-pop-card {
   background: var(--panel); border: 1px solid var(--accent);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.65); padding: 10px 12px;
-  display: flex; flex-direction: column; gap: 7px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.72); padding: 10px 12px 12px;
+  display: flex; flex-direction: column; gap: 9px;
 }
 .track-pop-head {
   font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
   color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 5px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.track-pop-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+.track-pop-grid {
+  display: flex; align-items: stretch; gap: 10px;
 }
-.track-pop-row a.yt-main {
-  flex: 1; font-size: 12.5px; font-weight: 600; color: var(--text);
-  text-decoration: none; padding: 4px 7px; background: var(--panel-2);
-  border: 1px solid var(--line); transition: border-color .15s, color .15s;
+.track-slot {
+  display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto;
 }
-.track-pop-row a.yt-main:hover { border-color: var(--accent); color: var(--accent); }
-.track-pop-row a.yt-music {
-  flex: 0 0 auto; font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 700;
-  color: var(--accent-text, #000); background: var(--accent); text-decoration: none;
-  padding: 4px 8px; border: 1px solid var(--accent); white-space: nowrap;
+.track-slot.is-mv { width: 214px; }
+.track-slot.is-audio { width: 120px; }
+.track-thumb {
+  position: relative; display: block; height: 120px; width: 100%;
+  overflow: hidden; background: var(--panel-2);
+  border: 1px solid var(--line-2); text-decoration: none;
+  transition: border-color .15s;
 }
-.track-pop-row a.yt-music:hover { filter: brightness(1.12); }
+.track-slot.is-mv .track-thumb { border-color: var(--accent); }
+.track-thumb:hover { border-color: var(--accent); }
+.track-thumb img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block; transition: transform .2s ease;
+}
+.track-thumb:hover img { transform: scale(1.04); }
+.track-thumb-tag {
+  position: absolute; left: 5px; bottom: 5px;
+  max-width: calc(100% - 10px);
+  font-family: var(--font-mono, monospace); font-size: 9.5px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  padding: 2px 5px; background: rgba(8, 10, 14, 0.84);
+  color: #f3f4f6; border: 1px solid rgba(255,255,255,0.18);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.track-slot.is-mv .track-thumb-tag {
+  border-color: var(--accent); color: var(--accent);
+}
+.track-btns {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+}
+.track-btns a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 700;
+  text-decoration: none; padding: 5px 7px; line-height: 1.2; white-space: nowrap;
+  transition: border-color .15s, filter .15s, color .15s;
+}
+.track-btns a.yt-main {
+  flex: 1; color: var(--text); background: var(--panel-2);
+  border: 1px solid var(--line-2);
+}
+.track-btns a.yt-main:hover { border-color: var(--accent); color: var(--accent); }
+.track-btns a.yt-music {
+  flex: 1; color: var(--accent-text, #000); background: var(--accent);
+  border: 1px solid var(--accent);
+}
+.track-slot.is-audio .track-btns a.yt-music {
+  flex: 0 0 auto; padding: 5px 8px;
+}
+.track-btns a.yt-music:hover { filter: brightness(1.12); }
 </style>
 </head>
 <body>
@@ -975,7 +1016,13 @@ function inline(s, src){
        .replace(/~~([^~]+)~~/g,"<del>$1</del>").replace(/==([^=]+)==/g,"<mark>$1</mark>")
        .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   s = s.replace(/\u0001(\d+)\u0001/g, (m,i)=>{
-    const inner = links[+i]; const [t, alias] = inner.split("|"); const target = t.split("#")[0].trim();
+    const inner = links[+i]; const [t, alias] = inner.split("|");
+    if (t.trim().startsWith("#")){
+      const heading = t.trim().slice(1).trim();
+      const label = alias ? esc(alias).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>") : esc(heading);
+      return `<a class="wl" data-jump-heading="${esc(heading)}" title="Nhảy tới mục: ${esc(heading)}">${label}</a>`;
+    }
+    const target = t.split("#")[0].trim();
     const r = resolveFrom(target, src);
     const label = esc(alias || t.split("/").pop());
     return r ? `<a class="wl" data-open="${esc(r.id)}">${label}</a>` : `<a class="wl missing" title="Chưa có file: ${esc(target)}" href="${obsidianUri("new", target)}">${label}</a>`;
@@ -1005,12 +1052,28 @@ function renderListText(t, note){
   const links = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
   if (!links.length) return inline(t, note);
   const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
-  const rows = links.map(lk => {
+  const isMvLabel = lbl => /\b(official\s*mv|mv|music\s*video)\b/i.test(lbl);
+  let mvLink = null;
+  const audioLinks = [];
+  for (const lk of links){
+    if (!mvLink && isMvLabel(lk.label)) mvLink = lk;
+    else audioLinks.push(lk);
+  }
+  const ordered = mvLink ? [{ ...mvLink, kind: "mv" }, ...audioLinks.map(x => ({ ...x, kind: "audio" }))] : audioLinks.map(x => ({ ...x, kind: "audio" }));
+  const slots = ordered.map(lk => {
     const vid = ytVideoId(lk.url);
-    const ytMusic = vid ? `<a class="yt-music" href="https://music.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" title="Mở trên YouTube Music">🎵 YT Music</a>` : "";
-    return `<div class="track-pop-row"><a class="yt-main" href="${esc(lk.url)}" target="_blank" rel="noopener">▶ ${esc(lk.label)}</a>${ytMusic}</div>`;
+    const thumb = vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : "";
+    const shortTag = lk.kind === "mv" ? "Official MV" : lk.label.replace(/^YouTube\s+/i, "").replace(/\s+Version$/i, "");
+    const thumbHtml = thumb
+      ? `<a class="track-thumb" href="${esc(lk.url)}" target="_blank" rel="noopener" title="Mở ${esc(lk.label)} trên YouTube"><img src="${thumb}" alt="${esc(name + ' — ' + lk.label)}" loading="lazy"><span class="track-thumb-tag">${esc(shortTag)}</span></a>`
+      : "";
+    const ytMusic = vid
+      ? `<a class="yt-music" href="https://music.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" title="Mở trên YouTube Music">${lk.kind === "mv" ? "🎵 YT Music" : "🎵"}</a>`
+      : "";
+    const mainLabel = lk.kind === "mv" ? "▶ YouTube" : "▶ Play";
+    return `<div class="track-slot ${lk.kind === "mv" ? "is-mv" : "is-audio"}">${thumbHtml}<div class="track-btns"><a class="yt-main" href="${esc(lk.url)}" target="_blank" rel="noopener" title="${esc(lk.label)}">${mainLabel}</a>${ytMusic}</div></div>`;
   }).join("");
-  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head">${esc(name)} · ${links.length} link</div>${rows}</div></div></span>`;
+  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>`;
 }
 function renderMd(src, note){
   const L = src.split("\n"); let i = 0, html = "";
@@ -1327,6 +1390,13 @@ function extractChapterArt(md){
 $("#view-reader").addEventListener("click", e => {
   const ch = e.target.closest("[data-chap]");
   if (ch){ Drawer.goChap(Number(ch.dataset.chap)); return; }
+  const jh = e.target.closest("[data-jump-heading]");
+  if (jh){
+    const q = jh.dataset.jumpHeading.toLowerCase().trim();
+    const idx = Drawer.chapters.findIndex(c => c.title.toLowerCase().includes(q) || q.includes(c.title.toLowerCase()));
+    if (idx >= 0) Drawer.goChap(idx);
+    return;
+  }
   const op = e.target.closest("[data-open]");
   if (op) Drawer.open(op.dataset.open);
 });
