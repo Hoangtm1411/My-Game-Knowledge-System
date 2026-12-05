@@ -26,7 +26,7 @@ updated: 2026-12-03
 ↑ [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}|02 · Genre Lineages]]
 
 > [!abstract] Tóm tắt cốt lõi
-> Khởi nguồn từ tựa game *Rogue* (1980), thể loại này vận hành dựa trên hai cột trụ không thể tách rời: **Bản đồ tạo ngẫu nhiên theo thủ tục (Procedural Generation)** và **Cái chết vĩnh viễn (Permadeath)**. Điểm khác biệt sống còn nằm ở cấu trúc tiến trình: **Roguelike thuần túy** đòi hỏi người chơi làm chủ cơ chế và tích lũy tri thức nội tại (*Knowledge-based mastery*) với độ khó phẳng; trong khi **Roguelite** tích hợp hệ thống tiến trình vĩnh viễn (*Persistent Meta-progression*), biến đổi thời gian cày cuốc thành chỉ số để kéo độ khó của game giảm dần theo từng lượt chơi.
+> Khởi nguồn từ tựa game *Rogue* (1980), thể loại này vận hành dựa trên hai cột trụ không thể tách rời: [[#📖 Chú thích thuật ngữ (Glossary)|🎲 **Bản đồ tạo ngẫu nhiên theo thủ tục (Procedural Generation)**]] và [[#📖 Chú thích thuật ngữ (Glossary)|💀 **Cái chết vĩnh viễn (Permadeath)**]]. Điểm khác biệt sống còn nằm ở cấu trúc tiến trình: **Roguelike thuần túy** đòi hỏi người chơi làm chủ cơ chế và tích lũy tri thức nội tại (*Knowledge-based mastery*) với độ khó phẳng; trong khi **Roguelite** tích hợp hệ thống [[#📖 Chú thích thuật ngữ (Glossary)|📈 **tiến trình vĩnh viễn (Persistent Meta-progression)**]], biến đổi thời gian cày cuốc thành chỉ số để kéo độ khó của game giảm dần theo từng lượt chơi.
 ---
 ## 💡Tình huống áp dụng (Ví dụ mở đầu)
 
@@ -41,20 +41,22 @@ updated: 2026-12-03
 ### 1. Nguồn gốc & Bản sắc "Berlin Interpretation" (1980 – 2008)
 * Xuất phát từ *Rogue* (1980) khi hai nhà thiết kế Michael Toy và Glenn Wichman muốn tạo ra một hầm ngục mà chính tác giả chơi cũng bị bất ngờ.
 * Năm 2008, Hội nghị Quốc tế về Roguelike tại Berlin đã chuẩn hóa các tiêu chí của một Roguelike cổ điển:
-  * Tạo màn theo thuật toán ngẫu nhiên (*Procedural generation*).
-  * Cái chết vĩnh viễn, không điểm lưu game (*Permadeath*).
+  * [[#📖 Chú thích thuật ngữ (Glossary)|🎲 Tạo màn theo thuật toán ngẫu nhiên (*Procedural generation*)]].
+  * [[#📖 Chú thích thuật ngữ (Glossary)|💀 Cái chết vĩnh viễn, không điểm lưu game (*Permadeath*)]].
   * Di chuyển theo ô lưới (*Grid-based*) và hành động theo lượt (*Turn-based*).
   * Quản lý tài nguyên sinh tồn ngặt nghèo (đói khát, máu, trang bị hỏng).
+
 ### 2. Sự Tiến hóa: Vụ nổ Spelunky & Sự trỗi dậy của Roguelite
-* Năm 2008, Derek Yu tạo ra *Spelunky*: tác phẩm mang tính cách mạng khi ghép nối cấu trúc Permadeath + Procedural Generation của *Hack/Rogue* vào thể loại đi cảnh hành động thời gian thực (*Platformer*) của *Super Mario Bros*.
+* Năm 2008, Derek Yu tạo ra *Spelunky*: tác phẩm mang tính cách mạng khi ghép nối cấu trúc [[#📖 Chú thích thuật ngữ (Glossary)|💀 Permadeath]] + [[#📖 Chú thích thuật ngữ (Glossary)|🎲 Procedural Generation]] của *Hack/Rogue* vào thể loại đi cảnh hành động thời gian thực (*Platformer*) của *Super Mario Bros*.
 * Từ hạt giống *Spelunky*, thể loại này bùng nổ sang mọi phân nhánh: *The Binding of Isaac* (Shooter), *FTL* (Không gian), *Slay the Spire* (Deckbuilder).
 * **Roguelike vs. Roguelite:**
   * **Roguelike thuần túy:** Mỗi lượt chơi (*run*) đều bắt đầu từ con số không tròn trĩnh. Tiến trình duy nhất được lưu giữ nằm trong **não bộ người chơi** (thuộc lòng hành vi quái, hiểu sâu hiệp đồng trang bị).
-  * **Roguelite:** Cung cấp "lưới an toàn". Tiền vàng nhặt được sau mỗi run thất bại được dùng để mua vĩnh viễn: tăng lượng máu khởi đầu, sát thương cơ bản hoặc mở khóa kỹ năng nội tại.
+  * **Roguelite:** Cung cấp "lưới an toàn" qua [[#📖 Chú thích thuật ngữ (Glossary)|📈 Meta-progression]]. Tiền vàng nhặt được sau mỗi run thất bại được dùng để mua vĩnh viễn: tăng lượng máu khởi đầu, sát thương cơ bản hoặc mở khóa kỹ năng nội tại.
+
 ### 3. Vấn đề Nghịch lý Độ khó của Roguelite (Reverse Difficulty Curve)
 Theo phân tích của Mark Brown (GMTK) và Adam Millard:
 * Game thông thường có độ khó tăng dần tỉ lệ thuận với kỹ năng người chơi.
-* Ngược lại, Roguelite có **Đường cong Độ khó Đảo ngược (Reverse Difficulty Curve)**: Game khó nhất và gây ức chế nhất ở phút đầu tiên (khi nhân vật yếu đuối nhất), và càng chơi lâu game càng trở nên dễ dãi do chỉ số *meta-progression* gánh bớt kỹ năng.
+* Ngược lại, Roguelite có **Đường cong Độ khó Đảo ngược (Reverse Difficulty Curve)**: Game khó nhất và gây ức chế nhất ở phút đầu tiên (khi nhân vật yếu đuối nhất), và càng chơi lâu game càng trở nên dễ dãi do chỉ số [[#📖 Chú thích thuật ngữ (Glossary)|📈 *meta-progression*]] gánh bớt kỹ năng.
 * Nếu lạm dụng, người chơi sẽ không thèm học hỏi cơ chế mà chỉ chăm chăm cày tiền để nâng chỉ số *brute-force* vượt qua màn.
 
 ### 4. Giải pháp Thiết kế: Tiến trình Ngang (Horizontal Meta-progression)
@@ -94,8 +96,8 @@ graph TD
 
 * **Spelunky 1 & 2 (Đỉnh cao Roguelike):** Không có bất kỳ nâng cấp chỉ số nào giữa các lần chơi. Người chơi vượt qua Mines, Jungle, Ice Caves hoàn toàn nhờ sự cẩn trọng, hiểu biết về bẫy và khả năng ứng biến vật lý.
 * **Dead Cells & Rogue Legacy (Roguelite Mẫu mực):** Cơ chế tế bào (*Cells*) trong *Dead Cells* buộc người chơi phải sống sót qua từng khu vực mới có thể nạp điểm nâng cấp bình máu hoặc tỉ lệ rớt đồ xịn.
-* **Slay the Spire (Deckbuilder Roguelike):** Tận dụng tính ngẫu nhiên đầu vào (*Input Randomness*): game đưa ra bài ngẫu nhiên và hiển thị rõ ràng ý định tấn công của quái vật (*telegraphed intent*). Người chơi đóng vai trò là nhà chiến thuật giải bài toán rủi ro.
-* **Darkest Dungeon (Permadeath cấp Tổ đội):** Nhân vật có thể phát điên vì căng thẳng (*Stress*) hoặc chết vĩnh viễn, nhưng căn cứ Hamlet và các bản nâng cấp công trình vẫn trường tồn, cân bằng giữa mất mát cá nhân và sự phát triển của cả chiến dịch.
+* **Slay the Spire (Deckbuilder Roguelike):** Tận dụng [[#📖 Chú thích thuật ngữ (Glossary)|🎯 tính ngẫu nhiên đầu vào (*Input Randomness*)]]: game đưa ra bài ngẫu nhiên và hiển thị rõ ràng ý định tấn công của quái vật (*telegraphed intent*). Người chơi đóng vai trò là nhà chiến thuật giải bài toán rủi ro.
+* **Darkest Dungeon ([[#📖 Chú thích thuật ngữ (Glossary)|💀 Permadeath]] cấp Tổ đội):** Nhân vật có thể phát điên vì căng thẳng (*Stress*) hoặc chết vĩnh viễn, nhưng căn cứ Hamlet và các bản nâng cấp công trình vẫn trường tồn, cân bằng giữa mất mát cá nhân và sự phát triển của cả chiến dịch.
 * **BlazBlue Entropy Effect (Evotype Inheritance & Fighting-Game Roguelite):** Tách biệt rõ *Potential* (mở rộng moveset đối kháng) và *Tactics* (hiệp đồng nguyên tố), đồng thời biến kết quả mỗi run thành một *Evotype* có thể lắp ghép cho nhân vật khác ở run sau kết hợp hệ thống *Entropy* tự điều chỉnh độ khó — giải quyết hiệu quả nghịch lý đường cong độ khó đảo ngược.
 
 ---
@@ -103,10 +105,14 @@ graph TD
 ## 📖 Chú thích thuật ngữ (Glossary)
 
 > [!info] Giải thích nhanh cho người mới đọc
-> - **Permadeath (Cái chết vĩnh viễn):** Cơ chế khi nhân vật cạn máu, toàn bộ tiến trình của lượt chơi đó kết thúc và người chơi phải bắt đầu lại từ vạch xuất phát.
-> - **Procedural Generation (Tạo theo thủ tục):** Việc sử dụng các thuật toán máy tính để tự động sinh ra màn chơi, bố cục phòng ốc, vị trí kẻ thù và vật phẩm một cách ngẫu nhiên có kiểm soát.
-> - **Meta-progression (Tiến trình siêu cấu trúc):** Hệ thống tích lũy điểm số, tài nguyên hoặc mở khóa tồn tại xuyên suốt qua các cái chết và áp dụng vĩnh viễn cho các lượt chơi sau.
-> - **Input vs. Output Randomness:** Tính ngẫu nhiên đầu vào (ngẫu nhiên xảy ra trước khi người chơi ra quyết định, như rút bài hay tạo địa hình) và tính ngẫu nhiên đầu ra (người chơi ra quyết định rồi xúc xắc mới lăn, như tỉ lệ bắn trúng % trong *XCOM*).
+> Bảng đối chiếu đồng bộ icon và định nghĩa cho toàn bộ thuật ngữ dùng trong bài:
+
+| Icon | Thuật ngữ | Giải thích nhanh |
+| :---: | :--- | :--- |
+| 💀 | **Permadeath (Cái chết vĩnh viễn)** | Cơ chế khi nhân vật cạn máu, toàn bộ tiến trình của lượt chơi đó kết thúc và người chơi phải bắt đầu lại từ vạch xuất phát. |
+| 🎲 | **Procedural Generation (Tạo theo thủ tục)** | Việc sử dụng các thuật toán máy tính để tự động sinh ra màn chơi, bố cục phòng ốc, vị trí kẻ thù và vật phẩm một cách ngẫu nhiên có kiểm soát. |
+| 📈 | **Meta-progression (Tiến trình siêu cấu trúc)** | Hệ thống tích lũy điểm số, tài nguyên hoặc mở khóa tồn tại xuyên suốt qua các cái chết và áp dụng vĩnh viễn cho các lượt chơi sau. |
+| 🎯 | **Input vs. Output Randomness** | Tính ngẫu nhiên đầu vào (ngẫu nhiên xảy ra trước khi người chơi ra quyết định, như rút bài hay tạo địa hình) và tính ngẫu nhiên đầu ra (người chơi ra quyết định rồi xúc xắc mới lăn, như tỉ lệ bắn trúng % trong *XCOM*). |
 
 ---
 

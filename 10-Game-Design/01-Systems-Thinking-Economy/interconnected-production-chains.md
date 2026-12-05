@@ -20,7 +20,7 @@ updated: 2026-12-06
 ↑ [[10-Game-Design/01-Systems-Thinking-Economy/{index}|01 · Systems Thinking & Economy]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Chuỗi sản xuất liên kết** là mạng lưới các *bộ chuyển đổi*, *kho chứa* và *dòng chảy tài nguyên* nối tiếp hoặc phân nhánh với nhau, nhằm biến **tài nguyên thô** thành **tài nguyên phức hợp** có giá trị và công năng cao hơn. Cốt lõi của nó không nằm ở việc "nhặt đồ rồi ghép", mà ở **bài toán đánh đổi giữa tiêu dùng ngay lập tức và đầu tư dài hạn**.
+> **🔗 Chuỗi sản xuất liên kết** là mạng lưới các [[#📖 Chú thích thuật ngữ (Glossary)|⚙️ *bộ chuyển đổi*]], [[#📖 Chú thích thuật ngữ (Glossary)|📦 *kho chứa*]] và [[#📖 Chú thích thuật ngữ (Glossary)|🌊 *dòng chảy tài nguyên*]] nối tiếp hoặc phân nhánh với nhau, nhằm biến [[#📖 Chú thích thuật ngữ (Glossary)|🪨 **tài nguyên thô**]] thành [[#📖 Chú thích thuật ngữ (Glossary)|⚔️ **tài nguyên phức hợp**]] có giá trị và công năng cao hơn. Cốt lõi của nó không nằm ở việc "nhặt đồ rồi ghép", mà ở **bài toán đánh đổi giữa tiêu dùng ngay lập tức và đầu tư dài hạn**.
 ## 💡 Tình huống áp dụng (Ví dụ mở đầu)
 
 > [!example] Bài toán đặt ra
@@ -34,23 +34,10 @@ updated: 2026-12-06
 ---
 ## 1. Bản chất & Định nghĩa Cốt lõi
 - **🔗 Chuỗi sản xuất liên kết (Interconnected Production Chains)** là cấu trúc hệ thống gồm một chuỗi các [[#📖 Chú thích thuật ngữ (Glossary)|⚙️ **Bộ chuyển đổi (Converters)**]], [[#📖 Chú thích thuật ngữ (Glossary)|📦 **Kho chứa (Stocks)**]] và [[#📖 Chú thích thuật ngữ (Glossary)|🌊 **Dòng chảy tài nguyên (Flows)**]] ghép nối tuần tự hoặc phân nhánh.
-- **🎯 Mục tiêu:** Biến đổi các [[#📖 Chú thích thuật ngữ (Glossary)|🪨 **Tài nguyên sơ cấp (Simple Resources)**]] thành **⚔️ Tài nguyên phức hợp (Complex Resources)** có [[10-Game-Design/03-Player-Psychology-Behavior/magic-circle-and-endogenous-value|💎 giá trị nội sinh (endogenous value)]], độ hiếm hoặc công năng cao hơn.
+- **🎯 Mục tiêu:** Biến đổi các [[#📖 Chú thích thuật ngữ (Glossary)|🪨 **Tài nguyên sơ cấp (Simple Resources)**]] thành [[#📖 Chú thích thuật ngữ (Glossary)|⚔️ **Tài nguyên phức hợp (Complex Resources)**]] có [[10-Game-Design/03-Player-Psychology-Behavior/magic-circle-and-endogenous-value|💎 giá trị nội sinh (endogenous value)]], độ hiếm hoặc công năng cao hơn.
 - **🧭 Bản chất thiết kế:** Tạo ra [[#📖 Chú thích thuật ngữ (Glossary)|⚖️ **sự đánh đổi phi tuyến tính (nonlinear trade-offs)**]] giữa:
   - *Ngắn hạn:* tiêu dùng tài nguyên ngay lập tức để giải quyết nhu cầu trước mắt.
   - *Dài hạn:* tái đầu tư tài nguyên vào cơ sở hạ tầng / dây chuyền để gặt hái năng lực vượt trội về sau.
-
-### Bảng Icon Minh họa Thuật ngữ Cốt lõi
-
-| Icon | Thuật ngữ | Vai trò trong chuỗi | Tra cứu Glossary |
-| :---: | :--- | :--- | :--- |
-| 🔗 | **Chuỗi sản xuất liên kết** *(Production Chains)* | Mạng lưới ghép nối nhiều khâu chuyển đổi tuần tự hoặc phân nhánh | — |
-| ⚙️ | **Bộ chuyển đổi** *(Converters)* | Nhận đầu vào (A) và biến đổi thành đầu ra (B) có giá trị cao hơn | [[#📖 Chú thích thuật ngữ (Glossary)\|Xem định nghĩa ↗]] |
-| 📦 | **Kho chứa** *(Stocks)* | Lượng tài nguyên đang tích trữ tại một thời điểm (bể chứa, kho đồ) | [[#📖 Chú thích thuật ngữ (Glossary)\|Xem định nghĩa ↗]] |
-| 🌊 | **Dòng chảy tài nguyên** *(Flows)* | Tốc độ tài nguyên đi vào hoặc đi ra khỏi kho theo thời gian | [[#📖 Chú thích thuật ngữ (Glossary)\|Xem định nghĩa ↗]] |
-| 🪨 | **Tài nguyên sơ cấp** *(Simple / Commodified)* | Nguyên liệu thô đồng nhất, đơn vị nào cũng thay thế cho nhau được | [[#📖 Chú thích thuật ngữ (Glossary)\|Xem định nghĩa ↗]] |
-| ⚔️ | **Tài nguyên phức hợp** *(Complex / Assembled)* | Thành phẩm ghép từ nhiều bước chuyển đổi, mang công năng cao hơn | [[#2. Kiến trúc Hệ thống & Cơ chế Biến đổi (Michael Sellers)\|Xem phân cấp ↗]] |
-| 💎 | **Giá trị nội sinh** *(Endogenous Value)* | Ý nghĩa & giá trị do luật chơi tạo ra bên trong thế giới game | [[#📖 Chú thích thuật ngữ (Glossary)\|Xem định nghĩa ↗]] |
-| ⚖️ | **Đánh đổi phi tuyến tính** *(Nonlinear Trade-offs)* | Đầu tư dài hạn tạo bước nhảy vọt lợi ích thay vì cộng dồn tuyến tính | [[#📖 Chú thích thuật ngữ (Glossary)\|Xem định nghĩa ↗]] |
 
 ```mermaid
 flowchart LR
@@ -94,8 +81,8 @@ flowchart LR
 
 | Cấp độ | Đặc điểm | Ví dụ |
 | :--- | :--- | :--- |
-| **Tài nguyên sơ cấp** *(Simple / Commodified)* | Đơn vị nguyên tố, đồng nhất, không thể bẻ nhỏ thêm — đơn vị nào cũng có giá trị như nhau | Gỗ thô, quặng sắt, tiền vàng, mana |
-| **Tài nguyên phức hợp** *(Complex / Assembled)* | Hợp thành từ nhiều tài nguyên sơ cấp và trung gian qua nhiều bước chuyển đổi | *Gỗ + Sắt* → **Thanh kiếm**; *Thanh kiếm + Áo giáp + Dân binh* → **Đạo quân** |
+| [[#📖 Chú thích thuật ngữ (Glossary)\|🪨 **Tài nguyên sơ cấp**]] *(Simple / Commodified)* | Đơn vị nguyên tố, đồng nhất, không thể bẻ nhỏ thêm — đơn vị nào cũng có giá trị như nhau | Gỗ thô, quặng sắt, tiền vàng, mana |
+| [[#📖 Chú thích thuật ngữ (Glossary)\|⚔️ **Tài nguyên phức hợp**]] *(Complex / Assembled)* | Hợp thành từ nhiều tài nguyên sơ cấp và trung gian qua nhiều bước chuyển đổi | *Gỗ + Sắt* → **Thanh kiếm**; *Thanh kiếm + Áo giáp + Dân binh* → **Đạo quân** |
 ### B. Cơ chế Chuyển đổi Đa tầng (Multi-tier Conversion Matrix)
 Một chuỗi sản xuất hoàn chỉnh hiếm khi chỉ là phép cộng trừ nguyên liệu đơn giản, mà thường kết hợp 3 nhóm yếu tố:
 1. **Tài nguyên tiêu hao (Consumed inputs):** Nguyên liệu bị sử dụng hết trong quá trình chuyển đổi (ví dụ: quặng, than đá).
@@ -105,40 +92,40 @@ Một chuỗi sản xuất hoàn chỉnh hiếm khi chỉ là phép cộng trừ
 ## 3. Mở rộng Mô hình Tư duy Tăng tiến (Unfolding Complexity)
 
 > [!warning] Sai lầm phổ biến
-> Quăng toàn bộ sơ đồ sản xuất phức tạp vào mặt người chơi ngay từ phút đầu sẽ gây [[10-Game-Design/03-Player-Psychology-Behavior/attentional-hierarchy-and-cognitive-load|quá tải nhận thức (cognitive overload)]] khiến họ bỏ cuộc trước khi hiểu cái hay của hệ thống.
+> Quăng toàn bộ sơ đồ sản xuất phức tạp vào mặt người chơi ngay từ phút đầu sẽ gây [[10-Game-Design/03-Player-Psychology-Behavior/attentional-hierarchy-and-cognitive-load|🤯 quá tải nhận thức (cognitive overload)]] khiến họ bỏ cuộc trước khi hiểu cái hay của hệ thống.
 
 **Michael Sellers** đề xuất nguyên lý **Unfolding Complexity** (*mở rộng dần độ phức tạp*) qua 3 bước:
 #### 1. **Giai đoạn 1 — Vòng lặp cơ sở (Baseline Economy):**
    - Người chơi chỉ làm quen với 2 khái niệm: *Gỗ thô* và *Bánh mì*.
    - Chặt 1 khúc gỗ tốn 1 ổ bánh mì; đổi 1 khúc gỗ lấy 2 ổ bánh mì.
-   - Mục đích: giúp người chơi xây dựng **mô hình tư duy (mental model)** nền tảng thật chắc.
-#### 2. **Giai đoạn 2 — Xuất hiện Bộ chuyển đổi bậc cao (The Converter Threshold):**
+   - Mục đích: giúp người chơi xây dựng [[#📖 Chú thích thuật ngữ (Glossary)|🧠 **mô hình tư duy (mental model)**]] nền tảng thật chắc.
+#### 2. **Giai đoạn 2 — Xuất hiện [[#📖 Chú thích thuật ngữ (Glossary)|⚙️ Bộ chuyển đổi]] bậc cao (The Converter Threshold):**
    - Khi đã có thặng dư, game mở khóa công trình *Xưởng cưa (Sawmill)* và tài nguyên mới là *Gỗ xẻ (Lumber)*.
-   - 1 khúc gỗ qua xưởng cưa thành 1 gỗ xẻ, đổi được tới **4 ổ bánh mì** — lợi ích tăng vọt **phi tuyến tính**.
+   - 1 khúc gỗ qua xưởng cưa thành 1 gỗ xẻ, đổi được tới **4 ổ bánh mì** — lợi ích tăng vọt [[#📖 Chú thích thuật ngữ (Glossary)|⚖️ **phi tuyến tính**]].
    - Cái giá phải trả: bỏ gỗ xây xưởng, phân bổ nhân công vận hành và chờ thời gian cưa xẻ.
 #### 3. **Giai đoạn 3 — Chuỗi sản xuất đa nhánh (Interconnected Chains):**
    - Khi người chơi đã thuần thục nhánh gỗ, game mở tiếp nhánh khai thác quặng, luyện thép, đào tạo thợ và rèn vũ khí.
-   - Mỗi nhánh nhỏ đóng vai trò như một **giàn giáo nhận thức (scaffolding)** giúp người chơi tiếp thu chiều sâu (*depth*) một cách tự nhiên.
+   - Mỗi nhánh nhỏ đóng vai trò như một [[#📖 Chú thích thuật ngữ (Glossary)|🏗️ **giàn giáo nhận thức (scaffolding)**]] giúp người chơi tiếp thu chiều sâu (*depth*) một cách tự nhiên.
 
 ---
 
 ## 4. Chuyển hóa "Cày cuốc" thành "Giải đố" (GMTK & Adam Millard)
 
-Hai rủi ro lớn nhất phá hỏng chuỗi sản xuất trong game là **lao động lặp lại vô nghĩa (Grind / Busywork)** và **nguyên liệu rời rạc (Isolated Ingredients)**.
+Hai rủi ro lớn nhất phá hỏng chuỗi sản xuất trong game là [[#📖 Chú thích thuật ngữ (Glossary)|🔁 **lao động lặp lại vô nghĩa (Grind / Busywork)**]] và [[#📖 Chú thích thuật ngữ (Glossary)|🧩 **nguyên liệu rời rạc (Isolated Ingredients)**]].
 
 ### Biến mở rộng chuỗi thành bài toán giải đố (Automation as a Puzzle)
 - Theo **Mark Brown (GMTK)**, các game xuất sắc như *Factorio* hay *Satisfactory* không bắt người chơi bấm nút thủ công hàng ngàn lần.
 - Sản phẩm của bước trước (máy khoan, băng chuyền, trạm lọc dầu) chính là công cụ để **tự động hóa** bước sau.
-- Niềm vui cốt lõi nằm ở việc tối ưu luồng vận chuyển và tháo gỡ các **điểm nghẽn (bottlenecks)**.
+- Niềm vui cốt lõi nằm ở việc tối ưu luồng vận chuyển và tháo gỡ các [[#📖 Chú thích thuật ngữ (Glossary)|🚧 **điểm nghẽn (bottlenecks)**]].
 
-### Tránh bẫy "Nguyên liệu cô lập" (The Isolated Ingredient Trap)
+### Tránh [[#📖 Chú thích thuật ngữ (Glossary)|🧩 Bẫy "Nguyên liệu cô lập" (The Isolated Ingredient Trap)]]
 - **Thiết kế yếu (*Ghost of Tsushima*):** Có tới 13 loại nguyên liệu nhưng mỗi loại chỉ phục vụ đúng 1 trang bị (gỗ nâng cung, sắt nâng kiếm, da nâng giáp). Người chơi không phải đắn đo đánh đổi gì cả.
 - **Thiết kế mạnh (*Metro Exodus*):** Chỉ có 2 tài nguyên cơ bản (*hóa chất* và *linh kiện*), nhưng dùng chung cho toàn bộ chuỗi chế tạo từ lọc khí, túi máu đến đạn dược. Chế tạo một món đồ tấn công đồng nghĩa tạm hy sinh khả năng chế tạo đồ sinh tồn — từ đó mới sinh ra **quyết định có ý nghĩa (meaningful decisions)**.
 
 ### Đầu ra phải quay lại phục vụ thế giới (Output Utility)
 - Theo **Adam Millard**, chuỗi sản xuất sẽ trở nên vô nghĩa nếu chỉ phục vụ chính nó (như hệ thống xây khu định cư tách rời cốt truyện trong *Fallout 4*).
 - Sản phẩm cuối chuỗi cần quay lại giúp người chơi tương tác mạnh mẽ hơn với thế giới game: mở vùng đất mới, di chuyển nhanh hơn, hoặc vượt qua áp lực sinh tồn.
-- Đồng thời cần kết hợp [[10-Game-Design/01-Systems-Thinking-Economy/virtual-faucets-drains-and-inflation|nguồn tiêu thụ (Drains & Sinks)]] để tránh tồn kho tài nguyên trung gian gây lạm phát hoặc tắc nghẽn.
+- Đồng thời cần kết hợp [[10-Game-Design/01-Systems-Thinking-Economy/virtual-faucets-drains-and-inflation|🕳️ nguồn tiêu thụ (Drains & Sinks)]] để tránh tồn kho tài nguyên trung gian gây lạm phát hoặc tắc nghẽn.
 
 ---
 
@@ -153,6 +140,7 @@ Hai rủi ro lớn nhất phá hỏng chuỗi sản xuất trong game là **lao 
 | 📦 / 🌊 | **Kho chứa & Dòng chảy (Stocks & Flows)** | 📦 *Stock* là lượng tài nguyên đang tích trữ tại một thời điểm (ví dụ: 50 gỗ trong kho); 🌊 *Flow* là tốc độ tài nguyên đi vào hoặc đi ra theo thời gian (ví dụ: +5 gỗ/phút). |
 | 💎 | **Giá trị nội sinh (Endogenous Value)** | Giá trị chỉ có ý nghĩa *bên trong* thế giới game do luật chơi tạo ra (tiền vàng hay gỗ xẻ ngoài đời thật không đáng gì, nhưng trong game rất quý vì quyết định thắng thua). |
 | 🪨 | **Tài nguyên đồng nhất / sơ cấp (Commodified / Simple Resource)** | Tài nguyên mà mọi đơn vị đều y hệt nhau và thay thế cho nhau được (100 đồng vàng nào cũng giống 100 đồng vàng khác, khác với 2 thanh kiếm có chỉ số riêng). |
+| ⚔️ | **Tài nguyên phức hợp (Complex / Assembled Resource)** | Thành phẩm được hợp thành từ nhiều tài nguyên sơ cấp và trung gian qua nhiều bước chuyển đổi (ví dụ: *Gỗ + Sắt → Thanh kiếm*), mang công năng và giá trị cao hơn hẳn nguyên liệu thô. |
 | ⚖️ | **Đánh đổi / Lợi nhuận phi tuyến tính (Nonlinear Trade-off / Return)** | Đầu tư thêm một bước không chỉ cộng thêm giá trị đều đều (1→2→3), mà tạo bước nhảy vọt lớn hơn hẳn (ví dụ bán gỗ thô được 2 bánh mì, chế thành gỗ xẻ được 4 bánh mì) — nhưng đổi lại rủi ro và chi phí ban đầu cao hơn. |
 | 🧠 | **Mô hình tư duy (Mental Model)** | Hình dung trong đầu người chơi về cách hệ thống vận hành (*"làm A thì sẽ ra B"*). |
 | 🏗️ | **Giàn giáo nhận thức (Scaffolding)** | Kỹ thuật dạy từng bước nhỏ, dùng kiến thức đã hiểu làm bệ đỡ cho kiến thức khó hơn, rồi dần rút bỏ phần hỗ trợ khi người chơi đã quen. |
@@ -169,14 +157,14 @@ Hai rủi ro lớn nhất phá hỏng chuỗi sản xuất trong game là **lao 
 > [!success] Giải quyết bài toán mở đầu bằng nguyên lý chuỗi sản xuất
 > Quay lại 3 vấn đề của tựa game sinh tồn – xây căn cứ ở đầu bài:
 >
-> 1. **Chữa "choáng ngợp" bằng *Unfolding Complexity & Scaffolding*:**
+> 1. **Chữa "choáng ngợp" bằng *Unfolding Complexity* & [[#📖 Chú thích thuật ngữ (Glossary)|🏗️ *Scaffolding*]]:**
 >    - Khóa toàn bộ công trình bậc cao ở giai đoạn đầu. Trong 15 phút đầu, người chơi chỉ xoay quanh vòng lặp cơ sở: *Gỗ thô ↔ Lửa trại / Thức ăn*.
->    - Khi kho gỗ bắt đầu dư, mở khóa *Xưởng cưa (Converter bậc 2)* tạo ra *Gỗ xẻ* có giá trị gấp đôi nhưng tốn công xây và thời gian xử lý. Chỉ khi người chơi quen nhịp này mới mở tiếp nhánh sắt và điện.
-> 2. **Chữa "cày cuốc vô thức" bằng cách phá *Bẫy nguyên liệu cô lập*:**
+>    - Khi kho gỗ bắt đầu dư, mở khóa *Xưởng cưa* ([[#📖 Chú thích thuật ngữ (Glossary)|⚙️ *Converter*]] bậc 2) tạo ra *Gỗ xẻ* có giá trị gấp đôi nhưng tốn công xây và thời gian xử lý. Chỉ khi người chơi quen nhịp này mới mở tiếp nhánh sắt và điện.
+> 2. **Chữa [[#📖 Chú thích thuật ngữ (Glossary)|🔁 "cày cuốc vô thức"]] bằng cách phá [[#📖 Chú thích thuật ngữ (Glossary)|🧩 *Bẫy nguyên liệu cô lập*]]:**
 >    - Rút gọn 10 nguyên liệu rời rạc xuống 3–4 tài nguyên cốt lõi dùng chung (ví dụ: *Gỗ*, *Kim loại*, *Nhiên liệu*).
 >    - Dùng chung *Nhiên liệu* cho cả **đèn sưởi sinh tồn qua đêm** lẫn **lò nung luyện thép nâng cấp vũ khí**. Lúc này người chơi buộc phải đánh đổi: *an toàn ngay đêm nay* hay *mạo hiểm đầu tư cho ngày mai*.
 > 3. **Chữa "chế đồ vô nghĩa" bằng *Automation as a Puzzle* & *Output Utility*:**
->    - Cho sản phẩm bậc trước (băng chuyền, máy khoan tự động) thay thế thao tác thủ công để biến việc mở rộng thành bài toán tối ưu điểm nghẽn.
+>    - Cho sản phẩm bậc trước (băng chuyền, máy khoan tự động) thay thế thao tác thủ công để biến việc mở rộng thành bài toán tối ưu [[#📖 Chú thích thuật ngữ (Glossary)|🚧 điểm nghẽn]].
 >    - Gắn đầu ra cuối chuỗi trực tiếp vào thế giới mở: *thép tinh chế* mở khóa xe cơ giới giúp băng qua vùng băng giá mới, thay vì chỉ để làm nguyên liệu cho một cấp máy mới.
 
 ---

@@ -1019,7 +1019,9 @@ function inline(s, src){
     const inner = links[+i]; const [t, alias] = inner.split("|");
     if (t.trim().startsWith("#")){
       const heading = t.trim().slice(1).trim();
-      const label = alias ? esc(alias).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>") : esc(heading);
+      const label = alias
+        ? esc(alias).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,"$1<em>$2</em>")
+        : esc(heading);
       return `<a class="wl" data-jump-heading="${esc(heading)}" title="Nhảy tới mục: ${esc(heading)}">${label}</a>`;
     }
     const target = t.split("#")[0].trim();

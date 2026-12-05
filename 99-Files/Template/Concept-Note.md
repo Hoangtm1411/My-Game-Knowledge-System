@@ -29,7 +29,11 @@ updated: {{date}}
 
 ## 📖 Chú thích thuật ngữ (Glossary)
 > [!info] Giải thích nhanh cho người mới đọc
-> - **Thuật ngữ 1:** 
+> Bảng đối chiếu đồng bộ icon và định nghĩa cho toàn bộ thuật ngữ dùng trong bài:
+
+| Icon | Thuật ngữ | Giải thích nhanh |
+| :---: | :--- | :--- |
+| 🔹 | **Thuật ngữ 1** |  |
 
 ## 🛠️ Xử lý tình huống
 > [!success] Giải quyết bài toán mở đầu
