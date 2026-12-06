@@ -19,7 +19,6 @@ sources:
 created: 2026-12-04
 updated: 2026-12-04
 ---
-
 # Linkin Park — Đối chiếu ba bản mở rộng làm base
 
 ↑ [[70-Field-Notes-Reviews/{index}|70 · Field Notes & Reviews]]
@@ -89,9 +88,7 @@ updated: 2026-12-04
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27366e2ae8f422bddd8eda5b93f | Hybrid Theory (20th Anniversary Edition) | 09-10-2020 · Super Deluxe -->
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb | Hybrid Theory (Album gốc) | 2000 · 12 track chuẩn -->
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a | Reanimation (Chồng chéo trong box) | 2002 · Đầy đủ 20 track -->
-
 ### [GỐC] — *Hybrid Theory* (2000)
-
 1. Papercut — [Official MV](https://www.youtube.com/watch?v=vjVkXlxsO8Q) | [YouTube Audio](https://youtu.be/84J_XmGkX48)
 2. One Step Closer — [YouTube Audio](https://youtu.be/KwN_f0fTHoE)
 3. With You — [YouTube Audio](https://youtu.be/lF4AQzguAR8)
@@ -102,18 +99,16 @@ updated: 2026-12-04
 8. In the End — [YouTube Audio](https://youtu.be/BLZWkjBXfN8) | [Papercuts Version](https://youtu.be/gB9P0kpc1O4)
 9. A Place for My Head — [YouTube Audio](https://youtu.be/Th-VIM6_GSc)
 10. Forgotten — [YouTube Audio](https://youtu.be/_bOhZ4xWLvk)
-11. Cure for the Itch
-12. Pushing Me Away
+11. Cure for the Itch — [Official MV](https://www.youtube.com/watch?v=Lljx4yvrHQc) | [YouTube Audio](https://www.youtube.com/watch?v=u6z5U83lfrQ)
+12. Pushing Me Away — [Official MV](https://youtu.be/FPjm9ujeJgQ)
 
 > [!tip] Lưu ý về *Hybrid Theory (Deluxe / Bonus Edition)*
 > Bản **Hybrid Theory Deluxe** bổ sung thêm 2 track bonus là **My December** và **High Voltage** (2000 version — cùng phiên bản xuất hiện trong mục *B-Side Rarities* của HT20).
 > - **Phân biệt với *Hybrid Theory EP* bên dưới:** Bản **High Voltage** này là bản thu lại/hoàn chỉnh năm 2000, **khác** với bản **High Voltage (1999)** gốc trên *Hybrid Theory EP*; còn **My December** không nằm trong *Hybrid Theory EP*.
-
 ### *Reanimation* (2002), đầy đủ 20 track
 
 > [!note] Chồng chéo với *Reanimation*
-> Đây là phần **chồng chéo với album Reanimation**. Nó xuất hiện nguyên album trong HT20, nhưng không phải nhạc mới của HT20.
-
+> Toàn bộ các bài hát trong album Reanimation được để ở đây, có thể nói Reanimation được Linkin Park phát hành lại trong HT20
 1. Opening
 2. Pts.Of.Athrty (feat. Jay Gordon)
 3. Enth E Nd (feat. Motion Man)
@@ -131,7 +126,7 @@ updated: 2026-12-04
 15. My<Dsmbr (feat. Kelli Ali)
 16. `[Stef]`
 17. By_Myslf
-18. Kyur4 Th Ich
+18. Kyur4 Th Ich — [Official MV](https://youtu.be/I8Tftc1hsaE)
 19. 1stp Klosr (feat. Jonathan Davis)
 20. Krwlng (feat. Aaron Lewis)
 
