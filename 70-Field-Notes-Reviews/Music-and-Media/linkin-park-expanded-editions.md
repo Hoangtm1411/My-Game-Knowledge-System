@@ -64,6 +64,11 @@ updated: 2026-12-04
       <div style="font-size:10px;color:var(--muted,#9ca3af);">2012</div>
     </div>
     <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
+      <img src="https://i.ytimg.com/vi/fCjf-zm4vbo/mqdefault.jpg" alt="The Hunting Party" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
+      <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">The Hunting Party</div>
+      <div style="font-size:10px;color:var(--muted,#9ca3af);">2014</div>
+    </div>
+    <div style="background:var(--panel,#0d0f14);border:1px solid var(--line,rgba(255,255,255,0.12));padding:6px;">
       <img src="https://m.media-amazon.com/images/M/MV5BNDI0ODQ1MDQtNGQ4ZS00NjVkLWExOTktOTdkMzhlY2YzMjE4XkEyXkFqcGc@._V1_.jpg" alt="One More Light" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:5px;">
       <div style="font-size:11px;font-weight:600;color:var(--text,#f3f4f6);line-height:1.25;">One More Light</div>
       <div style="font-size:10px;color:var(--muted,#9ca3af);">2017</div>
@@ -89,18 +94,18 @@ updated: 2026-12-04
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb | Hybrid Theory (Album gốc) | 2000 · 12 track chuẩn -->
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a | Reanimation (Chồng chéo trong box) | 2002 · Đầy đủ 20 track -->
 ### [GỐC] — *Hybrid Theory* (2000)
-1. Papercut — [Official MV](https://www.youtube.com/watch?v=vjVkXlxsO8Q) | [YouTube Audio](https://youtu.be/84J_XmGkX48)
-2. One Step Closer — [Official MV](https://youtu.be/4qlCC1GOwFw) | [YouTube Audio](https://youtu.be/KwN_f0fTHoE)
-3. With You — [YouTube Audio](https://youtu.be/lF4AQzguAR8)
-4. Points of Authority — [Official MV](https://youtu.be/jZSPAp8kCl4) | [YouTube Audio](https://youtu.be/TV5vfYOiwYU)
-5. Crawling — [Official MV](https://youtu.be/Gd9OhYroLN0) | [YouTube Audio](https://youtu.be/I6NU3kWqnDE) | [Papercuts Version](https://youtu.be/gx-fg-dMROg)
-6. Runaway — [YouTube Audio](https://youtu.be/xMyS6c2PeXU)
-7. By Myself — [YouTube Audio](https://youtu.be/E0oMYDDArhk)
-8. In the End — [Official MV](https://youtu.be/eVTXPUF4Oz4) | [YouTube Audio](https://youtu.be/BLZWkjBXfN8) | [Papercuts Version](https://youtu.be/gB9P0kpc1O4)
-9. A Place for My Head — [YouTube Audio](https://youtu.be/Th-VIM6_GSc)
-10. Forgotten — [YouTube Audio](https://youtu.be/_bOhZ4xWLvk)
-11. Cure for the Itch — [Official MV](https://www.youtube.com/watch?v=Lljx4yvrHQc) | [YouTube Audio](https://www.youtube.com/watch?v=u6z5U83lfrQ)
-12. Pushing Me Away — [Official MV](https://youtu.be/FPjm9ujeJgQ)
+1. Papercut — [Official MV](https://www.youtube.com/watch?v=vjVkXlxsO8Q) | [YouTube Audio](https://youtu.be/84J_XmGkX48) | [HT20 Audio](https://youtu.be/d_dAOh0O4cU)
+2. One Step Closer — [Official MV](https://youtu.be/4qlCC1GOwFw) | [YouTube Audio](https://youtu.be/KwN_f0fTHoE) | [HT20 Audio](https://youtu.be/i7jp3MzAwYM)
+3. With You — [Official MV](https://youtu.be/YyahxJAYYfY) | [YouTube Audio](https://youtu.be/lF4AQzguAR8) | [HT20 Audio](https://youtu.be/RI1-2QR11wQ)
+4. Points of Authority — [Official MV](https://youtu.be/jZSPAp8kCl4) | [YouTube Audio](https://youtu.be/TV5vfYOiwYU) | [HT20 Audio](https://youtu.be/L0bxPiaWrJ0)
+5. Crawling — [Official MV](https://youtu.be/Gd9OhYroLN0) | [YouTube Audio](https://youtu.be/I6NU3kWqnDE) | [Papercuts Version](https://youtu.be/gx-fg-dMROg) | [HT20 Audio](https://youtu.be/NV4R5cnDB9E)
+6. Runaway — [Official MV](https://youtu.be/ba3NKV395i0) | [YouTube Audio](https://youtu.be/xMyS6c2PeXU) | [HT20 Audio](https://youtu.be/WWYRvHsem8c)
+7. By Myself — [Official MV](https://youtu.be/MefPC4SFMQw) | [YouTube Audio](https://youtu.be/E0oMYDDArhk) | [HT20 Audio](https://youtu.be/qpG0Cum--OM)
+8. In the End — [Official MV](https://youtu.be/eVTXPUF4Oz4) | [YouTube Audio](https://youtu.be/BLZWkjBXfN8) | [Papercuts Version](https://youtu.be/gB9P0kpc1O4) | [HT20 Audio](https://youtu.be/hfH9OR6H4YY)
+9. A Place for My Head — [Official MV](https://youtu.be/8L52g0Nrjco) | [YouTube Audio](https://youtu.be/Th-VIM6_GSc) | [HT20 Audio](https://youtu.be/CWeZTY7Rc7w)
+10. Forgotten — [Official MV](https://youtu.be/RntZL4VpVus) | [YouTube Audio](https://youtu.be/_bOhZ4xWLvk) | [HT20 Audio](https://youtu.be/361qGO8Ps_w)
+11. Cure for the Itch — [Official MV](https://www.youtube.com/watch?v=Lljx4yvrHQc) | [Short MV](https://www.youtube.com/watch?v=u6z5U83lfrQ) | [HT20 Audio](https://youtu.be/wj3cgf_vF4Y)
+12. Pushing Me Away — [Official MV](https://youtu.be/FPjm9ujeJgQ) | [HT20 Audio](https://youtu.be/FOAQpbbszLA)
 
 > [!tip] Lưu ý về *Hybrid Theory (Deluxe / Bonus Edition)*
 > Bản **Hybrid Theory Deluxe** bổ sung thêm 2 track bonus là **My December** và **High Voltage** (2000 version — cùng phiên bản xuất hiện trong mục *B-Side Rarities* của HT20).
@@ -109,86 +114,86 @@ updated: 2026-12-04
 
 > [!note] Chồng chéo với *Reanimation*
 > Toàn bộ các bài hát trong album Reanimation được để ở đây, có thể nói Reanimation được Linkin Park phát hành lại trong HT20
-1. Opening
-2. Pts.Of.Athrty (feat. Jay Gordon)
-3. Enth E Nd (feat. Motion Man)
-4. `[Chali]`
-5. Frgt/10 (feat. Chali 2na)
-6. P5hng Me A\*wy (feat. Stephen Richards)
-7. Plc.4 Mie Hæd (feat. Zion)
-8. X-Ecutioner Style (feat. Black Thought)
-9. H! Vltg3 (feat. Pharoahe Monch)
-10. `[Riff Raff]`
-11. Wth>You (feat. Aceyalone)
-12. Ntr\mssion
-13. Ppr:Kut (feat. Rasco & Planet Asia)
-14. Rnw@y (feat. Phoenix Orion)
-15. My<Dsmbr (feat. Kelli Ali)
-16. `[Stef]`
-17. By_Myslf
-18. Kyur4 Th Ich — [Official MV](https://youtu.be/I8Tftc1hsaE)
-19. 1stp Klosr (feat. Jonathan Davis)
-20. Krwlng (feat. Aaron Lewis)
+1. Opening — [HT20 Audio](https://youtu.be/tIS63yd8xis)
+2. Pts.Of.Athrty (feat. Jay Gordon) — [Official MV](https://youtu.be/GgxcvmkPD-I) | [HT20 Audio](https://youtu.be/QyqeJEfA4b4)
+3. Enth E Nd (feat. Motion Man) — [Official MV](https://youtu.be/Y1IMfvF8aQ0) | [HT20 Audio](https://youtu.be/KWS1bZVoaGQ)
+4. `[Chali]` — [Official MV](https://youtu.be/szsOqlY3EvA) | [HT20 Audio](https://youtu.be/LfmTkhCql-s)
+5. Frgt/10 (feat. Chali 2na) — [Official MV](https://youtu.be/RB1VkwBWlhI) | [HT20 Audio](https://youtu.be/T3R0-C0VUd4)
+6. P5hng Me A\*wy (feat. Stephen Richards) — [Official MV](https://youtu.be/cRXEAztk0uI) | [HT20 Audio](https://youtu.be/tWILHncPb8c)
+7. Plc.4 Mie Hæd (feat. Zion) — [Official MV](https://youtu.be/arIr7nzLol0) | [HT20 Audio](https://youtu.be/27kBL_FnfPc)
+8. X-Ecutioner Style (feat. Black Thought) — [Official MV](https://youtu.be/X8A8Xzk0f8U) | [HT20 Audio](https://youtu.be/tGhRKefzHio)
+9. H! Vltg3 (feat. Pharoahe Monch) — [Official MV](https://youtu.be/iw1gSmz14l4) | [HT20 Audio](https://youtu.be/6obts8ed5sE)
+10. `[Riff Raff]` — [Official MV](https://youtu.be/iquakZwUUvU) | [HT20 Audio](https://youtu.be/LI6R1JSaqQI)
+11. Wth>You (feat. Aceyalone) — [Official MV](https://youtu.be/8-ouJoegRMQ) | [HT20 Audio](https://youtu.be/KWZJoWUl9GQ)
+12. Ntr\mssion — [Official MV](https://youtu.be/ulXz1s4LPms) | [HT20 Audio](https://youtu.be/ix5amLPTh2M)
+13. Ppr:Kut (feat. Rasco & Planet Asia) — [Official MV](https://youtu.be/vcdkydmx4Ys) | [HT20 Audio](https://youtu.be/-itoztuGfDk)
+14. Rnw@y (feat. Phoenix Orion) — [Official MV](https://youtu.be/Ha6triaXq-g) | [HT20 Audio](https://youtu.be/tFC1NNcGuss)
+15. My<Dsmbr (feat. Kelli Ali) — [Official MV](https://youtu.be/H9l5FpluLwY) | [HT20 Audio](https://youtu.be/brdm-at_xvM)
+16. `[Stef]` — [Official MV](https://youtu.be/8y59uAaxY4g) | [HT20 Audio](https://youtu.be/0dtSwJbJvhc)
+17. By_Myslf — [Official MV](https://youtu.be/gQVmVLObCJM) | [HT20 Audio](https://youtu.be/rAu0DOmrVo0)
+18. Kyur4 Th Ich — [Official MV](https://youtu.be/I8Tftc1hsaE) | [HT20 Audio](https://youtu.be/4VZ6tdKs4Ds)
+19. 1stp Klosr (feat. Jonathan Davis) — [Official MV](https://youtu.be/3f4OILk9WjY) | [HT20 Audio](https://youtu.be/M8c4verfEzE)
+20. Krwlng (feat. Aaron Lewis) — [Official MV](https://youtu.be/ZJ0HJainlUY) | [HT20 Audio](https://youtu.be/Y4aYsifkCF8)
 
 ### [BỔ SUNG — phát hành lại] — *Hybrid Theory EP* (vinyl trong box)
 
-1. Carousel
-2. Technique (Short)
-3. Step Up
-4. And One
-5. High Voltage
-6. Part of Me
+1. Carousel — [Official MV](https://youtu.be/0-CCh5INV7Y) | [HT20 Audio](https://youtu.be/dsKXLR-d-Rw)
+2. Technique (Short) — [Official MV](https://youtu.be/Pj2lI4utYmc) | [HT20 Audio](https://youtu.be/7d3RhMrYdko)
+3. Step Up — [Official MV](https://youtu.be/RUG55VN7SAI) | [HT20 Audio](https://youtu.be/J8CUHhg1DhU)
+4. And One — [Official MV](https://youtu.be/gRmNYWR3oGc) | [HT20 Audio](https://youtu.be/1g4zegT11ZQ)
+5. High Voltage — [Official MV](https://youtu.be/nfFQwdegqtI) | [HT20 Audio](https://youtu.be/dcdG4UYc34c)
+6. Part of Me — [Official MV](https://youtu.be/STPZhsMB4n0) | [HT20 Audio](https://youtu.be/69JGb-na974)
 
 ### [BỔ SUNG] — B-Side Rarities
 
-1. One Step Closer (Rock Mix)
-2. It's Goin' Down
-3. Papercut (Live from the BBC)
-4. In the End (Live BBC Radio One)
-5. Points of Authority (Live BBC Radio One)
-6. High Voltage
-7. Step Up (1999 Demo)
-8. My December
-9. A Place for My Head (Live at Docklands Arena, London)
-10. Points of Authority (Live at Docklands Arena, London)
-11. Papercut (Live at Docklands Arena, London)
-12. Buy Myself Remix (Marilyn Manson)
+1. One Step Closer (Rock Mix) — [Official MV](https://youtu.be/2CyQfUdB4Zg) | [HT20 Audio](https://youtu.be/1OfZW4m63C4)
+2. It's Goin' Down — [Official MV](https://youtu.be/p6zkZH5UNo8) | [HT20 Audio](https://youtu.be/jJEEOGPKjJw)
+3. Papercut (Live from the BBC) — [Official MV](https://youtu.be/J_j8sWnBhPs) | [HT20 Audio](https://youtu.be/Rwp0Vu5q-hc)
+4. In the End (Live BBC Radio One) — [Official MV](https://youtu.be/BtB8W1gSzZo) | [HT20 Audio](https://youtu.be/bE9O1xcYUJE)
+5. Points of Authority (Live BBC Radio One) — [Official MV](https://youtu.be/ZnYdnrMT3zE) | [HT20 Audio](https://youtu.be/UNzmLSsNoLw)
+6. High Voltage — [Official MV](https://youtu.be/wIP8R_jqw0M) | [HT20 Audio](https://youtu.be/obgR3Aez6Do)
+7. Step Up (1999 Demo) — [Official MV](https://youtu.be/jDOtSKNkRac) | [HT20 Audio](https://youtu.be/7ghJCGvXm1A)
+8. My December — [Official MV](https://youtu.be/zM5GS0X70-4) | [YouTube Audio](https://youtu.be/Cfip9nnV8eE) | [HT20 Audio](https://youtu.be/JWH9OXfXxqw)
+9. A Place for My Head (Live at Docklands Arena, London) — [Official MV](https://youtu.be/7Sn1R9SQuzk) | [HT20 Audio](https://youtu.be/IS6zneAr6qU)
+10. Points of Authority (Live at Docklands Arena, London) — [Official MV](https://youtu.be/6C76JUA8DYg) | [HT20 Audio](https://youtu.be/n4ccArUXPVM)
+11. Papercut (Live at Docklands Arena, London) — [Official MV](https://youtu.be/NQM_9yjWNmw) | [HT20 Audio](https://youtu.be/Ruja_A4UkYs)
+12. Buy Myself Remix (Marilyn Manson) — [Official MV](https://youtu.be/133Kthez5Fc) | [HT20 Audio](https://youtu.be/VimKwC27waI)
 
 ### [BỔ SUNG — phát hành lại] — LPU Rarities (18 track)
 
-1. In the End (Demo)
-2. Dedicated (1999 Demo)
-3. With You (Live at Docklands Arena, London)
-4. High Voltage (Live at Docklands Arena, London)
-5. Points of Authority (Demo)
-6. Stick and Move ("Runaway" Demo 1998)
-7. Esaul ("A Place for My Head" Demo)
-8. Oh No ("Points of Authority" Demo)
-9. Slip (1998 Unreleased Hybrid Theory Demo)
-10. Grr (1999 Demo)
-11. So Far Away (Unreleased 1998)
-12. Coal (Unreleased Demo 1997)
-13. Forgotten (Demo)
-14. Sad ("By Myself" Demo 1999)
-15. Hurry (1999 Demo)
-16. Blue (1998 Unreleased Hybrid Theory Demo)
-17. Chair (1999 "Part of Me" Demo)
-18. Pts.Of.Athrty (Crystal Method Remix)
+1. In the End (Demo) — [Official MV](https://youtu.be/AhqEeZaGOLk) | [HT20 Audio](https://youtu.be/IpWBPKhjUfk)
+2. Dedicated (1999 Demo) — [Official MV](https://youtu.be/ZcB6kBDhrL0) | [HT20 Audio](https://youtu.be/VsLQWogucwU)
+3. With You (Live at Docklands Arena, London) — [Official MV](https://youtu.be/hJU_2kMvIM4) | [HT20 Audio](https://youtu.be/aGBSJ470yOY)
+4. High Voltage (Live at Docklands Arena, London) — [Official MV](https://youtu.be/vZiAXEaAbcs) | [HT20 Audio](https://youtu.be/_y3JubAjFMc)
+5. Points of Authority (Demo) — [Official MV](https://youtu.be/81FSxsiMpKk) | [HT20 Audio](https://youtu.be/IaOLDnTrtio)
+6. Stick and Move ("Runaway" Demo 1998) — [Official MV](https://youtu.be/lTJFCsSXrVE) | [HT20 Audio](https://youtu.be/EnfFcuami9c)
+7. Esaul ("A Place for My Head" Demo) — [Official MV](https://youtu.be/el8TaJAcMnQ) | [HT20 Audio](https://youtu.be/APaCA0MKl9k)
+8. Oh No ("Points of Authority" Demo) — [Official MV](https://youtu.be/It20L5KyExY) | [HT20 Audio](https://youtu.be/VPdUmymd1yE)
+9. Slip (1998 Unreleased Hybrid Theory Demo) — [Official MV](https://youtu.be/Fj6Leh04VGk) | [HT20 Audio](https://youtu.be/ZGI3T1Ccg6U)
+10. Grr (1999 Demo) — [Official MV](https://youtu.be/vhUUoG8F_K4) | [HT20 Audio](https://youtu.be/2QdNLdDtANE)
+11. So Far Away (Unreleased 1998) — [Official MV](https://youtu.be/RTvgn9lBOrE) | [HT20 Audio](https://youtu.be/EfTki1oCFoM)
+12. Coal (Unreleased Demo 1997) — [Official MV](https://youtu.be/zgDMFGhqC0c) | [HT20 Audio](https://youtu.be/kEl2J_zB6yA)
+13. Forgotten (Demo) — [Official MV](https://youtu.be/VT1JpwZy_ZA) | [HT20 Audio](https://youtu.be/z9XxQSqNuSM)
+14. Sad ("By Myself" Demo 1999) — [Official MV](https://youtu.be/IpmirhI29XU) | [HT20 Audio](https://youtu.be/P_gpVc24MVc)
+15. Hurry (1999 Demo) — [Official MV](https://youtu.be/5FmXgSeu94E) | [HT20 Audio](https://youtu.be/Wy0P9LWxA8o)
+16. Blue (1998 Unreleased Hybrid Theory Demo) — [Official MV](https://youtu.be/FeZ84CX2zVU) | [HT20 Audio](https://youtu.be/UoTV4v4NxcY)
+17. Chair (1999 "Part of Me" Demo) — [Official MV](https://youtu.be/GnJPXpr4vww) | [HT20 Audio](https://youtu.be/dAyhnmzQ2b4)
+18. Pts.Of.Athrty (Crystal Method Remix) — [Official MV](https://youtu.be/ZQYknsW13xo) | [HT20 Audio](https://youtu.be/ytf90CMAPng)
 
 ### [BỔ SUNG — lần đầu phát hành chính thức trong HT20] — *Forgotten Demos*
 
-1. Dialate (Xero Demo)
-2. Pictureboard
-3. She Couldn't
-4. Could Have Been
-5. Reading My Eyes (Xero Demo)
-6. Rhinestone (Xero Demo)
-7. Esaul (Xero Demo)
-8. Stick N Move (Demo)
-9. Carousel (Demo)
-10. Points of Authority (Demo)
-11. Crawling (Demo)
-12. SuperXero ("By Myself" Demo)
+1. Dialate (Xero Demo) — [Official MV](https://youtu.be/m2e4H5J-w8E) | [HT20 Audio](https://youtu.be/KwLvyX_YEm4)
+2. Pictureboard — [Official MV](https://youtu.be/h1SjzhONNr0) | [HT20 Audio](https://youtu.be/UN10PLI3eQw)
+3. She Couldn't — [Official MV](https://youtu.be/OplU67FMw5U) | [HT20 Audio](https://youtu.be/C5Lnj9XnhhE)
+4. Could Have Been — [Official MV](https://youtu.be/Me5bc8ht-U8) | [HT20 Audio](https://youtu.be/tAFgGIQt0nE)
+5. Reading My Eyes (Xero Demo) — [Official MV](https://youtu.be/7pRZmx8d4Hw) | [HT20 Audio](https://youtu.be/k5Zw7nS7vl4)
+6. Rhinestone (Xero Demo) — [Official MV](https://youtu.be/LHaZ_DVNT08) | [HT20 Audio](https://youtu.be/FvFXAaimo_8)
+7. Esaul (Xero Demo) — [Official MV](https://youtu.be/VgGgXzjej8A) | [HT20 Audio](https://youtu.be/rf2uhAMofU4)
+8. Stick N Move (Demo) — [Official MV](https://youtu.be/VEvVQ6ksodE) | [HT20 Audio](https://youtu.be/ywU4iYShN8I)
+9. Carousel (Demo) — [Official MV](https://youtu.be/GJpE_U9GqhQ) | [HT20 Audio](https://youtu.be/EBbP91bHhKI)
+10. Points of Authority (Demo) — [Official MV](https://youtu.be/Eem1KuH6WRE) | [HT20 Audio](https://youtu.be/nhskqZtk_UY)
+11. Crawling (Demo) — [Official MV](https://youtu.be/maaFbSxc-Ps) | [HT20 Audio](https://youtu.be/KB7-pryZzKU)
+12. SuperXero ("By Myself" Demo) — [Official MV](https://youtu.be/42to-AER0G4) | [HT20 Audio](https://youtu.be/n1ydu5p20k4)
 
 **Kết luận:** HT20 bao gồm *Hybrid Theory* gốc, toàn bộ *Reanimation* (chồng chéo), *Hybrid Theory EP*, B-sides, LPU rarities và Forgotten Demos. Chỉ nhóm *Forgotten Demos* là 12 track lần đầu phát hành chính thức trong box; các nhóm còn lại là phát hành lại hoặc phiên bản khác.
 
@@ -202,19 +207,19 @@ updated: 2026-12-04
 
 ### [GỐC] — *Meteora* (2003)
 
-1. Foreword
-2. Don't Stay
-3. Somewhere I Belong — [Official MV](https://youtu.be/zsCD5XCu6CM) | [YouTube Audio](https://youtu.be/gx-fg-dMROg) | [Papercuts Version](https://youtu.be/9S-v2tNpDVc)
-4. Lying from You
-5. Hit the Floor
-6. Easier to Run
-7. Faint — [Papercuts Version](https://youtu.be/NU61CbO9u6o)
-8. Figure.09 — [YouTube Audio](https://youtu.be/-GOV2xYJ04M)
-9. Breaking the Habit — [Papercuts Version](https://youtu.be/RwTwd5tAq1U)
-10. From the Inside
-11. Nobody's Listening
-12. Session
-13. Numb
+1. Foreword — [M20 Audio](https://youtu.be/d_iv0n9ZpAg)
+2. Don't Stay — [Official MV](https://youtu.be/qq1UEeS1a7c) | [YouTube Audio](https://youtu.be/O1WAuqn9t0o) | [M20 Audio](https://youtu.be/ri7tBErY1rM)
+3. Somewhere I Belong — [Official MV](https://youtu.be/zsCD5XCu6CM) | [YouTube Audio](https://youtu.be/-YQ8IbVIwPM) | [Papercuts Version](https://youtu.be/9S-v2tNpDVc) | [M20 Audio](https://youtu.be/MFmhftOjiA8)
+4. Lying from You — [YouTube Audio](https://youtu.be/zbUcO3J3UYE) | [M20 Audio](https://youtu.be/INBstIKmV_4)
+5. Hit the Floor — [M20 Audio](https://youtu.be/brbfdB8wWRo)
+6. Easier to Run — [M20 Audio](https://youtu.be/MQYAomqEOdc)
+7. Faint — [Official MV](https://youtu.be/LYU-8IFcDPw) | [YouTube Audio](https://youtu.be/2mXNRsyTitA) | [Papercuts Version](https://youtu.be/NU61CbO9u6o) | [M20 Audio](https://youtu.be/4OIDQqnUO6s)
+8. Figure.09 — [Official MV](https://youtu.be/6dEAeCHQrBs) | [YouTube Audio](https://youtu.be/-GOV2xYJ04M) | [M20 Audio](https://youtu.be/Oh6CMuaDhmU)
+9. Breaking the Habit — [Official MV](https://youtu.be/v2H4l9RpkwM) | [YouTube Audio](https://youtu.be/_e7bqZGPyFI) | [Papercuts Version](https://youtu.be/RwTwd5tAq1U) | [M20 Audio](https://youtu.be/lsa6byCMfgw)
+10. From the Inside — [Official MV](https://youtu.be/YLHpvjrFpe0) | [M20 Audio](https://youtu.be/HVV3X6PrL1k)
+11. Nobody's Listening — [M20 Audio](https://youtu.be/ipLW5Lb2fFA)
+12. Session — [M20 Audio](https://youtu.be/pW8UI9AaHAM)
+13. Numb — [Official MV](https://youtu.be/kXYiU_JCYtU) | [M20 Audio](https://youtu.be/dxp9w9Ggehc)
 
 ### [BỔ SUNG] — Các nhóm audio trong box
 
@@ -229,117 +234,225 @@ updated: 2026-12-04
 
 ### [BỔ SUNG] — LPU Rarities 2.0
 
-1. A.06
-2. Pretty Birdy (Somewhere I Belong 2002 Demo)
-3. Sold My Soul to Yo Mama
-4. Standing in the Middle
-5. Program (Meteora Demo)
-6. Faint (Demo 2002)
-7. Figure.09 (Demo 2002)
-8. Drawing (Breaking the Habit Demo 2002)
-9. Cumulus (2002 Demo)
-10. A-Six (Original Long Version)
-11. Soundtrack (Meteora Demo)
-12. Broken Foot (Meteora Demo)
-13. Ominous (Meteora Demo)
-14. Unfortunate (Unreleased Demo 2002)
-15. Pepper (Meteora Demo)
-16. Breaking the Habit (Original Mike 2002 Demo)
-17. Halo (Unreleased Demo 2002)
-18. Rhinocerous (2002 Demo)
-19. Attached (2003 Demo)
+1. A.06 — [Official MV](https://youtu.be/w0rdwgYyZoI) | [M20 Audio](https://youtu.be/MbtBtaPloGE)
+2. Pretty Birdy (Somewhere I Belong 2002 Demo) — [Official MV](https://youtu.be/hVZaj5-34fU) | [M20 Audio](https://youtu.be/IJyeAgLcVXo)
+3. Sold My Soul to Yo Mama — [Official MV](https://youtu.be/YytUE1jVbLs) | [M20 Audio](https://youtu.be/IVkiKgbiSy0)
+4. Standing in the Middle — [Official MV](https://youtu.be/DAcARRxeNs4) | [M20 Audio](https://youtu.be/hek0oyQXa6o)
+5. Program (Meteora Demo) — [Official MV](https://youtu.be/gt6xPRRE_og) | [M20 Audio](https://youtu.be/1yY0_DsW5_s)
+6. Faint (Demo 2002) — [Official MV](https://youtu.be/1uNs7FmGEpE) | [M20 Audio](https://youtu.be/Nh4T_4DJX4M)
+7. Figure.09 (Demo 2002) — [Official MV](https://youtu.be/pwHi3xxTaI0) | [M20 Audio](https://youtu.be/sJl8FrcEl5E)
+8. Drawing (Breaking the Habit Demo 2002) — [Official MV](https://youtu.be/d_Me8s0Pro0) | [M20 Audio](https://youtu.be/4PdHuBZ0NsM)
+9. Cumulus (2002 Demo) — [Official MV](https://youtu.be/On0MuwVT_2Q) | [M20 Audio](https://youtu.be/JgTFQRBSQK0)
+10. A-Six (Original Long Version) — [Official MV](https://youtu.be/YChWD0qrZWk) | [M20 Audio](https://youtu.be/9UaHrFt4p3Y)
+11. Soundtrack (Meteora Demo) — [Official MV](https://youtu.be/Jf-LU9ZEzD4) | [M20 Audio](https://youtu.be/-h_77GkUdBc)
+12. Broken Foot (Meteora Demo) — [Official MV](https://youtu.be/0n8xqmcNyTs) | [M20 Audio](https://youtu.be/ia84ieKMMkA)
+13. Ominous (Meteora Demo) — [Official MV](https://youtu.be/pOouelkMENA) | [M20 Audio](https://youtu.be/DmXkhXdngMg)
+14. Unfortunate (Unreleased Demo 2002) — [Official MV](https://youtu.be/K6uxqx1p2Xo) | [M20 Audio](https://youtu.be/VBnsGXCt3i0)
+15. Pepper (Meteora Demo) — [Official MV](https://youtu.be/vNY4pa6FJos) | [M20 Audio](https://youtu.be/ECj8skMH36w)
+16. Breaking the Habit (Original Mike 2002 Demo) — [Official MV](https://youtu.be/zm8YU3N4w28) | [M20 Audio](https://youtu.be/qaxhRsQWTfs)
+17. Halo (Unreleased Demo 2002) — [Official MV](https://youtu.be/nFLHVGI-T5U) | [M20 Audio](https://youtu.be/PmLGDXGpIak)
+18. Rhinocerous (2002 Demo) — [Official MV](https://youtu.be/1gLksfL45Og) | [M20 Audio](https://youtu.be/nQ67CMrs8_g)
+19. Attached (2003 Demo) — [Official MV](https://youtu.be/uZWgQ8fE1xI) | [M20 Audio](https://youtu.be/hWjO3r3ylSY)
 
 ### [BỔ SUNG] — Live Rarities 2003–2004
 
-1. Lying from You (Live LPU Tour 2003)
-2. From the Inside (Live LPU Tour 2003)
-3. Easier to Run (Live LPU Tour 2003)
-4. Step Up (Live Projekt Revolution 2002)
-5. My December (Live Projekt Revolution 2002)
-6. Crawling (Live Reading Festival 2003)
-7. Breaking the Habit (Live Rock Am Ring 2004)
-8. Step Up/Nobody's Listening/It's Goin' Down (Live)
-9. Wish (Live Projekt Revolution 2004)
-10. One Step Closer featuring Jonathan Davis (Live Projekt Revolution 2004)
+1. Lying from You (Live LPU Tour 2003) — [Official MV](https://youtu.be/LFR-nhNpGj4) | [M20 Audio](https://youtu.be/IyrP5-dafXU)
+2. From the Inside (Live LPU Tour 2003) — [Official MV](https://youtu.be/CHeLYsDicJ8) | [M20 Audio](https://youtu.be/T7zLCGb-cNA)
+3. Easier to Run (Live LPU Tour 2003) — [Official MV](https://youtu.be/m0Sv-LSdTFo) | [M20 Audio](https://youtu.be/Te9XBuOGi9Y)
+4. Step Up (Live Projekt Revolution 2002) — [Official MV](https://youtu.be/zDTAUQNtRss) | [M20 Audio](https://youtu.be/rks5kaeQcrA)
+5. My December (Live Projekt Revolution 2002) — [Official MV](https://youtu.be/5citPEtBuww) | [M20 Audio](https://youtu.be/w9FYgPMz3xM)
+6. Crawling (Live Reading Festival 2003) — [Official MV](https://youtu.be/Jcm-vjdm19Q) | [M20 Audio](https://youtu.be/mvZRGGmxv6w)
+7. Breaking the Habit (Live Rock Am Ring 2004) — [M20 Audio](https://youtu.be/8gwjAIWAo4o)
+8. Step Up/Nobody's Listening/It's Goin' Down (Live) — [Official MV](https://youtu.be/-q7sKTQSTbs) | [M20 Audio](https://youtu.be/VWkgw90JCZ0)
+9. Wish (Live Projekt Revolution 2004) — [Official MV](https://youtu.be/rxiNSwhuxe0) | [M20 Audio](https://youtu.be/K5rRwOl2oNs)
+10. One Step Closer featuring Jonathan Davis (Live Projekt Revolution 2004) — [M20 Audio](https://youtu.be/4-j0omLavVg)
 
 ### [BỔ SUNG] — *Lost Demos* (14 track)
 
-1. Lost
-2. Fighting Myself
-3. More the Victim
-4. Massive
-5. Healing Foot
-6. A6 (Meteora\|20 Demo)
-7. Cuidado (Lying from You Demo)
-8. Husky (Hit the Floor Demo)
-9. Interrogation (Easier to Run Demo)
-10. Faint (Meteora\|20 Demo)
-11. Plaster 2 (Figure.09 Demo)
-12. Shifter (From the Inside Demo)
-13. Wesside
-14. Resolution
+1. Lost — [Official MV](https://youtu.be/7NK_JOkuSVY) | [M20 Audio](https://youtu.be/gae3qI90mkw)
+2. Fighting Myself — [Official MV](https://youtu.be/iKBCVZqqooY) | [M20 Audio](https://youtu.be/gh1RWBKT4BY)
+3. More the Victim — [M20 Audio](https://youtu.be/niphGpcSou8)
+4. Massive — [Official MV](https://youtu.be/D262oTSRQXw) | [M20 Audio](https://youtu.be/2tyLv6ZF-3c)
+5. Healing Foot — [Official MV](https://youtu.be/wsCdnXu4Nxc) | [M20 Audio](https://youtu.be/dnRkQVvTnb8)
+6. A6 (Meteora\|20 Demo) — [Official MV](https://youtu.be/YNo3JMxj8RU) | [M20 Audio](https://youtu.be/wfa2EUDm0t0)
+7. Cuidado (Lying from You Demo) — [Official MV](https://youtu.be/C5cweJIWrLQ) | [M20 Audio](https://youtu.be/GROEfzB9mB0)
+8. Husky (Hit the Floor Demo) — [Official MV](https://youtu.be/VamDJTkkmZg) | [M20 Audio](https://youtu.be/KAVLvePjQK0)
+9. Interrogation (Easier to Run Demo) — [Official MV](https://youtu.be/5xlaaNPbUeU) | [M20 Audio](https://youtu.be/BNCblP928yA)
+10. Faint (Meteora\|20 Demo) — [Official MV](https://youtu.be/tTfNxgGP0qw) | [M20 Audio](https://youtu.be/9dI0uISCa5w)
+11. Plaster 2 (Figure.09 Demo) — [Official MV](https://youtu.be/lqqQ30G7ikw) | [M20 Audio](https://youtu.be/Um7PoQL9wKc)
+12. Shifter (From the Inside Demo) — [Official MV](https://youtu.be/uq_VUjbgZTc) | [M20 Audio](https://youtu.be/zxMWq-Rqzg4)
+13. Wesside — [Official MV](https://youtu.be/U96iaHgl3Ck) | [M20 Audio](https://youtu.be/1v0m1dWDlhM)
+14. Resolution — [Official MV](https://youtu.be/tXIEk0nwX20) | [M20 Audio](https://youtu.be/CekfWo_8nnU)
 
 ### [BỔ SUNG] — *Live in Texas* (full concert audio)
 
-1. Don't Stay
-2. Somewhere I Belong
-3. Lying from You
-4. Papercut
-5. Points of Authority
-6. Runaway
-7. Faint
-8. From the Inside
-9. Figure.09
-10. With You
-11. By Myself
-12. P5hng Me A\*wy **[chồng chéo với Reanimation]**
-13. Numb
-14. Crawling
-15. In the End
-16. A Place for My Head
-17. One Step Closer
+1. Don't Stay — [Official MV](https://youtu.be/ZKFHcxaRAkg) | [M20 Audio](https://youtu.be/rees6NVqnBU)
+2. Somewhere I Belong — [Official MV](https://youtu.be/bQOba9CC2KI) | [M20 Audio](https://youtu.be/YZsTwSX5Npc)
+3. Lying from You — [Official MV](https://youtu.be/5cNdDuNKrx0) | [M20 Audio](https://youtu.be/vWsTxQsAhHU)
+4. Papercut — [M20 Audio](https://youtu.be/hzENFGezVC8)
+5. Points of Authority — [Official MV](https://youtu.be/8xu6lC959Vw) | [M20 Audio](https://youtu.be/wv1qcsuY4LU)
+6. Runaway — [Official MV](https://youtu.be/IyOzVYUGwGE) | [M20 Audio](https://youtu.be/gvt5kGrZoAg)
+7. Faint — [Official MV](https://youtu.be/429A_VugWW0) | [M20 Audio](https://youtu.be/HmjWhq3zPGw)
+8. From the Inside — [Official MV](https://youtu.be/52Oy_BsobwQ) | [M20 Audio](https://youtu.be/y3l4bFjnpDc)
+9. Figure.09 — [Official MV](https://youtu.be/DFWQGuxV1iU) | [M20 Audio](https://youtu.be/5eq7NOFir-o)
+10. With You — [Official MV](https://youtu.be/84o1VN2gtd4) | [M20 Audio](https://youtu.be/81OxZ2JzQnw)
+11. By Myself — [Official MV](https://youtu.be/ACoZdWKJ_QA) | [M20 Audio](https://youtu.be/gvYT32S1gR4)
+12. P5hng Me A\*wy **[chồng chéo với Reanimation]** — [Official MV](https://youtu.be/M_drUmLQFwU) | [M20 Audio](https://youtu.be/cIbTjqZd-tg)
+13. Numb — [Official MV](https://youtu.be/C7nExMmmOrc) | [M20 Audio](https://youtu.be/4EV02Ww52Uo)
+14. Crawling — [Official MV](https://youtu.be/jZjsvwxENAc) | [M20 Audio](https://youtu.be/Gh4ju8EV26g)
+15. In the End — [Official MV](https://youtu.be/pQto8npSUC0) | [M20 Audio](https://youtu.be/tiMmqiQYug4)
+16. A Place for My Head — [Official MV](https://youtu.be/NlHnq7illkA) | [M20 Audio](https://youtu.be/F2F2VveKkQY)
+17. One Step Closer — [Official MV](https://youtu.be/6Z5xrsncMBg) | [M20 Audio](https://youtu.be/HN9z4krf5ZY)
 
 ### [BỔ SUNG] — *Live in Nottingham 2003* (full concert audio)
 
-1. Session
-2. Don't Stay
-3. Somewhere I Belong
-4. Lying from You
-5. Papercut
-6. Points of Authority
-7. Runaway
-8. Faint
-9. From the Inside
-10. Figure.09
-11. With You
-12. By Myself
-13. P5hng Me A\*wy **[chồng chéo với Reanimation]**
-14. Numb
-15. Crawling
-16. In the End
-17. A Place for My Head
-18. One Step Closer
+1. Session — [Official MV](https://youtu.be/sa0aM8T8rQg) | [M20 Audio](https://youtu.be/0Wsx4fiMChE)
+2. Don't Stay — [Official MV](https://youtu.be/WzNQHJJo758) | [M20 Audio](https://youtu.be/7g24pW5Yibw)
+3. Somewhere I Belong — [Official MV](https://youtu.be/6nRkb_JsrhY) | [M20 Audio](https://youtu.be/5Wt4jqZbv7Y)
+4. Lying from You — [Official MV](https://youtu.be/Vwg6lEITjeM) | [M20 Audio](https://youtu.be/vixlyBSvqh4)
+5. Papercut — [Official MV](https://youtu.be/nR7O-MttC18) | [M20 Audio](https://youtu.be/d48B_YQnwig)
+6. Points of Authority — [Official MV](https://youtu.be/tq-E3hm5bLM) | [M20 Audio](https://youtu.be/NL2rZfVGwL8)
+7. Runaway — [Official MV](https://youtu.be/bCL1-sZOHoE) | [M20 Audio](https://youtu.be/kgpIdSWKtI4)
+8. Faint — [Official MV](https://youtu.be/5HOdotBiqgc) | [M20 Audio](https://youtu.be/UhD3SClm9Bs)
+9. From the Inside — [Official MV](https://youtu.be/LJrJwHmIfnA) | [M20 Audio](https://youtu.be/PNJoQ5MrRz4)
+10. Hit the Floor — [Official MV](https://youtu.be/xo4bdH2HA5Q) | [M20 Audio](https://youtu.be/AMhiD-UbBPM)
+11. With You — [Official MV](https://youtu.be/VB_j55n83Ks) | [M20 Audio](https://youtu.be/aCCp28R5RZo)
+12. Crawling — [Official MV](https://youtu.be/xQjF6vSbzB4) | [M20 Audio](https://youtu.be/s2TES1w3k-s)
+13. In the End — [Official MV](https://youtu.be/oHXBZyPY3Eo) | [M20 Audio](https://youtu.be/QqAocNMqjmE)
+14. Easier to Run — [Official MV](https://youtu.be/iwUOS9u73n4) | [M20 Audio](https://youtu.be/haF3__H46OM)
+15. A Place for My Head — [Official MV](https://youtu.be/RQ8lRr0HGfU) | [M20 Audio](https://youtu.be/ysy6h8W1710)
+16. One Step Closer — [Official MV](https://youtu.be/mAYp3Rc2eac) | [M20 Audio](https://youtu.be/zrSWnVV3umk)
 
 ---
 
-## 3. *From Zero (Deluxe Edition)* — base: 16-05-2025
+## 3. *Minutes to Midnight (Deluxe Edition)* — base: 14-05-2007
+
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2736e996745f2c7b8036abef213 | Minutes to Midnight (Deluxe Edition) | 14-05-2007 · 12 track gốc + 4 track Deluxe -->
+
+### [GỐC] — *Minutes to Midnight* (2007)
+
+1. Wake
+2. Given Up — [Official MV](https://youtu.be/0xyxtzD54rM) | [YouTube Audio](https://youtu.be/71blIL2Dnl8)
+3. Leave Out All The Rest — [Official MV](https://youtu.be/yZIummTz9mM)
+4. Bleed It Out — [Official MV](https://youtu.be/OnuuYcqhzCE)
+5. Shadow of the Day — [Official MV](https://youtu.be/n1PCW0C1aiM) | [YouTube Audio](https://youtu.be/opMFoF5r7-U)
+6. What I've Done — [Official MV](https://youtu.be/8sgycukafqQ) | [YouTube Audio](https://youtu.be/qu0k38VMaV4) | [Papercuts Version](https://youtu.be/IgCHFfDFivc)
+7. Hands Held High
+8. No More Sorrow
+9. Valentine's Day — [YouTube Audio](https://youtu.be/fBx0qS1Xplo)
+10. In Between
+11. In Pieces — [Official MV](https://youtu.be/NaRBn6QIMcQ)
+12. The Little Things Give You Away — [YouTube Audio](https://youtu.be/VreH8AQuuH8)
+
+### [BỔ SUNG — Deluxe Edition] — Từ bài 13 (*No Roads Left*) trở đi
+
+> [!note] Lưu ý phần Deluxe của *Minutes to Midnight*
+> Từ track **13. No Roads Left** trở đi (4 track 13–16 theo bản [Spotify Deluxe](https://open.spotify.com/album/4JtIVJRA342O0YoAchen5Q)) là phần **Deluxe** bổ sung thêm so với 12 track standard ban đầu: gồm 2 bài studio bonus (*No Roads Left*, *Across the Line*), 1 bản *Third Encore Session* (*Given Up*) và 1 bản *Distorted Remix* (*What I've Done*).
+
+13. No Roads Left
+14. Across the Line
+15. Given Up - Third Encore Session
+16. What I've Done - Distorted Remix
+
+**Kết luận:** Bản Deluxe gồm 12 track gốc + 2 bài studio bonus + 1 bản live session + 1 bản remix.
+
+---
+
+## 4. *A Thousand Suns* (14-09-2010)
+
+<!-- chapter-art: https://i.scdn.co/image/ab67616d00001e02ce43845fc9e7c58cfa5fff55 | A Thousand Suns | 14-09-2010 · 15 track -->
+
+1. The Requiem
+2. The Radiance
+3. Burning in the Skies — [Official MV](https://youtu.be/kh_YCSW5lPc)
+4. Empty Spaces
+5. When They Come for Me
+6. Robot Boy
+7. Jornada del Muerto
+8. Waiting for the End — [Official MV](https://youtu.be/5qF_qbaWt3Q)
+9. Blackout
+10. Wretches and Kings
+11. Wisdom, Justice, and Love
+12. Iridescent — [Official MV](https://youtu.be/xLYiIBCN9ec)
+13. Fallout
+14. The Catalyst — [Official MV](https://youtu.be/51iquRYKPbs)
+15. The Messenger
+
+---
+
+## 5. *Living Things* (26-06-2012)
+
+<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b273987fb4c5ec8790e9f637a4a4 | Living Things | 26-06-2012 · 12 track -->
+
+1. LOST IN THE ECHO — [Official MV](https://youtu.be/co4YpHTqmfQ)
+2. IN MY REMAINS
+3. BURN IT DOWN — [Official MV](https://youtu.be/dxytyRy-O1k)
+4. LIES GREED MISERY — [Official MV](https://youtu.be/9Dq9q6afIP8)
+5. I'LL BE GONE
+6. CASTLE OF GLASS — [Official MV](https://youtu.be/ScNNfyq3d_w)
+7. VICTIMIZED
+8. ROADS UNTRAVELED — [YouTube Audio](https://youtu.be/Nqh4Z8nfyDs)
+9. SKIN TO BONE
+10. UNTIL IT BREAKS
+11. TINFOIL
+12. POWERLESS
+
+---
+
+## 6. *The Hunting Party* (17-06-2014)
+
+<!-- chapter-art: https://i.ytimg.com/vi/fCjf-zm4vbo/mqdefault.jpg | The Hunting Party | 17-06-2014 · 12 track -->
+
+1. Keys to the Kingdom — [YouTube Audio](https://youtu.be/f5gStEj_CYA)
+2. All for Nothing (feat. Page Hamilton) — [YouTube Audio](https://youtu.be/ziPbJuz_mpE)
+3. Guilty All the Same (feat. Rakim) — [YouTube Audio](https://youtu.be/doMrZzGfWJI)
+4. The Summoning — [YouTube Audio](https://youtu.be/0l163sF_Pco)
+5. War — [YouTube Audio](https://youtu.be/cdJjH0ssyoY)
+6. Wastelands — [YouTube Audio](https://youtu.be/Fnv2JHuO6oE)
+7. Until It's Gone — [YouTube Audio](https://youtu.be/apiwJjSGwUY)
+8. Rebellion (feat. Daron Malakian) — [YouTube Audio](https://youtu.be/gflo-hYPcEY)
+9. Mark the Graves — [YouTube Audio](https://youtu.be/zcuOGIxr6Kc)
+10. Drawbar (feat. Tom Morello) — [YouTube Audio](https://youtu.be/PSydPTF4_nY)
+11. Final Masquerade — [YouTube Audio](https://youtu.be/fCjf-zm4vbo)
+12. A Line in the Sand — [YouTube Audio](https://youtu.be/R3-3OzhYyJU)
+
+---
+
+## 7. *One More Light* (19-05-2017)
+
+<!-- chapter-art: https://m.media-amazon.com/images/M/MV5BNDI0ODQ1MDQtNGQ4ZS00NjVkLWExOTktOTdkMzhlY2YzMjE4XkEyXkFqcGc@._V1_.jpg | One More Light | 19-05-2017 · 10 track -->
+
+1. Nobody Can Save Me — [Official Audio](https://youtu.be/FY9v147BZuE)
+2. Good Goodbye (feat. Pusha T and Stormzy) — [Official MV](https://youtu.be/phVQZrb2AdA)
+3. Talking to Myself — [Official MV](https://youtu.be/lvs68OKOquM)
+4. Battle Symphony — [Official MV](https://youtu.be/D7ab595h0AU)
+5. Invisible — [Official MV](https://youtu.be/n9_gWiwAWrA)
+6. Heavy (feat. Kiiara) — [Official MV](https://youtu.be/5dmQ3QWpy1Q)
+7. Sorry for Now — [Official Audio](https://youtu.be/ylj0Xiiw1pM)
+8. Halfway Right — [Official Audio](https://youtu.be/ivSihne3rO8)
+9. One More Light — [Official MV](https://youtu.be/Tm8LGxTLtQk)
+10. Sharp Edges — [Official Audio](https://youtu.be/M5Ni_LskhFc)
+
+---
+
+## 8. *From Zero (Deluxe Edition)* — base: 16-05-2025
 
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27385091942613ffa9be596af76 | From Zero (Deluxe Edition) | 16-05-2025 · 2 CD Deluxe -->
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2738be9eeb8f19696ef2fd3b6b4 | From Zero (Album gốc) | 2024 · 11 track chuẩn -->
 
 ### [GỐC] — CD 1 / *From Zero* (2024)
 
-1. From Zero
-2. The Emptiness Machine
-3. Cut the Bridge
-4. Heavy Is the Crown
-5. Over Each Other
-6. Casualty
-7. Overflow
-8. Two Faced
-9. Stained
-10. IGYEIH
-11. Good Things Go
+1. From Zero — [Official Audio](https://youtu.be/ay32SqJPpB0)
+2. The Emptiness Machine — [Official MV](https://youtu.be/SRXH9AbT280)
+3. Cut the Bridge — [Official MV](https://youtu.be/_f9b0NB5o4E)
+4. Heavy Is the Crown — [Official Audio](https://youtu.be/ZAt8oxY0GQo)
+5. Over Each Other — [Official MV](https://youtu.be/fSHoePrnmMw)
+6. Casualty — [Official MV](https://youtu.be/aoverLVhD-8)
+7. Overflow — [Official MV](https://youtu.be/qaMxFaIZiKY)
+8. Two Faced — [Official MV](https://youtu.be/kivUsDGWojU)
+9. Stained — [Official MV](https://youtu.be/TWmOZB-9xAw)
+10. IGYEIH — [Official MV](https://youtu.be/pa4kv2Z5mvQ)
+11. Good Things Go — [Official MV](https://youtu.be/Ip0jJACsE_g)
 
 ### [BỔ SUNG] — CD 2 · Nhạc mới (bài studio)
 
@@ -351,14 +464,11 @@ updated: 2026-12-04
 
 ---
 
-## 4. Các track khác đã lưu (*Minutes to Midnight* / *Singles*)
+## 9. Các track khác đã lưu (*Singles / Papercuts*)
 
-<!-- chapter-art: https://i.scdn.co/image/ab67616d0000b2736e996745f2c7b8036abef213 | Minutes to Midnight | 2007 -->
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27319f3d7d9a8bae5b3751c11a8 | Papercuts (Singles Collection) | 2024 -->
 
-1. Given Up — [YouTube Audio](https://youtu.be/71blIL2Dnl8)
-2. What I've Done — [YouTube Audio](https://youtu.be/qu0k38VMaV4) | [Papercuts Version](https://youtu.be/IgCHFfDFivc)
-3. New Divide — [Papercuts Version](https://youtu.be/t19wM1gn1Wo)
+1. New Divide — [Papercuts Version](https://youtu.be/t19wM1gn1Wo)
 
 ---
 
@@ -367,7 +477,7 @@ updated: 2026-12-04
 <!-- chapter-art: https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a | Reanimation | 2002 · Remix Album (20 track) -->
 
 1. **HT20:** chứa nguyên vẹn cả 20 track *Reanimation* — xem phần 1.
-2. **Meteora20:** `P5hng Me A*wy` xuất hiện trong cả hai live set (*Live in Texas* và *Live in Nottingham 2003*), nhưng là **bản biểu diễn live**, không phải đưa lại bản studio *Reanimation*.
+2. **Meteora20:** `P5hng Me A*wy` xuất hiện trong live set *Live in Texas*, nhưng là **bản biểu diễn live**, không phải đưa lại bản studio *Reanimation*.
 3. Không có track *Reanimation* studio nào nằm trong *From Zero (Deluxe Edition)*.
 
 ---

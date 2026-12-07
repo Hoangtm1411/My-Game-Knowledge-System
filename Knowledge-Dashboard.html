@@ -182,7 +182,7 @@
 }
 .track-pop {
   display: none; position: absolute; left: 0; top: 100%; z-index: 60;
-  padding-top: 8px; width: max-content; max-width: min(560px, 92vw);
+  padding-top: 8px; width: max-content; max-width: min(760px, 92vw);
 }
 .track-wrap:hover .track-pop, .track-wrap:focus-within .track-pop { display: block; }
 .track-pop-card {
@@ -1054,18 +1054,21 @@ function renderListText(t, note){
   const links = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
   if (!links.length) return inline(t, note);
   const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
-  const isMvLabel = lbl => /\b(official\s*mv|mv|music\s*video)\b/i.test(lbl);
-  let mvLink = null;
+  const isMvLabel = lbl => /\b(official\s*mv|short\s*mv|mv|music\s*video)\b/i.test(lbl);
+  const mvLinks = [];
   const audioLinks = [];
   for (const lk of links){
-    if (!mvLink && isMvLabel(lk.label)) mvLink = lk;
+    if (isMvLabel(lk.label)) mvLinks.push(lk);
     else audioLinks.push(lk);
   }
-  const ordered = mvLink ? [{ ...mvLink, kind: "mv" }, ...audioLinks.map(x => ({ ...x, kind: "audio" }))] : audioLinks.map(x => ({ ...x, kind: "audio" }));
+  const ordered = [
+    ...mvLinks.map(x => ({ ...x, kind: "mv" })),
+    ...audioLinks.map(x => ({ ...x, kind: "audio" }))
+  ];
   const slots = ordered.map(lk => {
     const vid = ytVideoId(lk.url);
     const thumb = vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : "";
-    const shortTag = lk.kind === "mv" ? "Official MV" : lk.label.replace(/^YouTube\s+/i, "").replace(/\s+Version$/i, "");
+    const shortTag = lk.kind === "mv" ? lk.label : lk.label.replace(/^YouTube\s+/i, "").replace(/\s+Version$/i, "");
     const thumbHtml = thumb
       ? `<a class="track-thumb" href="${esc(lk.url)}" target="_blank" rel="noopener" title="Mở ${esc(lk.label)} trên YouTube"><img src="${thumb}" alt="${esc(name + ' — ' + lk.label)}" loading="lazy"><span class="track-thumb-tag">${esc(shortTag)}</span></a>`
       : "";
