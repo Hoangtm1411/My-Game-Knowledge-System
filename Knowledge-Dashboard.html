@@ -69,9 +69,34 @@
   font-size: 12px; color: var(--muted); word-break: break-all;
 }
 .reader-head-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crumb {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.crumb-updated {
+  margin-left: auto; font-family: var(--font-mono, monospace); font-size: 11.5px;
+  color: var(--muted); white-space: nowrap;
+}
+.crumb-updated b { color: var(--text); font-weight: 600; }
 .reader-meta {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow: hidden;
   padding-bottom: 10px; border-bottom: 1px dashed var(--line);
+}
+.reader-meta > * { flex: 0 0 auto; white-space: nowrap; }
+.chap-progress-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 10px; background: var(--panel-2); border: 1px solid var(--line-2);
+}
+.chap-progress {
+  flex: 1; height: 8px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; overflow: hidden;
+}
+.chap-progress > i {
+  display: block; height: 100%; background: var(--accent); border-radius: 999px;
+  box-shadow: 0 0 12px var(--accent); transition: width .22s ease;
+}
+.chap-prog-pct {
+  flex: 0 0 auto; font-family: var(--font-mono, monospace); font-size: 11.5px; font-weight: 700;
+  color: var(--accent); letter-spacing: .03em; white-space: nowrap;
 }
 .chap-strip-wrap {
   display: flex; flex-direction: column; gap: 6px;
@@ -98,12 +123,6 @@
 }
 .chap-btn .cnum {
   font-family: var(--font-mono, monospace); font-size: 11px; opacity: .82;
-}
-.chap-progress {
-  height: 3px; background: var(--track, var(--line)); overflow: hidden;
-}
-.chap-progress > i {
-  display: block; height: 100%; background: var(--accent); transition: width .2s ease;
 }
 .reader-stage {
   flex: 1; padding: 6px 2px 12px;
@@ -179,6 +198,16 @@
   font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 700;
   padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent);
   background: var(--soft); line-height: 1.3;
+}
+.track-chap-btn {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 8px;
+  font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 600;
+  padding: 2px 8px; background: var(--panel-2); color: var(--muted);
+  border: 1px solid var(--line-2); cursor: pointer; vertical-align: middle;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.track-chap-btn:hover {
+  border-color: var(--accent); color: var(--accent); background: var(--soft);
 }
 .track-pop {
   display: none; position: absolute; left: 0; top: 100%; z-index: 60;
@@ -338,6 +367,10 @@
             <a id="rObsidian" class="pill" style="text-decoration:none;padding:6px 11px" title="Mở trong Obsidian">Mở trong Obsidian ↗</a>
           </div>
         </div>
+        <div class="chap-progress-row" id="rChapProgWrap" style="display:none">
+          <div class="chap-progress"><i id="rChapProg" style="width:100%"></i></div>
+          <span class="chap-prog-pct" id="rChapProgPct"></span>
+        </div>
         <div class="reader-meta" id="rMeta"></div>
         <div class="chap-strip-wrap" id="rChapWrap">
           <div class="chap-strip-top">
@@ -345,7 +378,6 @@
             <span class="muted">Phím ← / → để lật chap · Esc để quay lại</span>
           </div>
           <div class="chap-strip" id="rChapStrip"></div>
-          <div class="chap-progress"><i id="rChapProg" style="width:100%"></i></div>
         </div>
         <div class="reader-stage" id="rStage">
           <div class="reader-stage-main">
@@ -819,7 +851,16 @@ function renderScanInfo(){
     : "Chưa có dữ liệu. Bấm <b>Mở thư mục vault</b>.";
 }
 function renderCrumb(){
-  $("#crumb").innerHTML = state.notes.length ? `Phạm vi: <b>${esc(scopeLabel())}</b>${state.search?` · tìm “${esc(state.search)}”`:""}` : "";
+  if (!state.notes.length){ $("#crumb").innerHTML = ""; return; }
+  const left = `<span>Phạm vi: <b>${esc(scopeLabel())}</b>${state.search?` · tìm “${esc(state.search)}”`:""}</span>`;
+  let right = "";
+  if (state.view === "reader" && Drawer.current){
+    const n = state.byId.get(Drawer.current.toLowerCase());
+    if (n) right = `<span class="crumb-updated">Cập nhật lần cuối: <b>${fmtDate(n.modified)}</b></span>`;
+  } else if (state.lastScan){
+    right = `<span class="crumb-updated">Cập nhật lần cuối: <b>${fmtDate(state.lastScan)}</b></span>`;
+  }
+  $("#crumb").innerHTML = left + right;
 }
 function showNotice(html){ $("#notice").innerHTML = `<div class="notice">ℹ️ <span>${html}</span></div>`; }
 function clearNotice(){ $("#notice").innerHTML = ""; }
@@ -1014,7 +1055,8 @@ function inline(s, src){
        .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
        .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,"$1<em>$2</em>")
        .replace(/~~([^~]+)~~/g,"<del>$1</del>").replace(/==([^=]+)==/g,"<mark>$1</mark>")
-       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+       .replace(/\[([^\]]+)\]\(#sec:([^)]+)\)/g,'<button type="button" class="track-chap-btn" data-sec="$2" title="Nhảy tới mục $2">$1</button>');
   s = s.replace(/\u0001(\d+)\u0001/g, (m,i)=>{
     const inner = links[+i]; const [t, alias] = inner.split("|");
     if (t.trim().startsWith("#")){
@@ -1048,13 +1090,15 @@ function ytVideoId(url){
   return m ? m[1] : null;
 }
 function renderListText(t, note){
-  const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\(https?:\/\/[^)\s]+\)(?:\s*\|\s*)?)+)$/);
+  const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\((?:https?:\/\/[^)\s]+|#chap:[^)]+)\)(?:\s*\|\s*)?)+)$/);
   if (!m) return inline(t, note);
   const name = m[1].trim();
-  const links = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
+  const allLinks = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#chap:[^)]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
+  const links = allLinks.filter(x => /^https?:\/\//i.test(x.url));
+  const chapRefs = allLinks.filter(x => /^#chap:/i.test(x.url));
   if (!links.length) return inline(t, note);
   const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
-  const isMvLabel = lbl => /\b(official\s*mv|short\s*mv|mv|music\s*video)\b/i.test(lbl);
+  const isMvLabel = lbl => /\b(official\s*mv|short\s*mv|mv|visualizer|lyric\s*video|music\s*video|official\s*audio)\b/i.test(lbl);
   const mvLinks = [];
   const audioLinks = [];
   for (const lk of links){
@@ -1066,19 +1110,28 @@ function renderListText(t, note){
     ...audioLinks.map(x => ({ ...x, kind: "audio" }))
   ];
   const slots = ordered.map(lk => {
-    const vid = ytVideoId(lk.url);
-    const thumb = vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : "";
+    const [cleanUrl, thumbHash] = lk.url.split("#thumb=");
+    const vid = ytVideoId(cleanUrl);
+    const thumb = thumbHash ? decodeURIComponent(thumbHash) : (vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : "");
     const shortTag = lk.kind === "mv" ? lk.label : lk.label.replace(/^YouTube\s+/i, "").replace(/\s+Version$/i, "");
     const thumbHtml = thumb
-      ? `<a class="track-thumb" href="${esc(lk.url)}" target="_blank" rel="noopener" title="Mở ${esc(lk.label)} trên YouTube"><img src="${thumb}" alt="${esc(name + ' — ' + lk.label)}" loading="lazy"><span class="track-thumb-tag">${esc(shortTag)}</span></a>`
+      ? `<a class="track-thumb" href="${esc(cleanUrl)}" target="_blank" rel="noopener" title="Mở ${esc(lk.label)} trên YouTube"><img src="${esc(thumb)}" alt="${esc(name + ' — ' + lk.label)}" loading="lazy"><span class="track-thumb-tag">${esc(shortTag)}</span></a>`
       : "";
     const ytMusic = vid
       ? `<a class="yt-music" href="https://music.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" title="Mở trên YouTube Music">${lk.kind === "mv" ? "🎵 YT Music" : "🎵"}</a>`
       : "";
     const mainLabel = lk.kind === "mv" ? "▶ YouTube" : "▶ Play";
-    return `<div class="track-slot ${lk.kind === "mv" ? "is-mv" : "is-audio"}">${thumbHtml}<div class="track-btns"><a class="yt-main" href="${esc(lk.url)}" target="_blank" rel="noopener" title="${esc(lk.label)}">${mainLabel}</a>${ytMusic}</div></div>`;
+    return `<div class="track-slot ${lk.kind === "mv" ? "is-mv" : "is-audio"}">${thumbHtml}<div class="track-btns"><a class="yt-main" href="${esc(cleanUrl)}" target="_blank" rel="noopener" title="${esc(lk.label)}">${mainLabel}</a>${ytMusic}</div></div>`;
   }).join("");
-  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>`;
+  const chapBtns = chapRefs.map(ref => {
+    const target = ref.url.slice(6).trim();
+    const idx = /^\d+$/.test(target)
+      ? Math.max(0, parseInt(target, 10) - 1)
+      : Drawer.chapters.findIndex(c => c.title.toLowerCase().includes(target.toLowerCase()));
+    if (idx < 0 || idx >= Drawer.chapters.length) return "";
+    return `<button type="button" class="track-chap-btn" data-chap="${idx}" title="Nhảy tới chap ${esc(Drawer.chapters[idx].title)}">↗ ${esc(ref.label)}</button>`;
+  }).join("");
+  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${chapBtns}`;
 }
 function renderMd(src, note){
   const L = src.split("\n"); let i = 0, html = "";
@@ -1280,9 +1333,7 @@ const Drawer = {
       rCover.removeAttribute("src"); rCover.classList.remove("show");
     }
     $("#rObsidian").href = obsidianUri("open", n.id);
-    const fmExtra = Object.entries(n.fm).filter(([k])=>!["title","tags","status","type","cover"].includes(k))
-      .map(([k,v])=>`<span class="pill">${esc(k)}: ${esc(Array.isArray(v)?v.join(", "):v)}</span>`).join("");
-    $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}${fmExtra}<span class="pill">${n.words} từ</span><span class="pill">${fmtDate(n.modified)}</span>`;
+    $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}`;
 
     const li = (id) => { const t = state.byId.get(id.toLowerCase()); return `<li><span class="dot" style="background:${colorOf(t?t.section:"root")}"></span><span class="t" data-open="${esc(id)}">${esc(t?t.title:id)}</span></li>`; };
     $("#rOut").innerHTML = n.out.map(id=>li(id)).join("") + n.outPlanned.map(k=>{ const p = state.planned.get(k); return p?`<li><span class="dot" style="border:1px dashed var(--faint);background:none"></span><a class="t wl missing" href="${obsidianUri("new",p.full)}" title="Chưa có file – bấm để tạo">${esc(prettify(p.base))}</a></li>`:""; }).join("") || `<li class="empty">Không có</li>`;
@@ -1303,6 +1354,7 @@ const Drawer = {
     $("#rModeToggle").style.display = (!note.isEmpty && total > 1) ? "" : "none";
     $("#rModeToggle").textContent = this.mode === "chapter" ? "📄 Xem toàn bài" : "📖 Đọc từng chap";
     $("#rChapWrap").style.display = isChapterMode ? "" : "none";
+    $("#rChapProgWrap").style.display = isChapterMode ? "" : "none";
     $("#rFoot").style.display = isChapterMode ? "" : "none";
 
 function extractChapterArt(md){
@@ -1339,8 +1391,10 @@ function extractChapterArt(md){
         $("#rStage").classList.remove("has-art");
         $("#rArtRail").innerHTML = "";
       }
+      const pct = Math.round(((this.chapIdx + 1) / total) * 100);
       $("#rChapLabel").textContent = `Chap ${this.chapIdx + 1} / ${total} · ${ch.title}`;
-      $("#rChapProg").style.width = `${((this.chapIdx + 1) / total) * 100}%`;
+      $("#rChapProg").style.width = `${pct}%`;
+      $("#rChapProgPct").textContent = `Chap ${this.chapIdx + 1} / ${total} · ${pct}%`;
       $("#rChapStrip").innerHTML = this.chapters.map((c, idx) =>
         `<button class="chap-btn ${idx === this.chapIdx ? "active" : ""}" data-chap="${idx}" title="${esc(c.title)}"><span class="cnum">Ch.${idx + 1}</span><span>${esc(c.title)}</span></button>`
       ).join("");
@@ -1395,6 +1449,13 @@ function extractChapterArt(md){
 $("#view-reader").addEventListener("click", e => {
   const ch = e.target.closest("[data-chap]");
   if (ch){ Drawer.goChap(Number(ch.dataset.chap)); return; }
+  const sec = e.target.closest("[data-sec]");
+  if (sec){
+    const q = sec.dataset.sec.toLowerCase().trim();
+    const h = [...$("#rBody").querySelectorAll("h1,h2,h3,h4")].find(el => el.textContent.toLowerCase().includes(q));
+    if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const jh = e.target.closest("[data-jump-heading]");
   if (jh){
     const q = jh.dataset.jumpHeading.toLowerCase().trim();
