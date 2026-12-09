@@ -15,8 +15,7 @@ sources:
 created: 2026-11-29
 updated: 2026-12-06
 ---
-# Interconnected Production Chains (Chuỗi sản xuất liên kết)
-
+	# Interconnected Production Chains (Chuỗi sản xuất liên kết)
 ↑ [[10-Game-Design/01-Systems-Thinking-Economy/{index}|01 · Systems Thinking & Economy]]
 
 > [!abstract] Tóm tắt cốt lõi
@@ -76,13 +75,11 @@ flowchart LR
 ```
 ---
 ## 2. Kiến trúc Hệ thống & Cơ chế Biến đổi (Michael Sellers)
-
 ### A. Phân cấp Tài nguyên (Resource Hierarchy)
-
-| Cấp độ | Đặc điểm | Ví dụ |
-| :--- | :--- | :--- |
-| [[#📖 Chú thích thuật ngữ (Glossary)\|🪨 **Tài nguyên sơ cấp**]] *(Simple / Commodified)* | Đơn vị nguyên tố, đồng nhất, không thể bẻ nhỏ thêm — đơn vị nào cũng có giá trị như nhau | Gỗ thô, quặng sắt, tiền vàng, mana |
-| [[#📖 Chú thích thuật ngữ (Glossary)\|⚔️ **Tài nguyên phức hợp**]] *(Complex / Assembled)* | Hợp thành từ nhiều tài nguyên sơ cấp và trung gian qua nhiều bước chuyển đổi | *Gỗ + Sắt* → **Thanh kiếm**; *Thanh kiếm + Áo giáp + Dân binh* → **Đạo quân** |
+| Cấp độ                                                                                     | Đặc điểm                                                                                 | Ví dụ                                                                         |
+| :----------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| [[#📖 Chú thích thuật ngữ (Glossary)\|🪨 **Tài nguyên sơ cấp**]] *(Simple / Commodified)*  | Đơn vị nguyên tố, đồng nhất, không thể bẻ nhỏ thêm — đơn vị nào cũng có giá trị như nhau | Gỗ thô, quặng sắt, tiền vàng, mana                                            |
+| [[#📖 Chú thích thuật ngữ (Glossary)\|⚔️ **Tài nguyên phức hợp**]] *(Complex / Assembled)* | Hợp thành từ nhiều tài nguyên sơ cấp và trung gian qua nhiều bước chuyển đổi             | *Gỗ + Sắt* → **Thanh kiếm**; *Thanh kiếm + Áo giáp + Dân binh* → **Đạo quân** |
 ### B. Cơ chế Chuyển đổi Đa tầng (Multi-tier Conversion Matrix)
 Một chuỗi sản xuất hoàn chỉnh hiếm khi chỉ là phép cộng trừ nguyên liệu đơn giản, mà thường kết hợp 3 nhóm yếu tố:
 1. **Tài nguyên tiêu hao (Consumed inputs):** Nguyên liệu bị sử dụng hết trong quá trình chuyển đổi (ví dụ: quặng, than đá).

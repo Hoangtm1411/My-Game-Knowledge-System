@@ -31,7 +31,6 @@ updated: 2026-12-03
 > Thành lập năm **1988**, **Arc System Works (ASW)** khởi đầu từ một studio làm thuê và port game đa thể loại cho Sega, Sammy và Banpresto trước khi vươn lên thành biểu tượng số một của dòng **Anime Fighter** (*Guilty Gear*, *BlazBlue*, *Dragon Ball FighterZ*), tiên phong cuộc cách mạng đồ họa **3D Cel-Shading giả lập anime 2D vẽ tay**, đồng thời sở hữu một kho tàng game **non-fighting** đồ sộ (từ Beat 'em up, Visual Novel trinh thám, Nhập vai, Bắn súng cho tới Game gia đình/casual) kéo dài xuyên suốt từ 1988 đến 2026.
 
 ---
-
 ## 🗺️ Dòng chảy Tiến hóa Arc System Works (1988 – 2026)
 
 ```mermaid
@@ -95,12 +94,10 @@ Các tựa game đối kháng do những studio bên ngoài (French-Bread, Examu
 - **2025:** **Hunter x Hunter: Nen x Impact** – Do *Eighting* phát triển, ASW đảm nhận vai trò phát hành khu vực quốc tế (bên ngoài Nhật Bản).
 
 ---
-
 ## Phần II · Mảng Game Phi Đối Kháng (Non-Fighting Games, 1988 – 2026)
 
-> [!info] Lưu ý về BlazBlue Entropy Effect (BBEE)
-> Tựa game roguelite [[70-Field-Notes-Reviews/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] thực chất do studio **91Act** của Trung Quốc phát triển dưới sự cấp phép bản quyền IP từ ASW, và trên PC/Mobile do 91Act & Astrolabe phát hành; ASW chỉ tham gia phát hành một số bản console sau này.
-
+> [!info] Thông tin về [[70-Field-Notes-Reviews/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] (BBEE)
+> Game được studio **91Act** của Trung Quốc phát triển dưới sự cấp phép bản quyền IP từ ASW, và trên PC/Mobile do 91Act & Astrolabe phát hành, với bối cảnh là vũ trụ song song với Blazblue bản gốc; ASW chỉ tham gia phát hành một số bản console sau này.
 ### 1. Trực tiếp Phát triển (Do Arc System Works trực tiếp làm game)
 ASW khởi đầu là một studio chuyên làm thuê / port game đa thể loại cho Sega, Sammy, Banpresto và sau này tự phát triển nhiều thương hiệu độc đáo.
 
@@ -124,24 +121,22 @@ ASW khởi đầu là một studio chuyên làm thuê / port game đa thể lo�
 
 #### Thập niên 2020 – 2026: Làm mới các tượng đài & Game Indie nội bộ
 - **2024 (Phiêu lưu giải đố & Party):** **Another Code: Recollection** (Remake 2 phần game giải đố kinh điển của Nintendo trên Switch) và **Umamusume: Pretty Derby – Party Dash** (Game thi đấu mini-game pixel làm cho Cygames).
+- Cũng trong năm 2024, được phát hành trên Steam và cấp phép bản quyền IP thông qua Arc System Works, với sự phát triển của studio **91Act** (Studio Trung Quốc), [[70-Field-Notes-Reviews/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] (BBEE), dưới sự ASW, và trên PC/Mobile do 91Act & Astrolabe phát hành, với bối cảnh là vũ trụ song song với Blazblue bản gốc; ASW chỉ tham gia phát hành một số bản console sau này.
 - **2025 – 2026 (Các dự án nguyên bản mới):** **Dear me, I was...** (2025 – Visual Novel phong cách màu nước), **DAMON and BABY** (2026 – Phiêu lưu hành động), **Goritaire** (2026 – Game thẻ bài), **Donutal** (2026) và **River City Survivors: Downtown of the Dead** (2026).
-
 ---
-
 ### 2. Phát hành & Cầu nối Console / Quốc tế
 Bên cạnh việc tự làm game, ASW là một nhà phát hành mát tay cho các tựa game Nhật Bản (JRPG, Visual Novel) và các studio phương Tây.
-
-- **Dòng Beat 'em up (Đánh đấm đi cảnh) hợp tác cùng WayForward & Yuke's:**
-  - **2019 – 2022:** **River City Girls 1**, **River City Girls 2**, và **River City Girls Zero** – ASW giao IP *Kunio-kun* cho studio *WayForward* phát triển và đứng ra phát hành tại Nhật/Châu Á.
+#### Dòng Beat 'em up (Đánh đấm đi cảnh) hợp tác cùng WayForward & Yuke's:
+  - **2019 – 2022:** **River City Girls 1**, **River City Girls 2**, và **River City Girls Zero** – studio *WayForward* phát triển, Arc Sys đứng ra phát hành tại Nhật/Châu Á.
   - **2025:** **Double Dragon Revive** – Phiên bản hồi sinh dòng game *Double Dragon* với đồ họa 3D hiện đại, do *Yuke's* phát triển và ASW phát hành.
-- **Nhập vai (JRPG) & Hành động:**
+#### Nhập vai (JRPG) & Hành động:
   - **2018:** **Crystar** (PS4/PC) – Tựa game Action-RPG đậm chất anime u tối của FuRyu (ASW phát hành bản PC toàn cầu).
   - **2013 – 2019 (Dòng Damascus Gear):** *Damascus Gear: Operation Tokyo* & *Operation Osaka* (Game hành động tùy biến robot/Mecha).
   - **2023:** **River City Saga: Three Kingdoms** & **Journey to the West** – Đưa dàn nhân vật *Kunio-kun* vào bối cảnh Tam Quốc Chí và Tây Du Ký.
-- **Visual Novel & Phiêu lưu trinh thám:**
+#### Visual Novel & Phiêu lưu trinh thám:**
   - **2017 – 2022 (Dòng Jake Hunter / Tantei Jinguji Saburo):** *Daedalus: The Awakening of Golden Jazz*, *Prism of Eyes*.
   - **2019 – 2021:** *WorldEnd Syndrome* (Visual Novel kinh dị/lãng mạn), *Root Film* (Trinh thám của Kadokawa Games).
-- **Game Âm nhạc (Rhythm) & Indie phương Tây (Bản địa hóa sang Nhật):**
+#### Game Âm nhạc (Rhythm) & Indie phương Tây (Bản địa hóa sang Nhật):
   - **2016 – 2018:** *Superbeat: Xonic*, *DJMax Respect* (ASW phát hành bản PS4 tại Nhật).
   - **2011 – 2020:** ASW thường xuyên đóng vai trò là cầu nối phát hành các tựa game Indie nổi tiếng của phương Tây tại thị trường Nhật Bản như *Bit.Trip* series, *BloodRayne: Betrayal*, *Bubble Bobble 4 Friends*.
 

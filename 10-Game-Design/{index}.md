@@ -31,6 +31,7 @@ graph TD
     GD --> P5["05 · Level Design & Spatial Aesthetics"]
     GD --> P6["06 · Game Balancing & Decision Math"]
     GD --> P7["07 · Gaming Evolution & History"]
+    GD --> P8["08 · My Lens System"]
     P1 -.-> CYB["40 · Cybernetics"]
     P1 -.-> ECO["30 · Economics"]
     P2 -.-> HCI["60 · HCI"]
@@ -67,6 +68,10 @@ Cân bằng game & toán học ra quyết định: transitive/intransitive, đư
 ### 7. [[10-Game-Design/07-Gaming-Evolution-History/{index}|Gaming Evolution & History]] *(Cuộn phim tiến hóa động)*
 Lịch sử & tiến trình tiến hóa ngành game qua 4 trục: Kỷ nguyên & Bước ngoặt (`01-Eras-and-Pivots`), Phả hệ Thể loại (`02-Genre-Lineages`), Hệ hình Công nghệ & Điều khiển (`03-Paradigms-and-Shifts`), và Tác giả & Studio (`04-Auteurs-and-Studios`).
 - *Câu hỏi then chốt:* Những giới hạn phần cứng, biến động văn hóa và đột phá tư duy nào đã định hình nên các thể loại và ngôn ngữ thiết kế ngày nay?
+
+### 8. [[10-Game-Design/08-My-Lens-System/{index}|My Lens System]] *(Khung tư duy cá nhân)*
+Bộ thấu kính phân tích game phát triển riêng từ nền tảng lý thuyết (Jesse Schell…) — bắt đầu với mô hình đồng tâm 3 vùng ngoài (*Cơ chế*, *Thẩm mỹ*, *Cốt truyện*), vòng vàng mở và lõi *Cái "Chất"* không thể sao chép.
+- *Câu hỏi then chốt:* Điều gì kết nối các thành phần hữu hình thành cái "Chất" độc bản của một tựa game?
 
 ## 🌉 Điểm giao thoa đa ngành
 

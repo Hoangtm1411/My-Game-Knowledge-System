@@ -34,11 +34,12 @@ Knowledge System/
 │   ├── 04-Narrative-Architecture/
 │   ├── 05-Level-Design-Spatial-Aesthetics/
 │   ├── 06-Game-Balancing-Decision-Math/
-│   └── 07-Gaming-Evolution-History/
-│       ├── 01-Eras-and-Pivots/
-│       ├── 02-Genre-Lineages/
-│       ├── 03-Paradigms-and-Shifts/
-│       └── 04-Auteurs-and-Studios/
+│   ├── 07-Gaming-Evolution-History/
+│   │   ├── 01-Eras-and-Pivots/
+│   │   ├── 02-Genre-Lineages/
+│   │   ├── 03-Paradigms-and-Shifts/
+│   │   └── 04-Auteurs-and-Studios/
+│   └── 08-My-Lens-System/
 ├── 20-Psychology-Cognitive-Science/
 ├── 30-Economics-Market-Systems/
 ├── 40-Cybernetics-Systems-Theory/
