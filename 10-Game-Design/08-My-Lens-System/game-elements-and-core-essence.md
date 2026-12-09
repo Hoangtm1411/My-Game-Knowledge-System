@@ -77,26 +77,28 @@ updated: 2026-12-09
     <!-- Yellow Middle Ring (WIP / Open Layer, r=92) -->
     <circle cx="320" cy="220" r="92" fill="var(--panel,#0d0f14)" stroke="#f7d917" stroke-width="3.2"/>
     <circle cx="320" cy="220" r="92" fill="url(#yellowGlow)" pointer-events="none"/>
-    <text x="320" y="146" text-anchor="middle" fill="#f7d917" font-size="10.5" font-weight="700" letter-spacing="0.08em">VÒNG VÀNG (WIP)</text>
+    <text x="320" y="147" text-anchor="middle" fill="#f7d917" font-size="9.5" font-weight="700" letter-spacing="0.06em">VÒNG VÀNG (WIP)</text>
     <!-- Innermost Core Circle (r=64): Cái "Chất" -->
     <circle cx="320" cy="220" r="64" fill="var(--panel-2,#151820)" stroke="rgba(255,255,255,0.82)" stroke-width="2.2"/>
     <circle cx="320" cy="220" r="64" fill="url(#coreGlow)" pointer-events="none"/>
     <text x="320" y="212" text-anchor="middle" fill="var(--text,#f3f4f6)" font-size="14" font-weight="800" letter-spacing="0.04em">CÁI "CHẤT"</text>
     <text x="320" y="230" text-anchor="middle" fill="#ff8f8c" font-size="11" font-weight="600">của Game</text>
     <text x="320" y="246" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="9.5">(Không thể sao chép)</text>
-    <!-- Sector Labels -->
+    <!-- Sector Labels (positioned cleanly in open outer sector space) -->
     <!-- Top-Left: Cơ chế -->
-    <text x="206" y="156" text-anchor="middle" fill="#5ce1e6" font-size="15" font-weight="700">CƠ CHẾ</text>
-    <text x="206" y="174" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="11">Mechanics</text>
-    <text x="206" y="190" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">Luật · Hệ thống · Gameplay</text>
+    <text x="200" y="132" text-anchor="middle" fill="#5ce1e6" font-size="15.5" font-weight="700">CƠ CHẾ</text>
+    <text x="200" y="150" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="11">Mechanics</text>
+    <text x="184" y="168" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">Luật · Hệ thống</text>
+    <text x="180" y="184" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">&amp; Gameplay</text>
     <!-- Top-Right: Thẩm mỹ -->
-    <text x="434" y="156" text-anchor="middle" fill="#d09bff" font-size="15" font-weight="700">THẨM MỸ</text>
-    <text x="434" y="174" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="11">Aesthetics</text>
-    <text x="434" y="190" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">Đồ họa &amp; Âm nhạc</text>
+    <text x="440" y="132" text-anchor="middle" fill="#d09bff" font-size="15.5" font-weight="700">THẨM MỸ</text>
+    <text x="440" y="150" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="11">Aesthetics</text>
+    <text x="454" y="168" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">Đồ họa</text>
+    <text x="458" y="184" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">&amp; Âm nhạc</text>
     <!-- Bottom: Cốt truyện -->
-    <text x="320" y="356" text-anchor="middle" fill="#39e58c" font-size="15" font-weight="700">CỐT TRUYỆN</text>
-    <text x="320" y="374" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="11">Story &amp; World</text>
-    <text x="320" y="390" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">Tự sự · Nhân vật · Bối cảnh</text>
+    <text x="320" y="352" text-anchor="middle" fill="#39e58c" font-size="15.5" font-weight="700">CỐT TRUYỆN</text>
+    <text x="320" y="370" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="11">Story &amp; World</text>
+    <text x="320" y="387" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="10.5">Tự sự · Nhân vật · Bối cảnh</text>
   </svg>
   <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px;font-size:11.5px;color:var(--muted,#9ca3af);">
     <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#5ce1e6;margin-right:5px;"></i>Cơ chế (Mechanics)</span>
