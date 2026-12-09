@@ -225,8 +225,18 @@
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .track-pop-grid {
-  display: flex; align-items: stretch; gap: 10px;
+  display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap;
 }
+details.callout > summary.ct {
+  cursor: pointer; list-style: none; user-select: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+details.callout > summary.ct::-webkit-details-marker { display: none; }
+details.callout > summary.ct::after {
+  content: "▸ Xem thêm"; font-family: var(--font-mono, monospace); font-size: 10.5px;
+  color: var(--accent); opacity: .9; flex: 0 0 auto;
+}
+details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 .track-slot {
   display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto;
 }
@@ -1175,9 +1185,14 @@ function renderMd(src, note){
     }
     if (/^>/.test(l)){
       const buf = []; while (i < L.length && /^>/.test(L[i])) buf.push(L[i++].replace(/^>\s?/,""));
-      const c = buf[0].match(/^\[!(\w+)\][+-]?\s*(.*)$/);
-      if (c){ html += `<div class="callout" data-callout="${esc(c[1].toLowerCase())}"><div class="ct">${esc(c[2]||c[1])}</div>${renderMd(buf.slice(1).join("\n"), note)}</div>`; }
-      else html += `<blockquote>${renderMd(buf.join("\n"), note)}</blockquote>`;
+      const c = buf[0].match(/^\[!(\w+)\]([+-])?\s*(.*)$/);
+      if (c){
+        const kind = esc(c[1].toLowerCase());
+        const title = esc(c[3]||c[1]);
+        const bodyHtml = renderMd(buf.slice(1).join("\n"), note);
+        if (c[2]) html += `<details class="callout" data-callout="${kind}"${c[2]==="+"?" open":""}><summary class="ct">${title}</summary>${bodyHtml}</details>`;
+        else html += `<div class="callout" data-callout="${kind}"><div class="ct">${title}</div>${bodyHtml}</div>`;
+      } else html += `<blockquote>${renderMd(buf.join("\n"), note)}</blockquote>`;
       continue;
     }
     if (/^\s*([-*+]|\d+\.)\s/.test(l)){
@@ -1190,27 +1205,29 @@ function renderMd(src, note){
       };
       while (i < L.length && /^\s*([-*+]|\d+\.)\s/.test(L[i])){
         const ind = L[i].match(/^\s*/)[0].replace(/\t/g,"  ").length;
-        const tag = /^\s*\d+\./.test(L[i]) ? "ol" : "ul";
+        const numMatch = L[i].match(/^\s*(\d+)\./);
+        const tag = numMatch ? "ol" : "ul";
+        const openTag = (numMatch && Number(numMatch[1]) > 1) ? `<ol start="${Number(numMatch[1])}">` : `<${tag}>`;
         let t = L[i].replace(/^\s*([-*+]|\d+\.)\s+/,"");
         t = t.replace(/^\[ \]\s/,"☐ ").replace(/^\[x\]\s/i,"☑ ");
         i++;
         while (i < L.length && L[i].trim() && !isBlockStart(L[i])) { t += " " + L[i].trim(); i++; }
         if (!stack.length){
           stack.push({ ind, tag });
-          out += `<${tag}><li>${renderListText(t,note)}`;
+          out += `${openTag}<li>${renderListText(t,note)}`;
         } else if (ind > stack[stack.length-1].ind){
           stack.push({ ind, tag });
-          out += `<${tag}><li>${renderListText(t,note)}`;
+          out += `${openTag}<li>${renderListText(t,note)}`;
         } else {
           closeTo(ind);
           if (stack.length && stack[stack.length-1].tag !== tag){
-            out += `</li></${stack.pop().tag}><${tag}><li>${renderListText(t,note)}`;
+            out += `</li></${stack.pop().tag}>${openTag}<li>${renderListText(t,note)}`;
             stack.push({ ind, tag });
           } else if (stack.length){
             out += `</li><li>${renderListText(t,note)}`;
           } else {
             stack.push({ ind, tag });
-            out += `<${tag}><li>${renderListText(t,note)}`;
+            out += `${openTag}<li>${renderListText(t,note)}`;
           }
         }
       }
