@@ -169,7 +169,28 @@ Từ nhiều năm nay, gần như toàn bộ danh mục game trả phí (premium
 
 - **Blue Archive (PC / Steam — Nexon):** Dù Nexon đã phát hành client PC chính thức trên Steam cho bản Global, trang cửa hàng bị **khóa vùng hoàn toàn tại Việt Nam** (nối tiếp việc bản mobile Global cũng loại trừ Việt Nam từ ngày ra mắt do Nexon tự phát hành mà không thông qua nhà phát hành nội địa tại VN). Game thủ PC Việt Nam muốn chơi buộc phải lách bằng tài khoản Steam vùng khác (liên kết Nexon ID) hoặc chạy bản mobile qua giả lập Android (`BlueStacks`, `MuMu Player`, `LDPlayer`).
 
-### 3.4 Tại sao các hãng lại khóa vùng Việt Nam?
+### 3.4 Bảng đối chiếu SteamDB: Thái Lan (ĐNA) vs. Việt Nam
+
+Lấy **Thái Lan (`THB`)** làm mốc tham chiếu đại diện cho khu vực **Đông Nam Á (ĐNA)** trên `steamdb.info` (giá gốc chưa sale) để tách bạch rõ: **game có tồn tại trên Steam và mua được bình thường ngay tại ĐNA, hay bị chặn riêng ở Việt Nam**.
+
+| Tựa game | Hãng | SteamDB | Thái Lan (THB · ĐNA) | Việt Nam (VND) | Kết luận (Steam & ĐNA) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **SILENT HILL 2 (Remake)** | Konami | [`2124490`](https://steamdb.info/app/2124490/) | ✅ `฿2,147` | ❌ N/A *(Bị khóa)* | **Có ở ĐNA · Chặn riêng VN** |
+| **SILENT HILL f** | Konami | [`2947440`](https://steamdb.info/app/2947440/) | ✅ `฿2,113` | ❌ N/A *(Bị khóa)* | **Có ở ĐNA · Chặn riêng VN** |
+| **Metal Gear Solid Δ: Snake Eater** | Konami | [`2417610`](https://steamdb.info/app/2417610/) | ✅ `฿1,580` | ❌ N/A *(Bị khóa)* | **Có ở ĐNA · Chặn riêng VN** |
+| **Castlevania Dominus Collection** | Konami | [`2369900`](https://steamdb.info/app/2369900/) | ✅ `฿772` | ❌ N/A *(Bị khóa)* | **Có ở ĐNA · Chặn riêng VN** |
+| **Metal Gear Rising: Revengeance** | Konami | [`235460`](https://steamdb.info/app/235460/) | ❌ N/A *(Khóa châu Á)* | ❌ N/A *(Bị khóa)* | **Ngoại lệ:** khóa rộng châu Á/ĐNA (kể cả Thái Lan) |
+| **Helldivers 2** | Sony (SIE) | [`553850`](https://steamdb.info/app/553850/) | ✅ `฿1,290` | ❌ Chặn mua trên Steam VN | **Có ở ĐNA · Chặn riêng VN** *(từng có giá ~919k₫ trước khi khóa)* |
+| **Ghost of Tsushima Director's Cut** | Sony (SIE) | [`2215430`](https://steamdb.info/app/2215430/) | ✅ `฿1,690` | ❌ Chặn mua trên Steam VN | **Có ở ĐNA · Chặn riêng VN** *(từng niêm yết 1,399,000₫ trước đợt khóa PSN)* |
+| **Stellar Blade** | Sony (SIE) | [`3489700`](https://steamdb.info/app/3489700/) | ✅ `฿1,690` | ❌ Chặn mua trên Steam VN | **Có ở ĐNA · Chặn riêng VN** |
+| **God of War Ragnarök** | Sony (SIE) | [`2322010`](https://steamdb.info/app/2322010/) | ✅ `฿1,690` | ❌ Chặn mua trên Steam VN | **Có ở ĐNA · Chặn riêng VN** |
+| **The Last of Us Part II Remastered** | Sony (SIE) | [`2531310`](https://steamdb.info/app/2531310/) | ✅ `฿1,290` | ❌ Chặn mua trên Steam VN | **Có ở ĐNA · Chặn riêng VN** |
+| **Blue Archive** | Nexon | [`3557620`](https://steamdb.info/app/3557620/) | ✅ Miễn phí *(F2P)* | ❌ Ẩn / Bị khóa | **Có ở ĐNA · Chặn riêng VN** |
+
+> [!tip] Cách đọc nhanh bảng đối chiếu
+> Nhìn vào cột **Thái Lan (THB)** có thể thấy **10/11 tựa game** đều có mặt chính thức trên Steam và mua/tải hoàn toàn bình thường tại Đông Nam Á — chỉ riêng **Việt Nam** bị gạch tên khỏi cửa hàng. Ngoại lệ duy nhất là *Metal Gear Rising: Revengeance* bị Konami khóa theo dải vùng châu Á (bao gồm cả Thái Lan).
+
+### 3.5 Tại sao các hãng lại khóa vùng Việt Nam?
 
 Dù Konami hay Sony hiếm khi đưa ra thông cáo minh bạch từng điều khoản, giới quan sát ngành game chỉ ra **3 nguyên nhân chính chồng chéo**:
 
