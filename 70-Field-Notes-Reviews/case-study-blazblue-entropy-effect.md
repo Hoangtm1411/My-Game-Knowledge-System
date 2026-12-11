@@ -14,9 +14,10 @@ tags:
   - game-feel
 game: "BlazBlue Entropy Effect"
 sources:
+  - "After 30h playing – Review on Steam (https://steamcommunity.com/profiles/76561199178474066/recommended/2273430/)"
   - "Playthrough & Systems Analysis"
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-11
 ---
 # Case Study – BlazBlue Entropy Effect
 
@@ -24,6 +25,8 @@ updated: 2026-12-03
 
 > [!abstract] Trọng tâm phân tích
 > *BlazBlue Entropy Effect* (91Act) là ví dụ xuất sắc về việc lai ghép **ADN game đối kháng 2D** (moveset sâu, cancel, frame data, game feel sắc bén) vào cấu trúc **Action Roguelite**, đồng thời giải quyết hai bài toán kinh điển của Roguelite bằng hệ thống **Evotype Inheritance** (tiến trình ngang theo tổ hợp build) và **Entropy** (chủ động tái cân bằng đường cong độ khó).
+>
+> 🔗 **Nguồn neo trải nghiệm thực tế:** [After 30h playing – Review on Steam](https://steamcommunity.com/profiles/76561199178474066/recommended/2273430/)
 
 ---
 ## Bối cảnh & Mục tiêu thiết kế
