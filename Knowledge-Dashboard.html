@@ -8,6 +8,13 @@
 <script>
 /* Xoay vòng theme mỗi lần reload/refresh trừ khi người dùng bấm Khóa UI */
 (function(){
+  const BASE = (function(){
+    if (location.protocol === "file:") return "";
+    const m = location.pathname.match(/^(.*?)\/review(?:\/.*)?$/i);
+    if (m) return (m[1] || "") + "/";
+    return "./";
+  })();
+  window.__KS_BASE__ = BASE;
   const THEMES = [
     { file: "Cyberpunk.css", label: "Cyberpunk 2077" },
     { file: "stanley-parable.css", label: "The Stanley Parable" }
@@ -35,10 +42,10 @@
     THEMES.splice(i, 1);
     window.__KS_THEME_IDX__ = 0;
     try { localStorage.setItem("ks-theme-idx", "0"); } catch (e) {}
-    link.href = THEMES[0].file;
+    link.href = BASE + THEMES[0].file;
     if (typeof syncThemeButtons === "function") syncThemeButtons();
   };
-  link.href = THEMES[idx].file;
+  link.href = BASE + THEMES[idx].file;
 })();
 </script>
 <style>
@@ -445,6 +452,43 @@ const SECTION_LABELS = {
 const STATUSES = ["seed","sprout","evergreen","none"];
 const STATUS_LABEL = {seed:"Seed",sprout:"Sprout",evergreen:"Evergreen",none:"Chưa gắn"};
 
+/* Deep-link routes (dễ mở rộng thêm các tab khác về sau) */
+const NOTE_ROUTES = {
+  "/review/blazblue-entropy-effect": "70-Field-Notes-Reviews/case-study-blazblue-entropy-effect"
+};
+const ROUTE_BY_NOTE = Object.fromEntries(
+  Object.entries(NOTE_ROUTES).map(([route, id]) => [id.toLowerCase(), route])
+);
+function getRoutePath(){
+  if (!/^https?:$/i.test(location.protocol)) return "";
+  let p = location.pathname.replace(/\/+$/, "");
+  const m = p.match(/(\/review\/[^/]+)$/i);
+  return m ? m[1].toLowerCase() : "";
+}
+function getSiteRootPath(){
+  const m = location.pathname.match(/^(.*?)\/review(?:\/.*)?$/i);
+  if (m) return (m[1] || "") + "/";
+  return location.pathname || "/";
+}
+function syncRouteUrl(noteId, replace){
+  if (!/^https?:$/i.test(location.protocol) || !history?.pushState) return;
+  const targetRoute = noteId ? ROUTE_BY_NOTE[String(noteId).toLowerCase()] : null;
+  const root = getSiteRootPath().replace(/\/+$/, "");
+  const desired = targetRoute ? (root + targetRoute) : (root || "/");
+  if (location.pathname.replace(/\/+$/, "") === desired.replace(/\/+$/, "")) return;
+  try { history[replace ? "replaceState" : "pushState"]({ noteId: noteId || null }, "", desired); } catch (e) {}
+}
+function applyRouteFromLocation(){
+  const r = getRoutePath();
+  const noteId = r && NOTE_ROUTES[r];
+  if (!noteId) return false;
+  const n = state.byId.get(noteId.toLowerCase());
+  if (!n) return false;
+  expandOnly(n.section);
+  Drawer.open(n.id, false, true);
+  return true;
+}
+
 /* ========================================================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -660,13 +704,15 @@ $("#dirInput").addEventListener("change", async e => {
 async function loadFromWeb(){
   if (!/^https?:$/i.test(location.protocol)) return false;
   try{
-    const res = await fetch("./vault-data.json?t=" + Date.now(), {cache:"no-store"});
+    const base = window.__KS_BASE__ || "./";
+    const res = await fetch(base + "vault-data.json?t=" + Date.now(), {cache:"no-store"});
     if (!res.ok) return false;
     const data = await res.json();
     if (!data?.files?.length) return false;
     state.vaultName = data.vault || state.vaultName;
     loadFiles(data.files, "web");
     if (data.generatedAt){ state.lastScan = data.generatedAt; renderScanInfo(); }
+    applyRouteFromLocation();
     return true;
   }catch(e){ return false; }
 }
@@ -1327,7 +1373,7 @@ const Drawer = {
   chapIdx: 0,
   mode: "chapter", // "chapter" | "full"
 
-  open(id, keep){
+  open(id, keep, fromPop){
     const n = state.byId.get(String(id).toLowerCase()); if (!n) return;
     if (isIndexBase(n.base)){
       const targetSec = n.folder || null;
@@ -1364,6 +1410,7 @@ const Drawer = {
     $("#rIn").innerHTML = n.in.map(id=>li(id)).join("") || `<li class="empty">Không có</li>`;
 
     this.renderPage(n, !keep);
+    if (!fromPop) syncRouteUrl(n.id, keep);
     renderNav();
     renderCrumb();
   },
@@ -1463,9 +1510,10 @@ function extractChapterArt(md){
     this.renderPage(null, true);
   },
 
-  close(){
+  close(fromPop){
     const wasReader = state.view === "reader";
     this.current = null;
+    if (!fromPop) syncRouteUrl(null, false);
     if (wasReader) switchView(this.prevView || "notes");
     else renderNav();
   }
@@ -1648,7 +1696,7 @@ const Graph = {
    UI WIRING
    ========================================================= */
 function switchView(v){
-  if (v !== "reader") Drawer.current = null;
+  if (v !== "reader"){ Drawer.current = null; syncRouteUrl(null, false); }
   state.view = v;
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active", s.id==="view-"+v));
@@ -1682,7 +1730,7 @@ function applyTheme(idx){
   const link = $("#themeStylesheet");
   if (link){
     link.onload = () => { renderAll(); Graph.draw(); };
-    link.href = cur.file;
+    link.href = (window.__KS_BASE__ || "./") + cur.file;
   }
   syncThemeButtons();
 }
@@ -1721,6 +1769,10 @@ document.addEventListener("keydown", e => {
       if (e.key === "ArrowRight"){ e.preventDefault(); Drawer.goChap(Drawer.chapIdx + 1); }
     }
   }
+});
+
+window.addEventListener("popstate", () => {
+  if (!applyRouteFromLocation() && state.view === "reader") Drawer.close(true);
 });
 
 Graph.init();

@@ -2,5 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node scripts/build-site.mjs",
   "outputDirectory": "_site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/review/:slug", "destination": "/index.html" },
+    { "source": "/review/:slug/", "destination": "/index.html" }
+  ]
 }
