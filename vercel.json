@@ -4,7 +4,7 @@
   "outputDirectory": "_site",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/review/:slug", "destination": "/index.html" },
-    { "source": "/review/:slug/", "destination": "/index.html" }
+    { "source": "/review/:slug", "destination": "/" },
+    { "source": "/review/:slug/", "destination": "/" }
   ]
 }

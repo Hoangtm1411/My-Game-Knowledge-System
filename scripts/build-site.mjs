@@ -73,6 +73,15 @@ fs.mkdirSync(path.join(SITE_DIR, "quartz"), { recursive: true })
 fs.mkdirSync(path.join(SITE_DIR, "garden"), { recursive: true })
 
 fs.copyFileSync(path.join(ROOT, "Knowledge-Dashboard.html"), path.join(SITE_DIR, "index.html"))
+// Deep-link static entrypoints (works on both Vercel & GitHub Pages with zero rewrite issues)
+const STATIC_ROUTES = [
+  "review/blazblue-entropy-effect",
+]
+for (const route of STATIC_ROUTES) {
+  const dir = path.join(SITE_DIR, ...route.split("/"))
+  fs.mkdirSync(dir, { recursive: true })
+  fs.copyFileSync(path.join(ROOT, "Knowledge-Dashboard.html"), path.join(dir, "index.html"))
+}
 for (const css of PUBLIC_CSS) {
   const src = path.join(ROOT, css)
   if (fs.existsSync(src)) {

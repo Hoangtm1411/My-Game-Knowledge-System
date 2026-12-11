@@ -67,6 +67,8 @@ jobs:
           rm -rf _site
           mkdir -p _site/quartz _site/garden
           cp Knowledge-Dashboard.html _site/index.html
+          mkdir -p _site/review/blazblue-entropy-effect
+          cp Knowledge-Dashboard.html _site/review/blazblue-entropy-effect/index.html
           cp Cyberpunk.css _site/Cyberpunk.css
           cp stanley-parable.css _site/stanley-parable.css
           if [ -d "99-Files/Images" ]; then
