@@ -5,7 +5,7 @@ aliases:
   - Linkin Park Deluxe & 20th Anniversary Editions
 type: field-note
 section: 70-Field-Notes-Reviews
-status: evergreen
+status: landmark
 tags:
   - field-notes
   - music

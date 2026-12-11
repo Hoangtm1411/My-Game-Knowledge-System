@@ -2,7 +2,7 @@
 title: Field Notes & Reviews
 type: moc
 section: 70-Field-Notes-Reviews
-status: seed
+status: blueprint
 tags: [moc, case-study, field-notes]
 created: 2026-11-29
 updated: 2026-12-10
@@ -60,7 +60,7 @@ graph TD
 title: Case Study – <Tên game>
 type: case-study
 section: 70-Field-Notes-Reviews
-status: seed
+status: blueprint
 tags: [case-study]
 ---
 ## Bối cảnh

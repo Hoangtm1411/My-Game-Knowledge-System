@@ -6,7 +6,7 @@ aliases:
   - Input Mapping Template
 type: template
 section: 70-Field-Notes-Reviews
-status: evergreen
+status: landmark
 tags:
   - template
   - field-notes
@@ -140,9 +140,7 @@ updated: 2026-12-10
     </g>
   </svg>
 </div>
-
 ---
-
 ## 🕹️ Layout 2 · Steam Controller / Dual-Trackpad (Mặt trước & Mặt sau)
 
 <div class="html-viz" style="margin:14px 0;padding:18px 20px;background:var(--panel-2,rgb(18,20,26));border:1px solid var(--line,rgba(255,255,255,0.14));border-radius:4px;">

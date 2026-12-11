@@ -6,7 +6,7 @@ aliases:
   - Unplayable on PC Taxonomy
 type: field-note
 section: 70-Field-Notes-Reviews
-status: evergreen
+status: landmark
 tags:
   - field-notes
   - pc-gaming

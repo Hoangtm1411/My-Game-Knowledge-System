@@ -2,7 +2,7 @@
 title: Economics & Market Systems
 type: moc
 section: 30-Economics-Market-Systems
-status: seed
+status: blueprint
 tags: [moc, economics, markets]
 created: 2026-11-29
 updated: 2026-11-29

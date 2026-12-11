@@ -2,13 +2,13 @@
 title: README – Knowledge System
 type: meta
 section: root
-status: sprout
+status: scaffold
 tags: [meta, readme]
 created: 2026-11-29
-updated: 2026-12-02
+updated: 2026-12-11
 ---
 
-# 🌿 Knowledge System – Digital Garden về Game Design & Khoa học Hệ thống
+# 🏙️ Knowledge System – Đô thị Tri thức về Game Design & Khoa học Hệ thống
 
 Vault Obsidian (sẵn sàng xuất bản bằng **Quartz**) tổ chức tri thức Game Design từ 35 tài liệu nguồn (Sellers, Swink, Schell, McKee, Sakurai, GMTK, Core-A Gaming, GDC…) và mở rộng sang các lĩnh vực khoa học nền tảng qua **ghi chú nguyên tử** liên kết chéo.
 
@@ -73,16 +73,16 @@ Knowledge System/
 title: Tên ghi chú dễ đọc
 type: concept        # concept | moc | matrix | case-study | meta
 section: 10-Game-Design
-status: seed         # seed | sprout | evergreen
+status: blueprint    # blueprint | scaffold | landmark
 tags: [game-feel, latency]
 cover: ""            # link hình đại diện (team dev / game / band / album…)
 created: 2026-11-29
-updated: 2026-12-02
+updated: 2026-12-11
 ---
 ```
 
-### Trạng thái canh tác
-- 🌱 `seed` – ghi chú thô · 🌿 `sprout` – đang tổng hợp · 🌳 `evergreen` – bền vững, đã kiểm chứng.
+### Tiến độ đô thị (Trạng thái công trình)
+- 📐 `blueprint` – bản vẽ, ghi chú thô · 🏗️ `scaffold` – đang thi công, tổng hợp · 🏛️ `landmark` – công trình biểu tượng, đã kiểm chứng.
 
 ### Liên kết
 - Dùng wikilink với **đường dẫn đầy đủ** để tránh trùng tên `index`: `[[10-Game-Design/02-Game-Feel-Kinesthetics/{index}|Game Feel]]`.

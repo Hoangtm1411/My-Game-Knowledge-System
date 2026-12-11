@@ -3,7 +3,7 @@ title: "Puzzle Design & Lock–Key Logic"
 type: concept
 section: 10-Game-Design
 pillar: "05"
-status: seed
+status: blueprint
 tags: [game-design, level-design, spatial]
 sources: []
 created: 2026-11-29

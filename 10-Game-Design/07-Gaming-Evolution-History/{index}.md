@@ -7,7 +7,7 @@ aliases:
 type: moc
 section: 10-Game-Design
 pillar: "07"
-status: evergreen
+status: landmark
 tags:
   - moc
   - game-design

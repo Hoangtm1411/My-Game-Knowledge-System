@@ -7,7 +7,7 @@ aliases:
 type: concept
 section: 10-Game-Design
 pillar: "08"
-status: sprout
+status: scaffold
 tags:
   - game-design
   - lens-system

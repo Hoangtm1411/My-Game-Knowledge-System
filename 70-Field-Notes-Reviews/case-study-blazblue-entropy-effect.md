@@ -5,7 +5,7 @@ aliases:
   - BBEE
 type: case-study
 section: 70-Field-Notes-Reviews
-status: sprout
+status: scaffold
 tags:
   - case-study
   - field-notes

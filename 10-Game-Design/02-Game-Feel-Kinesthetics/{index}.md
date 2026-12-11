@@ -3,7 +3,7 @@ title: Game Feel & Kinesthetics
 type: moc
 section: 10-Game-Design
 pillar: 02
-status: seed
+status: blueprint
 tags: [moc, game-design, game-feel, kinesthetics]
 created: 2026-11-29
 updated: 2026-11-29

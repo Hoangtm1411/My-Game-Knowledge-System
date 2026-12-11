@@ -3,7 +3,7 @@ title: Narrative Architecture
 type: moc
 section: 10-Game-Design
 pillar: 04
-status: seed
+status: blueprint
 tags: [moc, game-design, narrative]
 created: 2026-11-29
 updated: 2026-11-29

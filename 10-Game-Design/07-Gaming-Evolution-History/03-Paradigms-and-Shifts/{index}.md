@@ -6,7 +6,7 @@ aliases:
 type: moc
 section: 10-Game-Design
 pillar: "07"
-status: sprout
+status: scaffold
 tags:
   - moc
   - game-design

@@ -9,7 +9,7 @@ aliases:
 type: concept
 section: 10-Game-Design
 pillar: "01"
-status: evergreen
+status: landmark
 tags:
   - game-design
   - systems-thinking

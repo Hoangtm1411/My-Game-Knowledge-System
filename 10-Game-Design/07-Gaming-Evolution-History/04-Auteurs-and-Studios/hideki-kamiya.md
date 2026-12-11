@@ -6,7 +6,7 @@ aliases:
 type: auteur
 section: 10-Game-Design
 pillar: "07"
-status: seed
+status: blueprint
 tags:
   - auteur
   - gaming-history

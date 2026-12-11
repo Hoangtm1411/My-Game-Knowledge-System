@@ -3,7 +3,7 @@ title: "System Dynamics & Parts"
 type: concept
 section: 10-Game-Design
 pillar: "01"
-status: seed
+status: blueprint
 tags: [game-design, systems, economy]
 sources: []
 created: 2026-11-29

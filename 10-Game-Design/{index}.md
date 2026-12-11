@@ -2,7 +2,7 @@
 title: Game Design MOC
 type: moc
 section: 10-Game-Design
-status: sprout
+status: scaffold
 tags: [moc, game-design]
 created: 2026-11-29
 updated: 2026-12-03

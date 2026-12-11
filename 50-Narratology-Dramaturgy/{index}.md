@@ -2,7 +2,7 @@
 title: Narratology & Dramaturgy
 type: moc
 section: 50-Narratology-Dramaturgy
-status: seed
+status: blueprint
 tags: [moc, narratology, dramaturgy]
 created: 2026-11-29
 updated: 2026-11-29

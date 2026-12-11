@@ -28,6 +28,9 @@
   --seed:#c8a832;
   --sprout:#d1d5db;
   --evergreen:#f7d917;
+  --blueprint:#c8a832;
+  --scaffold:#d1d5db;
+  --landmark:#f7d917;
   --co-info:#d1d5db;
   --co-tip:#7dd3c0;
   --co-success:#6ee7a8;
@@ -313,11 +316,11 @@ a.wl.missing{color:var(--faint);text-decoration-style:dashed}
   .nav-item.active .count{color:var(--accent)}
 
   /* ---------- Status Pills (ô vuông kiểm kiểu "Show Subtitles [■]") ---------- */
-  .pill.seed,.pill.sprout,.pill.evergreen,.pill.none{
+  .pill.seed,.pill.sprout,.pill.evergreen,.pill.blueprint,.pill.scaffold,.pill.landmark,.pill.none{
     display:inline-flex;align-items:center;gap:6px;background:#000;color:var(--text);border-color:var(--line-2);
   }
-  .pill.none{--s:var(--faint)} .pill.seed{--s:var(--seed)} .pill.sprout{--s:var(--sprout)} .pill.evergreen{--s:var(--evergreen)}
-  :is(.pill.none,.pill.seed,.pill.sprout,.pill.evergreen)::before{
+  .pill.none{--s:var(--faint)} .pill.seed,.pill.blueprint{--s:var(--blueprint)} .pill.sprout,.pill.scaffold{--s:var(--scaffold)} .pill.evergreen,.pill.landmark{--s:var(--landmark)}
+  :is(.pill.none,.pill.seed,.pill.sprout,.pill.evergreen,.pill.blueprint,.pill.scaffold,.pill.landmark)::before{
     content:"";width:9px;height:9px;border:1px solid #fff;background:var(--s);box-shadow:inset 0 0 0 1px #000;
   }
 

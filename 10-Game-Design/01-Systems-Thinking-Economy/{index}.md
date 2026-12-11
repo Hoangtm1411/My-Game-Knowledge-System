@@ -3,7 +3,7 @@ title: Systems Thinking & Economy
 type: moc
 section: 10-Game-Design
 pillar: 01
-status: seed
+status: blueprint
 tags: [moc, game-design, systems, economy]
 created: 2026-11-29
 updated: 2026-11-29

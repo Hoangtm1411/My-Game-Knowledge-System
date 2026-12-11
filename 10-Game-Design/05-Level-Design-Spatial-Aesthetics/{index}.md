@@ -3,7 +3,7 @@ title: Level Design & Spatial Aesthetics
 type: moc
 section: 10-Game-Design
 pillar: 05
-status: seed
+status: blueprint
 tags: [moc, game-design, level-design, spatial]
 created: 2026-11-29
 updated: 2026-11-29

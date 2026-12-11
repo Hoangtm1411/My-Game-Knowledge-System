@@ -5,7 +5,7 @@ aliases:
 type: concept
 section: 10-Game-Design
 pillar: "07"
-status: seed
+status: blueprint
 tags: [game-design, gaming-history, systems-thinking, physics]
 sources: []
 created: 2026-12-03

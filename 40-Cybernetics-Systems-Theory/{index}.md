@@ -2,7 +2,7 @@
 title: Cybernetics & Systems Theory
 type: moc
 section: 40-Cybernetics-Systems-Theory
-status: seed
+status: blueprint
 tags: [moc, cybernetics, systems-theory]
 created: 2026-11-29
 updated: 2026-11-29

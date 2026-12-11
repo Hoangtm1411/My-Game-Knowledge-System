@@ -2,7 +2,7 @@
 title: "Self-Determination Theory"
 type: concept
 section: 20-Psychology-Cognitive-Science
-status: seed
+status: blueprint
 tags: [psychology, cognitive-science]
 sources: []
 created: 2026-11-29

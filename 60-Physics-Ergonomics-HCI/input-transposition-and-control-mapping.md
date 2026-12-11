@@ -2,7 +2,7 @@
 title: "Input Transposition & Control Mapping"
 type: concept
 section: 60-Physics-Ergonomics-HCI
-status: seed
+status: blueprint
 tags: [hci, ergonomics]
 sources: []
 created: 2026-11-29

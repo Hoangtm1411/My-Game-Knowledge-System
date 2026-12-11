@@ -3,7 +3,7 @@ title: "Dynamic Difficulty Adjustment"
 type: concept
 section: 10-Game-Design
 pillar: "06"
-status: seed
+status: blueprint
 tags: [game-design, balancing, math]
 sources: []
 created: 2026-11-29

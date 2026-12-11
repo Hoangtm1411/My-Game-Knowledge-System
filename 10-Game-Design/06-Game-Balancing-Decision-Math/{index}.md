@@ -3,7 +3,7 @@ title: Game Balancing & Decision Math
 type: moc
 section: 10-Game-Design
 pillar: 06
-status: seed
+status: blueprint
 tags: [moc, game-design, balancing, math]
 created: 2026-11-29
 updated: 2026-11-29

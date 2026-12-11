@@ -350,9 +350,9 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
       <div class="toolbar">
         <select id="fStatus">
           <option value="">Mọi trạng thái</option>
-          <option value="seed">Seed</option>
-          <option value="sprout">Sprout</option>
-          <option value="evergreen">Evergreen</option>
+          <option value="blueprint">Blueprint · Bản vẽ</option>
+          <option value="scaffold">Scaffold · Thi công</option>
+          <option value="landmark">Landmark · Biểu tượng</option>
           <option value="none">Chưa gắn</option>
         </select>
         <select id="fType"><option value="">Mọi loại</option></select>
@@ -449,8 +449,9 @@ const SECTION_LABELS = {
   "70-Field-Notes-Reviews":"Field Notes & Reviews",
   "root":"Gốc vault"
 };
-const STATUSES = ["seed","sprout","evergreen","none"];
-const STATUS_LABEL = {seed:"Seed",sprout:"Sprout",evergreen:"Evergreen",none:"Chưa gắn"};
+const STATUSES = ["blueprint","scaffold","landmark","none"];
+const STATUS_LABEL = {blueprint:"Blueprint",scaffold:"Scaffold",landmark:"Landmark",none:"Chưa gắn"};
+const LEGACY_STATUS_MAP = {seed:"blueprint",sprout:"scaffold",evergreen:"landmark"};
 
 /* Deep-link routes (dễ mở rộng thêm các tab khác về sau) */
 const NOTE_ROUTES = {
@@ -570,7 +571,11 @@ function parseNote(file){
   for (const m of noCode.matchAll(/(?:^|\s)#([\p{L}\p{N}_\-\/]*[\p{L}_\-][\p{L}\p{N}_\-\/]*)/gu)) tags.push(m[1]);
   tags = [...new Set(tags.filter(Boolean))];
   let status = String(fm.status||"").toLowerCase();
-  if (!STATUSES.includes(status) || status==="none") status = ["evergreen","sprout","seed"].find(s=>tags.includes(s)) || "none";
+  if (LEGACY_STATUS_MAP[status]) status = LEGACY_STATUS_MAP[status];
+  if (!STATUSES.includes(status) || status==="none") {
+    const fromTag = ["landmark","scaffold","blueprint","evergreen","sprout","seed"].find(s=>tags.includes(s));
+    status = fromTag ? (LEGACY_STATUS_MAP[fromTag] || fromTag) : "none";
+  }
   const type = String(fm.type || (/^\{?index\}?$/i.test(base) ? "moc" : "note")).toLowerCase();
   const words = (noCode.replace(/[#>*_\-|`\[\]]/g," ").match(/\S+/g)||[]).length;
   const isEmpty = !body.trim() && words === 0;
@@ -994,13 +999,13 @@ function renderOverview(){
   ${idxHtml}
 
   <div class="card" style="margin-top:14px">
-    <h3>Trạng thái canh tác <span class="hint">seed → sprout → evergreen</span></h3>
+    <h3>Tiến độ đô thị <span class="hint">blueprint → scaffold → landmark</span></h3>
     ${statusBar(S.status, true)}
     <div class="legend">${STATUSES.map(s=>`<span><i style="background:var(--${s})"></i>${STATUS_LABEL[s]}: <b>${S.status[s]}</b></span>`).join("")}</div>
   </div>
 
   ${secs.length ? `<div class="card" style="margin-top:14px">
-    <h3>${state.section?"Mục con":"Các nhánh tri thức"} <span class="hint">bấm thẻ để xem nội dung nhánh</span></h3>
+    <h3>${state.section?"Mục con":"Các phân khu tri thức"} <span class="hint">bấm thẻ để xem nội dung phân khu</span></h3>
     <div class="grid sec-grid">${secs.map(sc=>{
       const st = statsFor(sc.notes, sc.planned);
       return `<div class="card sec-card" data-sec="${esc(sc.key)}">

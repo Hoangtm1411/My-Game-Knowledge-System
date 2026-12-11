@@ -7,7 +7,7 @@ aliases:
 type: studio
 section: 10-Game-Design
 pillar: "07"
-status: evergreen
+status: landmark
 tags:
   - studio
   - gaming-history
