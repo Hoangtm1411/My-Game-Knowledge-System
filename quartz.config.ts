@@ -13,7 +13,13 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "vi-VN",
-    baseUrl: "hoangtm1411.github.io/My-Game-Knowledge-System/quartz",
+    baseUrl:
+      process.env.QUARTZ_BASE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `${process.env.VERCEL_PROJECT_PRODUCTION_URL}/quartz`
+        : process.env.VERCEL_URL
+          ? `${process.env.VERCEL_URL}/quartz`
+          : "hoangtm1411.github.io/My-Game-Knowledge-System/quartz"),
     ignorePatterns: [
       "private",
       "templates",
