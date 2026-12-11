@@ -229,14 +229,21 @@
 }
 details.callout > summary.ct {
   cursor: pointer; list-style: none; user-select: none;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
 }
 details.callout > summary.ct::-webkit-details-marker { display: none; }
 details.callout > summary.ct::after {
   content: "▸ Xem thêm"; font-family: var(--font-mono, monospace); font-size: 10.5px;
-  color: var(--accent); opacity: .9; flex: 0 0 auto;
+  color: var(--accent); opacity: .9; flex: 0 0 auto; margin-left: auto;
 }
 details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
+.md .callout:has(.track-wrap) {
+  clip-path: none !important;
+  overflow: visible !important;
+}
+.md .callout:has(.track-wrap:hover, .track-wrap:focus-within) {
+  z-index: 40;
+}
 .track-slot {
   display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto;
 }

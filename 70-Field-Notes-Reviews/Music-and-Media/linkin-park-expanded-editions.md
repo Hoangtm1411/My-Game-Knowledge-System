@@ -284,11 +284,11 @@ updated: 2026-12-04
 3. More the Victim — [Visualizer](https://youtu.be/Ysb4Md4XYsc) | [M20 Audio](https://youtu.be/niphGpcSou8)
 4. Massive — [Official MV](https://youtu.be/D262oTSRQXw) | [M20 Audio](https://youtu.be/2tyLv6ZF-3c)
 5. Healing Foot — [Official MV](https://youtu.be/wsCdnXu4Nxc) | [M20 Audio](https://youtu.be/dnRkQVvTnb8)
-6. A6 (Meteora\|20 Demo) — [Official MV](https://youtu.be/YNo3JMxj8RU) | [M20 Audio](https://youtu.be/wfa2EUDm0t0)
+6. A6 (Meteora|20 Demo) — [Official MV](https://youtu.be/YNo3JMxj8RU) | [M20 Audio](https://youtu.be/wfa2EUDm0t0)
 7. Cuidado (Lying from You Demo) — [Official MV](https://youtu.be/C5cweJIWrLQ) | [M20 Audio](https://youtu.be/GROEfzB9mB0)
 8. Husky (Hit the Floor Demo) — [Official MV](https://youtu.be/VamDJTkkmZg) | [M20 Audio](https://youtu.be/KAVLvePjQK0)
 9. Interrogation (Easier to Run Demo) — [Official MV](https://youtu.be/5xlaaNPbUeU) | [M20 Audio](https://youtu.be/BNCblP928yA)
-10. Faint (Meteora\|20 Demo) — [Official MV](https://youtu.be/tTfNxgGP0qw) | [M20 Audio](https://youtu.be/9dI0uISCa5w)
+10. Faint (Meteora|20 Demo) — [Official MV](https://youtu.be/tTfNxgGP0qw) | [M20 Audio](https://youtu.be/9dI0uISCa5w)
 11. Plaster 2 (Figure.09 Demo) — [Official MV](https://youtu.be/lqqQ30G7ikw) | [M20 Audio](https://youtu.be/Um7PoQL9wKc)
 12. Shifter (From the Inside Demo) — [Official MV](https://youtu.be/uq_VUjbgZTc) | [M20 Audio](https://youtu.be/zxMWq-Rqzg4)
 13. Wesside — [Official MV](https://youtu.be/U96iaHgl3Ck) | [M20 Audio](https://youtu.be/1v0m1dWDlhM)
@@ -397,6 +397,13 @@ updated: 2026-12-04
 > - The Catalyst (feat. Cale Pellick) — [Single Version](https://youtu.be/fPBVVwB9KqQ)
 
 15. The Messenger — [YouTube Audio](https://youtu.be/mbzqubjthgM)
+
+### [BỔ SUNG — Unofficial Track]
+
+> [!note]- Ghi chú về *Blackbirds* (iTunes Bonus Track · 2010)
+> *Blackbirds* là track bonus của thời kỳ *A Thousand Suns* (2010 — bản iTunes Deluxe & game *8-Bit Rebellion!*), chưa có bản chính thức trên kênh YouTube của Linkin Park nên các link dưới đây đều là bản re-upload không chính thức (Unofficial).
+
+1. Blackbirds — [Unofficial MV](https://youtu.be/35UMH0jGEbg) | [Unofficial Visualizer](https://youtu.be/pZ4JAPLFqSk) | [Unofficial Audio](https://youtu.be/b30hgljtBu8)
 
 ---
 
