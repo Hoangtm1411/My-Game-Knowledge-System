@@ -1,5 +1,5 @@
 ---
-title: "Linkin Park – Đối chiếu 3 bản mở rộng"
+title: "Linkin Park – Toàn bộ những gì tôi biết về band nhạc tôi yêu"
 aliases:
   - Linkin Park Expansion
   - Linkin Park Deluxe & 20th Anniversary Editions
@@ -19,7 +19,7 @@ sources:
 created: 2026-12-04
 updated: 2026-12-04
 ---
-# Linkin Park — Đối chiếu ba bản mở rộng làm base
+# Linkin Park — Toàn bộ những gì tôi biết về band nhạc tôi yêu
 ↑ [[70-Field-Notes-Reviews/{index}|70 · Field Notes & Reviews]]
 
 > [!abstract] Tóm tắt & Quy ước
@@ -28,6 +28,10 @@ updated: 2026-12-04
 > - **[BỔ SUNG — nhạc mới]:** bài/phiên bản không có trên album standard ban đầu.
 > - **[BỔ SUNG — phát hành lại]:** được thêm vào box set nhưng đã từng phát hành trong album/EP khác.
 > - Chỉ liệt kê audio. DVD, sách và vật phẩm vật lý không tính là track.
+
+> [!tip] Hậu trường & Hành trình ở background — LPTV Episodes
+> Playlist tham khảo những gì Linkin Park đã làm phía sau hậu trường (phòng thu, lưu diễn vòng quanh thế giới, quá trình làm album từ 2003–2015 với hơn 130 tập phim tài liệu ngắn): **[Linkin Park - LPTV Episodes (YouTube Playlist)](https://www.youtube.com/playlist?list=PLC8B88958B81AB3E1)**.
+
 <div class="html-viz" style="margin:16px 0;padding:14px 16px;background:var(--panel-2,#12141a);border:1px solid var(--line,rgba(255,255,255,0.14));">
   <div style="font-size:12.5px;font-weight:700;color:var(--text,#f3f4f6);margin-bottom:10px;letter-spacing:.03em;">DÒNG THỜI GIAN DISCOGRAPHY LINKIN PARK (2000 – 2025)</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;">
