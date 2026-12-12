@@ -6,7 +6,7 @@ aliases:
   - My Lens - Game Elements
 type: concept
 section: 10-Game-Design
-pillar: "08"
+pillar: "09"
 status: scaffold
 tags:
   - game-design
@@ -25,7 +25,7 @@ updated: 2026-12-09
 
 # Các thành phần của Game & Cái "Chất" Cốt lõi
 
-↑ [[10-Game-Design/08-My-Lens-System/{index}|08 · My Lens System]]
+↑ [[10-Game-Design/09-My-Lens-System/{index}|09 · My Lens System]]
 
 > [!abstract] Tóm tắt cốt lõi
 > Khởi nguồn từ 4 thành phần cơ bản của một tựa game theo **Jesse Schell** (*Cốt truyện*, *Gameplay*, *Cơ chế*, *Thẩm mỹ – Đồ họa & Âm nhạc*), mô hình cá nhân này tổ chức lại chúng theo cấu trúc **đồng tâm**: 3 vùng ngoài cùng gồm **Cơ chế**, **Thẩm mỹ** và **Cốt truyện**; ở giữa là **Vòng vàng** *(lớp liên kết đang để mở để phát triển tiếp)*; và sâu nhất ở tâm là **Cái "Chất" của game** — bản sắc độc bản mà không ai có thể sao chép được.
@@ -131,7 +131,7 @@ Dựa trên 4 thành phần kinh điển của **Jesse Schell** (*Cốt truyện
 
 ## 🔗 Liên kết liên quan
 
-- **MOC:** [[10-Game-Design/08-My-Lens-System/{index}|08 · My Lens System]]
+- **MOC:** [[10-Game-Design/09-My-Lens-System/{index}|09 · My Lens System]]
 - **Lý thuyết nền tảng (Jesse Schell):**
   - [[10-Game-Design/05-Level-Design-Spatial-Aesthetics/the-elemental-tetrad-framework|The Elemental Tetrad Framework]]
   - [[10-Game-Design/04-Narrative-Architecture/ludonarrative-dissonance-and-harmony|Ludonarrative Dissonance & Harmony]]

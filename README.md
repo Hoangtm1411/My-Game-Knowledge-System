@@ -39,7 +39,8 @@ Knowledge System/
 │   │   ├── 02-Genre-Lineages/
 │   │   ├── 03-Paradigms-and-Shifts/
 │   │   └── 04-Auteurs-and-Studios/
-│   └── 08-My-Lens-System/
+│   ├── 08-UI-UX-and-Accessibility/
+│   └── 09-My-Lens-System/
 ├── 20-Psychology-Cognitive-Science/
 ├── 30-Economics-Market-Systems/
 ├── 40-Cybernetics-Systems-Theory/

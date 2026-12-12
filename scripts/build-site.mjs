@@ -125,6 +125,25 @@ function walk(dir, pre) {
 }
 walk(ROOT, "")
 
+// Validate Guided Tour step paths (00-Meta/Tours/*.md)
+const fileSet = new Set(files.map(f => f.path.replace(/\.md$/i, "").toLowerCase()))
+for (const f of files) {
+  if (!/^00-Meta\/Tours\//i.test(f.path)) continue
+  const fm = f.text.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---/)
+  if (!fm) continue
+  const stepsBlock = fm[1].match(/^steps\s*:\s*\r?\n((?:\s*-\s+.+\r?\n?)+)/m)
+  if (!stepsBlock) continue
+  for (const line of stepsBlock[1].split(/\r?\n/)) {
+    const m = line.match(/^\s*-\s+(.+)$/)
+    if (!m) continue
+    const raw = m[1].trim().replace(/^["']|["']$/g, "").replace(/^\[\[|\]\]$/g, "").split("|")[0].trim()
+    const key = raw.replace(/\\/g, "/").replace(/^\.?\//, "").replace(/\.md$/i, "").toLowerCase()
+    if (key && !fileSet.has(key)) {
+      console.warn(`[WARN] Tour "${f.path}" references missing note: ${raw}`)
+    }
+  }
+}
+
 fs.writeFileSync(
   path.join(SITE_DIR, "vault-data.json"),
   JSON.stringify({

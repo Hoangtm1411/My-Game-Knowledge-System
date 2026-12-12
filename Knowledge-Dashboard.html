@@ -303,6 +303,134 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   flex: 0 0 auto; padding: 5px 8px;
 }
 .track-btns a.yt-music:hover { filter: brightness(1.12); }
+
+/* =========================================================
+   GUIDED TOURS (Tour hướng dẫn & thanh vòng tròn xanh lá)
+   ========================================================= */
+.tour-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+}
+.tour-toolbar .tour-summary { font-size: 13px; color: var(--muted); }
+.tour-toolbar .tour-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.tour-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.tour-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 18px; background: var(--panel);
+  border: 1px solid var(--line); border-top: 2px solid #39e58c;
+  transition: border-color .15s, transform .15s;
+}
+.tour-card:hover { border-color: #39e58c; }
+.tour-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tour-card-title { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.3; margin: 0; }
+.tour-badges { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+.tour-badge {
+  font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 600;
+  padding: 2px 7px; border: 1px solid var(--line-2); color: var(--muted);
+  background: var(--panel-2); white-space: nowrap;
+}
+.tour-badge.done { border-color: #39e58c; color: #39e58c; }
+.tour-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+.tour-mini-track {
+  display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 4px 2px;
+}
+.tour-mini-node {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; min-width: 22px; padding: 0 !important;
+  border-radius: 50% !important; clip-path: none !important; flex: 0 0 auto;
+  font-family: var(--font-mono, monospace); font-size: 10px; font-weight: 700;
+  border: 2px solid #39e58c !important; color: #39e58c !important; background: transparent !important;
+  cursor: pointer; transition: transform .12s, background .15s;
+}
+.tour-mini-node:hover { transform: scale(1.12); background: rgba(57, 229, 140, 0.18) !important; }
+.tour-mini-node.done { background: #39e58c !important; color: #09130d !important; border-color: #39e58c !important; }
+.tour-mini-node.missing { border-style: dashed !important; border-color: var(--muted) !important; color: var(--muted) !important; }
+.tour-mini-line { flex: 1 1 18px; min-width: 14px; max-width: 40px; height: 2px; background: rgba(57, 229, 140, 0.35); }
+.tour-mini-line.done { background: #39e58c; }
+.tour-steps-list {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px;
+  border-top: 1px solid var(--line); padding-top: 10px;
+}
+.tour-steps-list li {
+  display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text);
+  padding: 4px 6px; cursor: pointer; transition: background .12s;
+}
+.tour-steps-list li:hover { background: var(--panel-2); }
+.tour-steps-list li.is-done { color: var(--muted); }
+.tour-steps-list li.is-missing { color: var(--muted); opacity: .7; cursor: default; }
+.tour-step-idx {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; flex: 0 0 auto;
+  font-family: var(--font-mono, monospace); font-size: 10px; font-weight: 700;
+  border: 1.5px solid #39e58c; color: #39e58c;
+}
+.tour-steps-list li.is-done .tour-step-idx { background: #39e58c; color: #09130d; }
+.tour-steps-list li.is-missing .tour-step-idx { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+.tour-card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
+}
+.tour-prog-txt { font-family: var(--font-mono, monospace); font-size: 11.5px; color: #39e58c; font-weight: 600; }
+.tour-card-btns { display: flex; gap: 6px; }
+.btn-tour-go {
+  background: #39e58c !important; color: #08120c !important;
+  border-color: #39e58c !important; font-weight: 700 !important;
+}
+.btn-tour-go:hover { filter: brightness(1.08); }
+
+/* Thanh Tour Stepper (vòng tròn xanh lá ngay dưới Phạm vi) */
+.tour-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 14px; margin: 6px 0 12px; padding: 8px 12px;
+  background: var(--panel); border: 1px solid rgba(57, 229, 140, 0.4);
+  border-left: 3px solid #39e58c;
+}
+.tour-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; flex: 1; }
+.tour-bar-name {
+  font-family: var(--font-mono, monospace); font-size: 11.5px; font-weight: 700;
+  color: #39e58c; letter-spacing: .03em; white-space: nowrap;
+}
+.tour-stepper {
+  display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 2px 2px;
+  scrollbar-width: thin;
+}
+.tour-node {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; min-width: 24px; padding: 0 !important;
+  border-radius: 50% !important; clip-path: none !important; flex: 0 0 auto;
+  font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 700;
+  border: 2px solid #39e58c !important; color: #39e58c !important; background: transparent !important;
+  cursor: pointer; transition: transform .12s, box-shadow .15s, background .15s;
+}
+.tour-node:hover { transform: scale(1.12); background: rgba(57, 229, 140, 0.18) !important; }
+.tour-node.done { background: #39e58c !important; color: #07120c !important; border-color: #39e58c !important; }
+.tour-node.active {
+  box-shadow: 0 0 0 3px rgba(57, 229, 140, 0.32) !important;
+  background: rgba(57, 229, 140, 0.24) !important; color: #eafff3 !important;
+}
+.tour-node.done.active { background: #39e58c !important; color: #07120c !important; box-shadow: 0 0 0 3px rgba(57, 229, 140, 0.45) !important; }
+.tour-node.missing { border-style: dashed !important; border-color: var(--muted) !important; color: var(--muted) !important; cursor: not-allowed; }
+.tour-conn { width: 22px; height: 2px; flex: 0 0 auto; background: rgba(57, 229, 140, 0.35); }
+.tour-conn.done { background: #39e58c; }
+.tour-bar-cur {
+  font-size: 12px; color: var(--muted); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 260px;
+}
+.tour-bar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.tour-bar-right button { font-size: 11.5px; padding: 4px 9px; }
+
+/* Khung hoàn thành bài ở cuối Reader khi đang đi Tour */
+.tour-finish-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px; margin: 14px 0 8px; padding: 12px 16px;
+  background: rgba(57, 229, 140, 0.08); border: 1px solid rgba(57, 229, 140, 0.45);
+}
+.tour-finish-info { font-size: 13px; color: var(--text); }
+.tour-finish-info small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.tour-finish-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -341,8 +469,10 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
       <button class="tab" data-view="notes">Ghi chú <span class="badge" id="bNotes">0</span></button>
       <button class="tab" data-view="graph">Đồ thị liên kết</button>
       <button class="tab" data-view="plan">Kế hoạch <span class="badge" id="bPlan">0</span></button>
+      <button class="tab" data-view="tours">Tour hướng dẫn <span class="badge" id="bTours">0</span></button>
     </div>
     <div class="crumb" id="crumb"></div>
+    <div class="tour-bar" id="tourBar" style="display:none"></div>
 
     <section class="view active" id="view-overview"></section>
 
@@ -377,6 +507,8 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
     </section>
 
     <section class="view" id="view-plan"></section>
+
+    <section class="view" id="view-tours"></section>
 
     <section class="view" id="view-reader">
       <div class="reader-shell">
@@ -413,6 +545,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
           </div>
           <aside class="reader-art-rail" id="rArtRail" aria-label="Hình ảnh minh họa chap"></aside>
         </div>
+        <div class="tour-finish-bar" id="rTourFinish" style="display:none"></div>
         <div class="reader-foot" id="rFoot">
           <button id="rPrev">← Chap trước</button>
           <span class="chap-pos" id="rPos"></span>
@@ -496,13 +629,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const hashIdx = (s,n) => { let h=0; for (const c of s) h=(h*31+c.charCodeAt(0))>>>0; return h%n; };
 
 const state = {
-  files: [], notes: [], byId: new Map(), byBase: new Map(), planned: new Map(),
+  files: [], notes: [], tours: [], byId: new Map(), byBase: new Map(), planned: new Map(),
   section: null, view: "overview", search: "", status: "", type: "",
   sortKey: "modified", sortAsc: false,
   dirHandle: null, vaultName: "Knowledge System", source: null, lastScan: null,
   expanded: new Set(),
   sidebarCollapsed: localStorage.getItem("ks-side") === "1",
-  indexCollapsed: true
+  indexCollapsed: true,
+  activeTourId: null
 };
 
 const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -584,7 +718,9 @@ function parseNote(file){
 }
 
 function buildIndex(files){
-  const notes = files.map(parseNote);
+  const allParsed = files.map(parseNote);
+  const rawTours = allParsed.filter(n => n.type === "tour");
+  const notes = allParsed.filter(n => n.type !== "tour");
   const byId = new Map(), byBase = new Map();
   for (const n of notes){
     byId.set(n.id.toLowerCase(), n);
@@ -630,7 +766,37 @@ function buildIndex(files){
     }
   }
   for (const n of notes) for (const o of n.out){ const t = byId.get(o.toLowerCase()); if (t) t.in.push(n.id); }
-  Object.assign(state, {notes, byId, byBase, planned});
+
+  const tours = rawTours.map(t => {
+    const rawSteps = Array.isArray(t.fm.steps) ? t.fm.steps : [];
+    const steps = rawSteps.map(raw => {
+      const clean = String(raw || "").replace(/^\[\[|\]\]$/g, "").split("|")[0].trim();
+      const target = resolve(clean, t);
+      const normId = target ? target.id : clean.replace(/\\/g, "/").replace(/^\.?\//, "").replace(/\.md$/i, "");
+      return {
+        raw: clean,
+        id: normId,
+        key: normId.toLowerCase(),
+        exists: !!target,
+        note: target || null,
+        title: target ? target.title : prettify(normId.split("/").pop() || clean)
+      };
+    }).filter(s => s.id);
+    return {
+      id: t.id,
+      path: t.path,
+      title: t.title,
+      description: String(t.fm.description || "").trim(),
+      difficulty: String(t.fm.difficulty || "").trim(),
+      duration: String(t.fm.duration || "").trim(),
+      order: Number(t.fm.order) || 999,
+      status: t.status,
+      tags: t.tags,
+      steps
+    };
+  }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+
+  Object.assign(state, {notes, tours, byId, byBase, planned});
 }
 
 /* =========================================================
@@ -833,11 +999,14 @@ function renderAll(){
   $("#bNotes").textContent = filteredNotes().length;
   const emptyCount = scopedNotes().filter(n=>isContent(n) && n.isEmpty).length;
   $("#bPlan").textContent = scopedPlanned().length + emptyCount;
+  if ($("#bTours")) $("#bTours").textContent = state.tours.length;
   if (state.view==="overview") renderOverview();
   if (state.view==="notes") renderNotes();
   if (state.view==="plan") renderPlan();
+  if (state.view==="tours") Tours.renderList();
   if (state.view==="graph") Graph.rebuild();
   if (Drawer.current){ const n = state.byId.get(Drawer.current.toLowerCase()); n ? Drawer.open(n.id, true) : Drawer.close(); }
+  else Tours.renderBar();
 }
 
 function renderNav(){
@@ -1111,6 +1280,306 @@ $("#view-plan").addEventListener("click", e => {
 });
 
 /* =========================================================
+   GUIDED TOURS (Tour hướng dẫn & vòng tròn tiến độ xanh lá)
+   ========================================================= */
+const Tours = {
+  KEY: "ks-tour-progress",
+  progress: {},
+  load(){
+    try { this.progress = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; }
+    catch(e){ this.progress = {}; }
+  },
+  save(){
+    try { localStorage.setItem(this.KEY, JSON.stringify(this.progress)); } catch(e){}
+  },
+  getTour(id){
+    return state.tours.find(t => t.id === id) || null;
+  },
+  active(){
+    return state.activeTourId ? this.getTour(state.activeTourId) : null;
+  },
+  isDone(tourId, stepKey){
+    const arr = this.progress[tourId];
+    return Array.isArray(arr) && arr.includes(stepKey);
+  },
+  setDone(tourId, stepKey, val){
+    if (!Array.isArray(this.progress[tourId])) this.progress[tourId] = [];
+    const set = new Set(this.progress[tourId]);
+    if (val) set.add(stepKey); else set.delete(stepKey);
+    this.progress[tourId] = [...set];
+    this.save();
+  },
+  toggleDone(tourId, stepKey){
+    this.setDone(tourId, stepKey, !this.isDone(tourId, stepKey));
+  },
+  completedCount(tour){
+    return tour.steps.filter(s => this.isDone(tour.id, s.key)).length;
+  },
+  reset(tourId){
+    delete this.progress[tourId];
+    this.save();
+    if (state.view === "tours") this.renderList();
+    this.renderBar();
+    if (state.view === "reader") Drawer.renderPage(null, false);
+  },
+  start(tourId, stepIdx){
+    const tour = this.getTour(tourId);
+    if (!tour || !tour.steps.length) return;
+    let idx = typeof stepIdx === "number" ? stepIdx : tour.steps.findIndex(s => s.exists && !this.isDone(tour.id, s.key));
+    if (idx < 0) idx = tour.steps.findIndex(s => s.exists);
+    if (idx < 0) return;
+    const step = tour.steps[idx];
+    if (!step || !step.exists) return;
+    state.activeTourId = tour.id;
+    Drawer.prevView = "tours";
+    Drawer.open(step.id, false, false, true);
+  },
+  exit(goBack){
+    state.activeTourId = null;
+    this.renderBar();
+    $("#rTourFinish").style.display = "none";
+    if (goBack) switchView("tours");
+    else if (state.view === "reader") Drawer.renderPage(null, false);
+  },
+  currentStepIndex(){
+    const tour = this.active();
+    if (!tour || !Drawer.current) return -1;
+    const cur = Drawer.current.toLowerCase();
+    return tour.steps.findIndex(s => s.key === cur);
+  },
+  completeAndNext(){
+    const tour = this.active();
+    const idx = this.currentStepIndex();
+    if (!tour || idx < 0) return;
+    this.setDone(tour.id, tour.steps[idx].key, true);
+    let nextIdx = -1;
+    for (let i = idx + 1; i < tour.steps.length; i++){
+      if (tour.steps[i].exists){ nextIdx = i; break; }
+    }
+    if (nextIdx >= 0){
+      Drawer.open(tour.steps[nextIdx].id, false, false, true);
+    } else {
+      this.renderBar();
+      Drawer.renderPage(null, false);
+    }
+  },
+  exportProgress(){
+    const blob = new Blob([JSON.stringify(this.progress, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "knowledge-system-tour-progress.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  importProgress(file){
+    if (!file) return;
+    file.text().then(txt => {
+      const data = JSON.parse(txt);
+      if (data && typeof data === "object"){
+        this.progress = data;
+        this.save();
+        this.renderList();
+        this.renderBar();
+      }
+    }).catch(() => alert("File JSON tiến độ không hợp lệ."));
+  },
+  renderList(){
+    const el = $("#view-tours");
+    if (!state.notes.length && !state.tours.length){ el.innerHTML = onboarding(); return; }
+    const q = state.search.trim().toLowerCase();
+    const list = state.tours.filter(t =>
+      !q || t.title.toLowerCase().includes(q) || t.description.toLowerCase().includes(q) || t.tags.some(x => x.toLowerCase().includes(q))
+    );
+    const totalDone = state.tours.reduce((a, t) => a + this.completedCount(t), 0);
+    const totalSteps = state.tours.reduce((a, t) => a + t.steps.length, 0);
+
+    el.innerHTML = `
+      <div class="tour-toolbar">
+        <div class="tour-summary">
+          <b>${state.tours.length}</b> tour thiết kế sẵn · Đã hoàn thành <b style="color:#39e58c">${totalDone} / ${totalSteps}</b> bài đọc
+          <span class="muted"> · Chỉnh sửa hoặc thêm tour mới trong <code>00-Meta/Tours/</code></span>
+        </div>
+        <div class="tour-acts">
+          <button id="btnTourExport" title="Lưu tiến độ ra file JSON">⬇ Xuất tiến độ</button>
+          <button id="btnTourImport" title="Nạp lại tiến độ từ file JSON">⬆ Nhập tiến độ</button>
+          <input type="file" id="tourImportInput" accept="application/json" hidden>
+        </div>
+      </div>
+      ${list.length ? `<div class="tour-grid">${list.map(t => {
+        const done = this.completedCount(t);
+        const total = t.steps.length || 1;
+        const pct = Math.round((done / total) * 100);
+        const allDone = t.steps.length > 0 && done === t.steps.length;
+        const btnLabel = allDone ? "↻ Đọc lại từ đầu" : (done > 0 ? `▶ Tiếp tục (${done}/${t.steps.length})` : "▶ Bắt đầu Tour");
+        const miniTrack = t.steps.map((s, i) => {
+          const isD = this.isDone(t.id, s.key);
+          const prevD = i > 0 && this.isDone(t.id, t.steps[i - 1].key);
+          const conn = i > 0 ? `<span class="tour-mini-line ${prevD ? "done" : ""}"></span>` : "";
+          const cls = !s.exists ? "missing" : (isD ? "done" : "");
+          return `${conn}<button type="button" class="tour-mini-node ${cls}" data-tour-start="${esc(t.id)}" data-step-idx="${i}" title="Bài ${i + 1}: ${esc(s.title)}${!s.exists ? " (chưa có file)" : isD ? " · Đã xong" : ""}">${isD ? "✓" : i + 1}</button>`;
+        }).join("");
+        const stepItems = t.steps.map((s, i) => {
+          const isD = this.isDone(t.id, s.key);
+          return `<li class="${isD ? "is-done" : ""} ${!s.exists ? "is-missing" : ""}" ${s.exists ? `data-tour-start="${esc(t.id)}" data-step-idx="${i}"` : ""}>
+            <span class="tour-step-idx">${isD ? "✓" : i + 1}</span>
+            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.title)}</span>
+            ${!s.exists ? `<span class="muted" style="font-size:11px">chưa tạo</span>` : (isD ? `<span style="color:#39e58c;font-size:11px">xong</span>` : "")}
+          </li>`;
+        }).join("");
+        return `<article class="tour-card">
+          <div class="tour-card-head">
+            <h3 class="tour-card-title">${esc(t.title)}</h3>
+            <div class="tour-badges">
+              ${t.difficulty ? `<span class="tour-badge">${esc(t.difficulty)}</span>` : ""}
+              ${t.duration ? `<span class="tour-badge">${esc(t.duration)}</span>` : ""}
+              ${allDone ? `<span class="tour-badge done">✓ Hoàn thành</span>` : ""}
+            </div>
+          </div>
+          ${t.description ? `<p class="tour-desc">${esc(t.description)}</p>` : ""}
+          <div class="tour-mini-track" aria-label="Tiến độ các bài trong tour">${miniTrack}</div>
+          <ul class="tour-steps-list">${stepItems}</ul>
+          <div class="tour-card-foot">
+            <span class="tour-prog-txt">${done}/${t.steps.length} bài · ${pct}%</span>
+            <div class="tour-card-btns">
+              ${done > 0 ? `<button type="button" data-tour-reset="${esc(t.id)}" title="Đặt lại tiến độ tour này">↺ Đặt lại</button>` : ""}
+              <button type="button" class="btn-tour-go" data-tour-start="${esc(t.id)}">${btnLabel}</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("")}</div>` : `<div class="card"><div class="empty">Chưa có tour nào phù hợp. Hãy thêm file <code>type: tour</code> vào thư mục <code>00-Meta/Tours/</code>.</div></div>`}
+    `;
+  },
+  renderBar(){
+    const bar = $("#tourBar");
+    const tour = this.active();
+    if (!tour || state.view !== "reader"){
+      bar.style.display = "none";
+      bar.innerHTML = "";
+      return;
+    }
+    const idx = this.currentStepIndex();
+    const curStep = idx >= 0 ? tour.steps[idx] : null;
+    const curDone = curStep ? this.isDone(tour.id, curStep.key) : false;
+    const doneCount = this.completedCount(tour);
+
+    const nodesHtml = tour.steps.map((s, i) => {
+      const isD = this.isDone(tour.id, s.key);
+      const isAct = i === idx;
+      const prevD = i > 0 && this.isDone(tour.id, tour.steps[i - 1].key);
+      const conn = i > 0 ? `<span class="tour-conn ${prevD ? "done" : ""}"></span>` : "";
+      const cls = [!s.exists ? "missing" : "", isD ? "done" : "", isAct ? "active" : ""].filter(Boolean).join(" ");
+      return `${conn}<button type="button" class="tour-node ${cls}" data-tour-jump="${i}" title="Vòng ${i + 1}: ${esc(s.title)}${!s.exists ? " (chưa có file)" : isD ? " · Đã xong" : ""}">${isD ? "✓" : i + 1}</button>`;
+    }).join("");
+
+    bar.style.display = "flex";
+    bar.innerHTML = `
+      <div class="tour-bar-left">
+        <span class="tour-bar-name">🧭 ${esc(tour.title)}</span>
+        <div class="tour-stepper" role="navigation" aria-label="Tiến độ các bài trong tour">${nodesHtml}</div>
+        <span class="tour-bar-cur">Bài ${idx >= 0 ? idx + 1 : "?"}/${tour.steps.length} · Xong ${doneCount}/${tour.steps.length}</span>
+      </div>
+      <div class="tour-bar-right">
+        ${curStep ? `<button type="button" id="btnTourToggleDone" class="${curDone ? "btn-tour-go" : ""}" title="Đánh dấu hoặc bỏ đánh dấu bài hiện tại">${curDone ? "✓ Đã xong bài này" : "○ Đánh dấu xong"}</button>` : ""}
+        <button type="button" id="btnTourExit" title="Quay lại danh sách Tour hướng dẫn">← DS Tour</button>
+      </div>
+    `;
+  },
+  renderFinishBar(isChapterMode, isLastChap){
+    const box = $("#rTourFinish");
+    const tour = this.active();
+    const idx = this.currentStepIndex();
+    if (!tour || idx < 0 || (isChapterMode && !isLastChap)){
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    const curStep = tour.steps[idx];
+    const curDone = this.isDone(tour.id, curStep.key);
+    let nextStep = null, nextIdx = -1;
+    for (let i = idx + 1; i < tour.steps.length; i++){
+      if (tour.steps[i].exists){ nextStep = tour.steps[i]; nextIdx = i; break; }
+    }
+    const allDone = this.completedCount(tour) === tour.steps.length;
+    box.style.display = "flex";
+    if (nextStep){
+      box.innerHTML = `
+        <div class="tour-finish-info">
+          <b>${curDone ? "✓ Đã đánh dấu hoàn thành" : "Bạn đã đọc đến cuối"} bài ${idx + 1}/${tour.steps.length}</b>
+          <small>Tiếp theo (vòng ${nextIdx + 1}): ${esc(nextStep.title)}</small>
+        </div>
+        <div class="tour-finish-acts">
+          <button type="button" class="btn-tour-go" id="btnTourNextStep">✓ Hoàn thành & Sang bài ${nextIdx + 1} →</button>
+        </div>
+      `;
+    } else if (allDone){
+      box.innerHTML = `
+        <div class="tour-finish-info">
+          <b>🎉 Chúc mừng! Bạn đã hoàn thành toàn bộ ${tour.steps.length}/${tour.steps.length} bài của tour này!</b>
+          <small>${esc(tour.title)}</small>
+        </div>
+        <div class="tour-finish-acts">
+          <button type="button" class="btn-tour-go" id="btnTourBackList">← Về danh sách Tour</button>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="tour-finish-info">
+          <b>Đây là bài cuối cùng (vòng ${idx + 1}/${tour.steps.length}) trong tour</b>
+          <small>Đánh dấu hoàn thành để kết thúc lộ trình này.</small>
+        </div>
+        <div class="tour-finish-acts">
+          <button type="button" class="btn-tour-go" id="btnTourNextStep">🎉 Hoàn thành bài cuối</button>
+        </div>
+      `;
+    }
+  }
+};
+Tours.load();
+
+$("#view-tours").addEventListener("click", e => {
+  const st = e.target.closest("[data-tour-start]");
+  if (st){
+    const idx = st.dataset.stepIdx !== undefined ? Number(st.dataset.stepIdx) : undefined;
+    Tours.start(st.dataset.tourStart, idx);
+    return;
+  }
+  const rs = e.target.closest("[data-tour-reset]");
+  if (rs){ Tours.reset(rs.dataset.tourReset); return; }
+  if (e.target.closest("#btnTourExport")){ Tours.exportProgress(); return; }
+  if (e.target.closest("#btnTourImport")){ $("#tourImportInput")?.click(); return; }
+});
+$("#view-tours").addEventListener("change", e => {
+  if (e.target.id === "tourImportInput" && e.target.files?.[0]){
+    Tours.importProgress(e.target.files[0]);
+    e.target.value = "";
+  }
+});
+$("#tourBar").addEventListener("click", e => {
+  const jp = e.target.closest("[data-tour-jump]");
+  if (jp){
+    const tour = Tours.active();
+    const i = Number(jp.dataset.tourJump);
+    if (tour && tour.steps[i]?.exists) Drawer.open(tour.steps[i].id, false, false, true);
+    return;
+  }
+  if (e.target.closest("#btnTourToggleDone")){
+    const tour = Tours.active();
+    const idx = Tours.currentStepIndex();
+    if (tour && idx >= 0){
+      Tours.toggleDone(tour.id, tour.steps[idx].key);
+      Tours.renderBar();
+      Drawer.renderPage(null, false);
+    }
+    return;
+  }
+  if (e.target.closest("#btnTourExit")){ Tours.exit(true); return; }
+});
+$("#rTourFinish").addEventListener("click", e => {
+  if (e.target.closest("#btnTourNextStep")){ Tours.completeAndNext(); return; }
+  if (e.target.closest("#btnTourBackList")){ Tours.exit(true); return; }
+});
+
+/* =========================================================
    MARKDOWN (tối giản, đủ cho ghi chú Obsidian)
    ========================================================= */
 function inline(s, src){
@@ -1378,7 +1847,7 @@ const Drawer = {
   chapIdx: 0,
   mode: "chapter", // "chapter" | "full"
 
-  open(id, keep, fromPop){
+  open(id, keep, fromPop, keepTour){
     const n = state.byId.get(String(id).toLowerCase()); if (!n) return;
     if (isIndexBase(n.base)){
       const targetSec = n.folder || null;
@@ -1387,6 +1856,10 @@ const Drawer = {
       this.close();
       switchView("overview");
       return;
+    }
+    if (!keepTour && state.activeTourId){
+      const t = Tours.active();
+      if (!t || !t.steps.some(s => s.key === n.id.toLowerCase())) state.activeTourId = null;
     }
     const isSameNote = this.current === n.id;
     if (state.view !== "reader") this.prevView = state.view || "notes";
@@ -1418,6 +1891,7 @@ const Drawer = {
     if (!fromPop) syncRouteUrl(n.id, keep);
     renderNav();
     renderCrumb();
+    Tours.renderBar();
   },
 
   renderPage(n, scrollTop){
@@ -1448,6 +1922,7 @@ function extractChapterArt(md){
       $("#rStage").classList.remove("has-art");
       $("#rArtRail").innerHTML = "";
       $("#rLinks").style.display = "";
+      Tours.renderFinishBar(false, true);
     } else if (isChapterMode){
       const ch = this.chapters[this.chapIdx];
       const { clean, arts } = extractChapterArt(ch.md);
@@ -1477,10 +1952,24 @@ function extractChapterArt(md){
       const activeBtn = $("#rChapStrip .chap-btn.active");
       if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
       $("#rPrev").disabled = this.chapIdx === 0;
-      $("#rNext").disabled = this.chapIdx === total - 1;
+      const onLastChap = this.chapIdx === total - 1;
+      const inTour = !!Tours.active() && Tours.currentStepIndex() >= 0;
+      if (onLastChap && inTour){
+        const t = Tours.active();
+        const tIdx = Tours.currentStepIndex();
+        const hasNextStep = t.steps.slice(tIdx + 1).some(s => s.exists);
+        $("#rNext").disabled = false;
+        $("#rNext").textContent = hasNextStep ? `✓ Xong & Bài ${tIdx + 2} →` : "🎉 Hoàn thành bài cuối";
+        $("#rNext").classList.add("btn-tour-go");
+      } else {
+        $("#rNext").disabled = onLastChap;
+        $("#rNext").textContent = "Chap sau →";
+        $("#rNext").classList.remove("btn-tour-go");
+      }
       $("#rPos").textContent = `Trang ${this.chapIdx + 1} / ${total}`;
       // Hiện Liên kết đi & Backlinks ở chap cuối cùng
-      $("#rLinks").style.display = (this.chapIdx === total - 1) ? "" : "none";
+      $("#rLinks").style.display = onLastChap ? "" : "none";
+      Tours.renderFinishBar(true, onLastChap);
     } else {
       const { clean, arts } = extractChapterArt(note.body);
       body.innerHTML = renderMd(clean, note);
@@ -1492,6 +1981,7 @@ function extractChapterArt(md){
         $("#rArtRail").innerHTML = "";
       }
       $("#rLinks").style.display = "";
+      Tours.renderFinishBar(false, true);
     }
 
     renderMermaid(body);
@@ -1545,7 +2035,13 @@ $("#view-reader").addEventListener("click", e => {
 });
 $("#rBack").onclick = () => Drawer.close();
 $("#rPrev").onclick = () => Drawer.goChap(Drawer.chapIdx - 1);
-$("#rNext").onclick = () => Drawer.goChap(Drawer.chapIdx + 1);
+$("#rNext").onclick = () => {
+  if (Drawer.chapIdx === Drawer.chapters.length - 1 && Tours.active() && Tours.currentStepIndex() >= 0){
+    Tours.completeAndNext();
+  } else {
+    Drawer.goChap(Drawer.chapIdx + 1);
+  }
+};
 $("#rModeToggle").onclick = () => Drawer.toggleMode();
 
 /* =========================================================
@@ -1701,7 +2197,7 @@ const Graph = {
    UI WIRING
    ========================================================= */
 function switchView(v){
-  if (v !== "reader"){ Drawer.current = null; syncRouteUrl(null, false); }
+  if (v !== "reader"){ Drawer.current = null; state.activeTourId = null; syncRouteUrl(null, false); }
   state.view = v;
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active", s.id==="view-"+v));
