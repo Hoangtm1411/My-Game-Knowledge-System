@@ -337,10 +337,10 @@ updated: 2026-12-04
 ### [GỐC] — *Minutes to Midnight* (2007)
 1. Wake — [YouTube Audio](https://youtu.be/Gd8D42EsxNY)
 2. Given Up — [Official MV](https://youtu.be/0xyxtzD54rM) | [YouTube Audio](https://youtu.be/71blIL2Dnl8) | [Single Version](https://youtu.be/_u5kGSn0cSM)
-3. Leave Out All The Rest — [Official MV](https://youtu.be/yZIummTz9mM) | [YouTube Audio](https://youtu.be/K5goifH_-vg) | [Papercuts Version](https://youtu.be/8YypYPJ1u_U) | [Twilight Version](https://youtu.be/wkBlxR8gG6k) | [Single Version](https://youtu.be/rRTmNuq7dpw) | [Single 2](https://youtu.be/iaAOF3Mj7Ds)
+3. Leave Out All The Rest — [Official MV](https://youtu.be/yZIummTz9mM) | [YouTube Audio](https://youtu.be/K5goifH_-vg) | [Papercuts Version](https://youtu.be/8YypYPJ1u_U) | [Twilight Version](https://youtu.be/wkBlxR8gG6k) | [Single Version](https://youtu.be/rRTmNuq7dpw)
 4. Bleed It Out — [Official MV](https://youtu.be/OnuuYcqhzCE) | [YouTube Audio](https://youtu.be/bSwzZoLCoZ0) | [Papercuts Version](https://youtu.be/bO3kHRIhA0o) | [Single Version](https://youtu.be/v_ws3MTJL9k)
 5. Shadow of the Day — [Official MV](https://youtu.be/n1PCW0C1aiM) | [YouTube Audio](https://youtu.be/opMFoF5r7-U)
-6. What I've Done — [Official MV](https://youtu.be/8sgycukafqQ) | [YouTube Audio](https://youtu.be/qu0k38VMaV4) | [Papercuts Version](https://youtu.be/IgCHFfDFivc) | [Single Version](https://youtu.be/Zbd_kmjryPw)
+6. What I've Done — [Official MV](https://youtu.be/8sgycukafqQ) | [YouTube Audio](https://youtu.be/qu0k38VMaV4) | [Papercuts Version](https://youtu.be/IgCHFfDFivc) | [Int'l 2-Track](https://youtu.be/Zbd_kmjryPw)
 
 > [!note]- B-Side trong single What I've Done (Int'l 2-Track)
 > - Faint (Live In Japan) — [Single Version](https://youtu.be/aM_0ja3smrU)
@@ -535,7 +535,7 @@ updated: 2026-12-04
 
 ### 2004 · Jay-Z × Linkin Park — *Collision Course* (EP)
 
-1. Dirt Off Your Shoulder / Lying From You — [YouTube Audio](https://youtu.be/MG2S0ns8Dj8) | [Single 1](https://youtu.be/X8_pH2nMa3U) | [Single 2](https://youtu.be/PbyHbzKvV44)
+1. Dirt Off Your Shoulder / Lying From You — [YouTube Audio](https://youtu.be/MG2S0ns8Dj8) | [Single Version](https://youtu.be/X8_pH2nMa3U)
 2. Big Pimpin' / Papercut — [YouTube Audio](https://youtu.be/TbFw880dpUU)
 3. Jigga What / Faint — [YouTube Audio](https://youtu.be/BqmCLf_G724)
 4. Numb / Encore — [YouTube Audio](https://youtu.be/_1oO4wzPCmE) | [Papercuts Version](https://youtu.be/w236Se63-_A) | [Single 1](https://youtu.be/gNc9UGstcKk) | [Single 2](https://youtu.be/Ptgu47t9rKk)
