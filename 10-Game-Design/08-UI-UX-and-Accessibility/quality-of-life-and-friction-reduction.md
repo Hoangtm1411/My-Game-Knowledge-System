@@ -29,7 +29,6 @@ sources:
 created: 2026-12-12
 updated: 2026-12-13
 ---
-
 # Quality of Life and Friction Reduction
 
 ↑ [[10-Game-Design/08-UI-UX-and-Accessibility/{index}|08 · UI/UX & Accessibility]]

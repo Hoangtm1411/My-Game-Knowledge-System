@@ -10,7 +10,6 @@ sources:
 created: 2026-11-29
 updated: 2026-12-13
 ---
-
 # Dynamic Difficulty Adjustment Mechanisms
 
 ↑ [[10-Game-Design/06-Game-Balancing-Decision-Math/{index}|06 · Game Balancing & Decision Math]]
@@ -35,10 +34,12 @@ updated: 2026-12-13
 
 ### 4. Độ khó tự chọn kiểu *Fiend's Cauldron* (*B-5*)
 - Thay vì chỉ để hệ thống tự điều chỉnh ngầm, *Kid Icarus: Uprising* trao quyền kiểm soát độ khó tinh chỉnh (từ 0.0 đến 9.0) cho chính người chơi thông qua việc đặt cược *Hearts* — vừa cho phép người mới hạ độ khó để qua màn, vừa kích thích cao thủ tự đẩy thử thách lên cực đại để săn phần thưởng lớn.
+- → Xem thêm ứng dụng thực tế của cơ chế này trong 2 tựa Roguelite (*Hades* – Heat & *BlazBlue Entropy Effect* – Entropy) tại [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites#5. Độ khó tự chọn gắn Rủi ro – Phần thưởng (Hades & BlazBlue Entropy Effect)|Evolution of Roguelikes to Roguelites §5]].
 
 ---
 
 ## 🔗 Liên kết liên quan
 - [[10-Game-Design/03-Player-Psychology-Behavior/flow-channel-and-anxiety-boredom-balance|Flow Channel & Anxiety-Boredom Balance]]
 - [[10-Game-Design/06-Game-Balancing-Decision-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]]
+- [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites|Evolution of Roguelikes to Roguelites]]
 - [[10-Game-Design/08-UI-UX-and-Accessibility/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]]

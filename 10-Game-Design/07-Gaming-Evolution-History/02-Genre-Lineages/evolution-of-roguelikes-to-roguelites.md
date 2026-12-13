@@ -20,7 +20,7 @@ sources:
   - "Adam Millard - The Architect of Games"
   - "Mild Conviction"
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-13
 ---
 # Evolution of Roguelikes to Roguelites
 ↑ [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}|02 · Genre Lineages]]
@@ -64,6 +64,26 @@ Theo phân tích của Mark Brown (GMTK) và Adam Millard:
 * **Mở khóa Biến số thay vì Sức mạnh (Enter the Gungeon):** Tiền tệ kiếm được không dùng để tăng máu hay sát thương gốc, mà dùng để mở khóa các loại súng mới vào danh mục rơi đồ ngẫu nhiên. Súng mới mang lại cách chơi lạ, không biến game thành sàn đấu dễ dãi.
 * **Thanh lọc Tiền tệ nghiêm ngặt (Rogue Legacy):** Người lái đò Charon thu sạch toàn bộ số tiền vàng còn thừa trước khi người chơi bước vào lượt chơi mới. Bạn buộc phải sống đủ lâu trong 1 run để gom đủ tiền mua nâng cấp lớn, ngăn chặn việc chết liên tục để tích cóp tiền lẻ.
 * **Kể chuyện Thẩm thấu theo Lượt chết (Hades):** Thất bại được gắn chặt vào tự sự. Mỗi lần Zagreus ngoi lên từ bể máu là một cơ hội để đối thoại với các vị thần, biến cái chết từ sự trừng phạt thành một phần thưởng thưởng thức cốt truyện.
+
+### 5. Độ khó tự chọn gắn Rủi ro – Phần thưởng (Hades & BlazBlue Entropy Effect)
+Kế thừa triết lý *Fiend's Cauldron* của Masahiro Sakurai (xem [[10-Game-Design/06-Game-Balancing-Decision-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment Mechanisms]]), các tựa Roguelite hiện đại trao cho người chơi quyền tự thiết lập độ khó để kéo dài thử thách ở giai đoạn cuối game:
+
+* **Hades (*Pact of Punishment* — ==🔴 Heat==):** Để có cơ hội lấy được phần thưởng có ý nghĩa (*Diamond / Titan Blood*), người chơi buộc phải tăng **Heat**, lao vào những trận chiến cam go hơn lần chơi trước đó để kiếm nguyên liệu nâng cấp vũ khí và duy trì sự tiến triển. Hệ thống này cải tiến hơn *Fiend's Cauldron* ở chỗ người chơi có thể tự chọn từng điều kiện độ khó cụ thể, từ đó phần nào chủ động điều chỉnh được độ khó của mỗi lượt chơi (*session*).
+
+<div class="html-viz" style="margin:10px 0 16px;padding:10px;background:var(--panel-2,rgb(18,20,26));border:1px solid var(--line,rgba(255,255,255,0.14));border-radius:4px;">
+  <img src="99-Files/Images/Pasted%20image%2020261213173955.png" alt="Hades – Pact of Punishment (Heat)" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:2px;">
+  <div style="font-size:11.5px;color:var(--muted,rgb(156,163,175));text-align:center;margin-top:6px;">Hades — Pact of Punishment: chủ động chọn từng điều kiện tăng Heat để đổi lấy Diamond / Titan Blood</div>
+</div>
+
+* **BlazBlue Entropy Effect (Hệ thống *Entropy*):** Khác với *Hades*, BBEE dùng hệ thống **Entropy**. Càng nâng nhiều Entropy thì thử thách và phần thưởng càng lớn, tuy nhiên máu và sát thương của quái cũng tăng tỉ lệ thuận tương ứng. Vì vậy, người chơi buộc phải cân nhắc kỹ và cam kết với mức độ khó mà chính mình đã đặt ra.
+
+<div class="html-viz" style="margin:10px 0 16px;padding:10px;background:var(--panel-2,rgb(18,20,26));border:1px solid var(--line,rgba(255,255,255,0.14));border-radius:4px;">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+    <img src="99-Files/Images/205F0C~1.jpg" alt="BlazBlue Entropy Effect – Entropy 1" loading="lazy" style="width:100%;height:auto;display:block;border-radius:2px;">
+    <img src="99-Files/Images/202612~4.jpg" alt="BlazBlue Entropy Effect – Entropy 2" loading="lazy" style="width:100%;height:auto;display:block;border-radius:2px;">
+  </div>
+  <div style="font-size:11.5px;color:var(--muted,rgb(156,163,175));text-align:center;margin-top:6px;">BlazBlue Entropy Effect — Hệ thống Entropy buộc người chơi tự cam kết mức độ khó tương ứng với scale máu &amp; sát thương quái</div>
+</div>
 
 ---
 
