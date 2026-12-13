@@ -27,18 +27,13 @@ sources:
 created: 2026-11-29
 updated: 2026-12-09
 ---
-
 # Virtual Faucets, Drains & Inflation
-
 ↑ [[10-Game-Design/01-Systems-Thinking-Economy/{index}|01 · Systems Thinking & Economy]]
-
 > [!abstract] Tóm tắt cốt lõi
 > Trong các nền kinh tế ảo, tài nguyên được bơm vào từ [[#📖 Chú thích thuật ngữ (Glossary)|🚰 **Vòi cấp (Faucets / Sources / Taps)**]], lưu trữ trong **Kho chứa (Stocks)** và bị triệt tiêu qua [[#📖 Chú thích thuật ngữ (Glossary)|🕳️ **Ống thoát (Drains / Sinks)**]]. **Lạm phát (Inflation)** xảy ra khi tốc độ bơm tài nguyên từ vòi cấp vượt xa khả năng tiêu thụ của ống thoát (*"more faucets than drains"*), khiến lượng cung dư thừa và làm sụp đổ giá trị nội sinh của tiền tệ đối với người chơi. Tuy nhiên, nếu triệt tiêu vòi cấp quá mức để chống lạm phát, nền kinh tế sẽ rơi vào [[#📖 Chú thích thuật ngữ (Glossary)|🧊 **Trì trệ (Economic Stagnation)**]] và tâm lý tích trữ.
 
 ---
-
 ## 💡 Tình huống áp dụng (Ví dụ mở đầu)
-
 > [!example] Bài toán đặt ra
 > Một tựa game nhập vai trực tuyến (MMORPG) ra mắt được 6 tháng. Để người chơi mới lẫn người chơi cũ luôn thấy hào hứng khi lên cấp, đội ngũ thiết kế liên tục tăng lượng vàng rơi ra từ quái vật và nhiệm vụ ở các vùng đất cấp cao. Ngoài ra, người chơi có thể bán mọi món rác nhặt được cho NPC để lấy vàng vô hạn.
 >
@@ -50,21 +45,18 @@ updated: 2026-12-09
 > Đội ngũ thiết kế đối mặt với bài toán hóc búa: *Tại sao lạm phát lại tất yếu xảy ra trong game, và làm thế nào để rút tiền ra khỏi hệ thống một cách tự nhiên mà không làm đóng băng nền kinh tế?*
 
 ---
-
 ## Cơ chế / Nguyên lý
 
 ### 1. Kiến trúc Dòng chảy: [[#📖 Chú thích thuật ngữ (Glossary)|🚰 Faucets]], Stocks và [[#📖 Chú thích thuật ngữ (Glossary)|🕳️ Drains]]
-* [[#📖 Chú thích thuật ngữ (Glossary)|🚰 **Faucets / Sources / Taps (Vòi cấp):**]] Là các điểm khởi phát tạo ra tài nguyên mới vào nền kinh tế — thường là tạo ra [[#📖 Chú thích thuật ngữ (Glossary)|✨ từ hư không (*ex nihilo*)]] như quái vật rớt vàng/XP khi bị hạ gục, NPC trả tiền khi mua lại vật phẩm, mỏ tài nguyên tự tái tạo, hoặc thanh máu tự hồi. Taps còn là công cụ điều hướng hành vi: muốn người chơi đánh quái thì gắn loot vào quái, muốn họ khám phá thế giới thì rải nguyên liệu độc bản ở từng vùng đất.
+* [[#📖 Chú thích thuật ngữ (Glossary)|🚰 **Faucets / Sources / Taps (Vòi cấp):**]] Là các điểm khởi phát tạo ra tài nguyên mới vào nền kinh tế — thường là tạo ra [[#📖 Chú thích thuật ngữ (Glossary)|✨ từ hư không (*ex nihilo*)]] như quái vật rớt vàng/XP khi bị hạ gục, NPC trả tiền khi người chơi bán vật phẩm, mỏ tài nguyên tự tái tạo, hoặc thanh máu tự hồi. Taps còn là công cụ điều hướng hành vi: muốn người chơi đánh quái thì gắn loot vào quái, muốn họ khám phá thế giới thì rải nguyên liệu độc bản ở từng vùng đất.
 * **Stocks (Kho chứa):** Là nơi tích lũy tài nguyên chảy ra từ các nguồn (túi đồ, tài khoản ngân hàng, thanh máu), có thể bị giới hạn sức chứa tối đa hoặc không giới hạn.
 * [[#📖 Chú thích thuật ngữ (Glossary)|🕳️ **Drains / Sinks (Ống thoát):**]] Là điểm đầu ra loại bỏ vĩnh viễn tài nguyên khỏi nền kinh tế (như tiêu thụ đạn, vũ khí bị hỏng, mất tiền mua đồ từ NPC, đóng thuế, hoặc rơi mất kinh nghiệm khi chết). Sinks buộc người chơi phải quay lại tương tác với các [[#📖 Chú thích thuật ngữ (Glossary)|🚰 Faucets]] để bù đắp tổn thất, đồng thời tạo ra cảm giác rủi ro và thúc đẩy hành động.
-
 ### 2. Nguyên nhân Sâu xa Gây Lạm phát (Inflation)
 Hiện tượng lạm phát trong game không chỉ đến từ lỗi tính toán số học mà bắt nguồn từ cả **tâm lý học người chơi** lẫn **lỗ hổng hệ thống**:
 * [[#📖 Chú thích thuật ngữ (Glossary)|🥱 **Sự quen thuộc và Mệt mỏi Khoái cảm (Habituation / Hedonic Fatigue):**]] Theo quy luật độ thỏa dụng biên (*marginal utility*), phần thưởng giống nhau lặp đi lặp lại sẽ nhanh chóng mất đi sức hấp dẫn. Để giữ người chơi tiếp tục gắn kết, nhà thiết kế buộc phải tăng dần giá trị phần thưởng theo cấp độ. Ví dụ, trong *World of Warcraft*, lượng tiền kiếm được từ mỗi quái vật ở cấp 60 cao gấp hơn 750 lần so với cấp 1. Nếu các [[#📖 Chú thích thuật ngữ (Glossary)|🕳️ *sinks*]] không phình to tương ứng, lượng tiền bơm vào theo đường cong hàm mũ này chắc chắn tạo ra lạm phát.
 * **Bất cân xứng [[#📖 Chú thích thuật ngữ (Glossary)|🚰 Vòi cấp]] – [[#📖 Chú thích thuật ngữ (Glossary)|🕳️ Ống thoát]] (*"More Faucets than Drains"*):** Khi người chơi cấp cao tích lũy lượng tiền khổng lồ nhưng không còn nội dung hoặc mục tiêu tiêu tiền có ý nghĩa, dòng tiền bị ứ đọng và mất giá trị.
 * [[#📖 Chú thích thuật ngữ (Glossary)|💱 **Kinh doanh Chênh lệch giá (Arbitrage)**]] & **Lỗi Khai thác (Exploits):** Lỗi định giá giữa điểm bán và điểm mua cho phép người chơi tạo ra vòng lặp in tiền vô hạn. Kinh điển là sự cố năm 1987 trong *Habitat* khi người chơi mua búp bê giá 75 tokens ở máy bán hàng và bán lại cho tiệm cầm đồ giá 100 tokens, rồi dùng vốn đó mua quả cầu pha lê giá 18.000 bán lại 30.000 tokens, làm cung tiền toàn server tăng gấp 5 lần chỉ sau một đêm. Tương tự là lỗi giết bò ở White Orchard rồi thiền định cho bò hồi sinh để cày tiền vô hạn trong *The Witcher 3*.
 * **Vấn đề Hàng hóa hóa Phần thưởng (Commodified Reward Problem):** Việc đưa vào một sàn giao dịch quá hiệu quả (như *Diablo III Auction House*) khiến mọi trang bị đều quy đổi được thành tiền tệ chung (*fungible*). Lúc này, mọi con quái vật trong game biến thành máy in tiền, phá hủy cảm giác hưng phấn khi tự tay nhặt được đồ hiếm.
-
 ### 3. Các Cơ chế Kiểm soát Lạm phát & Rủi ro [[#📖 Chú thích thuật ngữ (Glossary)|🧊 Trì trệ]]
 Để cân bằng lạm phát mà không phá hủy trải nghiệm, các nhà thiết kế áp dụng 5 chiến lược chính:
 1. **Gia tăng [[#📖 Chú thích thuật ngữ (Glossary)|🕳️ Sinks]] tự nhiên (Hao mòn & Tiêu hao):** Thiết kế trang bị có độ bền và bị phá hủy vĩnh viễn (như vũ khí gãy trong *The Legend of Zelda: Breath of the Wild*) giúp vật phẩm luôn giữ nguyên độ hữu dụng biên và liên tục rút tài nguyên khỏi hệ thống.
@@ -122,25 +114,22 @@ flowchart LR
 * **The Legend of Zelda: Breath of the Wild ([[#📖 Chú thích thuật ngữ (Glossary)|🕳️ Sink]] qua Độ bền Vũ khí):** Việc vũ khí bị hỏng sau một số lần đánh đóng vai trò là một ống thoát trực tiếp. Nhờ vậy, việc nhặt được một thanh kiếm tốt ở cuối game không bao giờ trở nên thừa thãi mà luôn giữ nguyên giá trị hữu dụng.
 * **Albion Online (Tách biệt Đường cong Sức mạnh & Độ hiếm + Kênh Thị trường):** Trò chơi tách rời đường cong tăng sức mạnh và đường cong độ hiếm của vật phẩm, đồng thời áp dụng biên độ giá trần/sàn gắn với độ hiếm để duy trì một nền kinh tế do người chơi tự vận hành mà không bị lạm phát nhấn chìm.
 * **The Witcher 3 & Moonlighter (Xử lý Khai thác & Cung Cầu):** CD Projekt Red từng phải tung bản vá tạo ra quái vật cấp 27 (*Bovine Defense Force Initiative*) để trừng phạt những người chơi giết bò cày tiền ở White Orchard. Trong khi đó, *Moonlighter* giải quyết việc bán lặp lại một món đồ để làm giàu bằng cách mô phỏng quy luật cung – cầu: nếu bạn bán quá nhiều một loại vật phẩm, giá trị của nó trên thị trường lập tức sụt giảm.
-
 ---
-
 ## 📖 Chú thích thuật ngữ (Glossary)
 
 > [!info] Giải thích nhanh cho người mới đọc
 > Bảng đối chiếu đồng bộ icon và định nghĩa cho toàn bộ thuật ngữ dùng trong bài:
 
-| Icon | Thuật ngữ | Giải thích nhanh |
-| :---: | :--- | :--- |
-| 🚰 | **Faucets / Sources / Taps (Vòi cấp)** | Bất kỳ cơ chế nào sinh ra tiền tệ hoặc tài nguyên mới đưa vào nền kinh tế game. |
-| 🕳️ | **Drains / Sinks (Ống thoát)** | Bất kỳ cơ chế nào tiêu hủy hoặc rút vĩnh viễn tiền tệ/tài nguyên ra khỏi nền kinh tế game. |
-| ✨ | **Ex Nihilo (Từ hư không)** | Việc hệ thống tự tạo ra tài nguyên mới mà không cần lấy từ một kho chứa có sẵn nào (ví dụ: quái vật sinh ra vàng khi chết). |
-| 🥱 | **Habituation / Hedonic Fatigue (Mệt mỏi khoái cảm)** | Hiện tượng tâm lý khiến người chơi cảm thấy nhàm chán khi nhận phần thưởng có giá trị không đổi lặp đi lặp lại. |
-| 💱 | **Arbitrage (Kinh doanh chênh lệch giá)** | Hành vi mua tài nguyên ở nơi có giá thấp và bán lại ngay lập tức ở nơi khác với giá cao hơn để kiếm lời. |
-| 🧊 | **Economic Stagnation (Trì trệ kinh tế)** | Tình trạng dòng chảy tài nguyên bị đóng băng do nguồn cung quá khan hiếm hoặc chi phí duy trì quá đắt đỏ, khiến người chơi sợ hãi và tích trữ thay vì chi tiêu. |
+| Icon | Thuật ngữ                                             | Giải thích nhanh                                                                                                                                                |
+| :--: | :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  🚰  | **Faucets / Sources / Taps (Vòi cấp)**                | Bất kỳ cơ chế nào sinh ra tiền tệ hoặc tài nguyên mới đưa vào nền kinh tế game.                                                                                 |
+| 🕳️  | **Drains / Sinks (Ống thoát)**                        | Bất kỳ cơ chế nào tiêu hủy hoặc rút vĩnh viễn tiền tệ/tài nguyên ra khỏi nền kinh tế game.                                                                      |
+|  ✨   | **Ex Nihilo (Từ hư không)**                           | Việc hệ thống tự tạo ra tài nguyên mới mà không cần lấy từ một kho chứa có sẵn nào (ví dụ: quái vật sinh ra vàng khi chết).                                     |
+|  🥱  | **Habituation / Hedonic Fatigue (Mệt mỏi khoái cảm)** | Hiện tượng tâm lý khiến người chơi cảm thấy nhàm chán khi nhận phần thưởng có giá trị không đổi lặp đi lặp lại.                                                 |
+|  💱  | **Arbitrage (Kinh doanh chênh lệch giá)**             | Hành vi mua tài nguyên ở nơi có giá thấp và bán lại ngay lập tức ở nơi khác với giá cao hơn để kiếm lời.                                                        |
+|  🧊  | **Economic Stagnation (Trì trệ kinh tế)**             | Tình trạng dòng chảy tài nguyên bị đóng băng do nguồn cung quá khan hiếm hoặc chi phí duy trì quá đắt đỏ, khiến người chơi sợ hãi và tích trữ thay vì chi tiêu. |
 
 ---
-
 ## 🛠️ Xử lý tình huống
 
 > [!success] Giải quyết bài toán mở đầu
@@ -152,7 +141,6 @@ flowchart LR
 > 4. **Khôi phục Tốc độ Lưu thông (Economic Velocity):** Mở lại các [[#📖 Chú thích thuật ngữ (Glossary)|🚰 *faucets*]] ở mức vừa phải cho người chơi mới để đảm bảo họ luôn cảm thấy có tiến triển, tránh việc thắt chặt quá tay làm thị trường chết đứng.
 
 ---
-
 ## 🔗 Liên kết liên quan
 
 - **MOC:** [[10-Game-Design/01-Systems-Thinking-Economy/{index}|01 · Systems Thinking & Economy]]

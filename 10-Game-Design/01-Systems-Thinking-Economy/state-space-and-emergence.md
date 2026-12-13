@@ -28,7 +28,6 @@ sources:
 created: 2026-11-29
 updated: 2026-12-09
 ---
-
 # State Space & Emergence
 
 ↑ [[10-Game-Design/01-Systems-Thinking-Economy/{index}|01 · Systems Thinking & Economy]]
@@ -37,7 +36,6 @@ updated: 2026-12-09
 > Thiết kế game là [[#📖 Chú thích thuật ngữ (Glossary)|🎛️ **Thiết kế Bậc hai (Second-Order Design)**]]: nhà thiết kế không trực tiếp viết ra một kịch bản tuyến tính duy nhất cho người chơi đi theo, mà định nghĩa các phần tử (*tokens*), luật chơi (*rules*) và vòng lặp tương tác để tạo nên một [[#📖 Chú thích thuật ngữ (Glossary)|🌌 **Không gian Trạng thái (State Space / Possibility Space)**]] rộng lớn. Khi các thành phần cục bộ tương tác qua lại không có bộ điều khiển trung tâm, những hành vi, chiến thuật và tình huống bất ngờ vượt ngoài tổng số học các bộ phận sẽ tự nảy sinh — đó chính là [[#📖 Chú thích thuật ngữ (Glossary)|✨ **Tính Sinh xuất (Emergence)**]].
 
 ---
-
 ## 💡 Tình huống áp dụng (Ví dụ mở đầu)
 
 > [!example] Bài toán đặt ra
