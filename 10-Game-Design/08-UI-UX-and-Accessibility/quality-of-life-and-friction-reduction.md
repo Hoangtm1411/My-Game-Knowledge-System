@@ -25,8 +25,9 @@ sources:
   - "Game Feel (Swink).pdf"
   - "GDC stuffs"
   - "Juniper Dev"
+  - "Masahiro Sakurai on Creating Games (B-14, C-30, D-17, J-1, J-3, J-09, J-10, J-11, J-12, J-13, J-14)"
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Quality of Life and Friction Reduction
@@ -114,6 +115,17 @@ flowchart TD
 - **Final Fantasy XIV (Khắc phục điểm Fast Travel):** Ở phiên bản 2013, người chơi phải liên tục dịch chuyển tới _Horizon_ rồi chạy bộ một đoạn dài trống trải tới _Waking Sands_; ở các bản mở rộng sau, Square Enix đã đặt các tinh thể _Aetheryte_ bám sát các cụm nhiệm vụ trọng tâm, tuân theo nguyên lý quy hoạch giao thông công cộng.
 - **Vampire Survivors & Balatro (UX cho Game Thiên về Số liệu):** _Vampire Survivors_ gắn icon phân biệt và chia bảng chỉ số thành 5 khu vực tách biệt để mắt đọc lướt ngay lập tức; _Balatro_ đặt nút hành động chính ở cực trái để khớp luồng đọc tự nhiên của người chơi.
 - **The Last of Us (Giải quyết vấn đề UI bằng Thiết kế Thế giới):** Ban đầu game cho phép nâng cấp vũ khí ngay trong menu túi đồ ở mọi lúc, khiến giao diện bị rối và người chơi hay nâng cấp vội vàng món rẻ nhất; đội ngũ đã dời tính năng này ra bàn chế tạo (_Upgrade Benches_) ngoài thế giới thực để vừa làm sạch UI vừa tạo nhịp lập kế hoạch chiến thuật.
+
+---
+
+### 3. Góc nhìn thực chiến từ Masahiro Sakurai (*Creating Games*)
+* **Tôn trọng thời gian người chơi (*C-30, B-14, D-17*):** Thời lượng chơi trước khi bắt đầu được người chơi cảm nhận như một *chi phí*. Do đó **mọi chuyển cảnh (screen transitions) phải thật nhanh** (*D-17* — *"gần như không thể làm quá nhanh"*) và **thời gian chơi lại sau khi thua (retry) phải cực ngắn** (*B-14*) để hứng thú không kịp nguội lạnh, qua đó tăng sức chịu đựng của người chơi trước độ khó cao.
+* **Cho phép bỏ qua & tạm dừng mọi lúc (*J-10 & J-12*):** Logo hãng, đoạn phim mở đầu, cắt cảnh và hội thoại cần cho phép bỏ qua (*skip*) hoặc tua nhanh từng dòng (*J-12*) bất cứ khi nào có thể — vì người chơi có thể đang chơi lại lần hai hoặc đã xem ở nơi khác.
+* **UI như một ngăn kéo gọn gàng (*J-1 & J-09*):** Giữa *Clarity* (rõ ràng) và *Style* (phong cách như *Persona*), UI tốt phải giống một ngăn kéo sắp xếp ngăn nắp để mở ra là chọn được ngay lập tức. Sakurai thậm chí nhiều lần đề xuất thêm bánh xe cuộn (*scroll wheel / jog dial*) lên tay cầm console chỉ để rút ngắn thời gian chọn menu (*J-09*).
+* **Chú giải không lặp tên, Key Config trực quan & Icon vượt rào cản ngôn ngữ (*J-11, J-13, J-14, J-3*):**
+  * **Help Text (*J-13*):** Quy tắc bất di bất dịch là **không bao giờ dùng lại đúng tên mục chọn để giải thích công dụng của nó**.
+  * **Key Config (*J-11*):** Mọi game dù đơn giản đều nên cho đổi nút, và nên hiển thị **hình minh họa tay cầm trực quan** thay vì chỉ liệt kê danh sách chữ dọc.
+  * **Dễ hiểu ngay cả khi không biết ngôn ngữ (*J-14*):** Gắn hình ảnh/biểu tượng vào từng nút menu để người chơi đoán được chức năng kể cả khi chuyển sang ngôn ngữ lạ; đồng thời tham chiếu chuẩn mực tiếp cận (Accessibility) toàn diện như *The Last of Us Part I* (*J-3*).
 
 ---
 
