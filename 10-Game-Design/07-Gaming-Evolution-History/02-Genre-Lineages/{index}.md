@@ -14,7 +14,7 @@ tags:
   - genre-evolution
   - gmtk
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-15
 ---
 
 # 🌳 02 · Genre Lineages
@@ -39,6 +39,7 @@ graph LR
 
 | Ghi chú | Nội dung cốt lõi | Trực quan hóa |
 | :--- | :--- | :--- |
+| [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming\|H. G. Wells – Little Wars & Tabletop Wargaming (1913)]] | Bộ luật wargame mô hình đại chúng đầu tiên: IGOUGO, đo thước, pháo lò xo & tiền thân RPG/TBS (nguồn `lab.ludo.school`) | Phả hệ *Little Wars* → *D&D* → Turn-Based Strategy |
 | [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers\|Evolution of Platformers]] | 2D tuyến tính → Collectathon 3D → Precision Platformer (*Celeste*) | Cây phả hệ phân nhánh Platformer |
 | [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-metroidvania\|Evolution of Metroidvania]] | Hợp lưu *Metroid* & *Castlevania: SotN*, Ability-Gating & Metroidbrainia | Mermaid `flowchart TD` 3 giai đoạn |
 | [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites\|Evolution of Roguelikes to Roguelites]] | Berlin 1980 → cú nổ *Spelunky* → Đường cong độ khó đảo ngược & Meta-progression | Mermaid `graph TD` so sánh 2 vòng lặp |

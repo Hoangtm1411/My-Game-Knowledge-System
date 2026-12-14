@@ -17,8 +17,9 @@ _quartz/
 _site/
 .vercel/
 
-# Dữ liệu thô chưa qua xử lý (chỉ dùng local, không commit lên hệ thống)
+# Dữ liệu thô chưa qua xử lý & skills cục bộ (chỉ dùng local, không commit lên hệ thống)
 _staging/
+.agents/skills/
 
 # DMC5: chỉ dùng local, không đưa lên GitHub (xem .agents/rules/dmc5-local-only.md)
 [Dd][Mm][Cc]5*.css

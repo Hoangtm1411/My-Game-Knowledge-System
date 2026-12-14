@@ -12,7 +12,7 @@ tags:
   - game-design
   - gaming-history
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-15
 ---
 
 # ⏳ 01 · Eras & Pivots
@@ -33,6 +33,7 @@ flowchart LR
 
 | Ghi chú | Nội dung cốt lõi | Trực quan hóa |
 | :--- | :--- | :--- |
+| [[10-Game-Design/07-Gaming-Evolution-History/01-Eras-and-Pivots/hg-wells-floor-games-and-sandbox-play\|H. G. Wells – Floor Games & Sandbox Play (1911)]] | Tiền thân đồ chơi mô-đun, không gian mở & chơi tự do Sandbox (nguồn `lab.ludo.school`) | Bảng 4 mô hình Sandbox → Game hiện đại |
 | [[10-Game-Design/07-Gaming-Evolution-History/01-Eras-and-Pivots/arcade-golden-age-and-coin-drop-design\|Arcade Golden Age & Coin-Drop Design]] | Triết lý máy xèng 2–3 phút/đồng, độ khó trừng phạt & High Score | Bảng đối chiếu Luật Arcade vs. Giữ chân người chơi |
 | [[10-Game-Design/07-Gaming-Evolution-History/01-Eras-and-Pivots/the-1983-crash-and-nintendo-quality-seal\|The 1983 Crash & Nintendo Quality Seal]] | Khủng hoảng thừa game rác (E.T.) & chuẩn kiểm duyệt Famicom/NES | Sơ đồ cơ chế lọc rủi ro của Nintendo |
 | [[10-Game-Design/07-Gaming-Evolution-History/01-Eras-and-Pivots/the-16-to-32-bit-jump-and-camera-crisis\|The 16-to-32-Bit Jump & Camera Crisis]] | Bước nhảy 3D, Lakitu (*Mario 64*) & Z-Targeting (*Zelda*) | Sơ đồ hình học Z-Targeting của Miyamoto |

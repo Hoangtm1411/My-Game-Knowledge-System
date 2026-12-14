@@ -14,7 +14,7 @@ tags:
   - game-feel
   - hci
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-15
 ---
 
 # ⚙️ 03 · Paradigms & Shifts
@@ -34,6 +34,7 @@ flowchart LR
 
 | Ghi chú | Nội dung cốt lõi | Trực quan hóa |
 | :--- | :--- | :--- |
+| [[10-Game-Design/07-Gaming-Evolution-History/03-Paradigms-and-Shifts/lewis-carroll-the-game-of-logic\|Lewis Carroll – The Game of Logic (1886)]] | Biểu đồ Carroll (4 & 8 ô) + 9 quân cờ đỏ/xám biến tam đoạn luận thành game giải đố trực quan (nguồn `lab.ludo.school`) | Sơ đồ Biliteral & Triliteral Carroll Diagram |
 | [[10-Game-Design/07-Gaming-Evolution-History/03-Paradigms-and-Shifts/evolution-of-controllers-and-input-devices\|Evolution of Controllers & Input Devices]] | Núm xoay Pong, D-pad Gunpei Yokoi → cần Analog 360° của N64 | Bảng tiến hóa Phần cứng → Không gian vận động |
 | [[10-Game-Design/07-Gaming-Evolution-History/03-Paradigms-and-Shifts/transition-from-sprites-to-polygons\|Transition from Sprites to Polygons]] | Sự mất mát và tái tạo cảm giác trọng lượng khi chuyển từ 2D vẽ tay sang 3D | Bảng so sánh Cảm giác lực 2D vs. 3D |
 | [[10-Game-Design/07-Gaming-Evolution-History/03-Paradigms-and-Shifts/physics-engines-and-systemic-reactivity\|Physics Engines & Systemic Reactivity]] | Từ hitbox cứng đến Havok (*Half-Life 2*) và Chemistry Engine (*Zelda: BOTW*) | Sơ đồ Physics vs. Chemistry Reactivity |
