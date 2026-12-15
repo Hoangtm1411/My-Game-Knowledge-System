@@ -244,12 +244,62 @@ details.callout > summary.ct::after {
   color: var(--accent); opacity: .9; flex: 0 0 auto; margin-left: auto;
 }
 details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
-.md .callout:has(.track-wrap) {
+.md .callout:has(.track-wrap, .track-lyric-wrap) {
   clip-path: none !important;
   overflow: visible !important;
 }
-.md .callout:has(.track-wrap:hover, .track-wrap:focus-within) {
+.md .callout:has(.track-wrap:hover, .track-wrap:focus-within, .track-lyric-wrap:hover, .track-lyric-wrap:focus-within) {
   z-index: 40;
+}
+/* Track Lyric (Genius) Button & Album Cover Hover Popover */
+.track-lyric-wrap {
+  position: relative; display: inline-flex; align-items: center;
+  margin-left: 7px; vertical-align: middle;
+}
+.track-lyric-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 700;
+  padding: 1px 7px; line-height: 1.35; text-decoration: none;
+  background: var(--panel-2); color: var(--muted);
+  border: 1px solid var(--line-2); cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.track-lyric-wrap:hover .track-lyric-btn,
+.track-lyric-wrap:focus-within .track-lyric-btn {
+  border-color: var(--accent); color: var(--accent); background: var(--soft);
+}
+.track-lyric-ico {
+  display: inline-block; width: 13px; height: 13px; flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/png;base64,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") center / contain no-repeat;
+  mask: url("data:image/png;base64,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") center / contain no-repeat;
+}
+.track-lyric-pop {
+  display: none; position: absolute; left: 0; top: 100%; z-index: 65;
+  padding-top: 8px; width: 204px;
+}
+.track-lyric-wrap:hover .track-lyric-pop,
+.track-lyric-wrap:focus-within .track-lyric-pop { display: block; }
+.track-lyric-card { gap: 8px; }
+.track-lyric-brand {
+  color: var(--accent); font-weight: 700; flex: 0 0 auto;
+}
+.track-lyric-cover {
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1;
+  overflow: hidden; background: var(--panel-2);
+  border: 1px solid var(--accent); text-decoration: none;
+  transition: border-color .15s;
+}
+.track-lyric-cover img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block; transition: transform .2s ease;
+}
+.track-lyric-cover:hover img { transform: scale(1.04); }
+.track-lyric-go {
+  color: var(--text);
+}
+.track-lyric-go:hover {
+  border-color: var(--accent); color: var(--accent);
 }
 .track-slot {
   display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto;
@@ -1626,12 +1676,200 @@ function ytVideoId(url){
   const m = String(url||"").match(/(?:youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : null;
 }
-function renderListText(t, note){
+const LP_SINGLE_COVERS = {
+  "one step closer": { img: "https://upload.wikimedia.org/wikipedia/en/1/1a/Linkin_Park_-_One_Step_Closer_CD_cover.jpg", label: "One Step Closer · Single" },
+  "crawling": { img: "https://upload.wikimedia.org/wikipedia/en/2/26/Linkin_Park_-_Crawling_CD_cover.jpg", label: "Crawling · Single" },
+  "papercut": { img: "https://upload.wikimedia.org/wikipedia/en/e/e8/Linkin_Park_-_Papercut_CD_cover.jpg", label: "Papercut · Single" },
+  "in the end": { img: "https://upload.wikimedia.org/wikipedia/en/3/3f/LinkinParkIntheEnd.jpg", label: "In the End · Single" },
+  "one step closer (100 gecs reanimation)": { img: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e4/ce/b3/e4ceb33e-ba4b-21be-4736-c63c6452c6c8/054391927033.jpg/400x400bb.jpg", label: "100 gecs Reanimation · Single" },
+  "somewhere i belong": { img: "https://upload.wikimedia.org/wikipedia/en/6/6e/Linkin_Park_-_Somewhere_I_Belong_CD_cover.jpg", label: "Somewhere I Belong · Single" },
+  "faint": { img: "https://upload.wikimedia.org/wikipedia/en/7/73/Linkin_Park_-_Faint_CD_cover.jpg", label: "Faint · Single" },
+  "numb": { img: "https://upload.wikimedia.org/wikipedia/en/b/b9/Linkin_Park_-_Numb_CD_cover.jpg", label: "Numb · Single" },
+  "from the inside": { img: "https://upload.wikimedia.org/wikipedia/en/a/a1/Linkin_Park_-_From_The_Inside_CD_cover.jpg", label: "From the Inside · Single" },
+  "breaking the habit": { img: "https://upload.wikimedia.org/wikipedia/en/e/ec/Linkin_park_breaking_the_habit.png", label: "Breaking the Habit · Single" },
+  "lying from you": { img: "https://upload.wikimedia.org/wikipedia/commons/f/fc/R-2055115-1261239574.jpg", label: "Lying from You · Single" },
+  "lost": { img: "https://upload.wikimedia.org/wikipedia/en/5/5d/Linkin_Park_-_Lost.jpg", label: "Lost · Single" },
+  "lost (plz tethered version)": { img: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/f9/65/a4f965ea-7816-265c-457f-e3cc6f2accdb/054391443090.jpg/400x400bb.jpg", label: "Lost (PLZ Tethered) · Single" },
+  "what i've done": { img: "https://upload.wikimedia.org/wikipedia/en/9/94/WhatI%27veDoneCover.jpg", label: "What I've Done · Single" },
+  "bleed it out": { img: "https://upload.wikimedia.org/wikipedia/en/e/e4/Bleed_It_Out_single.jpg", label: "Bleed It Out · Single" },
+  "shadow of the day": { img: "https://upload.wikimedia.org/wikipedia/en/a/a8/Shadow_of_the_Day_single.jpg", label: "Shadow of the Day · Single" },
+  "given up": { img: "https://upload.wikimedia.org/wikipedia/en/4/44/Given_Up_Linkin_Park.jpg", label: "Given Up · Single" },
+  "leave out all the rest": { img: "https://upload.wikimedia.org/wikipedia/en/7/74/Leave_Out_All_The_Rest_artwork.jpg", label: "Leave Out All The Rest · Single" },
+  "new divide": { img: "https://upload.wikimedia.org/wikipedia/en/b/b1/New_Divide_%28Linkin_Park_single_-_cover_art%29.jpg", label: "New Divide · Single" },
+  "the catalyst": { img: "https://upload.wikimedia.org/wikipedia/en/c/cd/The-catalyst-single-cover-500x500.png", label: "The Catalyst · Single" },
+  "waiting for the end": { img: "https://upload.wikimedia.org/wikipedia/en/4/44/Wfte_Cover02.jpg", label: "Waiting for the End · Single" },
+  "burning in the skies": { img: "https://upload.wikimedia.org/wikipedia/en/4/4f/Linkin_Park_Burning_in_the_Skies_single_cover.jpg", label: "Burning in the Skies · Single" },
+  "iridescent": { img: "https://upload.wikimedia.org/wikipedia/en/c/c1/24_Iridescent.jpg", label: "Iridescent · Single" },
+  "not alone": { img: "https://upload.wikimedia.org/wikipedia/en/1/1a/LP_Not_Alone.jpg", label: "Not Alone · Single" },
+  "burn it down": { img: "https://upload.wikimedia.org/wikipedia/en/9/98/Linkin_Park_Burn_It_Down.jpg", label: "BURN IT DOWN · Single" },
+  "lost in the echo": { img: "https://upload.wikimedia.org/wikipedia/en/6/6c/Linkin_Park_-_Lost_in_the_Echo_%28Promotional%29.jpg", label: "LOST IN THE ECHO · Single" },
+  "powerless": { img: "https://upload.wikimedia.org/wikipedia/en/6/63/Linkin_Park_-_Powerless.jpg", label: "POWERLESS · Single" },
+  "castle of glass": { img: "https://upload.wikimedia.org/wikipedia/en/7/77/Linkin_Park_-_Castle_of_Glass.jpg", label: "CASTLE OF GLASS · Single" },
+  "a light that never comes": { img: "https://upload.wikimedia.org/wikipedia/en/0/02/Linkin_Park_Steve_Aoki_A_Light_that_never_comes.jpg", label: "A LIGHT THAT NEVER COMES · Single" },
+  "guilty all the same": { img: "https://upload.wikimedia.org/wikipedia/en/4/43/Guilty_all_the_same.jpg", label: "Guilty All the Same · Single" },
+  "wastelands": { img: "https://upload.wikimedia.org/wikipedia/en/1/1a/The_Wastelands.jpg", label: "Wastelands · Single" },
+  "rebellion": { img: "https://upload.wikimedia.org/wikipedia/en/d/d3/Linkin_Park_-_Rebellion.jpg", label: "Rebellion · Single" },
+  "final masquerade": { img: "https://upload.wikimedia.org/wikipedia/en/7/7e/Final_masquerade.jpg", label: "Final Masquerade · Single" },
+  "heavy": { img: "https://upload.wikimedia.org/wikipedia/en/0/03/Linkin_Park_Heavy.jpg", label: "Heavy · Single" },
+  "good goodbye": { img: "https://upload.wikimedia.org/wikipedia/en/1/1a/Linkin_Park_Good_Goodbye.jpg", label: "Good Goodbye · Single" },
+  "invisible": { img: "https://upload.wikimedia.org/wikipedia/en/4/45/Linkin_Park_Invisible.jpg", label: "Invisible · Single" },
+  "talking to myself": { img: "https://upload.wikimedia.org/wikipedia/commons/5/54/R-30895242-1717752665-6890.jpg", label: "Talking to Myself · Single" },
+  "friendly fire": { img: "https://upload.wikimedia.org/wikipedia/en/a/a0/Friendly_Fire_cover_art.jpg", label: "Friendly Fire · Single" },
+  "the emptiness machine": { img: "https://upload.wikimedia.org/wikipedia/en/6/6d/Linkin_Park_-_%22The_Emptiness_Machine%22_cover.jpg", label: "The Emptiness Machine · Single" }
+};
+const LP_GENIUS_OVERRIDES = {
+  "pts.of.athrty": "Linkin-park-ptsofathrty-lyrics",
+  "enth e nd": "Linkin-park-enth-e-nd-lyrics",
+  "[chali]": "Linkin-park-chali-lyrics",
+  "frgt/10": "Linkin-park-frgt-10-lyrics",
+  "p5hng me a*wy": "Linkin-park-p5hng-me-a-wy-lyrics",
+  "plc.4 mie hæd": "Linkin-park-plc4-mie-hd-lyrics",
+  "x-ecutioner style": "Linkin-park-x-ecutioner-style-lyrics",
+  "h! vltg3": "Linkin-park-h-vltg3-lyrics",
+  "[riff raff]": "Linkin-park-riff-raff-lyrics",
+  "wth>you": "Linkin-park-wthyou-lyrics",
+  "ntr\\mssion": "Linkin-park-ntrmssion-lyrics",
+  "ppr:kut": "Linkin-park-pprkut-lyrics",
+  "rnw@y": "Linkin-park-rnwy-lyrics",
+  "my<dsmbr": "Linkin-park-mydsmbr-lyrics",
+  "[stef]": "Linkin-park-stef-lyrics",
+  "by_myslf": "Linkin-park-by-myslf-lyrics",
+  "kyur4 th ich": "Linkin-park-kyur4-th-ich-lyrics",
+  "1stp klosr": "Linkin-park-1stp-klosr-lyrics",
+  "krwlng": "Linkin-park-krwlng-lyrics",
+  "it's goin' down": "The-x-ecutioners-its-goin-down-lyrics",
+  "a.06": "Linkin-park-a06-lyrics",
+  "figure.09": "Linkin-park-figure09-lyrics",
+  "a light that never comes": "Linkin-park-and-steve-aoki-a-light-that-never-comes-lyrics",
+  "dirt off your shoulder / lying from you": "Jay-z-and-linkin-park-dirt-off-your-shoulder-lying-from-you-lyrics",
+  "big pimpin' / papercut": "Jay-z-and-linkin-park-big-pimpin-papercut-lyrics",
+  "jigga what / faint": "Jay-z-and-linkin-park-jigga-what-faint-lyrics",
+  "numb / encore": "Jay-z-and-linkin-park-numb-encore-lyrics",
+  "izzo / in the end": "Jay-z-and-linkin-park-izzo-in-the-end-lyrics",
+  "points of authority / 99 problems / one step closer": "Jay-z-and-linkin-park-points-of-authority-99-problems-one-step-closer-lyrics",
+  "i.o.u.": "Mike-shinoda-iou-lyrics"
+};
+function geniusSlugify(s){
+  return String(s || "")
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[`'"’“”]/g, "")
+    .replace(/&/g, "and")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
+}
+function resolveReleaseCover(ctx){
+  const h2 = (ctx && ctx.h2 || "").toLowerCase();
+  const h3 = (ctx && ctx.h3 || "").toLowerCase();
+  if (/reanimation/.test(h3)) return { img: "https://i.scdn.co/image/ab67616d0000b27391e2fd0e284ca923b8743b6a", label: "Reanimation (2002)", tag: "REANIMATION" };
+  if (/hybrid theory ep/.test(h3)) return { img: "https://i.scdn.co/image/ab67616d0000b27366e2ae8f422bddd8eda5b93f", label: "Hybrid Theory EP · HT20", tag: "HT EP" };
+  if (/b-side|lpu rarities(?! 2)|forgotten demos/.test(h3)) return { img: "https://i.scdn.co/image/ab67616d0000b27366e2ae8f422bddd8eda5b93f", label: "Hybrid Theory 20th", tag: "HT20" };
+  if (/live in texas/.test(h3)) return { img: "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/46/71/9f/46719f3a-d571-2f51-2db9-e4f2dbdd40ba/dj.ghszucgl.jpg/400x400bb.jpg", label: "Live in Texas (2003)", tag: "LIVE IN TEXAS" };
+  if (/lost demos/.test(h3)) return { img: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/63/8e/75/638e759a-ddde-2af9-6419-5e2f2e455fd9/5059460199620.jpg/400x400bb.jpg", label: "Lost Demos · Meteora20", tag: "LOST DEMOS" };
+  if (/lpu rarities 2|live rarities|nottingham/.test(h3)) return { img: "https://i.scdn.co/image/ab67616d0000b273fb25458af0290a7f31ee73b5", label: "Meteora 20th Anniversary", tag: "METEORA20" };
+  if (/recharged/.test(h3)) return { img: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/53/3a/1c/533a1ce8-1abb-1384-b559-5dbf0a845339/093624941156.jpg/400x400bb.jpg", label: "Recharged (2013)", tag: "RECHARGED" };
+  if (/collision course/.test(h3)) return { img: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/2a/b9/e82ab9ab-aa53-474b-bde4-4d70c635450f/dj.haolplct.jpg/400x400bb.jpg", label: "Collision Course (2004)", tag: "COLLISION COURSE" };
+  if (/papercuts/.test(h3)) return { img: "https://i.scdn.co/image/ab67616d0000b27319f3d7d9a8bae5b3751c11a8", label: "Papercuts (2024)", tag: "PAPERCUTS" };
+  if (/post traumatic|mike shinoda/.test(h3)) return { img: "https://i.ytimg.com/vi/WpTgZqWG_jY/mqdefault.jpg", label: "Post Traumatic (2018)", tag: "POST TRAUMATIC" };
+  if (/cd 2|nhạc mới/.test(h3) && /from zero/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d0000b27385091942613ffa9be596af76", label: "From Zero Deluxe (2025)", tag: "FROM ZERO DLX" };
+  if (/hybrid theory/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb", label: "Hybrid Theory (2000)", tag: "HYBRID THEORY" };
+  if (/meteora/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d0000b2735f1f51d14e8bea89484ecd1b", label: "Meteora (2003)", tag: "METEORA" };
+  if (/minutes to midnight/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d0000b2736e996745f2c7b8036abef213", label: "Minutes to Midnight (2007)", tag: "MTM" };
+  if (/a thousand suns/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d00001e02ce43845fc9e7c58cfa5fff55", label: "A Thousand Suns (2010)", tag: "ATS" };
+  if (/living things/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d0000b273987fb4c5ec8790e9f637a4a4", label: "Living Things (2012)", tag: "LIVING THINGS" };
+  if (/the hunting party/.test(h2)) return { img: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2e/d4/0c/2ed40c04-6385-5dec-21bc-37eda2e09cff/093624936602.jpg/400x400bb.jpg", label: "The Hunting Party (2014)", tag: "HUNTING PARTY" };
+  if (/one more light/.test(h2)) return { img: "https://m.media-amazon.com/images/M/MV5BNDI0ODQ1MDQtNGQ4ZS00NjVkLWExOTktOTdkMzhlY2YzMjE4XkEyXkFqcGc@._V1_.jpg", label: "One More Light (2017)", tag: "ONE MORE LIGHT" };
+  if (/from zero/.test(h2)) return { img: "https://i.scdn.co/image/ab67616d0000b2738be9eeb8f19696ef2fd3b6b4", label: "From Zero (2024)", tag: "FROM ZERO" };
+  return null;
+}
+function resolveTrackLyric(name, links, explicitLyric, ctx){
+  const rawName = String(name || "").replace(/`([^`]+)`/g, "$1").replace(/\\\*/g, "*").trim();
+  const h3 = (ctx && ctx.h3 || "").toLowerCase();
+  const cleanKey = rawName.replace(/\s*\(feat\.[^)]+\)/gi, "").replace(/\s*featuring\s+[^([—]+/gi, "").trim().toLowerCase();
+  const baseKey = cleanKey
+    .replace(/\s*\((?:live|demo|short|instrumental|alt\s*\/\s*clean|a\s*cappella|rock\s*mix|crystal\s*method|marilyn\s*manson|[^)]*(?:live|demo|remix|version))[^)]*\)/gi, "")
+    .replace(/\s*\[[^\]]*remix[^\]]*\]/gi, "")
+    .replace(/\s*-\s*(?:third encore session|distorted remix).*$/i, "")
+    .trim();
+
+  // 1) Genius URL
+  let url = "";
+  let explicitCover = "";
+  if (explicitLyric){
+    const parts = explicitLyric.url.split(/#(?:cover|thumb)=/i);
+    url = parts[0];
+    explicitCover = parts[1] ? decodeURIComponent(parts[1]) : "";
+  } else {
+    const ov = LP_GENIUS_OVERRIDES[cleanKey] || LP_GENIUS_OVERRIDES[baseKey];
+    if (ov){
+      url = `https://genius.com/${ov}`;
+    } else {
+      const isMike = /post traumatic|mike shinoda/.test(h3);
+      const isCollabJZ = /collision course/.test(h3) || /^numb\s*\/\s*encore/i.test(cleanKey);
+      const artistPrefix = isMike ? "Mike-shinoda" : (isCollabJZ ? "Jay-z-and-linkin-park" : "Linkin-park");
+      const songTitleForSlug = rawName
+        .replace(/\s*\(feat\.[^)]+\)/gi, "")
+        .replace(/\s*featuring\s+[^(]+/gi, "")
+        .replace(/\s*\(Live[^)]*\)/gi, "")
+        .replace(/\s*\(Instrumental\)/gi, "")
+        .replace(/\s*\(Alt\s*\/\s*Clean\)/gi, "")
+        .replace(/\s*\(A Cappella\)/gi, "")
+        .replace(/\s*\([^)]*Demo[^)]*\)/gi, "")
+        .replace(/\s*\(Unreleased[^)]*\)/gi, "")
+        .replace(/\s*\(Short\)/gi, "")
+        .replace(/\s*-\s*(?:Third Encore Session|Distorted Remix).*$/i, "")
+        .trim();
+      const slug = geniusSlugify(songTitleForSlug || baseKey);
+      url = `https://genius.com/${artistPrefix}-${slug}-lyrics`;
+    }
+  }
+
+  // 2) Cover art (per-song single cover -> single-version YT audio cover -> release cover -> audio YT thumb)
+  const isVariantSection = /reanimation|recharged|live in texas|live in nottingham|papercuts|lpu rarities|live rarities|forgotten demos/.test(h3);
+  const isVariantTrack = /\b(live|demo|remix|instrumental|a cappella|clean|third encore)\b/i.test(rawName);
+  const exactSingle = LP_SINGLE_COVERS[cleanKey];
+  const baseSingle = (!isVariantSection && !isVariantTrack) ? LP_SINGLE_COVERS[baseKey] : null;
+  const singleLink = links.find(x => /\b(single|int'l|tf:|twilight)\b/i.test(x.label));
+  const audioLink = links.find(x => /\b(audio|papercuts)\b/i.test(x.label)) || links[links.length - 1];
+  const singleVid = singleLink ? ytVideoId(singleLink.url.split("#thumb=")[0]) : null;
+  const audioVid = audioLink ? ytVideoId(audioLink.url.split("#thumb=")[0]) : null;
+  const rel = resolveReleaseCover(ctx);
+
+  let cover = explicitCover;
+  let albumLabel = rel ? rel.label : "Album Cover";
+  let tag = rel ? rel.tag : "COVER";
+
+  if (!cover && exactSingle){
+    cover = exactSingle.img;
+    albumLabel = exactSingle.label;
+    tag = "SINGLE COVER";
+  } else if (!cover && baseSingle){
+    cover = baseSingle.img;
+    albumLabel = baseSingle.label;
+    tag = "SINGLE COVER";
+  } else if (!cover && singleVid){
+    cover = `https://i.ytimg.com/vi/${singleVid}/mqdefault.jpg`;
+    albumLabel = `${rawName} · ${singleLink.label}`;
+    tag = "SINGLE COVER";
+  } else if (!cover && rel){
+    cover = rel.img;
+    albumLabel = rel.label;
+    tag = rel.tag;
+  } else if (!cover && audioVid){
+    cover = `https://i.ytimg.com/vi/${audioVid}/mqdefault.jpg`;
+    albumLabel = audioLink.label;
+    tag = "COVER";
+  }
+
+  return { url, cover, albumLabel, tag };
+}
+function renderListText(t, note, ctx){
   const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\((?:https?:\/\/[^)\s]+|#chap:[^)]+)\)(?:\s*\|\s*)?)+)$/);
   if (!m) return inline(t, note);
   const name = m[1].trim();
   const allLinks = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#chap:[^)]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
-  const links = allLinks.filter(x => /^https?:\/\//i.test(x.url));
+  const explicitLyric = allLinks.find(x => /^https?:\/\//i.test(x.url) && (/^(lyric|lyrics|genius)$/i.test(x.label) || /genius\.com/i.test(x.url)));
+  const links = allLinks.filter(x => /^https?:\/\//i.test(x.url) && x !== explicitLyric);
   const chapRefs = allLinks.filter(x => /^#chap:/i.test(x.url));
   if (!links.length) return inline(t, note);
   const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
@@ -1668,10 +1906,20 @@ function renderListText(t, note){
     if (idx < 0 || idx >= Drawer.chapters.length) return "";
     return `<button type="button" class="track-chap-btn" data-chap="${idx}" title="Nhảy tới chap ${esc(Drawer.chapters[idx].title)}">↗ ${esc(ref.label)}</button>`;
   }).join("");
-  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${chapBtns}`;
+  const hasYt = links.some(x => ytVideoId(x.url));
+  let lyricHtml = "";
+  if (explicitLyric || hasYt){
+    const lyr = resolveTrackLyric(name, links, explicitLyric, ctx);
+    const coverHtml = lyr.cover
+      ? `<a class="track-lyric-cover" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="Mở phân tích lyric trên Genius"><img src="${esc(lyr.cover)}" alt="${esc(name + ' — ' + lyr.albumLabel)}" loading="lazy"><span class="track-thumb-tag">${esc(lyr.tag)}</span></a>`
+      : "";
+    lyricHtml = `<span class="track-lyric-wrap"><a class="track-lyric-btn" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="Xem Lyric & phân tích trên Genius: ${esc(name)}"><span class="track-lyric-ico" aria-hidden="true"></span><span>Lyric</span></a><div class="track-lyric-pop"><div class="track-pop-card track-lyric-card"><div class="track-pop-head"><span>${esc(lyr.albumLabel)}</span><span class="track-lyric-brand">GENIUS</span></div>${coverHtml}<div class="track-btns"><a class="yt-main track-lyric-go" href="${esc(lyr.url)}" target="_blank" rel="noopener"><span class="track-lyric-ico" aria-hidden="true"></span><span>Genius Lyrics ↗</span></a></div></div></div></span>`;
+  }
+  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${lyricHtml}${chapBtns}`;
 }
-function renderMd(src, note){
+function renderMd(src, note, parentCtx){
   const L = src.split("\n"); let i = 0, html = "";
+  const ctx = { h2: (parentCtx && parentCtx.h2) || "", h3: (parentCtx && parentCtx.h3) || "" };
   const isBlockStart = l => /^(#{1,6}\s|```|>|\s*([-*+]|\d+\.)\s|\s*\$\$|\|)/.test(l) || /^(-{3,}|\*{3,})\s*$/.test(l);
   while (i < L.length){
     const l = L[i];
@@ -1702,7 +1950,12 @@ function renderMd(src, note){
       while (!closed && i < L.length){ const x = L[i++]; if (/\$\$/.test(x)){ buf.push(x.replace(/\$\$.*/,"")); closed = true; } else buf.push(x); }
       html += `<div class="math">${esc(buf.join("\n").trim())}</div>`; continue;
     }
-    if ((m = l.match(/^(#{1,6})\s+(.*)$/))){ html += `<h${m[1].length}>${inline(m[2],note)}</h${m[1].length}>`; i++; continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))){
+      const lvl = m[1].length;
+      if (lvl === 2){ ctx.h2 = m[2].replace(/[*_`]/g, "").trim(); ctx.h3 = ""; }
+      else if (lvl === 3){ ctx.h3 = m[2].replace(/[*_`]/g, "").trim(); }
+      html += `<h${lvl}>${inline(m[2],note)}</h${lvl}>`; i++; continue;
+    }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)){ html += "<hr>"; i++; continue; }
     if (/^\s*\|/.test(l) && i+1 < L.length && /^\s*\|?\s*:?-{2,}/.test(L[i+1])){
       const head = splitRow(l); i += 2; const rows = [];
@@ -1716,10 +1969,10 @@ function renderMd(src, note){
       if (c){
         const kind = esc(c[1].toLowerCase());
         const title = esc(c[3]||c[1]);
-        const bodyHtml = renderMd(buf.slice(1).join("\n"), note);
+        const bodyHtml = renderMd(buf.slice(1).join("\n"), note, ctx);
         if (c[2]) html += `<details class="callout" data-callout="${kind}"${c[2]==="+"?" open":""}><summary class="ct">${title}</summary>${bodyHtml}</details>`;
         else html += `<div class="callout" data-callout="${kind}"><div class="ct">${title}</div>${bodyHtml}</div>`;
-      } else html += `<blockquote>${renderMd(buf.join("\n"), note)}</blockquote>`;
+      } else html += `<blockquote>${renderMd(buf.join("\n"), note, ctx)}</blockquote>`;
       continue;
     }
     if (/^\s*([-*+]|\d+\.)\s/.test(l)){
@@ -1741,20 +1994,20 @@ function renderMd(src, note){
         while (i < L.length && L[i].trim() && !isBlockStart(L[i])) { t += " " + L[i].trim(); i++; }
         if (!stack.length){
           stack.push({ ind, tag });
-          out += `${openTag}<li>${renderListText(t,note)}`;
+          out += `${openTag}<li>${renderListText(t,note,ctx)}`;
         } else if (ind > stack[stack.length-1].ind){
           stack.push({ ind, tag });
-          out += `${openTag}<li>${renderListText(t,note)}`;
+          out += `${openTag}<li>${renderListText(t,note,ctx)}`;
         } else {
           closeTo(ind);
           if (stack.length && stack[stack.length-1].tag !== tag){
-            out += `</li></${stack.pop().tag}>${openTag}<li>${renderListText(t,note)}`;
+            out += `</li></${stack.pop().tag}>${openTag}<li>${renderListText(t,note,ctx)}`;
             stack.push({ ind, tag });
           } else if (stack.length){
-            out += `</li><li>${renderListText(t,note)}`;
+            out += `</li><li>${renderListText(t,note,ctx)}`;
           } else {
             stack.push({ ind, tag });
-            out += `${openTag}<li>${renderListText(t,note)}`;
+            out += `${openTag}<li>${renderListText(t,note,ctx)}`;
           }
         }
       }
@@ -1926,7 +2179,7 @@ function extractChapterArt(md){
     } else if (isChapterMode){
       const ch = this.chapters[this.chapIdx];
       const { clean, arts } = extractChapterArt(ch.md);
-      let chapHtml = renderMd(clean, note);
+      let chapHtml = renderMd(clean, note, { h2: ch.title });
       const solIdx = this.chapters.findIndex(c => /xử lý tình huống|giải quyết|giải pháp/i.test(c.title));
       const caseIdx = this.chapters.findIndex(c => /tình huống áp dụng|ví dụ mở đầu/i.test(c.title));
       if (this.chapIdx === caseIdx && solIdx >= 0 && solIdx !== this.chapIdx){
