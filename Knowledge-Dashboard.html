@@ -229,7 +229,18 @@
 .track-pop-head {
   font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
   color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 5px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.track-pop-sec-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-mono, monospace); font-size: 10px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  padding: 2px 8px; background: var(--panel-2); color: var(--accent);
+  border: 1px solid var(--accent); cursor: pointer; flex: 0 0 auto;
+  transition: background .15s, color .15s, filter .15s;
+}
+.track-pop-sec-btn:hover {
+  background: var(--accent); color: var(--accent-text, #000);
 }
 .track-pop-grid {
   display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap;
@@ -1892,13 +1903,14 @@ function resolveTrackLyric(name, links, explicitLyric, ctx){
   return { url, cover, albumLabel, tag, isInstrumental };
 }
 function renderListText(t, note, ctx){
-  const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\((?:https?:\/\/[^)\s]+|#chap:[^)]+)\)(?:\s*\|\s*)?)+)$/);
+  const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\((?:https?:\/\/[^)\s]+|(?:#chap:|#sec:)[^)]+)\)(?:\s*\|\s*)?)+)$/);
   if (!m) return inline(t, note);
   const name = m[1].trim();
-  const allLinks = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#chap:[^)]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
+  const allLinks = [...m[2].matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|(?:#chap:|#sec:)[^)]+)\)/g)].map(x => ({ label: x[1].trim(), url: x[2].trim() }));
   const explicitLyric = allLinks.find(x => /^https?:\/\//i.test(x.url) && (/^(lyric|lyrics|genius)$/i.test(x.label) || /genius\.com/i.test(x.url)));
   const links = allLinks.filter(x => /^https?:\/\//i.test(x.url) && x !== explicitLyric);
   const chapRefs = allLinks.filter(x => /^#chap:/i.test(x.url));
+  const secRefs = allLinks.filter(x => /^#sec:/i.test(x.url));
   if (!links.length) return inline(t, note);
   const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
   const isMvLabel = lbl => /\b(official\s*mv|short\s*mv|mv|visualizer|lyric\s*video|music\s*video|official\s*audio)\b/i.test(lbl);
@@ -1948,7 +1960,11 @@ function renderListText(t, note, ctx){
       : "";
     lyricHtml = `<span class="track-lyric-wrap"><a class="track-lyric-btn${lyr.isInstrumental ? " is-inst" : ""}" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="${esc(btnTitle)}"><span class="track-lyric-ico" aria-hidden="true"></span><span>${btnText}</span></a><div class="track-lyric-pop"><div class="track-pop-card track-lyric-card"><div class="track-pop-head"><span>${esc(lyr.albumLabel)}</span><span class="track-lyric-brand">GENIUS</span></div>${coverHtml}<div class="track-btns"><a class="yt-main track-lyric-go" href="${esc(lyr.url)}" target="_blank" rel="noopener"><span class="track-lyric-ico" aria-hidden="true"></span><span>${goText}</span></a></div></div></div></span>`;
   }
-  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${lyricHtml}${chapBtns}`;
+  const secBtns = secRefs.map(ref => {
+    const target = ref.url.slice(5).trim();
+    return `<button type="button" class="track-pop-sec-btn" data-sec="${esc(target)}" title="Nhảy tới mục ${esc(target)}">${esc(ref.label)}</button>`;
+  }).join("");
+  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span>${secBtns}<span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${lyricHtml}${chapBtns}`;
 }
 function renderMd(src, note, parentCtx){
   const L = src.split("\n"); let i = 0, html = "";
