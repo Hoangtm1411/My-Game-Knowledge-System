@@ -264,9 +264,12 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   border: 1px solid var(--line-2); cursor: pointer;
   transition: border-color .15s, color .15s, background .15s;
 }
+.track-lyric-btn.is-inst {
+  border-style: dashed; opacity: .88;
+}
 .track-lyric-wrap:hover .track-lyric-btn,
 .track-lyric-wrap:focus-within .track-lyric-btn {
-  border-color: var(--accent); color: var(--accent); background: var(--soft);
+  border-color: var(--accent); color: var(--accent); background: var(--soft); opacity: 1;
 }
 .track-lyric-ico {
   display: inline-block; width: 13px; height: 13px; flex: 0 0 auto;
@@ -1717,38 +1720,60 @@ const LP_SINGLE_COVERS = {
   "friendly fire": { img: "https://upload.wikimedia.org/wikipedia/en/a/a0/Friendly_Fire_cover_art.jpg", label: "Friendly Fire · Single" },
   "the emptiness machine": { img: "https://upload.wikimedia.org/wikipedia/en/6/6d/Linkin_Park_-_%22The_Emptiness_Machine%22_cover.jpg", label: "The Emptiness Machine · Single" }
 };
-const LP_GENIUS_OVERRIDES = {
-  "pts.of.athrty": "Linkin-park-ptsofathrty-lyrics",
-  "enth e nd": "Linkin-park-enth-e-nd-lyrics",
-  "[chali]": "Linkin-park-chali-lyrics",
-  "frgt/10": "Linkin-park-frgt-10-lyrics",
-  "p5hng me a*wy": "Linkin-park-p5hng-me-a-wy-lyrics",
-  "plc.4 mie hæd": "Linkin-park-plc4-mie-hd-lyrics",
-  "x-ecutioner style": "Linkin-park-x-ecutioner-style-lyrics",
-  "h! vltg3": "Linkin-park-h-vltg3-lyrics",
-  "[riff raff]": "Linkin-park-riff-raff-lyrics",
-  "wth>you": "Linkin-park-wthyou-lyrics",
-  "ntr\\mssion": "Linkin-park-ntrmssion-lyrics",
-  "ppr:kut": "Linkin-park-pprkut-lyrics",
-  "rnw@y": "Linkin-park-rnwy-lyrics",
-  "my<dsmbr": "Linkin-park-mydsmbr-lyrics",
-  "[stef]": "Linkin-park-stef-lyrics",
-  "by_myslf": "Linkin-park-by-myslf-lyrics",
-  "kyur4 th ich": "Linkin-park-kyur4-th-ich-lyrics",
-  "1stp klosr": "Linkin-park-1stp-klosr-lyrics",
-  "krwlng": "Linkin-park-krwlng-lyrics",
-  "it's goin' down": "The-x-ecutioners-its-goin-down-lyrics",
-  "a.06": "Linkin-park-a06-lyrics",
-  "figure.09": "Linkin-park-figure09-lyrics",
-  "a light that never comes": "Linkin-park-and-steve-aoki-a-light-that-never-comes-lyrics",
-  "dirt off your shoulder / lying from you": "Jay-z-and-linkin-park-dirt-off-your-shoulder-lying-from-you-lyrics",
-  "big pimpin' / papercut": "Jay-z-and-linkin-park-big-pimpin-papercut-lyrics",
-  "jigga what / faint": "Jay-z-and-linkin-park-jigga-what-faint-lyrics",
-  "numb / encore": "Jay-z-and-linkin-park-numb-encore-lyrics",
-  "izzo / in the end": "Jay-z-and-linkin-park-izzo-in-the-end-lyrics",
-  "points of authority / 99 problems / one step closer": "Jay-z-and-linkin-park-points-of-authority-99-problems-one-step-closer-lyrics",
-  "i.o.u.": "Mike-shinoda-iou-lyrics"
-};
+const LP_INSTRUMENTAL_KEYS = new Set([
+  "opening", "ntr\\mssion", "kyur4 th ich", "technique", "technique (short)",
+  "grr", "coal", "sad", "hurry",
+  "foreword", "session",
+  "a.06", "pretty birdy", "program", "drawing", "cumulus", "a-six", "a-six (original long version)",
+  "soundtrack", "broken foot", "ominous", "unfortunate", "pepper", "halo", "rhinocerous", "attached",
+  "a6", "husky", "interrogation", "resolution",
+  "wake", "empty spaces", "tinfoil", "the summoning", "drawbar",
+  "bonus beat", "brooding"
+]);
+const LP_DIRECT_GENIUS_SONGS = new Set([
+  // Hybrid Theory + EP + key singles/demos
+  "papercut", "one step closer", "with you", "points of authority", "crawling",
+  "runaway", "by myself", "in the end", "a place for my head", "forgotten",
+  "cure for the itch", "pushing me away", "opening",
+  "carousel", "step up", "and one", "high voltage", "part of me",
+  "my december", "she couldn't",
+  // Meteora + Lost Demos singles
+  "foreword", "don't stay", "somewhere i belong", "lying from you", "hit the floor",
+  "easier to run", "faint", "breaking the habit", "from the inside",
+  "nobody's listening", "session", "numb",
+  "lost", "fighting myself", "more the victim", "massive", "healing foot",
+  // Minutes to Midnight + Deluxe
+  "wake", "given up", "leave out all the rest", "bleed it out", "shadow of the day",
+  "what i've done", "hands held high", "no more sorrow", "valentine's day",
+  "in between", "in pieces", "the little things give you away", "no roads left", "across the line",
+  // A Thousand Suns + Blackbirds
+  "the requiem", "the radiance", "burning in the skies", "empty spaces",
+  "when they come for me", "robot boy", "jornada del muerto", "waiting for the end",
+  "blackout", "wretches and kings", "wisdom, justice, and love", "iridescent",
+  "fallout", "the catalyst", "the messenger", "blackbirds",
+  // Living Things
+  "lost in the echo", "in my remains", "burn it down", "lies greed misery",
+  "i'll be gone", "castle of glass", "victimized", "roads untraveled",
+  "skin to bone", "until it breaks", "tinfoil", "powerless",
+  // The Hunting Party
+  "keys to the kingdom", "all for nothing", "guilty all the same", "the summoning",
+  "war", "wastelands", "until it's gone", "rebellion", "mark the graves",
+  "drawbar", "final masquerade", "a line in the sand",
+  // One More Light
+  "nobody can save me", "good goodbye", "talking to myself", "battle symphony",
+  "invisible", "heavy", "sorry for now", "halfway right", "one more light", "sharp edges",
+  // From Zero + Deluxe
+  "from zero", "the emptiness machine", "cut the bridge", "heavy is the crown",
+  "over each other", "casualty", "overflow", "two faced", "stained", "igyeih",
+  "good things go", "up from the bottom", "unshatter", "let you fade",
+  // Standalone singles / Papercuts
+  "not alone", "qwerty", "new divide", "friendly fire",
+  // Mike Shinoda — Post Traumatic
+  "place to start", "over again", "watching as i fall", "nothing makes sense anymore",
+  "about you", "brooding", "promises i can't keep", "crossing a line", "hold it together",
+  "ghosts", "make it up as i go", "lift off", "running from my shadow",
+  "world's on fire", "can't hear you now"
+]);
 function geniusSlugify(s){
   return String(s || "")
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
@@ -1787,12 +1812,16 @@ function resolveTrackLyric(name, links, explicitLyric, ctx){
   const h3 = (ctx && ctx.h3 || "").toLowerCase();
   const cleanKey = rawName.replace(/\s*\(feat\.[^)]+\)/gi, "").replace(/\s*featuring\s+[^([—]+/gi, "").trim().toLowerCase();
   const baseKey = cleanKey
-    .replace(/\s*\((?:live|demo|short|instrumental|alt\s*\/\s*clean|a\s*cappella|rock\s*mix|crystal\s*method|marilyn\s*manson|[^)]*(?:live|demo|remix|version))[^)]*\)/gi, "")
+    .replace(/\s*\((?:live|demo|short|instrumental|alt\s*\/\s*clean|a\s*cappella|rock\s*mix|crystal\s*method|marilyn\s*manson|guitarmagedon|plz\s+tethered|100\s+gecs|[^)]*(?:live|demo|remix|version|unreleased|reboot))[^)]*\)/gi, "")
     .replace(/\s*\[[^\]]*remix[^\]]*\]/gi, "")
     .replace(/\s*-\s*(?:third encore session|distorted remix).*$/i, "")
     .trim();
 
-  // 1) Genius URL
+  const isInstrumental = /\(instrumental\)/i.test(rawName)
+    || LP_INSTRUMENTAL_KEYS.has(cleanKey)
+    || LP_INSTRUMENTAL_KEYS.has(baseKey);
+
+  // 1) Genius URL (verified direct -lyrics slug -> safe Genius search fallback so 0% 404)
   let url = "";
   let explicitCover = "";
   if (explicitLyric){
@@ -1800,27 +1829,25 @@ function resolveTrackLyric(name, links, explicitLyric, ctx){
     url = parts[0];
     explicitCover = parts[1] ? decodeURIComponent(parts[1]) : "";
   } else {
-    const ov = LP_GENIUS_OVERRIDES[cleanKey] || LP_GENIUS_OVERRIDES[baseKey];
-    if (ov){
-      url = `https://genius.com/${ov}`;
+    const isMike = /post traumatic|mike shinoda/.test(h3);
+    const isCollabJZ = /collision course/.test(h3) || /^numb\s*\/\s*encore/i.test(cleanKey);
+    const hasGuestRemix = /recharged/.test(h3) && /\(feat\.|rick rubin/i.test(rawName);
+    const isCustomRemix = /100\s+gecs|marilyn\s+manson|crystal\s+method/i.test(rawName);
+    const isDirectEligible = !isCollabJZ && !hasGuestRemix && !isCustomRemix && LP_DIRECT_GENIUS_SONGS.has(baseKey);
+    if (isDirectEligible){
+      const artistPrefix = isMike ? "Mike-shinoda" : "Linkin-park";
+      url = `https://genius.com/${artistPrefix}-${geniusSlugify(baseKey)}-lyrics`;
     } else {
-      const isMike = /post traumatic|mike shinoda/.test(h3);
-      const isCollabJZ = /collision course/.test(h3) || /^numb\s*\/\s*encore/i.test(cleanKey);
-      const artistPrefix = isMike ? "Mike-shinoda" : (isCollabJZ ? "Jay-z-and-linkin-park" : "Linkin-park");
-      const songTitleForSlug = rawName
-        .replace(/\s*\(feat\.[^)]+\)/gi, "")
-        .replace(/\s*featuring\s+[^(]+/gi, "")
+      const artistQuery = isMike ? "Mike Shinoda" : (isCollabJZ ? "Jay-Z Linkin Park" : "Linkin Park");
+      const queryTitle = rawName
         .replace(/\s*\(Live[^)]*\)/gi, "")
         .replace(/\s*\(Instrumental\)/gi, "")
         .replace(/\s*\(Alt\s*\/\s*Clean\)/gi, "")
         .replace(/\s*\(A Cappella\)/gi, "")
-        .replace(/\s*\([^)]*Demo[^)]*\)/gi, "")
-        .replace(/\s*\(Unreleased[^)]*\)/gi, "")
         .replace(/\s*\(Short\)/gi, "")
-        .replace(/\s*-\s*(?:Third Encore Session|Distorted Remix).*$/i, "")
+        .replace(/\s*\(Unreleased[^)]*\)/gi, "")
         .trim();
-      const slug = geniusSlugify(songTitleForSlug || baseKey);
-      url = `https://genius.com/${artistPrefix}-${slug}-lyrics`;
+      url = `https://genius.com/search?q=${encodeURIComponent(`${artistQuery} ${queryTitle}`)}`;
     }
   }
 
@@ -1861,7 +1888,8 @@ function resolveTrackLyric(name, links, explicitLyric, ctx){
     tag = "COVER";
   }
 
-  return { url, cover, albumLabel, tag };
+  if (isInstrumental) tag = "INSTRUMENT ONLY";
+  return { url, cover, albumLabel, tag, isInstrumental };
 }
 function renderListText(t, note, ctx){
   const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\((?:https?:\/\/[^)\s]+|#chap:[^)]+)\)(?:\s*\|\s*)?)+)$/);
@@ -1910,10 +1938,15 @@ function renderListText(t, note, ctx){
   let lyricHtml = "";
   if (explicitLyric || hasYt){
     const lyr = resolveTrackLyric(name, links, explicitLyric, ctx);
+    const btnText = lyr.isInstrumental ? "Instrument only" : "Lyric";
+    const btnTitle = lyr.isInstrumental
+      ? `Instrument only — xem thông tin trên Genius: ${name}`
+      : `Xem Lyric & phân tích trên Genius: ${name}`;
+    const goText = lyr.isInstrumental ? "Instrument only · Genius ↗" : "Genius Lyrics ↗";
     const coverHtml = lyr.cover
-      ? `<a class="track-lyric-cover" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="Mở phân tích lyric trên Genius"><img src="${esc(lyr.cover)}" alt="${esc(name + ' — ' + lyr.albumLabel)}" loading="lazy"><span class="track-thumb-tag">${esc(lyr.tag)}</span></a>`
+      ? `<a class="track-lyric-cover" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="${esc(btnTitle)}"><img src="${esc(lyr.cover)}" alt="${esc(name + ' — ' + lyr.albumLabel)}" loading="lazy"><span class="track-thumb-tag">${esc(lyr.tag)}</span></a>`
       : "";
-    lyricHtml = `<span class="track-lyric-wrap"><a class="track-lyric-btn" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="Xem Lyric & phân tích trên Genius: ${esc(name)}"><span class="track-lyric-ico" aria-hidden="true"></span><span>Lyric</span></a><div class="track-lyric-pop"><div class="track-pop-card track-lyric-card"><div class="track-pop-head"><span>${esc(lyr.albumLabel)}</span><span class="track-lyric-brand">GENIUS</span></div>${coverHtml}<div class="track-btns"><a class="yt-main track-lyric-go" href="${esc(lyr.url)}" target="_blank" rel="noopener"><span class="track-lyric-ico" aria-hidden="true"></span><span>Genius Lyrics ↗</span></a></div></div></div></span>`;
+    lyricHtml = `<span class="track-lyric-wrap"><a class="track-lyric-btn${lyr.isInstrumental ? " is-inst" : ""}" href="${esc(lyr.url)}" target="_blank" rel="noopener" title="${esc(btnTitle)}"><span class="track-lyric-ico" aria-hidden="true"></span><span>${btnText}</span></a><div class="track-lyric-pop"><div class="track-pop-card track-lyric-card"><div class="track-pop-head"><span>${esc(lyr.albumLabel)}</span><span class="track-lyric-brand">GENIUS</span></div>${coverHtml}<div class="track-btns"><a class="yt-main track-lyric-go" href="${esc(lyr.url)}" target="_blank" rel="noopener"><span class="track-lyric-ico" aria-hidden="true"></span><span>${goText}</span></a></div></div></div></span>`;
   }
   return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span><span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${lyricHtml}${chapBtns}`;
 }
