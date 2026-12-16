@@ -5,7 +5,7 @@ section: 00-Meta
 status: scaffold
 tags: [moc, meta, home]
 created: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
 # 🏙️ Cổng chào – Bản đồ Đô thị Tri thức
@@ -49,6 +49,7 @@ graph TD
 - [[00-Meta/about-this-garden|Mục đích & Phạm vi]] — Tuyên ngôn tác giả, lý do bắt đầu từ Game Design và lộ trình mở rộng sang Kinh tế, Điều khiển học, Tâm lý nhận thức.
 - [[00-Meta/digital-gardening-philosophy|Triết lý quy hoạch Đô thị Tri thức]] — Quy ước tiến độ công trình ghi chú: `#blueprint` → `#scaffold` → `#landmark`.
 - [[00-Meta/taxonomy-and-reading-guide|Hướng dẫn đọc & điều hướng]] — Cách dùng Backlinks, chuyển đổi giữa nhánh `10` và nhánh `20–60`, cùng 2 lộ trình đọc gợi ý.
+- [[00-Meta/ludo-books-catalog-and-licenses|Danh mục Sách & Chính sách Bản quyền – Ludo Books]] — Tổng hợp đầy đủ 69 nguồn sách/tư liệu từ `alexchristine/ludo-books` kèm 6 mức bản quyền (`A`, `B1`, `B2`, `E`, `C`, `D`) để đối chiếu nguồn hợp pháp.
 
 ## 🏗️ Quy ước tiến độ công trình
 

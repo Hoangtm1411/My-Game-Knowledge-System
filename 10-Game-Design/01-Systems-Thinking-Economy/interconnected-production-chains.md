@@ -99,11 +99,11 @@ Một dây chuyền có chiều sâu hiếm khi chỉ là phép cộng trừ ngu
 
 1. **Tài nguyên tiêu hao (Consumed inputs):** Nguyên liệu dùng xong là mất (quặng, than đá).
    - *Ví dụ trong Age of Empires 2:* Game chỉ xoay quanh 4 tài nguyên gốc là **Gỗ, Vàng, Đá và Thực phẩm**. Từ 4 nguồn này, người chơi phải liên tục tính cách tối ưu để dựng công trình, đẻ quân đi đánh hoặc giữ nhà trước các đợt công phá.
-   - Xem minh họa: [Bảng tài nguyên & công trình AOE2](https://images.ego-play.com/cach-tai-ban-aoe-de-che-lay-duoc-lenh-va-tong-hop-cau-lenh-trong-game-aoe-01.jpg_1735393340324.jpg)
+   - ![Bảng tài nguyên & công trình AOE2](https://images.ego-play.com/cach-tai-ban-aoe-de-che-lay-duoc-lenh-va-tong-hop-cau-lenh-trong-game-aoe-01.jpg_1735393340324.jpg)
 
 2. **Thành phần xúc tác / Phương tiện (Catalytic facilities & tools):** Công trình, công cụ hoặc kỹ năng bắt buộc phải có để chạy chuyển đổi, nhưng không mất đi sau mỗi lần dùng (như *Lò nung*, *Học viện rèn*).
    - *Ví dụ trong Age of Empires 2:* Muốn nhà chính phát triển và mở khóa quân mạnh theo thời gian, bạn gần như bắt buộc phải dựng các công trình nền tảng như Nhà dân, nhà quân... từ 4 tài nguyên gốc.
-   - Xem minh họa: [Các công trình & loại quân trong AOE2](https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/172673/Originals/cac-loai-quan-trong-aoe-2.jpg)
+   - ![Các công trình & loại quân trong AOE2](https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/172673/Originals/cac-loai-quan-trong-aoe-2.jpg)
 
 3. **Chi phí phụ / Tác động phụ (Side-effects & waste):** Thời gian chờ xử lý (*processing delay*), nguy cơ hỏng máy, khói bụi, xỉ than, hoặc kiểu giới hạn thể lực mà cộng đồng game gacha hay gọi là **"nhựa"**.
    - *Ví dụ trong Age of Empires 2:* Ngay cả một Nhà dân cơ bản cũng tốn khoảng 10 giây để dựng, còn các công trình chủ lực đòi hỏi thời gian xây và công dân đứng xây lâu hơn nhiều. Thời gian lúc này trở thành một dạng chi phí thật sự.

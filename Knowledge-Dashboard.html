@@ -368,6 +368,24 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 }
 .track-btns a.yt-music:hover { filter: brightness(1.12); }
 
+/* Inline Markdown image previews */
+.md-img-wrap {
+  margin: 10px 0 14px; padding: 8px;
+  background: var(--panel-2); border: 1px solid var(--line-2);
+  display: inline-block; max-width: min(100%, 680px);
+  transition: border-color .15s;
+}
+.md-img-wrap:hover { border-color: var(--accent); }
+.md-img-wrap a { display: block; text-decoration: none; }
+.md-img-wrap img {
+  display: block; max-width: 100%; max-height: 440px; width: auto; height: auto;
+  object-fit: contain; background: rgba(0,0,0,0.25);
+}
+.md-img-wrap figcaption {
+  margin-top: 6px; font-size: 12px; color: var(--muted);
+  line-height: 1.4; font-style: italic;
+}
+
 /* =========================================================
    GUIDED TOURS (Tour hướng dẫn & thanh vòng tròn xanh lá)
    ========================================================= */
@@ -1656,6 +1674,7 @@ function inline(s, src){
        .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
        .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,"$1<em>$2</em>")
        .replace(/~~([^~]+)~~/g,"<del>$1</del>").replace(/==([^=]+)==/g,"<mark>$1</mark>")
+       .replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, (_, alt, url) => `<figure class="md-img-wrap"><a href="${url}" target="_blank" rel="noopener" title="Mở ảnh gốc"><img src="${url}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer"></a>${alt ? `<figcaption>${alt}</figcaption>` : ""}</figure>`)
        .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
        .replace(/\[([^\]]+)\]\(#sec:([^)]+)\)/g,'<button type="button" class="track-chap-btn" data-sec="$2" title="Nhảy tới mục $2">$1</button>');
   s = s.replace(/\u0001(\d+)\u0001/g, (m,i)=>{
