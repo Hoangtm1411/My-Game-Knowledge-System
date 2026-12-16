@@ -5,7 +5,7 @@ section: 70-Field-Notes-Reviews
 status: blueprint
 tags: [moc, case-study, field-notes]
 created: 2026-11-29
-updated: 2026-12-10
+updated: 2026-12-16
 ---
 
 # 🔍 70 · Field Notes & Reviews
@@ -30,6 +30,7 @@ graph TD
     FN --> BOTW["Zelda: Breath of the Wild"]
     FN --> BBEE["BlazBlue Entropy Effect"]
     FN --> PCU["Game 'Không thể chơi' trên PC"]
+    FN --> ORO["Video Essay: Massive Content (Orojin)"]
 ```
 
 ## 📄 Case Studies
@@ -50,6 +51,7 @@ graph TD
 ## 🗂️ Ghi chú Khảo sát & Chuyên đề (`Field Notes`)
 - [[70-Field-Notes-Reviews/pc-unplayable-games-taxonomy|Bản đồ những tựa game 'Không thể chơi được' trên PC]] — Tổng hợp 4 bức tường ngăn người chơi PC (độc quyền phần cứng PS4/PS5/Switch 2, nhà tù thế hệ cũ PS3/360, khóa vùng Konami/Sony tại Việt Nam, và hố đen bảo tồn).
 - [[70-Field-Notes-Reviews/template-control-layouts|Template – 3 Layout Điều khiển (Gamepad · Steam Controller · Keyboard & Mouse)]] — Bộ khung SVG trống cho 3 kiểu bố cục điều khiển để chèn vào các bài review / case study game.
+- [[70-Field-Notes-Reviews/video-essay-massive-content-games-orojin|Video Essay – Làm sao game nhồi hàng trăm giờ nội dung mà vẫn cuốn? (Orojin)]] — Nhúng video gốc + tóm tắt chi tiết script 4 case study (*Warframe*, *Persona 5 Royal*, *Terraria*, *Baldur's Gate 3*) về cách chia nhỏ nội dung khổng lồ thành từng mảnh vừa sức.
 
 ## 🎵 Ghi chú Âm nhạc & Media (`Music-and-Media/`)
 - [[70-Field-Notes-Reviews/Music-and-Media/linkin-park-expanded-editions|Linkin Park – Đối chiếu 3 bản mở rộng]] — Đối chiếu tracklist *From Zero (Deluxe)*, *Hybrid Theory 20th* và *Meteora 20th* (gốc vs. bổ sung vs. chồng chéo *Reanimation*).
