@@ -18,7 +18,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Module 3 – Ra quyết định, Flow & Phân loại Người chơi (Levels 7–8)
-↑ [[10-Game-Design/10-Game-Design-Foundations-Course/{index}|10 · Game Design Concepts (Ian Schreiber)]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Game Design Concepts (Ian Schreiber)]]
 
 > [!abstract] Tóm tắt cốt lõi
 > **Level 7** mổ xẻ trái tim của tính tương tác: điều gì biến một lựa chọn thành **quyết định thú vị (meaningful decision)** và cách giữ người chơi trong **trạng thái Dòng chảy (Flow)**. **Level 8** giải phẫu từ "vui" bằng **8 Kinds of Fun** (Marc LeBlanc) và phân loại động lực người chơi qua **4 nhóm của Richard Bartle**.
@@ -89,6 +89,6 @@ Xuất phát từ nghiên cứu trên các game MUD/MMO, Richard Bartle phân ng
 
 ## 🔗 Liên kết liên quan
 
-- **Module trước / sau:** [[10-Game-Design/10-Game-Design-Foundations-Course/module-2-mechanics-dynamics-and-games-as-art|Module 2 (Levels 5–6)]] · [[10-Game-Design/10-Game-Design-Foundations-Course/module-4-narrative-and-nonlinear-storytelling|Module 4 (Levels 9–10)]]
+- **Module trước / sau:** [[10-Game-Design/10-Classics-and-Foundations/module-2-mechanics-dynamics-and-games-as-art|Module 2 (Levels 5–6)]] · [[10-Game-Design/10-Classics-and-Foundations/module-4-narrative-and-nonlinear-storytelling|Module 4 (Levels 9–10)]]
 - **Trụ cột liên quan:** [[10-Game-Design/03-Player-Psychology-Behavior/flow-channel-and-anxiety-boredom-balance|Flow Channel]] · [[10-Game-Design/03-Player-Psychology-Behavior/attentional-hierarchy-and-cognitive-load|Attentional Hierarchy & Cognitive Load]]
 - **Nguồn gốc:** Ian Schreiber ([Level 7](https://gamedesignconcepts.wordpress.com/2009/07/20/level-7-decision-making-and-flow-theory/), [Level 8](https://gamedesignconcepts.wordpress.com/2009/07/23/level-8-kinds-of-fun-kinds-of-players/)), lưu trữ qua [Ludo School](https://lab.ludo.school).

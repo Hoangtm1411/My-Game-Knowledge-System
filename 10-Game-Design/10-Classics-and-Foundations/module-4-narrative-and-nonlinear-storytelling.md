@@ -20,7 +20,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Module 4 – Cốt truyện & Kể chuyện Phi tuyến tính (Levels 9–10)
-↑ [[10-Game-Design/10-Game-Design-Foundations-Course/{index}|10 · Game Design Concepts (Ian Schreiber)]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Game Design Concepts (Ian Schreiber)]]
 
 > [!abstract] Tóm tắt cốt lõi
 > **Level 9** đặt cuộc tranh luận **Ludology vs. Narratology** lên bàn và rút ra các nguyên lý kể chuyện kinh điển từ Aristotle, Robert McKee, Joseph Campbell, Scott McCloud và Ernest Adams. **Level 10** đi thẳng vào kỹ thuật **kể chuyện phi tuyến tính (Nonlinear Storytelling)** đặc thù của game: 5 cấu trúc rẽ nhánh, góc nhìn, hệ thống cờ/thiện cảm nhân vật và cách giữ nguyên tính "chơi được".
@@ -78,6 +78,6 @@ Ian Schreiber tách rõ hai lớp góc nhìn hay bị đánh đồng:
 
 ## 🔗 Liên kết liên quan
 
-- **Module trước / sau:** [[10-Game-Design/10-Game-Design-Foundations-Course/module-3-decisions-flow-and-player-typologies|Module 3 (Levels 7–8)]] · [[10-Game-Design/10-Game-Design-Foundations-Course/module-5-playtesting-balance-ui-and-criticism|Module 5 (Levels 11–20)]]
+- **Module trước / sau:** [[10-Game-Design/10-Classics-and-Foundations/module-3-decisions-flow-and-player-typologies|Module 3 (Levels 7–8)]] · [[10-Game-Design/10-Classics-and-Foundations/module-5-playtesting-balance-ui-and-criticism|Module 5 (Levels 11–20)]]
 - **Trụ cột liên quan:** [[10-Game-Design/04-Narrative-Architecture/{index}|04 · Narrative Architecture]] · [[10-Game-Design/04-Narrative-Architecture/five-part-dramatic-structure|Five-Part Dramatic Structure]]
 - **Nguồn gốc:** Ian Schreiber ([Level 9](https://gamedesignconcepts.wordpress.com/2009/07/27/level-9-stories-and-games/), [Level 10](https://gamedesignconcepts.wordpress.com/2009/07/30/level-10-nonlinear-storytelling/)), lưu trữ qua [Ludo School](https://lab.ludo.school).

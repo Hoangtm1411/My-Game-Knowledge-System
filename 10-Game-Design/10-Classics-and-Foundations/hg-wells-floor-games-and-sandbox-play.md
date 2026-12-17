@@ -6,7 +6,7 @@ aliases:
   - Tiền thân Sandbox Play
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "10"
 status: evergreen
 tags: [game-design, history, sandbox, toy-design, emergence, world-building]
 sources:
@@ -16,7 +16,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # H. G. Wells – Floor Games & Tiền thân của Sandbox Play
-↑ [[10-Game-Design/07-Gaming-Evolution-History/01-Eras-and-Pivots/{index}|01 · Eras & Pivots]] · [[10-Game-Design/07-Gaming-Evolution-History/{index}|07 · Gaming Evolution & History]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Classics & Foundations]]
 
 > [!abstract] Tóm tắt cốt lõi
 > Xuất bản năm 1911, **Floor Games** của nhà văn khoa học viễn tưởng **H. G. Wells** không phải một bộ luật thắng – thua khép kín, mà là bản tuyên ngôn sớm nhất về **thiết kế đồ chơi mở (Toy Design)** và **chơi tự do dạng Sandbox**. Từ một tấm thảm bần màu xanh vẽ phấn, gạch gỗ, lính chì và tàu hỏa dây cót, Wells chỉ ra cách một bộ "nguyên liệu mô-đun" nhỏ lại đẻ ra hàng ngàn thế giới và câu chuyện tự phát.

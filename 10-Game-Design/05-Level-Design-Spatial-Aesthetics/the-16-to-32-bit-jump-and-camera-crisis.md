@@ -4,7 +4,7 @@ aliases:
   - Bước nhảy 16 lên 32-bit và Khủng hoảng Camera 3D
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "05"
 status: blueprint
 tags: [game-design, gaming-history, camera, 3d-design]
 sources: []

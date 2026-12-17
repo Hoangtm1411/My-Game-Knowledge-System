@@ -4,7 +4,7 @@ aliases:
   - Chuyển dịch từ 2D Sprites sang 3D Polygons
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "02"
 status: blueprint
 tags: [game-design, gaming-history, game-feel, aesthetics]
 sources: []

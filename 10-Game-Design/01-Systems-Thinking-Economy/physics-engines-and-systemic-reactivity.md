@@ -4,7 +4,7 @@ aliases:
   - Động cơ Vật lý và Phản ứng Hệ thống
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "01"
 status: blueprint
 tags: [game-design, gaming-history, systems-thinking, physics]
 sources: []

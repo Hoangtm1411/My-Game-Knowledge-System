@@ -3,8 +3,7 @@ title: "The 2008 Indie Renaissance"
 aliases:
   - Phục hưng Indie 2008
 type: concept
-section: 10-Game-Design
-pillar: "07"
+section: 30-Economics-Market-Systems
 status: blueprint
 tags: [game-design, gaming-history, indie]
 sources: []

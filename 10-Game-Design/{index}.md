@@ -5,7 +5,7 @@ section: 10-Game-Design
 status: scaffold
 tags: [moc, game-design]
 created: 2026-11-29
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🎮 Game Design – Map of Content
@@ -33,7 +33,7 @@ graph TD
     GD --> P7["07 · Gaming Evolution & History"]
     GD --> P8["08 · UI/UX & Accessibility"]
     GD --> P9["09 · My Lens System"]
-    GD --> P10["10 · Game Design Concepts (Ian Schreiber)"]
+    GD --> P10["10 · Classics & Foundations"]
     P8 -.-> HCI["60 · HCI"]
     P1 -.-> CYB["40 · Cybernetics"]
     P1 -.-> ECO["30 · Economics"]
@@ -69,8 +69,8 @@ Cân bằng game & toán học ra quyết định: transitive/intransitive, đư
 - *Câu hỏi then chốt:* Triệt tiêu chiến thuật thống trị (dominant strategies) bằng ma trận tương khắc ra sao?
 
 ### 7. [[10-Game-Design/07-Gaming-Evolution-History/{index}|Gaming Evolution & History]] *(Cuộn phim tiến hóa động)*
-Lịch sử & tiến trình tiến hóa ngành game qua 4 trục: Kỷ nguyên & Bước ngoặt (`01-Eras-and-Pivots`), Phả hệ Thể loại (`02-Genre-Lineages`), Hệ hình Công nghệ & Điều khiển (`03-Paradigms-and-Shifts`), và Tác giả & Studio (`04-Auteurs-and-Studios`).
-- *Câu hỏi then chốt:* Những giới hạn phần cứng, biến động văn hóa và đột phá tư duy nào đã định hình nên các thể loại và ngôn ngữ thiết kế ngày nay?
+Lịch sử & tiến trình tiến hóa ngành game tập trung vào 2 trục: Phả hệ Thể loại (`02-Genre-Lineages`) và Tác giả & Studio (`04-Auteurs-and-Studios`).
+- *Câu hỏi then chốt:* Các thể loại game và các studio/tác giả biểu tượng đã tiến hóa, lai ghép và định hình ngôn ngữ thiết kế ngày nay như thế nào?
 
 ### 8. [[10-Game-Design/08-UI-UX-and-Accessibility/{index}|UI/UX & Accessibility]]
 Giao diện, trải nghiệm người dùng và khả năng tiếp cận: Quality of Life, Diegetic UI, Onboarding & Assist Modes.
@@ -80,9 +80,9 @@ Giao diện, trải nghiệm người dùng và khả năng tiếp cận: Qualit
 Bộ thấu kính phân tích game phát triển riêng từ nền tảng lý thuyết (Jesse Schell…) — bắt đầu với mô hình đồng tâm 3 vùng ngoài (*Cơ chế*, *Thẩm mỹ*, *Cốt truyện*), vòng vàng mở và lõi *Cái "Chất"* không thể sao chép.
 - *Câu hỏi then chốt:* Điều gì kết nối các thành phần hữu hình thành cái "Chất" độc bản của một tựa game?
 
-### 10. [[10-Game-Design/10-Game-Design-Foundations-Course/{index}|Game Design Concepts (Ian Schreiber)]] *(Giáo trình nền tảng 20 Levels)*
-Trọn bộ khóa học mở kinh điển của **Ian Schreiber** (`gamedesignconcepts.wordpress.com`, nguồn từ `lab.ludo.school`), hệ thống hóa thành 5 module: Nền tảng & Prototyping, MDA & Nghệ thuật, Quyết định & Flow, Kể chuyện Phi tuyến tính, và Playtesting – Cân bằng – UI – Phê bình.
-- *Câu hỏi then chốt:* Quy trình khép kín từ 1 ý tưởng sơ khai trên giấy đến bản game cân bằng, dễ hiểu và qua được Blindtest diễn ra như thế nào?
+### 10. [[10-Game-Design/10-Classics-and-Foundations/{index}|Classics & Foundations]] *(Sách kinh điển & Giáo trình nền tảng)*
+Gom các tác phẩm kinh điển tiền-kỹ-thuật-số (*Floor Games* của H. G. Wells, *The Game of Logic* của Lewis Carroll) cùng trọn bộ khóa học mở 20 Levels **Game Design Concepts** của **Ian Schreiber** (`gamedesignconcepts.wordpress.com`, nguồn từ `lab.ludo.school`).
+- *Câu hỏi then chốt:* Những nguyên lý nền tảng nào về luật chơi, tư duy logic, đồ chơi mở và quy trình Iteration vẫn đúng suốt hơn một thế kỷ?
 
 ## 🌉 Điểm giao thoa đa ngành
 

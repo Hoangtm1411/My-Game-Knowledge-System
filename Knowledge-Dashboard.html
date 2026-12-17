@@ -10,7 +10,7 @@
 (function(){
   const BASE = (function(){
     if (location.protocol === "file:") return "";
-    const m = location.pathname.match(/^(.*?)\/review(?:\/.*)?$/i);
+    const m = location.pathname.match(/^(.*?)\/(?:review|note)(?:\/.*)?$/i);
     if (m) return (m[1] || "") + "/";
     return "./";
   })();
@@ -601,6 +601,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
             <h2 id="rTitle"></h2>
           </div>
           <div class="reader-head-acts">
+            <button id="rCopyLink" title="Sao chép link chia sẻ bài viết">🔗 Copy link</button>
             <button id="rModeToggle" title="Chuyển giữa đọc từng chap và xem toàn bài">📖 Đọc từng chap</button>
             <a id="rObsidian" class="pill" style="text-decoration:none;padding:6px 11px" title="Mở trong Obsidian">Mở trong Obsidian ↗</a>
           </div>
@@ -668,30 +669,82 @@ const STATUSES = ["blueprint","scaffold","landmark","none"];
 const STATUS_LABEL = {blueprint:"Blueprint",scaffold:"Scaffold",landmark:"Landmark",none:"Chưa gắn"};
 const LEGACY_STATUS_MAP = {seed:"blueprint",sprout:"scaffold",evergreen:"landmark"};
 
-/* Deep-link routes (dễ mở rộng thêm các tab khác về sau) */
-const NOTE_ROUTES = {
-  "/review/blazblue-entropy-effect": "70-Field-Notes-Reviews/case-study-blazblue-entropy-effect"
-};
-const ROUTE_BY_NOTE = Object.fromEntries(
-  Object.entries(NOTE_ROUTES).map(([route, id]) => [id.toLowerCase(), route])
-);
+/* Deep-link routes tự động cho toàn bộ bài viết (/review/<slug> & /note/<slug>) */
+const PUBLIC_ORIGIN = "https://mygamedesignsystem.vercel.app";
+const NOTE_ROUTES = Object.create(null);
+const ROUTE_BY_NOTE = Object.create(null);
+function slugifyRoutePart(s){
+  return String(s || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+function computeBaseRoute(noteId){
+  const clean = String(noteId || "").replace(/\.md$/i, "").replace(/\\/g, "/");
+  const reviewMatch = clean.match(/^70-Field-Notes-Reviews\/case-study-(.+)$/i);
+  if (reviewMatch) return "/review/" + slugifyRoutePart(reviewMatch[1]);
+  const parts = clean.split("/").filter(Boolean);
+  const last = parts[parts.length - 1] || "";
+  if (/^\{?index\}?$/i.test(last)){
+    const parent = parts[parts.length - 2] || "home";
+    return "/note/" + slugifyRoutePart(parent);
+  }
+  return "/note/" + slugifyRoutePart(last);
+}
+function rebuildNoteRoutes(notes){
+  for (const k of Object.keys(NOTE_ROUTES)) delete NOTE_ROUTES[k];
+  for (const k of Object.keys(ROUTE_BY_NOTE)) delete ROUTE_BY_NOTE[k];
+  const sorted = [...(notes || [])].sort((a, b) => a.id.localeCompare(b.id));
+  for (const n of sorted){
+    let route = computeBaseRoute(n.id);
+    if (NOTE_ROUTES[route] && NOTE_ROUTES[route].toLowerCase() !== n.id.toLowerCase()){
+      const parts = n.id.split("/").filter(Boolean);
+      const parent = slugifyRoutePart(parts[parts.length - 2] || "doc");
+      const base = route.replace(/^\/(note|review)\//, "");
+      route = `/${route.startsWith("/review/") ? "review" : "note"}/${parent}-${base}`;
+    }
+    NOTE_ROUTES[route] = n.id;
+    ROUTE_BY_NOTE[n.id.toLowerCase()] = route;
+  }
+}
 function getRoutePath(){
   if (!/^https?:$/i.test(location.protocol)) return "";
-  let p = location.pathname.replace(/\/+$/, "");
-  const m = p.match(/(\/review\/[^/]+)$/i);
+  try {
+    const q = new URLSearchParams(location.search).get("r");
+    if (q && /^\/(review|note)\/[^/]+$/i.test(q.replace(/\/+$/, ""))){
+      return q.replace(/\/+$/, "").toLowerCase();
+    }
+  } catch (e) {}
+  const p = location.pathname.replace(/\/+$/, "");
+  const m = p.match(/(\/(?:review|note)\/[^/]+)$/i);
   return m ? m[1].toLowerCase() : "";
 }
 function getSiteRootPath(){
-  const m = location.pathname.match(/^(.*?)\/review(?:\/.*)?$/i);
+  const m = location.pathname.match(/^(.*?)\/(?:review|note)(?:\/.*)?$/i);
   if (m) return (m[1] || "") + "/";
   return location.pathname || "/";
 }
+function getShareUrl(noteId){
+  const route = noteId ? ROUTE_BY_NOTE[String(noteId).toLowerCase()] : null;
+  if (!route) return location.href;
+  const chQuery = (Drawer.mode === "chapter" && Drawer.chapIdx > 0) ? `?ch=${Drawer.chapIdx + 1}` : "";
+  if (/^https?:$/i.test(location.protocol)){
+    const root = getSiteRootPath().replace(/\/+$/, "");
+    return location.origin + root + route + chQuery;
+  }
+  return PUBLIC_ORIGIN + route + chQuery;
+}
 function syncRouteUrl(noteId, replace){
+  const n = noteId ? state.byId.get(String(noteId).toLowerCase()) : null;
+  document.title = n ? `${n.title} · Knowledge System` : "Knowledge System · Dashboard";
   if (!/^https?:$/i.test(location.protocol) || !history?.pushState) return;
   const targetRoute = noteId ? ROUTE_BY_NOTE[String(noteId).toLowerCase()] : null;
   const root = getSiteRootPath().replace(/\/+$/, "");
   const desired = targetRoute ? (root + targetRoute) : (root || "/");
-  if (location.pathname.replace(/\/+$/, "") === desired.replace(/\/+$/, "")) return;
+  const curFull = location.pathname.replace(/\/+$/, "") + (location.search || "");
+  if (curFull === desired.replace(/\/+$/, "")) return;
   try { history[replace ? "replaceState" : "pushState"]({ noteId: noteId || null }, "", desired); } catch (e) {}
 }
 function applyRouteFromLocation(){
@@ -700,8 +753,18 @@ function applyRouteFromLocation(){
   if (!noteId) return false;
   const n = state.byId.get(noteId.toLowerCase());
   if (!n) return false;
+  let targetChap = 0;
+  try {
+    const ch = parseInt(new URLSearchParams(location.search).get("ch") || "", 10);
+    if (!isNaN(ch) && ch > 1) targetChap = ch - 1;
+  } catch (e) {}
   expandOnly(n.section);
   Drawer.open(n.id, false, true);
+  if (targetChap > 0 && targetChap < Drawer.chapters.length){
+    Drawer.chapIdx = targetChap;
+    Drawer.renderPage(n, true);
+  }
+  syncRouteUrl(n.id, true);
   return true;
 }
 
@@ -879,6 +942,7 @@ function buildIndex(files){
   }).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 
   Object.assign(state, {notes, tours, byId, byBase, planned});
+  rebuildNoteRoutes(notes);
 }
 
 /* =========================================================
@@ -2364,6 +2428,22 @@ $("#rNext").onclick = () => {
   }
 };
 $("#rModeToggle").onclick = () => Drawer.toggleMode();
+$("#rCopyLink").onclick = async () => {
+  const url = getShareUrl(Drawer.current);
+  const btn = $("#rCopyLink");
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+    else {
+      const ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    btn.textContent = "✓ Đã chép link";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = "🔗 Copy link"; }, 1800);
+  } catch (e) {
+    prompt("Sao chép link bài viết:", url);
+  }
+};
 
 /* =========================================================
    GRAPH (force-directed, canvas)

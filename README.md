@@ -35,12 +35,11 @@ Knowledge System/
 │   ├── 05-Level-Design-Spatial-Aesthetics/
 │   ├── 06-Game-Balancing-Decision-Math/
 │   ├── 07-Gaming-Evolution-History/
-│   │   ├── 01-Eras-and-Pivots/
 │   │   ├── 02-Genre-Lineages/
-│   │   ├── 03-Paradigms-and-Shifts/
 │   │   └── 04-Auteurs-and-Studios/
 │   ├── 08-UI-UX-and-Accessibility/
-│   └── 09-My-Lens-System/
+│   ├── 09-My-Lens-System/
+│   └── 10-Classics-and-Foundations/
 ├── 20-Psychology-Cognitive-Science/
 ├── 30-Economics-Market-Systems/
 ├── 40-Cybernetics-Systems-Theory/

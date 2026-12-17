@@ -148,7 +148,7 @@ Bên cạnh việc tự làm game, ASW là một nhà phát hành mát tay cho c
 - **Lịch sử & Phả hệ Thể loại:**
   - [[10-Game-Design/07-Gaming-Evolution-History/{index}|07 · Gaming Evolution & History]]
   - [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-fighting-games|Evolution of Fighting Games]]
-  - [[10-Game-Design/07-Gaming-Evolution-History/03-Paradigms-and-Shifts/transition-from-sprites-to-polygons|Transition from Sprites to Polygons]]
+  - [[10-Game-Design/02-Game-Feel-Kinesthetics/transition-from-sprites-to-polygons|Transition from Sprites to Polygons]]
 - **Cơ chế Game Design liên quan:**
   - [[10-Game-Design/02-Game-Feel-Kinesthetics/hitstop-and-screen-shake|Hitstop & Screen Shake]]
   - [[10-Game-Design/06-Game-Balancing-Decision-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]

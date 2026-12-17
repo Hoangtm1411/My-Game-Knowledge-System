@@ -73,15 +73,6 @@ fs.mkdirSync(path.join(SITE_DIR, "quartz"), { recursive: true })
 fs.mkdirSync(path.join(SITE_DIR, "garden"), { recursive: true })
 
 fs.copyFileSync(path.join(ROOT, "Knowledge-Dashboard.html"), path.join(SITE_DIR, "index.html"))
-// Deep-link static entrypoints (works on both Vercel & GitHub Pages with zero rewrite issues)
-const STATIC_ROUTES = [
-  "review/blazblue-entropy-effect",
-]
-for (const route of STATIC_ROUTES) {
-  const dir = path.join(SITE_DIR, ...route.split("/"))
-  fs.mkdirSync(dir, { recursive: true })
-  fs.copyFileSync(path.join(ROOT, "Knowledge-Dashboard.html"), path.join(dir, "index.html"))
-}
 for (const css of PUBLIC_CSS) {
   const src = path.join(ROOT, css)
   if (fs.existsSync(src)) {
@@ -154,4 +145,69 @@ fs.writeFileSync(
   "utf8",
 )
 
-console.log(`Assembled _site/ successfully with ${files.length} markdown files.`)
+// 6. Auto-generate lightweight static deep-link entrypoints for EVERY note (/review/<slug> & /note/<slug>)
+function slugifyRoutePart(s) {
+  return String(s || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+}
+function computeBaseRoute(noteId) {
+  const clean = String(noteId || "").replace(/\.md$/i, "").replace(/\\/g, "/")
+  const reviewMatch = clean.match(/^70-Field-Notes-Reviews\/case-study-(.+)$/i)
+  if (reviewMatch) return "/review/" + slugifyRoutePart(reviewMatch[1])
+  const parts = clean.split("/").filter(Boolean)
+  const last = parts[parts.length - 1] || ""
+  if (/^\{?index\}?$/i.test(last)) {
+    const parent = parts[parts.length - 2] || "home"
+    return "/note/" + slugifyRoutePart(parent)
+  }
+  return "/note/" + slugifyRoutePart(last)
+}
+function extractTitle(md, fallback) {
+  const fm = md.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---/)
+  if (fm) {
+    const tm = fm[1].match(/^title\s*:\s*(.+)$/m)
+    if (tm) return tm[1].trim().replace(/^["']|["']$/g, "")
+  }
+  const h1 = md.match(/^#\s+(.+)$/m)
+  return h1 ? h1[1].trim() : fallback
+}
+const escHtml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
+
+const routeMap = new Map()
+const sortedFiles = [...files].sort((a, b) => a.path.localeCompare(b.path))
+for (const f of sortedFiles) {
+  const id = f.path.replace(/\.md$/i, "")
+  let route = computeBaseRoute(id)
+  if (routeMap.has(route) && routeMap.get(route) !== id) {
+    const parts = id.split("/").filter(Boolean)
+    const parent = slugifyRoutePart(parts[parts.length - 2] || "doc")
+    const base = route.replace(/^\/(note|review)\//, "")
+    route = `/${route.startsWith("/review/") ? "review" : "note"}/${parent}-${base}`
+  }
+  routeMap.set(route, id)
+  const title = extractTitle(f.text, id.split("/").pop())
+  const relDir = route.replace(/^\/+/, "")
+  const outDir = path.join(SITE_DIR, ...relDir.split("/"))
+  fs.mkdirSync(outDir, { recursive: true })
+  const stubHtml = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<title>${escHtml(title)} · Knowledge System</title>
+<meta property="og:title" content="${escHtml(title)} · Knowledge System">
+<script>(function(){var q=location.search?location.search.replace(/^\\?/,"&"):"";location.replace("../../?r="+encodeURIComponent(${JSON.stringify(route)})+q);})();</script>
+</head><body><p>Đang mở <a href="../../?r=${encodeURIComponent(route)}">${escHtml(title)}</a>...</p></body></html>\n`
+  fs.writeFileSync(path.join(outDir, "index.html"), stubHtml, "utf8")
+}
+
+// GitHub Pages SPA 404 fallback for any /note/* or /review/* deep link
+fs.writeFileSync(
+  path.join(SITE_DIR, "404.html"),
+  `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Knowledge System</title>
+<script>(function(){var m=location.pathname.match(/^(.*?)(\\/(?:review|note)\\/[^/]+)\\/?$/i);if(m){var root=(m[1]||"")+"/";var q=location.search?location.search.replace(/^\\?/,"&"):"";location.replace(root+"?r="+encodeURIComponent(m[2].toLowerCase())+q);}})();</script>
+</head><body><p>Không tìm thấy trang. <a href="/">Về trang chủ Knowledge System</a></p></body></html>\n`,
+  "utf8",
+)
+
+console.log(`Assembled _site/ successfully with ${files.length} markdown files and ${routeMap.size} static sublink routes.`)

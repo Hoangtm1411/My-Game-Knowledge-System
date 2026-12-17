@@ -6,7 +6,7 @@ aliases:
   - Biểu đồ Carroll
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "10"
 status: evergreen
 tags: [game-design, history, puzzle-design, logic, board-game, formal-systems]
 sources:
@@ -16,7 +16,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Lewis Carroll – The Game of Logic & Thiết kế Cơ chế Tư duy
-↑ [[10-Game-Design/07-Gaming-Evolution-History/03-Paradigms-and-Shifts/{index}|03 · Paradigms & Shifts]] · [[10-Game-Design/07-Gaming-Evolution-History/{index}|07 · Gaming Evolution & History]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Classics & Foundations]]
 
 > [!abstract] Tóm tắt cốt lõi
 > Xuất bản năm 1886, **The Game of Logic** của nhà toán học **Lewis Carroll** (tác giả *Alice in Wonderland*) biến bộ môn **tam đoạn luận (syllogistic logic)** khô khan thành một **trò chơi bàn cờ giải đố** gồm 1 tấm bìa hai sơ đồ và **9 quân cờ** (4 đỏ, 5 xám). Đây là ví dụ kinh điển đầu tiên về **Gamification có chiều sâu hệ thống**: biến phép suy luận trừu tượng thành thao tác đặt quân trực quan có thể kiểm chứng ngay bằng mắt.

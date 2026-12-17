@@ -5,6 +5,8 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/review/:slug", "destination": "/" },
-    { "source": "/review/:slug/", "destination": "/" }
+    { "source": "/review/:slug/", "destination": "/" },
+    { "source": "/note/:path*", "destination": "/" },
+    { "source": "/note/:path*/", "destination": "/" }
   ]
 }

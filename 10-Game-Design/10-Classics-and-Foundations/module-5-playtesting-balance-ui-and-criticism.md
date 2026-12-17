@@ -17,7 +17,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Module 5 – Playtesting, Cân bằng, UI & Phê bình Game (Levels 11–20)
-↑ [[10-Game-Design/10-Game-Design-Foundations-Course/{index}|10 · Game Design Concepts (Ian Schreiber)]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Game Design Concepts (Ian Schreiber)]]
 
 > [!abstract] Tóm tắt cốt lõi
 > Nửa sau khóa học (**Levels 11–20**) chuyển hoàn toàn sang thực chiến: từ **quy trình Playtest 4 tầng** (Solo → Designer → Non-Designer → Blindtesting), sang **kỹ thuật Cân bằng Game (Level 16)**, **thiết kế Giao diện Người dùng (Level 17)**, **đánh bóng bản cuối (Level 18)**, đến **Phê bình chuyên sâu (Level 19)** và **lộ trình phát triển lâu dài của Game Designer (Level 20)**.
@@ -113,6 +113,6 @@ Ian Schreiber khép khóa học bằng một lời nhắc thực tế: **không 
 
 ## 🔗 Liên kết liên quan
 
-- **Module trước:** [[10-Game-Design/10-Game-Design-Foundations-Course/module-4-narrative-and-nonlinear-storytelling|Module 4 – Cốt truyện & Kể chuyện Phi tuyến tính (Levels 9–10)]]
+- **Module trước:** [[10-Game-Design/10-Classics-and-Foundations/module-4-narrative-and-nonlinear-storytelling|Module 4 – Cốt truyện & Kể chuyện Phi tuyến tính (Levels 9–10)]]
 - **Trụ cột liên quan:** [[10-Game-Design/06-Game-Balancing-Decision-Math/transitive-vs-intransitive-relationships|Transitive vs Intransitive]] · [[10-Game-Design/08-UI-UX-and-Accessibility/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]]
 - **Nguồn gốc:** Ian Schreiber ([Level 11](https://gamedesignconcepts.wordpress.com/2009/08/03/level-11-design-project-overview/) – [Level 20](https://gamedesignconcepts.wordpress.com/2009/09/03/level-20-course-summary-and-next-steps/)), lưu trữ qua [Ludo School](https://lab.ludo.school).

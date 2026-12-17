@@ -17,7 +17,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Module 2 – Mechanics, Dynamics & Games as Art (Levels 5–6)
-↑ [[10-Game-Design/10-Game-Design-Foundations-Course/{index}|10 · Game Design Concepts (Ian Schreiber)]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Game Design Concepts (Ian Schreiber)]]
 
 > [!abstract] Tóm tắt cốt lõi
 > **Level 5** giải thích cầu nối quan trọng nhất trong Game Design: cách những dòng luật khô khan (**Mechanics**) sinh ra hành vi thực tế của người chơi (**Dynamics**), vòng phản hồi (**Feedback Loops**) và chiều sâu tự phát (**Emergence**). **Level 6** mở rộng góc nhìn sang **Games as Art** qua mô hình 6 bước sáng tạo của Scott McCloud và cách dùng cơ chế game để truyền tải thông điệp nghệ thuật.
@@ -83,6 +83,6 @@ Thay vì sa đà vào tranh cãi vô tận *"Game có phải nghệ thuật khô
 
 ## 🔗 Liên kết liên quan
 
-- **Module trước / sau:** [[10-Game-Design/10-Game-Design-Foundations-Course/module-1-foundations-iteration-and-formal-elements|Module 1 (Levels 1–4)]] · [[10-Game-Design/10-Game-Design-Foundations-Course/module-3-decisions-flow-and-player-typologies|Module 3 (Levels 7–8)]]
+- **Module trước / sau:** [[10-Game-Design/10-Classics-and-Foundations/module-1-foundations-iteration-and-formal-elements|Module 1 (Levels 1–4)]] · [[10-Game-Design/10-Classics-and-Foundations/module-3-decisions-flow-and-player-typologies|Module 3 (Levels 7–8)]]
 - **Trụ cột liên quan:** [[10-Game-Design/01-Systems-Thinking-Economy/state-space-and-emergence|State Space & Emergence]] · [[10-Game-Design/01-Systems-Thinking-Economy/positive-and-negative-feedback-loops|Positive & Negative Feedback Loops]]
 - **Nguồn gốc:** Ian Schreiber ([Level 5](https://gamedesignconcepts.wordpress.com/2009/07/13/level-5-mechanics-and-dynamics/), [Level 6](https://gamedesignconcepts.wordpress.com/2009/07/16/level-6-games-and-art/)), lưu trữ qua [Ludo School](https://lab.ludo.school).

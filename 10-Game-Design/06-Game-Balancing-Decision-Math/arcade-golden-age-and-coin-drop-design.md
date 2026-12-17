@@ -4,7 +4,7 @@ aliases:
   - Kỷ nguyên Vàng Arcade và Thiết kế Ép Nhả Xèng
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "06"
 status: blueprint
 tags: [game-design, gaming-history, arcade, balancing]
 sources: []

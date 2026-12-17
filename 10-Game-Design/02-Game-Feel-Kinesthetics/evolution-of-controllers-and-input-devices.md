@@ -4,7 +4,7 @@ aliases:
   - Tiến hóa Tay cầm và Thiết bị Đầu vào
 type: concept
 section: 10-Game-Design
-pillar: "07"
+pillar: "02"
 status: blueprint
 tags: [game-design, gaming-history, game-feel, hci]
 sources: []

@@ -87,6 +87,6 @@ Wells đo cự ly bằng thước dây hoặc sợi dây cố định, phân hó
 
 ## 🔗 Liên kết liên quan
 
-- **Tác phẩm song hành:** [[10-Game-Design/07-Gaming-Evolution-History/01-Eras-and-Pivots/hg-wells-floor-games-and-sandbox-play|H. G. Wells – Floor Games & Sandbox Play (1911)]]
+- **Tác phẩm song hành:** [[10-Game-Design/10-Classics-and-Foundations/hg-wells-floor-games-and-sandbox-play|H. G. Wells – Floor Games & Sandbox Play (1911)]]
 - **Cân bằng & Toán học quyết định:** [[10-Game-Design/06-Game-Balancing-Decision-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]]
 - **Nguồn gốc tài liệu:** H. G. Wells (*Little Wars*, 1913 — Project Gutenberg eBook #3691), lưu trữ tham khảo từ [Ludo School Library](https://lab.ludo.school).

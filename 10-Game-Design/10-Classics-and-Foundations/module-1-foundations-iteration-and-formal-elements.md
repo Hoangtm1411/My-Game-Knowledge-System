@@ -18,7 +18,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Module 1 – Nền tảng, Iteration & Yếu tố Hình thức (Levels 1–4)
-↑ [[10-Game-Design/10-Game-Design-Foundations-Course/{index}|10 · Game Design Concepts (Ian Schreiber)]]
+↑ [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Game Design Concepts (Ian Schreiber)]]
 
 > [!abstract] Tóm tắt cốt lõi
 > Bốn bài đầu tiên của khóa **Game Design Concepts** xây dựng bộ từ vựng chuyên môn cho Game Designer: **Game là gì**, **thiết kế game thực chất là quy trình thử-sai khoa học (Iteration)**, **9 yếu tố nguyên tử cấu thành mọi trò chơi**, và **cách sinh ý tưởng + làm Paper Prototype nhanh nhất có thể**.
@@ -107,6 +107,6 @@ Game Design không phải là "ngồi nghĩ ra một ý tưởng thiên tài r�
 
 ## 🔗 Liên kết liên quan
 
-- **Module tiếp theo:** [[10-Game-Design/10-Game-Design-Foundations-Course/module-2-mechanics-dynamics-and-games-as-art|Module 2 – Mechanics, Dynamics & Games as Art (Levels 5–6)]]
+- **Module tiếp theo:** [[10-Game-Design/10-Classics-and-Foundations/module-2-mechanics-dynamics-and-games-as-art|Module 2 – Mechanics, Dynamics & Games as Art (Levels 5–6)]]
 - **Trụ cột liên quan:** [[10-Game-Design/01-Systems-Thinking-Economy/system-dynamics-and-parts|System Dynamics & Parts]] · [[10-Game-Design/09-My-Lens-System/game-elements-and-core-essence|Game Elements & Core Essence]]
 - **Nguồn gốc:** Ian Schreiber ([Level 1](https://gamedesignconcepts.wordpress.com/2009/06/29/level-1-overview-what-is-a-game/), [Level 2](https://gamedesignconcepts.wordpress.com/2009/07/02/level-2-game-design-iteration-and-rapid-prototyping/), [Level 3](https://gamedesignconcepts.wordpress.com/2009/07/06/level-3-formal-elements-of-games/), [Level 4](https://gamedesignconcepts.wordpress.com/2009/07/09/level-4-the-early-stages-of-the-design-process/)), lưu trữ qua [Ludo School](https://lab.ludo.school).
