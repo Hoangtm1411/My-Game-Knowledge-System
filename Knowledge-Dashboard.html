@@ -513,14 +513,241 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 .tour-finish-info { font-size: 13px; color: var(--text); }
 .tour-finish-info small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
 .tour-finish-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* =========================================================
+   WIKIPEDIA VECTOR 2022 READER UX + MAIN MENU 3 MỤC
+   (Tự động thừa kế bảng màu & font của CP2077 / Stanley Parable / DMC5 local)
+   ========================================================= */
+.brand { position: relative; }
+.ks-menu-btn {
+  width: 34px; height: 34px; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--line);
+  color: var(--text); cursor: pointer; font-size: 17px; line-height: 1;
+  flex-shrink: 0; transition: border-color .15s, background .15s;
+}
+.ks-menu-btn:hover, .ks-menu-btn[aria-expanded="true"] {
+  border-color: var(--accent); background: var(--soft); color: var(--accent);
+}
+.ks-main-menu-pop {
+  display: none; position: fixed; top: 56px; left: 16px; width: 256px;
+  background: var(--panel); border: 1px solid var(--line-2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+  padding: 12px 14px; z-index: 120; max-height: calc(100vh - 76px); overflow-y: auto;
+}
+.ks-main-menu-pop.open { display: block; }
+.wiki-panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 7px; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.wiki-panel-title { font-weight: 700; font-size: 12.5px; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+.wiki-mini-btn {
+  background: var(--panel-2); color: var(--muted);
+  border: 1px solid var(--line); padding: 2px 7px !important;
+  font-size: 11px !important; cursor: pointer; line-height: 1.4;
+}
+.wiki-mini-btn:hover { border-color: var(--accent); color: var(--text); }
+
+.wiki-menu-sec {
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+}
+.wiki-menu-sec:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+.wiki-menu-sec-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;
+}
+.wiki-menu-sec-toggle {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none !important; border: none !important; padding: 3px 2px !important; cursor: pointer;
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; text-align: left;
+}
+.wiki-menu-sec-toggle:hover { color: var(--text); }
+.wiki-menu-arrow { display: inline-block; width: 12px; font-size: 11px; color: var(--accent); transition: transform .15s; }
+.wiki-menu-sec.is-collapsed .wiki-menu-arrow { transform: rotate(-90deg); }
+.wiki-menu-sec.is-collapsed .wiki-menu-sec-body { display: none; }
+.wiki-menu-subtag { font-size: 10.5px; font-weight: 500; color: var(--faint); margin-left: 4px; }
+.wiki-menu-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 5px 7px; margin: 1px -7px; font-size: 12.8px; line-height: 1.35;
+  color: var(--accent-hover, var(--accent)); cursor: pointer; text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.wiki-menu-link:hover { background: var(--soft); color: var(--text); text-decoration: none; }
+.wiki-menu-link.is-active-branch {
+  font-weight: 700; color: var(--text);
+  background: var(--soft); border-left-color: var(--accent);
+}
+.wiki-menu-chev { font-size: 11px; color: var(--faint); flex-shrink: 0; }
+.wiki-menu-link.is-active-branch .wiki-menu-chev { color: var(--accent); }
+
+/* Hover Flyout Submenu & Preview Pop */
+.wiki-flyout {
+  display: none; position: fixed; z-index: 130;
+  width: 280px; max-height: 70vh; overflow-y: auto;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line-2); box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+  padding: 10px 12px;
+}
+.wiki-flyout.open { display: block; }
+.wiki-flyout-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--line);
+  font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+}
+.wiki-flyout-item {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; margin: 2px 0; font-size: 12.8px; line-height: 1.35;
+  color: var(--accent-hover, var(--accent)); text-decoration: none; cursor: pointer;
+  border-left: 2.5px solid transparent;
+}
+.wiki-flyout-item:hover { background: var(--soft); color: var(--text); text-decoration: none; }
+.wiki-flyout-item.is-reading {
+  background: var(--soft); color: var(--text); font-weight: 700; border-left-color: var(--accent);
+}
+.wiki-flyout-item.is-stub { color: var(--faint); }
+.wiki-flyout-badge {
+  flex-shrink: 0; font-size: 10px; font-weight: 700; padding: 1px 6px;
+  background: var(--accent); color: var(--accent-text, #000); text-transform: uppercase;
+}
+.wiki-preview-pop {
+  display: none; position: fixed; z-index: 135;
+  width: 310px; max-width: calc(100vw - 24px);
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line-2); box-shadow: 0 8px 26px rgba(0,0,0,0.72);
+  padding: 11px 13px; font-size: 13px; line-height: 1.5; pointer-events: none;
+}
+.wiki-preview-pop.show { display: block; }
+.wiki-preview-pop-title { font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.wiki-preview-pop-desc { color: var(--muted); }
+
+/* 3-column Wikipedia Reader Grid inside #view-reader */
+.wiki-reader-grid {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr) 236px;
+  gap: 22px; align-items: start; width: 100%;
+}
+.wiki-reader-grid.hide-toc   { grid-template-columns: minmax(0, 1fr) 236px; gap: 22px; }
+.wiki-reader-grid.hide-links { grid-template-columns: 216px minmax(0, 1fr); gap: 22px; }
+.wiki-reader-grid.hide-toc.hide-links { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.wiki-reader-grid.hide-toc .wiki-side-left,
+.wiki-reader-grid.hide-links .wiki-side-right { display: none; }
+
+.wiki-side {
+  position: sticky; top: 14px;
+  max-height: calc(100vh - 110px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 12px 13px; font-size: 13px; line-height: 1.45;
+  scrollbar-width: thin;
+}
+.wiki-toc-list { list-style: none; margin: 0; padding: 0; }
+.wiki-toc-link {
+  display: block; padding: 4px 6px; font-size: 12.6px; line-height: 1.38;
+  color: var(--accent-hover, var(--muted)); text-decoration: none;
+  border-left: 2px solid transparent; cursor: pointer;
+}
+.wiki-toc-link:hover { background: var(--soft); color: var(--text); }
+.wiki-toc-link.active {
+  color: var(--text); font-weight: 700;
+  border-left-color: var(--accent); background: var(--soft);
+}
+.wiki-toc-sub { list-style: none; margin: 1px 0 3px 10px; padding: 0; }
+.wiki-toc-sub .wiki-toc-link { font-size: 12px; padding: 3px 6px; opacity: .9; }
+
+.wiki-restore-bar {
+  display: none; align-items: center; gap: 8px; width: 100%; margin-bottom: 4px;
+}
+.wiki-reader-grid.hide-toc .wiki-restore-bar,
+.wiki-reader-grid.hide-links .wiki-restore-bar { display: flex; }
+.wiki-restore-btn {
+  display: none; background: var(--panel-2); color: var(--muted);
+  border: 1px solid var(--line); padding: 4px 10px !important; font-size: 11.5px !important; cursor: pointer;
+}
+.wiki-restore-btn:hover { border-color: var(--accent); color: var(--text); }
+.wiki-reader-grid.hide-toc .wiki-restore-toc { display: inline-flex; }
+.wiki-reader-grid.hide-links .wiki-restore-links { display: inline-flex; margin-left: auto; }
+
+.wiki-article-col { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.wiki-reader-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  border-bottom: 1px solid var(--line); padding-bottom: 2px;
+}
+.wiki-reader-tabs { display: flex; gap: 16px; }
+.wiki-rtab {
+  position: relative; background: none !important; border: none !important;
+  padding: 7px 2px 8px !important; cursor: pointer;
+  font-size: 13px; color: var(--muted); font-weight: 500;
+}
+.wiki-rtab:hover { color: var(--text); }
+.wiki-rtab.active { color: var(--text); font-weight: 700; }
+.wiki-rtab.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px;
+  height: 2.5px; background: var(--accent);
+}
+.wiki-reader-tools { display: flex; align-items: center; gap: 12px; }
+.wiki-copylink-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none !important; border: none !important; padding: 4px 2px !important;
+  color: var(--accent-hover, var(--accent)); font-size: 12.8px; cursor: pointer;
+}
+.wiki-copylink-btn:hover { color: var(--text); text-decoration: underline; }
+.wiki-obsidian-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px !important; border-radius: 3px;
+  background: rgba(139, 92, 246, 0.16) !important;
+  border: 1px solid rgba(167, 139, 250, 0.58) !important;
+  color: #c4b5fd !important; font-size: 12.5px; font-weight: 600;
+  text-decoration: none !important;
+  transition: background .15s, border-color .15s, transform .12s, box-shadow .15s;
+}
+.wiki-obsidian-btn:hover {
+  background: rgba(139, 92, 246, 0.30) !important;
+  border-color: #a78bfa !important; color: #ffffff !important;
+  transform: translateY(-1px); box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35);
+}
+.wiki-obsidian-btn img { width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; }
+
+.wiki-rlink-group { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.wiki-rlink-group:last-child { border-bottom: none; padding-bottom: 0; }
+.wiki-rlink-label {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px;
+}
+.wiki-rlink-count {
+  font-family: var(--font-mono, monospace); font-size: 10.5px;
+  padding: 1px 6px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+}
+.wiki-side-right .list { margin: 0; padding: 0; list-style: none; }
+.wiki-side-right .list li { padding: 4px 0; font-size: 12.5px; line-height: 1.38; }
+
+.reader-stage { max-width: 780px; }
+.reader-stage .md { font-size: 15.5px; line-height: 1.7; }
+
+@media (max-width: 1180px) {
+  .wiki-reader-grid { grid-template-columns: 200px minmax(0, 1fr); }
+  .wiki-side-right { display: none; }
+}
+@media (max-width: 860px) {
+  .wiki-reader-grid { grid-template-columns: minmax(0, 1fr); }
+  .wiki-side-left { display: none; }
+}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
+    <button id="btnMainMenu" class="ks-menu-btn" aria-expanded="false" title="Menu nhanh (Bài viết gợi ý · Góc nhìn · Sổ tay thiết kế)">☰</button>
     <div class="logo">KS</div>
-    <div><b>Knowledge System</b><small>Dashboard · bản mockup</small></div>
+    <div><b>Knowledge System</b><small>Sổ tay &amp; Góc nhìn Làm Game</small></div>
+    <div id="mainMenuPop" class="ks-main-menu-pop">
+      <div class="wiki-panel-head">
+        <span class="wiki-panel-title">Main menu</span>
+        <button type="button" id="btnCloseMainMenu" class="wiki-mini-btn">đóng</button>
+      </div>
+      <div id="mainMenuBody"></div>
+    </div>
   </div>
   <div class="search"><input id="search" placeholder="Tìm theo tiêu đề, đường dẫn, tag…  (phím /)"></div>
   <div class="actions">
@@ -593,51 +820,95 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
     <section class="view" id="view-tours"></section>
 
     <section class="view" id="view-reader">
-      <div class="reader-shell">
-        <div class="reader-head">
-          <button id="rBack" title="Quay lại danh sách (Esc)">← Quay lại</button>
-          <img id="rCover" class="reader-cover" alt="" loading="lazy">
-          <div class="reader-head-title">
-            <h2 id="rTitle"></h2>
+      <div class="wiki-reader-grid" id="rWikiGrid">
+        <!-- LEFT STICKY: Contents (TOC) -->
+        <aside class="wiki-side wiki-side-left" id="rTocCol">
+          <div class="wiki-panel-head">
+            <span class="wiki-panel-title">Contents</span>
+            <button type="button" id="rHideToc" class="wiki-mini-btn">hide</button>
           </div>
-          <div class="reader-head-acts">
-            <button id="rCopyLink" title="Sao chép link chia sẻ bài viết">🔗 Copy link</button>
-            <button id="rModeToggle" title="Chuyển giữa đọc từng chap và xem toàn bài">📖 Đọc từng chap</button>
-            <a id="rObsidian" class="pill" style="text-decoration:none;padding:6px 11px" title="Mở trong Obsidian">Mở trong Obsidian ↗</a>
+          <ul class="wiki-toc-list" id="rTocList"></ul>
+        </aside>
+
+        <!-- CENTER: Article Shell -->
+        <div class="wiki-article-col">
+          <div class="wiki-restore-bar">
+            <button type="button" id="rShowToc" class="wiki-restore-btn wiki-restore-toc">☰ Hiện Contents</button>
+            <button type="button" id="rShowLinks" class="wiki-restore-btn wiki-restore-links">🔗 Hiện Liên kết &amp; Backlinks</button>
           </div>
-        </div>
-        <div class="chap-progress-row" id="rChapProgWrap" style="display:none">
-          <div class="chap-progress"><i id="rChapProg" style="width:100%"></i></div>
-          <span class="chap-prog-pct" id="rChapProgPct"></span>
-        </div>
-        <div class="reader-meta" id="rMeta"></div>
-        <div class="chap-strip-wrap" id="rChapWrap">
-          <div class="chap-strip-top">
-            <span id="rChapLabel">Chap 1</span>
-            <span class="muted">Phím ← / → để lật chap · Esc để quay lại</span>
-          </div>
-          <div class="chap-strip" id="rChapStrip"></div>
-        </div>
-        <div class="reader-stage" id="rStage">
-          <div class="reader-stage-main">
-            <div class="md" id="rBody"></div>
-            <div class="reader-links" id="rLinks">
-              <div><h4>Liên kết đi ↗</h4><ul class="list" id="rOut"></ul></div>
-              <div><h4>Backlinks ↙</h4><ul class="list" id="rIn"></ul></div>
+          <div class="reader-shell">
+            <div class="reader-head">
+              <button id="rBack" title="Quay lại danh sách (Esc)">← Quay lại</button>
+              <img id="rCover" class="reader-cover" alt="" loading="lazy">
+              <div class="reader-head-title">
+                <h2 id="rTitle"></h2>
+              </div>
+            </div>
+            <div class="wiki-reader-toolbar">
+              <div class="wiki-reader-tabs">
+                <button type="button" class="wiki-rtab active" data-rmode="full">Bài viết</button>
+                <button type="button" class="wiki-rtab" data-rmode="chapter" id="rTabChapter">Đọc từng chap</button>
+              </div>
+              <div class="wiki-reader-tools">
+                <button type="button" id="rCopyLink" class="wiki-copylink-btn" title="Sao chép link chia sẻ bài viết">🔗 Copy link</button>
+                <a id="rObsidian" class="wiki-obsidian-btn" title="Mở ghi chú này trực tiếp trong Obsidian">
+                  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/2023_Obsidian_logo.svg/1280px-2023_Obsidian_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="" referrerpolicy="no-referrer">
+                  <span>Mở Obsidian ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="chap-progress-row" id="rChapProgWrap" style="display:none">
+              <div class="chap-progress"><i id="rChapProg" style="width:100%"></i></div>
+              <span class="chap-prog-pct" id="rChapProgPct"></span>
+            </div>
+            <div class="reader-meta" id="rMeta"></div>
+            <div class="chap-strip-wrap" id="rChapWrap">
+              <div class="chap-strip-top">
+                <span id="rChapLabel">Chap 1</span>
+                <span class="muted">Phím ← / → để lật chap · Esc để quay lại</span>
+              </div>
+              <div class="chap-strip" id="rChapStrip"></div>
+            </div>
+            <div class="reader-stage" id="rStage">
+              <div class="reader-stage-main">
+                <div class="md" id="rBody"></div>
+              </div>
+              <aside class="reader-art-rail" id="rArtRail" aria-label="Hình ảnh minh họa chap"></aside>
+            </div>
+            <div class="tour-finish-bar" id="rTourFinish" style="display:none"></div>
+            <div class="reader-foot" id="rFoot">
+              <button id="rPrev">← Chap trước</button>
+              <span class="chap-pos" id="rPos"></span>
+              <button id="rNext">Chap sau →</button>
             </div>
           </div>
-          <aside class="reader-art-rail" id="rArtRail" aria-label="Hình ảnh minh họa chap"></aside>
         </div>
-        <div class="tour-finish-bar" id="rTourFinish" style="display:none"></div>
-        <div class="reader-foot" id="rFoot">
-          <button id="rPrev">← Chap trước</button>
-          <span class="chap-pos" id="rPos"></span>
-          <button id="rNext">Chap sau →</button>
-        </div>
+
+        <!-- RIGHT OPTIONAL SIDEBAR: Liên kết & Backlinks -->
+        <aside class="wiki-side wiki-side-right" id="rLinksCol">
+          <div class="wiki-panel-head">
+            <span class="wiki-panel-title">Liên kết &amp; Backlinks</span>
+            <button type="button" id="rHideLinks" class="wiki-mini-btn">hide</button>
+          </div>
+          <div class="wiki-rlink-group">
+            <div class="wiki-rlink-label"><span>Liên kết đi ↗</span><span class="wiki-rlink-count" id="rOutCount">0</span></div>
+            <ul class="list" id="rOut"></ul>
+          </div>
+          <div class="wiki-rlink-group">
+            <div class="wiki-rlink-label"><span>Backlinks ↙</span><span class="wiki-rlink-count" id="rInCount">0</span></div>
+            <ul class="list" id="rIn"></ul>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
 </div>
+
+<div id="wikiPreviewPop" class="wiki-preview-pop">
+  <div id="wikiPreviewTitle" class="wiki-preview-pop-title"></div>
+  <div id="wikiPreviewDesc" class="wiki-preview-pop-desc"></div>
+</div>
+<div id="menuFlyout" class="wiki-flyout"></div>
 
 <script>
 /* =========================================================
@@ -2230,7 +2501,8 @@ const Drawer = {
   prevView: "notes",
   chapters: [],
   chapIdx: 0,
-  mode: "chapter", // "chapter" | "full"
+  mode: "full", // "full" (Bài viết kiểu Wikipedia) | "chapter" (Đọc từng chap)
+  glossary: new Map(),
 
   open(id, keep, fromPop, keepTour){
     const n = state.byId.get(String(id).toLowerCase()); if (!n) return;
@@ -2269,14 +2541,19 @@ const Drawer = {
     $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}`;
 
     const li = (id) => { const t = state.byId.get(id.toLowerCase()); return `<li><span class="dot" style="background:${colorOf(t?t.section:"root")}"></span><span class="t" data-open="${esc(id)}">${esc(t?t.title:id)}</span></li>`; };
+    const outTotal = n.out.length + n.outPlanned.length;
+    if ($("#rOutCount")) $("#rOutCount").textContent = String(outTotal);
+    if ($("#rInCount")) $("#rInCount").textContent = String(n.in.length);
     $("#rOut").innerHTML = n.out.map(id=>li(id)).join("") + n.outPlanned.map(k=>{ const p = state.planned.get(k); return p?`<li><span class="dot" style="border:1px dashed var(--faint);background:none"></span><a class="t wl missing" href="${obsidianUri("new",p.full)}" title="Chưa có file – bấm để tạo">${esc(prettify(p.base))}</a></li>`:""; }).join("") || `<li class="empty">Không có</li>`;
     $("#rIn").innerHTML = n.in.map(id=>li(id)).join("") || `<li class="empty">Không có</li>`;
 
+    this.glossary = extractNoteGlossary(n.body);
     this.renderPage(n, !keep);
     if (!fromPop) syncRouteUrl(n.id, keep);
     renderNav();
     renderCrumb();
     Tours.renderBar();
+    if (window.MainMenu) MainMenu.render();
   },
 
   renderPage(n, scrollTop){
@@ -2286,8 +2563,11 @@ const Drawer = {
     const total = this.chapters.length;
     const isChapterMode = this.mode === "chapter" && !note.isEmpty && total > 1;
 
-    $("#rModeToggle").style.display = (!note.isEmpty && total > 1) ? "" : "none";
-    $("#rModeToggle").textContent = this.mode === "chapter" ? "📄 Xem toàn bài" : "📖 Đọc từng chap";
+    const tabChap = $("#rTabChapter");
+    if (tabChap) tabChap.style.display = (!note.isEmpty && total > 1) ? "" : "none";
+    document.querySelectorAll(".wiki-rtab").forEach(b => {
+      b.classList.toggle("active", b.dataset.rmode === (isChapterMode ? "chapter" : "full"));
+    });
     $("#rChapWrap").style.display = isChapterMode ? "" : "none";
     $("#rChapProgWrap").style.display = isChapterMode ? "" : "none";
     $("#rFoot").style.display = isChapterMode ? "" : "none";
@@ -2303,10 +2583,9 @@ function extractChapterArt(md){
 }
 
     if (note.isEmpty){
-      body.innerHTML = `<p class="empty" style="padding:18px 0">File trống — chưa có nội dung. Bấm <b>Mở trong Obsidian ↗</b> ở góc trên để bắt đầu viết.</p>`;
+      body.innerHTML = `<p class="empty" style="padding:18px 0">File trống — chưa có nội dung. Bấm <b>Mở Obsidian ↗</b> ở góc trên để bắt đầu viết.</p>`;
       $("#rStage").classList.remove("has-art");
       $("#rArtRail").innerHTML = "";
-      $("#rLinks").style.display = "";
       Tours.renderFinishBar(false, true);
     } else if (isChapterMode){
       const ch = this.chapters[this.chapIdx];
@@ -2352,8 +2631,6 @@ function extractChapterArt(md){
         $("#rNext").classList.remove("btn-tour-go");
       }
       $("#rPos").textContent = `Trang ${this.chapIdx + 1} / ${total}`;
-      // Hiện Liên kết đi & Backlinks ở chap cuối cùng
-      $("#rLinks").style.display = onLastChap ? "" : "none";
       Tours.renderFinishBar(true, onLastChap);
     } else {
       const { clean, arts } = extractChapterArt(note.body);
@@ -2365,11 +2642,12 @@ function extractChapterArt(md){
         $("#rStage").classList.remove("has-art");
         $("#rArtRail").innerHTML = "";
       }
-      $("#rLinks").style.display = "";
       Tours.renderFinishBar(false, true);
     }
 
     renderMermaid(body);
+    renderReaderToc();
+    wireGlossaryPopups(body);
     if (scrollTop) {
       const mainEl = document.querySelector("main");
       if (mainEl) mainEl.scrollTop = 0;
@@ -2411,8 +2689,16 @@ $("#view-reader").addEventListener("click", e => {
   const jh = e.target.closest("[data-jump-heading]");
   if (jh){
     const q = jh.dataset.jumpHeading.toLowerCase().trim();
-    const idx = Drawer.chapters.findIndex(c => c.title.toLowerCase().includes(q) || q.includes(c.title.toLowerCase()));
-    if (idx >= 0) Drawer.goChap(idx);
+    if (Drawer.mode === "chapter"){
+      const idx = Drawer.chapters.findIndex(c => c.title.toLowerCase().includes(q) || q.includes(c.title.toLowerCase()));
+      if (idx >= 0) Drawer.goChap(idx);
+    } else {
+      const h = [...$("#rBody").querySelectorAll("h1,h2,h3,h4")].find(el => {
+        const t = el.textContent.toLowerCase().trim();
+        return t.includes(q) || q.includes(t);
+      });
+      if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     return;
   }
   const op = e.target.closest("[data-open]");
@@ -2427,7 +2713,281 @@ $("#rNext").onclick = () => {
     Drawer.goChap(Drawer.chapIdx + 1);
   }
 };
-$("#rModeToggle").onclick = () => Drawer.toggleMode();
+document.querySelectorAll(".wiki-rtab").forEach(btn => {
+  btn.onclick = () => {
+    const nextMode = btn.dataset.rmode;
+    if (Drawer.mode === nextMode) return;
+    Drawer.mode = nextMode;
+    Drawer.renderPage(null, true);
+  };
+});
+$("#rHideToc").onclick = () => $("#rWikiGrid").classList.add("hide-toc");
+$("#rShowToc").onclick = () => $("#rWikiGrid").classList.remove("hide-toc");
+$("#rHideLinks").onclick = () => $("#rWikiGrid").classList.add("hide-links");
+$("#rShowLinks").onclick = () => $("#rWikiGrid").classList.remove("hide-links");
+
+/* ---------- Wikipedia TOC, Glossary Hover Previews & Main Menu 3 Mục ---------- */
+function extractNoteGlossary(md){
+  const map = new Map();
+  const secMatch = String(md || "").match(/##\s+.*Glossary[\s\S]*?(?=\n##\s|$)/i);
+  if (!secMatch) return map;
+  for (const line of secMatch[0].split(/\r?\n/)){
+    if (!line.trim().startsWith("|")) continue;
+    const cols = line.split("|").map(c => c.trim()).filter(Boolean);
+    if (cols.length >= 2 && !/^:?-+:?$/.test(cols[0])){
+      const term = (cols.length >= 3 ? cols[1] : cols[0]).replace(/\*\*/g, "").trim();
+      const desc = (cols.length >= 3 ? cols[2] : cols[1]).trim();
+      if (term && desc && !/^Thuật ngữ$/i.test(term)) map.set(term.toLowerCase(), { term, desc });
+    }
+  }
+  return map;
+}
+function findGlossaryEntry(label){
+  const clean = String(label || "").replace(/[*_`⚙️📦🌊💎🪨⚔️⚖️🧠🏗️🤯🚧🔁🧩🚰🕳️🔗]/g, "").trim().toLowerCase();
+  if (!clean) return null;
+  for (const [k, v] of Drawer.glossary.entries()){
+    if (k.includes(clean) || clean.includes(k.split("(")[0].trim())) return v;
+  }
+  return null;
+}
+function wireGlossaryPopups(body){
+  const pop = $("#wikiPreviewPop");
+  if (!pop) return;
+  body.querySelectorAll("a[data-jump-heading]").forEach(a => {
+    if (!/glossary/i.test(a.dataset.jumpHeading || "")) return;
+    a.addEventListener("mouseenter", () => {
+      const m = findGlossaryEntry(a.textContent);
+      if (!m) return;
+      $("#wikiPreviewTitle").textContent = m.term;
+      $("#wikiPreviewDesc").textContent = m.desc;
+      pop.classList.add("show");
+      const r = a.getBoundingClientRect();
+      pop.style.left = Math.min(window.innerWidth - 324, Math.max(12, r.left)) + "px";
+      pop.style.top = Math.min(window.innerHeight - 130, r.bottom + 8) + "px";
+    });
+    a.addEventListener("mouseleave", () => pop.classList.remove("show"));
+  });
+}
+function renderReaderToc(){
+  const toc = $("#rTocList");
+  if (!toc) return;
+  const headings = [...$("#rBody").querySelectorAll("h2, h3")];
+  headings.forEach((h, i) => { if (!h.id) h.id = "rsec-" + i; });
+  let html = `<li><a class="wiki-toc-link active" data-toc-id="top">(Top)</a></li>`;
+  let inSub = false;
+  for (const h of headings){
+    const txt = h.textContent.trim();
+    if (h.tagName === "H2"){
+      if (inSub){ html += "</ul></li>"; inSub = false; }
+      html += `<li><a class="wiki-toc-link" data-toc-id="${esc(h.id)}">${esc(txt)}</a><ul class="wiki-toc-sub">`;
+      inSub = true;
+    } else {
+      if (!inSub){ html += `<ul class="wiki-toc-sub">`; inSub = true; }
+      html += `<li><a class="wiki-toc-link" data-toc-id="${esc(h.id)}">${esc(txt)}</a></li>`;
+    }
+  }
+  if (inSub) html += "</ul></li>";
+  toc.innerHTML = html;
+  toc.querySelectorAll("a[data-toc-id]").forEach(a => {
+    a.onclick = (e) => {
+      e.preventDefault();
+      const id = a.dataset.tocId;
+      const mainEl = document.querySelector("main");
+      if (id === "top"){ if (mainEl) mainEl.scrollTo({ top: 0, behavior: "smooth" }); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    };
+  });
+}
+(function wireTocScrollSpy(){
+  const onScroll = () => {
+    if (state.view !== "reader") return;
+    const hs = [...$("#rBody").querySelectorAll("h2, h3")];
+    let activeId = "top";
+    for (const h of hs){ if (h.getBoundingClientRect().top <= 130) activeId = h.id; }
+    $("#rTocList")?.querySelectorAll("a[data-toc-id]").forEach(a => {
+      a.classList.toggle("active", a.dataset.tocId === activeId);
+    });
+  };
+  document.querySelector("main")?.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
+
+const MainMenu = {
+  suggestSeed: 0,
+  openSecs: { suggested: true, gocnhin: false, sotay: false },
+  flyoutTimer: null,
+  desc: {
+    suggested: {
+      title: "Bài viết gợi ý",
+      desc: "Đề xuất bài đọc kế tiếp dựa trên bài bạn đang xem — kết hợp các bài liên quan trực tiếp và một vài bài khác chủ đề để đổi gió."
+    },
+    gocnhin: {
+      title: "Góc nhìn",
+      desc: "Quan điểm và những gì tự tìm hiểu về ngành game: lịch sử tiến hóa thể loại, công ty phát triển / phát hành, tác giả làm game và đánh giá thực tế."
+    },
+    sotay: {
+      title: "Sổ tay thiết kế",
+      desc: "Nơi tổng hợp tư duy và cơ chế làm game theo góc nhìn cá nhân: gameplay loop, progression curve, hệ thống, game feel, tâm lý người chơi, cân bằng và UI/UX."
+    }
+  },
+  getSuggestions(){
+    const cur = Drawer.current ? state.byId.get(Drawer.current.toLowerCase()) : null;
+    const populated = state.notes.filter(n => !n.isEmpty && !isIndexBase(n.base) && n.id !== cur?.id && (n.body || "").trim().length > 500);
+    if (!populated.length) return [];
+    const outSet = new Set((cur?.out || []).map(x => x.toLowerCase()));
+    const related = populated.filter(n => outSet.has(n.id.toLowerCase()) || (cur && n.folder === cur.folder));
+    const others = populated.filter(n => !related.includes(n));
+    const pick = (arr, count) => {
+      const out = [];
+      for (let i = 0; i < Math.min(count, arr.length); i++) out.push(arr[(i + this.suggestSeed) % arr.length]);
+      return out;
+    };
+    return [
+      ...pick(related, 2).map(n => ({ note: n, tag: "liên quan" })),
+      ...pick(others, 2).map(n => ({ note: n, tag: "đổi gió" }))
+    ].slice(0, 4);
+  },
+  showFlyout(anchorEl, prefix, label, indexId){
+    clearTimeout(this.flyoutTimer);
+    const fly = $("#menuFlyout");
+    const children = state.notes
+      .filter(n => n.id.toLowerCase().startsWith(prefix.toLowerCase()) && !isIndexBase(n.base))
+      .sort((a, b) => (a.isEmpty ? 1 : 0) - (b.isEmpty ? 1 : 0) || a.title.localeCompare(b.title));
+    const curId = (Drawer.current || "").toLowerCase();
+    fly.innerHTML = `
+      <div class="wiki-flyout-head">
+        <span>${esc(label)} (${children.length})</span>
+        <a href="#" data-fly-id="${esc(indexId)}" style="font-size:11px;text-transform:none">Trang tổng quan ↗</a>
+      </div>
+      ${children.map(n => {
+        const isReading = n.id.toLowerCase() === curId;
+        return `<a href="#" class="wiki-flyout-item ${isReading ? "is-reading" : ""} ${n.isEmpty ? "is-stub" : ""}" data-fly-id="${esc(n.id)}">
+          <span>${esc(n.title)}</span>${isReading ? `<span class="wiki-flyout-badge">Đang đọc</span>` : ""}
+        </a>`;
+      }).join("") || `<div style="font-size:12px;color:var(--faint)">Chưa có bài viết</div>`}
+    `;
+    const r = anchorEl.getBoundingClientRect();
+    fly.style.left = Math.min(window.innerWidth - 294, r.right + 10) + "px";
+    fly.style.top = Math.min(window.innerHeight - 260, Math.max(58, r.top - 10)) + "px";
+    fly.classList.add("open");
+    fly.querySelectorAll("[data-fly-id]").forEach(el => {
+      el.onclick = (e) => {
+        e.preventDefault();
+        Drawer.open(el.dataset.flyId);
+        this.closeAll();
+      };
+    });
+  },
+  hideFlyoutSoon(){
+    clearTimeout(this.flyoutTimer);
+    this.flyoutTimer = setTimeout(() => $("#menuFlyout")?.classList.remove("open"), 180);
+  },
+  closeAll(){
+    $("#mainMenuPop")?.classList.remove("open");
+    $("#menuFlyout")?.classList.remove("open");
+    $("#wikiPreviewPop")?.classList.remove("show");
+    $("#btnMainMenu")?.setAttribute("aria-expanded", "false");
+  },
+  render(){
+    const body = $("#mainMenuBody");
+    if (!body) return;
+    const suggestions = this.getSuggestions();
+    const gocNhin = [
+      ["10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}", "10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/", "Tiến hóa Thể loại game"],
+      ["10-Game-Design/07-Gaming-Evolution-History/04-Auteurs-and-Studios/{index}", "10-Game-Design/07-Gaming-Evolution-History/04-Auteurs-and-Studios/", "Studio & Nhà làm game"],
+      ["70-Field-Notes-Reviews/{index}", "70-Field-Notes-Reviews/", "Case Study & Review thực tế"],
+      ["10-Game-Design/09-My-Lens-System/{index}", "10-Game-Design/09-My-Lens-System/", "My Lens System"]
+    ];
+    const soTay = [
+      ["10-Game-Design/01-Systems-Thinking-Economy/{index}", "10-Game-Design/01-Systems-Thinking-Economy/", "Hệ thống & Kinh tế"],
+      ["10-Game-Design/02-Game-Feel-Kinesthetics/{index}", "10-Game-Design/02-Game-Feel-Kinesthetics/", "Game Feel & Điều khiển"],
+      ["10-Game-Design/03-Player-Psychology-Behavior/{index}", "10-Game-Design/03-Player-Psychology-Behavior/", "Tâm lý & Hành vi người chơi"],
+      ["10-Game-Design/04-Narrative-Architecture/{index}", "10-Game-Design/04-Narrative-Architecture/", "Tự sự & Kể chuyện"],
+      ["10-Game-Design/05-Level-Design-Spatial-Aesthetics/{index}", "10-Game-Design/05-Level-Design-Spatial-Aesthetics/", "Level Design & Không gian"],
+      ["10-Game-Design/06-Game-Balancing-Decision-Math/{index}", "10-Game-Design/06-Game-Balancing-Decision-Math/", "Cân bằng & Đường cong"],
+      ["10-Game-Design/08-UI-UX-and-Accessibility/{index}", "10-Game-Design/08-UI-UX-and-Accessibility/", "UI/UX & Trải nghiệm"],
+      ["10-Game-Design/10-Classics-and-Foundations/{index}", "10-Game-Design/10-Classics-and-Foundations/", "Kinh điển & Nền tảng"]
+    ];
+    const curId = (Drawer.current || "").toLowerCase();
+    const renderBranch = ([id, prefix, label]) => {
+      const isActive = curId && (curId === id.toLowerCase() || curId.startsWith(prefix.toLowerCase()));
+      return `<a class="wiki-menu-link ${isActive ? "is-active-branch" : ""}" data-mm-id="${id}" data-branch-prefix="${prefix}" data-branch-label="${esc(label)}"><span>${esc(label)}</span><span class="wiki-menu-chev">›</span></a>`;
+    };
+    body.innerHTML = `
+      <div class="wiki-menu-sec ${this.openSecs.suggested ? "" : "is-collapsed"}">
+        <div class="wiki-menu-sec-head">
+          <button type="button" class="wiki-menu-sec-toggle" data-mm-toggle="suggested"><span class="wiki-menu-arrow">▾</span><span>Bài viết gợi ý</span></button>
+          <button type="button" class="wiki-mini-btn" id="mmReroll" title="Đổi gợi ý">↻ Đổi</button>
+        </div>
+        <div class="wiki-menu-sec-body">
+          ${suggestions.map(({ note, tag }) => `<a class="wiki-menu-link" data-mm-id="${esc(note.id)}"><span>${esc(note.title)}<span class="wiki-menu-subtag">· ${tag}</span></span></a>`).join("")}
+        </div>
+      </div>
+      <div class="wiki-menu-sec ${this.openSecs.gocnhin ? "" : "is-collapsed"}">
+        <div class="wiki-menu-sec-head">
+          <button type="button" class="wiki-menu-sec-toggle" data-mm-toggle="gocnhin"><span class="wiki-menu-arrow">▾</span><span>Góc nhìn</span></button>
+        </div>
+        <div class="wiki-menu-sec-body">${gocNhin.map(renderBranch).join("")}</div>
+      </div>
+      <div class="wiki-menu-sec ${this.openSecs.sotay ? "" : "is-collapsed"}">
+        <div class="wiki-menu-sec-head">
+          <button type="button" class="wiki-menu-sec-toggle" data-mm-toggle="sotay"><span class="wiki-menu-arrow">▾</span><span>Sổ tay thiết kế</span></button>
+        </div>
+        <div class="wiki-menu-sec-body">${soTay.map(renderBranch).join("")}</div>
+      </div>`;
+
+    const pop = $("#wikiPreviewPop");
+    body.querySelectorAll("[data-mm-toggle]").forEach(btn => {
+      const k = btn.dataset.mmToggle;
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        this.openSecs[k] = !this.openSecs[k];
+        pop.classList.remove("show");
+        $("#menuFlyout")?.classList.remove("open");
+        this.render();
+      };
+      btn.addEventListener("mouseenter", () => {
+        const info = this.desc[k]; if (!info) return;
+        $("#menuFlyout")?.classList.remove("open");
+        $("#wikiPreviewTitle").textContent = info.title;
+        $("#wikiPreviewDesc").textContent = info.desc;
+        pop.classList.add("show");
+        const r = btn.getBoundingClientRect();
+        pop.style.left = Math.min(window.innerWidth - 324, r.right + 16) + "px";
+        pop.style.top = Math.min(window.innerHeight - 130, Math.max(58, r.top - 4)) + "px";
+      });
+      btn.addEventListener("mouseleave", () => pop.classList.remove("show"));
+    });
+    const reroll = $("#mmReroll");
+    if (reroll) reroll.onclick = (e) => { e.stopPropagation(); this.suggestSeed += 2; this.render(); };
+    body.querySelectorAll("[data-mm-id]").forEach(a => {
+      a.onclick = (e) => { e.preventDefault(); Drawer.open(a.dataset.mmId); this.closeAll(); };
+      if (a.dataset.branchPrefix){
+        a.addEventListener("mouseenter", () => this.showFlyout(a, a.dataset.branchPrefix, a.dataset.branchLabel, a.dataset.mmId));
+        a.addEventListener("mouseleave", () => this.hideFlyoutSoon());
+      }
+    });
+  },
+  init(){
+    const btn = $("#btnMainMenu"), pop = $("#mainMenuPop"), fly = $("#menuFlyout");
+    if (!btn || !pop) return;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      this.render();
+      const isOpen = pop.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      if (!isOpen) fly?.classList.remove("open");
+    };
+    $("#btnCloseMainMenu").onclick = () => this.closeAll();
+    fly?.addEventListener("mouseenter", () => clearTimeout(this.flyoutTimer));
+    fly?.addEventListener("mouseleave", () => this.hideFlyoutSoon());
+    document.addEventListener("click", (e) => {
+      if (!pop.contains(e.target) && !fly?.contains(e.target) && e.target !== btn) this.closeAll();
+    });
+  }
+};
+window.MainMenu = MainMenu;
+MainMenu.init();
 $("#rCopyLink").onclick = async () => {
   const url = getShareUrl(Drawer.current);
   const btn = $("#rCopyLink");
