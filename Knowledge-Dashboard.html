@@ -732,6 +732,188 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   .wiki-reader-grid { grid-template-columns: minmax(0, 1fr); }
   .wiki-side-left { display: none; }
 }
+
+/* =========================================================
+   MECHANICS ASSEMBLY BOARD (tab Lắp ghép Cơ chế · .mb-*)
+   ========================================================= */
+#view-mechanics {
+  --m-core: var(--accent, #ff5855);
+  --m-support: var(--cp-cyan, var(--co-info, #5ce1e6));
+  --m-tech: var(--cp-yellow, var(--co-example, #f3d24f));
+  --m-ok: var(--cp-green, var(--co-success, #39e58c));
+}
+.mb-head-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+  padding: 10px 14px; background: var(--panel); border: 1px solid var(--line);
+}
+.mb-head-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.mb-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px; font-size: 11px; font-family: var(--font-mono, monospace);
+  border: 1px solid var(--m-tech); background: var(--panel-2); color: var(--m-tech);
+}
+.mb-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mb-shell {
+  display: grid; grid-template-columns: 330px minmax(420px, 1fr) 310px;
+  gap: 14px; align-items: start;
+}
+@media (max-width: 1280px) {
+  .mb-shell { grid-template-columns: 300px 1fr; }
+  .mb-col-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+}
+@media (max-width: 840px) {
+  .mb-shell { grid-template-columns: 1fr; }
+}
+.mb-panel { background: var(--panel); border: 1px solid var(--line); padding: 13px; }
+.mb-panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 9px; margin-bottom: 11px; border-bottom: 1px solid var(--line);
+}
+.mb-panel-title {
+  margin: 0; font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text);
+}
+.mb-panel-sub { font-size: 11.5px; color: var(--muted); }
+.mb-catalog-col { position: sticky; top: 68px; max-height: calc(100vh - 96px); display: flex; flex-direction: column; }
+.mb-catalog-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.mb-catalog-controls input {
+  width: 100%; padding: 7px 10px; background: var(--panel-2);
+  border: 1px solid var(--line); color: var(--text); font-size: 12.8px;
+}
+.mb-filter-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.mb-chip {
+  font-size: 11px; padding: 3px 8px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--muted); cursor: pointer; user-select: none;
+}
+.mb-chip:hover { border-color: var(--line-2); color: var(--text); }
+.mb-chip.active { background: var(--accent); color: var(--accent-text, #000); border-color: var(--accent); font-weight: 700; }
+.mb-catalog-list { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; flex: 1; }
+.mb-mec-card {
+  background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--line-2);
+  padding: 9px 10px; cursor: grab; transition: border-color 0.15s, background 0.15s;
+}
+.mb-mec-card:hover { border-color: var(--line-2); background: var(--soft); }
+.mb-mec-card.selected { outline: 1px solid var(--focus, var(--accent)); }
+.mb-mec-card.in-board { opacity: 0.64; border-left-color: var(--m-ok); }
+.mb-mec-card.tech-tag { border-left-color: var(--m-tech); }
+.mb-mec-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.mb-mec-code { font-family: var(--font-mono, monospace); font-size: 10.5px; color: var(--faint, var(--muted)); }
+.mb-mec-name { font-weight: 700; font-size: 12.8px; color: var(--text); }
+.mb-mec-desc { font-size: 11.6px; color: var(--muted); margin: 4px 0 7px; line-height: 1.4; }
+.mb-mec-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.mb-mec-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.mb-tag { font-size: 10px; padding: 1px 6px; border: 1px solid var(--line); color: var(--muted); font-family: var(--font-mono, monospace); }
+.mb-tag.tech { border-color: var(--m-tech); color: var(--m-tech); }
+.mb-tag.hist { border-color: var(--m-support); color: var(--m-support); }
+.mb-mini-add { font-size: 11px; padding: 2px 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); cursor: pointer; }
+.mb-mini-add:hover { background: var(--accent); color: var(--accent-text, #000); border-color: var(--accent); }
+.mb-game-title {
+  width: 100%; font-family: var(--font-display, system-ui, sans-serif); font-size: 17px; font-weight: 700;
+  padding: 7px 11px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text);
+  margin-bottom: 10px;
+}
+.mb-preset-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 12px; padding: 8px 10px; background: var(--panel-2); border: 1px dashed var(--line);
+}
+.mb-preset-bar span { font-size: 11.5px; color: var(--muted); margin-right: 4px; }
+.mb-preset-btn { font-size: 11.5px; padding: 3px 9px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.mb-preset-btn:hover, .mb-preset-btn.active { border-color: var(--accent); color: var(--accent); }
+.mb-ceiling-box {
+  background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--m-tech);
+  padding: 10px 12px; margin-bottom: 14px; transition: border-color 0.15s, background 0.15s;
+}
+.mb-ceiling-box.over-soft { border-color: var(--co-warning, #ff8c42); border-left-color: var(--co-warning, #ff8c42); background: rgba(255, 140, 66, 0.08); }
+.mb-ceiling-box.over-hard { border-color: var(--co-danger, #ff4757); border-left-color: var(--co-danger, #ff4757); background: rgba(255, 71, 87, 0.10); }
+.mb-ceiling-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.mb-ceiling-top strong { font-size: 12px; font-family: var(--font-mono, monospace); color: var(--m-tech); }
+.mb-ceiling-modes { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+.mb-mode-btn { font-size: 11px; padding: 3px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+.mb-mode-btn:hover { border-color: var(--line-2); color: var(--text); }
+.mb-mode-btn.active { background: var(--m-tech); color: #000; border-color: var(--m-tech); font-weight: 700; }
+.mb-ceiling-config { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0; font-size: 11.5px; color: var(--muted); }
+.mb-ceiling-config label { display: inline-flex; align-items: center; gap: 4px; }
+.mb-ceiling-config input[type="number"] {
+  width: 46px; padding: 2px 4px; background: var(--panel); border: 1px solid var(--line-2);
+  color: var(--text); font-family: var(--font-mono, monospace); font-size: 11.5px; text-align: center;
+}
+.mb-ceiling-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.mb-ceiling-stats b { color: var(--text); }
+.mb-load-track { height: 8px; background: var(--track, rgba(255,255,255,0.08)); display: flex; gap: 2px; overflow: hidden; margin-top: 6px; }
+.mb-load-seg { height: 100%; transition: width 0.2s; }
+.mb-ceiling-alert {
+  margin-top: 7px; padding: 6px 9px; font-size: 11.8px;
+  border: 1px solid var(--co-warning, #ff8c42); background: rgba(255, 140, 66, 0.12);
+  color: var(--text); display: none;
+}
+.mb-ceiling-alert.show { display: block; }
+.mb-ceiling-alert.hard { border-color: var(--co-danger, #ff4757); background: rgba(255, 71, 87, 0.16); }
+.mb-tiers { display: flex; flex-direction: column; gap: 12px; }
+.mb-tier { background: var(--panel-2); border: 1px solid var(--line); padding: 12px; transition: border-color 0.15s, background 0.15s; }
+.mb-tier.drag-over { border-color: var(--accent); background: var(--soft); }
+.mb-tier-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.mb-tier-title {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display, system-ui, sans-serif); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.mb-tier-dot { width: 9px; height: 9px; display: inline-block; }
+.mb-tier-core .mb-tier-dot { background: var(--m-core); }
+.mb-tier-support .mb-tier-dot { background: var(--m-support); }
+.mb-tier-tech .mb-tier-dot { background: var(--m-tech); }
+.mb-tier-hint { font-size: 11px; color: var(--muted); font-family: var(--font-mono, monospace); }
+.mb-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 8px; min-height: 58px; }
+.mb-slot-empty { grid-column: 1 / -1; border: 1px dashed var(--line); padding: 14px; text-align: center; font-size: 12px; color: var(--faint, var(--muted)); }
+.mb-placed {
+  background: var(--panel); border: 1px solid var(--line-2); padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 5px; cursor: grab;
+}
+.mb-tier-core .mb-placed { border-top: 2px solid var(--m-core); }
+.mb-tier-support .mb-placed { border-top: 2px solid var(--m-support); }
+.mb-tier-tech .mb-placed { border-top: 2px solid var(--m-tech); }
+.mb-placed-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.mb-placed-name { font-weight: 700; font-size: 12.6px; color: var(--text); cursor: pointer; }
+.mb-placed-name:hover { color: var(--accent); text-decoration: underline; }
+.mb-placed-origin { font-size: 11px; color: var(--muted); }
+.mb-placed-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  margin-top: 2px; padding-top: 5px; border-top: 1px solid var(--line);
+}
+.mb-placed-actions select { font-size: 10.5px; padding: 2px 5px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+.mb-btn-x { background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 12px; padding: 1px 6px; cursor: pointer; }
+.mb-btn-x:hover { color: var(--m-core); border-color: var(--m-core); }
+.mb-col-right { display: flex; flex-direction: column; gap: 14px; }
+.mb-scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.mb-scope-cell { padding: 9px 10px; border: 1px solid var(--line); background: var(--panel-2); }
+.mb-scope-cell.active-full { border-color: var(--m-core); background: rgba(255, 88, 85, 0.10); }
+.mb-scope-cell.active-part { border-color: var(--m-tech); background: rgba(243, 210, 79, 0.08); }
+.mb-scope-cell.locked-out { opacity: 0.42; border-style: dashed; }
+.mb-scope-cell b { display: block; font-size: 11.8px; margin-bottom: 2px; }
+.mb-scope-cell span { font-size: 10.6px; color: var(--muted); }
+.mb-dna-list { display: flex; flex-direction: column; gap: 8px; }
+.mb-dna-row { display: flex; flex-direction: column; gap: 4px; }
+.mb-dna-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; gap: 6px; }
+.mb-dna-link { color: var(--m-support); text-decoration: none; font-weight: 600; cursor: pointer; background: none; border: none; padding: 0; text-align: left; font-size: 12px; }
+.mb-dna-link:hover { text-decoration: underline; }
+.mb-dna-bar { height: 6px; background: var(--track, rgba(255,255,255,0.08)); }
+.mb-dna-fill { height: 100%; background: var(--m-support); transition: width 0.25s; }
+.mb-insp-kv { display: grid; grid-template-columns: 82px 1fr; gap: 5px 8px; font-size: 12px; margin: 8px 0; }
+.mb-insp-k { color: var(--muted); }
+.mb-insp-v { color: var(--text); }
+.mb-insp-games { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.mb-game-chip { font-size: 11px; padding: 2px 7px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
+.mb-modal-backdrop {
+  position: fixed; inset: 0; background: var(--scrim, rgba(0,0,0,0.78));
+  display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px;
+}
+.mb-modal-backdrop.open { display: flex; }
+.mb-modal-card { background: var(--panel); border: 1px solid var(--line-2); max-width: 680px; width: 100%; padding: 16px; }
+.mb-modal-card pre {
+  background: var(--panel-2); border: 1px solid var(--line); padding: 12px;
+  font-family: var(--font-mono, monospace); font-size: 12px; overflow: auto;
+  max-height: 55vh; white-space: pre-wrap; color: var(--text);
+}
 </style>
 </head>
 <body>
@@ -779,6 +961,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
       <button class="tab" data-view="graph">Đồ thị liên kết</button>
       <button class="tab" data-view="plan">Kế hoạch <span class="badge" id="bPlan">0</span></button>
       <button class="tab" data-view="tours">Tour hướng dẫn <span class="badge" id="bTours">0</span></button>
+      <button class="tab" data-view="mechanics">Lắp ghép Cơ chế <span class="badge" id="bMechanics">0</span></button>
     </div>
     <div class="crumb" id="crumb"></div>
     <div class="tour-bar" id="tourBar" style="display:none"></div>
@@ -818,6 +1001,22 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
     <section class="view" id="view-plan"></section>
 
     <section class="view" id="view-tours"></section>
+
+    <section class="view" id="view-mechanics"></section>
+
+    <div class="mb-modal-backdrop" id="mbExportModal">
+      <div class="mb-modal-card">
+        <div class="mb-panel-head">
+          <h2 class="mb-panel-title">Blueprint Lắp ghép (Markdown / YAML)</h2>
+          <button type="button" id="mbCloseModal">Đóng</button>
+        </div>
+        <p class="mb-panel-sub" style="margin-top:0">Dán trực tiếp vào ghi chú Case Study trong <code>70-Field-Notes-Reviews/</code> hoặc bài thiết kế của bạn.</p>
+        <pre id="mbExportPreview"></pre>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+          <button type="button" id="mbCopyExport" class="primary">Sao chép vào Clipboard</button>
+        </div>
+      </div>
+    </div>
 
     <section class="view" id="view-reader">
       <div class="wiki-reader-grid" id="rWikiGrid">
@@ -1417,10 +1616,12 @@ function renderAll(){
   const emptyCount = scopedNotes().filter(n=>isContent(n) && n.isEmpty).length;
   $("#bPlan").textContent = scopedPlanned().length + emptyCount;
   if ($("#bTours")) $("#bTours").textContent = state.tours.length;
+  if ($("#bMechanics")) $("#bMechanics").textContent = MechanicsBoard.getCatalog().length;
   if (state.view==="overview") renderOverview();
   if (state.view==="notes") renderNotes();
   if (state.view==="plan") renderPlan();
   if (state.view==="tours") Tours.renderList();
+  if (state.view==="mechanics") MechanicsBoard.render();
   if (state.view==="graph") Graph.rebuild();
   if (Drawer.current){ const n = state.byId.get(Drawer.current.toLowerCase()); n ? Drawer.open(n.id, true) : Drawer.close(); }
   else Tours.renderBar();
@@ -3153,6 +3354,643 @@ const Graph = {
     this.draw();
   }
 };
+
+/* =========================================================
+   MECHANICS ASSEMBLY BOARD (Kho Cơ chế Nguyên tử & Bàn Lắp ghép)
+   Nguồn chân lý đọc Read-Only từ Vault:
+   - 10-Game-Design/11-Atomic-Mechanics/mechanics-catalog.md (```json mechanics-catalog)
+   - Bất kỳ ghi chú nào có frontmatter `type: mechanic`
+   ========================================================= */
+const MechanicsBoard = (() => {
+  const FALLBACK_CATALOG = [
+    { id:"MEC-01", name:"Ability-Gated Progression", viName:"Mở khóa bản đồ bằng kỹ năng", category:"Tiến trình", scope:"mechanic", cost:3, short:"Kỹ năng di chuyển/tương tác mới đóng vai trò như chìa khóa mở khu vực bị khóa trước đó.", atomicTest:"Đứng độc lập được chỉ với bản đồ liên kết + chướng ngại vật (không cần chiến đấu hay cốt truyện).", originYear:1986, originGame:"Metroid", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-metroidvania", historyLabel:"Evolution of Metroidvania", games:["Metroid","Castlevania: SotN","Hollow Knight","Ori","Zelda: A Link to the Past"] },
+    { id:"MEC-02", name:"Coyote Time & Jump Buffering", viName:"Ân hạn mép vực & Đệm nút nhảy", category:"Di chuyển", scope:"mechanic", cost:1, short:"Cho phép nhảy trong vài frame sau khi rời mép bục, và ghi nhớ nút nhảy bấm sớm trước khi chạm đất.", atomicTest:"Chỉ cần 1 nhân vật nhảy qua bục là cơ chế đã vận hành trọn vẹn.", originYear:1994, originGame:"Donkey Kong Country", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Hollow Knight","Super Meat Boy","Donkey Kong Country"] },
+    { id:"MEC-03", name:"Air Dash / Directional Boost", viName:"Lướt định hướng trên không", category:"Di chuyển", scope:"mechanic", cost:2, short:"Đoạn bứt tốc ngắn theo 4 hoặc 8 hướng trên không, thường có giới hạn số lần cho tới khi chạm đất.", atomicTest:"Độc lập hoàn toàn: biến không gian 2D/3D thành bài toán quỹ đạo và căn thời điểm.", originYear:1993, originGame:"Mega Man X", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Mega Man X","Hollow Knight","Hades","Hyper Light Drifter"] },
+    { id:"MEC-04", name:"Pogo / Downward Bounce", viName:"Chém nảy xuống (Pogo)", category:"Di chuyển", scope:"mechanic", cost:1, short:"Tấn công hướng xuống dưới lên gai hoặc kẻ địch để bật ngược lên trên và làm mới trạng thái trên không.", atomicTest:"Vừa là công cụ vượt địa hình vừa là đòn đánh, hoạt động độc lập chỉ với hitbox hướng xuống.", originYear:1989, originGame:"DuckTales (NES)", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["DuckTales","Shovel Knight","Hollow Knight","Zelda II"] },
+    { id:"MEC-05", name:"Stamina Management", viName:"Quản lý Thể lực (Stamina)", category:"Tài nguyên", scope:"mechanic", cost:2, short:"Mọi hành động tấn công, né tránh, đỡ đòn tiêu hao chung một thanh tài nguyên tự hồi nhanh.", atomicTest:"Tự tạo ra nhịp đánh – nghỉ và áp lực quản trị rủi ro mà không cần thêm hệ thống phụ.", originYear:2009, originGame:"Demon's Souls", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Elden Ring","Monster Hunter","Zelda: BotW","Nioh"] },
+    { id:"MEC-06", name:"I-Frame Dodge Roll", viName:"Né có khung hình bất tử (I-Frames)", category:"Chiến đấu", scope:"mechanic", cost:2, short:"Hành động né tránh vô hiệu hóa sát thương trong một cửa sổ frame chính xác để xuyên qua đòn đánh.", atomicTest:"Đứng 1 mình biến mọi va chạm thành bài toán đọc nhịp (timing) thay vì chỉ né vị trí.", originYear:2004, originGame:"Monster Hunter / Demon's Souls", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hades","Enter the Gungeon","Monster Hunter","Bayonetta"] },
+    { id:"MEC-07", name:"Corpse Run (Soul Retrieval)", viName:"Nhặt lại tài nguyên tại nơi chết", category:"Tài nguyên", scope:"mechanic", cost:1, short:"Chết làm rơi toàn bộ tiền/điểm tích lũy tại vị trí cũ; có đúng 1 cơ hội quay lại nhặt trước khi mất vĩnh viễn.", atomicTest:"Hoạt động độc lập ở mọi thể loại có điểm hồi sinh và tài nguyên tích lũy.", originYear:2009, originGame:"Demon's Souls", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hollow Knight","Shovel Knight","Nioh","Minecraft (drop items)"] },
+    { id:"MEC-08", name:"Hitstop & Frame Advantage", viName:"Khựng đòn (Hitstop) & Lợi thế Frame", category:"Chiến đấu", scope:"mechanic", cost:1, short:"Đóng băng hoạt ảnh vài frame ngay khoảnh khắc va chạm để nhấn mạnh lực đánh và tạo cửa sổ phản ứng.", atomicTest:"Độc lập trên mọi hệ thống va chạm cận chiến hoặc đối kháng.", originYear:1991, originGame:"Street Fighter II", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Guilty Gear","Hollow Knight","Devil May Cry 5","Monster Hunter"] },
+    { id:"MEC-09", name:"Animation Cancel / Combo Link", viName:"Hủy động tác nối chuỗi (Cancel)", category:"Chiến đấu", scope:"mechanic", cost:3, short:"Ngắt phần thu đòn (recovery) của một chiêu để chuyển thẳng sang chiêu khác, tạo chuỗi combo tự do.", atomicTest:"Chỉ cần 2 động tác trở lên là đã tạo ra chiều sâu biểu đạt và kỹ năng thực thi.", originYear:1991, originGame:"Street Fighter II", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Devil May Cry 5","Guilty Gear Strive","BlazBlue Entropy Effect"] },
+    { id:"MEC-10", name:"Style / Rank Feedback Meter", viName:"Thước đo Phong cách (Style Rank)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Chấm điểm liên tục sự đa dạng đòn đánh và việc không bị trúng đòn, khuyến khích chơi sáng tạo thay vì lặp 1 chiêu tối ưu.", atomicTest:"Có thể gắn lên bất kỳ vòng lặp hành động nào để đổi mục tiêu từ 'thắng' sang 'thắng đẹp'.", originYear:2001, originGame:"Devil May Cry", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action", historyLabel:"Beat 'em Ups → Stylish Action", games:["Devil May Cry","Bayonetta","Ultrakill","Hi-Fi Rush"] },
+    { id:"MEC-11", name:"Permadeath + Meta-Progression", viName:"Chết mất lượt + Tích lũy vĩnh viễn", category:"Tiến trình", scope:"mechanic", cost:3, short:"Mỗi lượt chơi bắt đầu lại từ đầu khi thua, nhưng giữ lại một phần tài nguyên mở khóa nâng cấp dài hạn.", atomicTest:"Tự tạo ra cấu trúc vòng lặp ngắn (run) lồng trong vòng lặp dài (meta).", originYear:2008, originGame:"Spelunky / Rogue Legacy", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Hades","Dead Cells","BlazBlue Entropy Effect","Rogue Legacy","Slay the Spire"] },
+    { id:"MEC-12", name:"Draft / Boon Build Synergy", viName:"Chọn 1 trong 3 nâng cấp (Draft)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Sau mỗi chặng, người chơi chọn 1 trong số ít lựa chọn ngẫu nhiên để cộng hưởng dần thành build riêng.", atomicTest:"Độc lập ở cả game hành động, thẻ bài lẫn chiến thuật tự động.", originYear:2017, originGame:"Slay the Spire / Hades", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Slay the Spire","Hades","Vampire Survivors","BlazBlue Entropy Effect"] },
+    { id:"MEC-13", name:"Procedural Level Generation", viName:"Sinh màn chơi bằng thuật toán", category:"Công nghệ", scope:"tech", cost:3, short:"Thuật toán ghép phòng/địa hình theo quy tắc mỗi lượt chơi, biến đọc-thuộc-lòng thành ứng biến trực tiếp.", atomicTest:"Cần phần Công nghệ (thuật toán sinh & kiểm chứng đường đi) để vận hành luật tái chơi vô hạn.", originYear:1980, originGame:"Rogue", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Rogue","Spelunky","Hades","Dead Cells","Minecraft"] },
+    { id:"MEC-14", name:"Systemic Physics & Chemistry Engine", viName:"Mô phỏng Vật lý & Tương tác Nguyên tố", category:"Công nghệ", scope:"tech", cost:3, short:"Luật lửa–gió–nước–điện–trọng lực chạy nhất quán trên mọi vật thể, tạo lời giải nảy sinh ngoài kịch bản.", atomicTest:"Gắn chặt với Công nghệ engine mô phỏng; chỉ cần 1 phòng trống có vật thể là đã chơi được.", originYear:1994, originGame:"System Shock / Thief", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-immersive-sims", historyLabel:"Evolution of Immersive Sims", games:["Zelda: Breath of the Wild","Deus Ex","Prey","Noita","Divinity: OS2"] },
+    { id:"MEC-15", name:"3D Lock-On Camera (Z-Targeting)", viName:"Khóa mục tiêu Camera 3D", category:"Công nghệ", scope:"tech", cost:2, short:"Neo góc quay camera vào mục tiêu trong không gian 3D, đổi trục di chuyển sang quỹ đạo tròn quanh địch.", atomicTest:"Giải quyết bài toán công nghệ camera 3D, làm nền cho chiến đấu cận chiến 3D hiện đại.", originYear:1998, originGame:"Zelda: Ocarina of Time", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Zelda: Ocarina of Time","Dark Souls","Devil May Cry","Sekiro"] },
+    { id:"MEC-16", name:"Turn-Based Grid & Action Points", viName:"Lượt đi theo ô & Điểm hành động", category:"Hệ thống", scope:"mechanic", cost:2, short:"Không gian chia lưới và thời gian chia lượt với ngân sách điểm hành động cố định mỗi lượt.", atomicTest:"Cơ chế nguyên thủy độc lập từ wargame bàn cờ tới chiến thuật số hiện đại.", originYear:1913, originGame:"Little Wars (H.G. Wells)", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming", historyLabel:"Little Wars & Tabletop Wargaming", games:["XCOM","Into the Breach","Fire Emblem","Baldur's Gate 3"] }
+  ];
+
+  const PRESETS = [
+    { id:"hollow-knight", label:"Hollow Knight", title:"Hollow Knight (Phân rã mẫu)", core:["MEC-01","MEC-04"], support:["MEC-02","MEC-03","MEC-07","MEC-08"], tech:[] },
+    { id:"celeste", label:"Celeste", title:"Celeste (Phân rã mẫu)", core:["MEC-03","MEC-02"], support:[], tech:[] },
+    { id:"dark-souls", label:"Dark Souls", title:"Dark Souls (Phân rã mẫu)", core:["MEC-05","MEC-06"], support:["MEC-07","MEC-08"], tech:["MEC-15"] },
+    { id:"dmc5", label:"Devil May Cry 5", title:"Devil May Cry 5 (Phân rã mẫu)", core:["MEC-09","MEC-10"], support:["MEC-08","MEC-06"], tech:["MEC-15"] },
+    { id:"blazblue-ee", label:"BlazBlue Entropy Effect", title:"BlazBlue Entropy Effect (Phân rã mẫu)", core:["MEC-09","MEC-11","MEC-12"], support:["MEC-03","MEC-08"], tech:["MEC-13"] },
+    { id:"botw", label:"Zelda: BotW", title:"Zelda: Breath of the Wild (Phân rã mẫu)", core:["MEC-14","MEC-05"], support:["MEC-06"], tech:["MEC-15"] },
+    { id:"blank", label:"+ Game mới trống", title:"Ý tưởng Game mới (Chưa đặt tên)", core:[], support:[], tech:[] }
+  ];
+
+  const STORAGE_KEY = "ks-mechanics-board-v1";
+  const mb = {
+    search: "",
+    category: "Tất cả",
+    selectedId: "MEC-01",
+    activePreset: "hollow-knight",
+    gameTitle: "Hollow Knight (Phân rã mẫu)",
+    ceilingMode: "off",
+    limits: { core: 2, support: 4, tech: 2, budget: 12 },
+    blockMsg: "",
+    board: { core: ["MEC-01", "MEC-04"], support: ["MEC-02", "MEC-03", "MEC-07", "MEC-08"], tech: [] },
+    initialized: false
+  };
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d && d.board && Array.isArray(d.board.core)) {
+        mb.board = { core: d.board.core, support: d.board.support || [], tech: d.board.tech || [] };
+        if (d.gameTitle) mb.gameTitle = d.gameTitle;
+        if (d.ceilingMode) mb.ceilingMode = d.ceilingMode;
+        if (d.limits) Object.assign(mb.limits, d.limits);
+        mb.activePreset = d.activePreset ?? null;
+      }
+    } catch {}
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        board: mb.board, gameTitle: mb.gameTitle, ceilingMode: mb.ceilingMode,
+        limits: mb.limits, activePreset: mb.activePreset
+      }));
+    } catch {}
+  }
+
+  function getCatalog() {
+    const out = [];
+    const seen = new Set();
+    // 1. Đọc từ ghi chú mechanics-catalog.md trong Vault nếu có
+    const catNote = state.byId.get("10-game-design/11-atomic-mechanics/mechanics-catalog");
+    if (catNote && catNote.body) {
+      const m = catNote.body.match(/```json\s+mechanics-catalog\s*\r?\n([\s\S]*?)```/i);
+      if (m) {
+        try {
+          const parsed = JSON.parse(m[1]);
+          if (Array.isArray(parsed)) {
+            for (const item of parsed) {
+              if (item && item.id && !seen.has(item.id)) {
+                seen.add(item.id);
+                out.push({ cost: 2, games: [], ...item });
+              }
+            }
+          }
+        } catch (e) { console.warn("Invalid mechanics-catalog JSON:", e); }
+      }
+    }
+    // 2. Gom thêm bất kỳ ghi chú nào trong Vault có frontmatter `type: mechanic`
+    for (const n of state.notes || []) {
+      if (String(n.type || "").toLowerCase() !== "mechanic") continue;
+      const id = String(n.fm?.code || n.base || n.id).trim();
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const hl = String(n.fm?.history_note || "").replace(/^\[\[|\]\]$/g, "").split("|")[0].trim();
+      out.push({
+        id,
+        name: n.title || id,
+        viName: String(n.fm?.vi_name || ""),
+        category: String(n.fm?.category || "Hệ thống"),
+        scope: String(n.fm?.scope || "mechanic") === "tech" ? "tech" : "mechanic",
+        cost: Number(n.fm?.cost) || 2,
+        short: String(n.fm?.summary || "").trim(),
+        atomicTest: String(n.fm?.atomic_test || "").trim(),
+        originYear: n.fm?.origin_year || "",
+        originGame: String(n.fm?.origin_game || ""),
+        historyNote: hl,
+        historyLabel: String(n.fm?.history_label || hl.split("/").pop() || "Gaming Evolution"),
+        games: Array.isArray(n.fm?.games) ? n.fm.games : []
+      });
+    }
+    return out.length ? out : FALLBACK_CATALOG;
+  }
+
+  function openHistoryNote(notePath) {
+    if (!notePath) return;
+    const key = String(notePath).replace(/\.md$/i, "").toLowerCase();
+    const found = state.byId.get(key) || state.byBase.get(key.split("/").pop());
+    if (found) Drawer.open(found.id);
+    else showNotice("Chưa tìm thấy ghi chú lịch sử: " + esc(notePath));
+  }
+
+  function ensureShell() {
+    const root = $("#view-mechanics");
+    if (!root || mb.initialized) return;
+    loadSaved();
+    mb.initialized = true;
+    root.innerHTML = `
+      <div class="mb-head-bar">
+        <div class="mb-head-left">
+          <strong style="font-family:var(--font-display,sans-serif);letter-spacing:.04em;text-transform:uppercase">⚙ Bảng Mô tả &amp; Lắp ghép Cơ chế Game</strong>
+          <span class="mb-pill" title="Kho cơ chế đọc Read-Only từ 10-Game-Design/11-Atomic-Mechanics/mechanics-catalog.md">🔒 Kho Cơ chế: Chỉ chủ Vault thêm mới</span>
+        </div>
+        <div class="mb-head-actions">
+          <button type="button" id="mbOpenCatalogNote">📄 Xem file Kho Cơ chế</button>
+          <button type="button" id="mbClearBoard">Làm trống bảng</button>
+          <button type="button" id="mbExportBtn" class="primary">Xuất Blueprint (MD)</button>
+        </div>
+      </div>
+      <div class="mb-shell">
+        <section class="mb-panel mb-catalog-col">
+          <div class="mb-panel-head">
+            <div>
+              <h2 class="mb-panel-title">Kho Cơ chế Nguyên tử</h2>
+              <div class="mb-panel-sub" id="mbCatalogCount">0 cơ chế</div>
+            </div>
+          </div>
+          <div class="mb-catalog-controls">
+            <input id="mbSearch" type="text" placeholder="Tìm cơ chế, game ví dụ, dòng lịch sử...">
+            <div class="mb-filter-row" id="mbCatFilters"></div>
+          </div>
+          <div class="mb-catalog-list" id="mbCatalogList"></div>
+        </section>
+
+        <section class="mb-panel">
+          <div class="mb-panel-head">
+            <div>
+              <h2 class="mb-panel-title">Bàn Lắp ghép (Assembly Board)</h2>
+              <div class="mb-panel-sub">Kéo thả từ Kho bên trái hoặc bấm <b>+ Lắp</b> · Nối trực tiếp về 07 · Gaming Evolution &amp; History</div>
+            </div>
+          </div>
+          <input id="mbGameTitle" class="mb-game-title" placeholder="Nhập tên game hoặc ý tưởng game đang lắp...">
+          <div class="mb-preset-bar" id="mbPresetBar"></div>
+
+          <div class="mb-ceiling-box" id="mbCeilingBox">
+            <div class="mb-ceiling-top">
+              <strong>🎛️ LUẬT GIỚI HẠN / TRẦN CƠ CHẾ</strong>
+              <span class="mb-panel-sub" id="mbCeilingDesc"></span>
+            </div>
+            <div class="mb-ceiling-modes" id="mbCeilingModes">
+              <button type="button" class="mb-mode-btn" data-cmode="off">Tự do (Không trần)</button>
+              <button type="button" class="mb-mode-btn" data-cmode="slot">A · Khóa Slot cứng</button>
+              <button type="button" class="mb-mode-btn" data-cmode="budget">B · Ngân sách Độ phức tạp</button>
+              <button type="button" class="mb-mode-btn" data-cmode="soft">C · Cảnh báo mềm</button>
+            </div>
+            <div class="mb-ceiling-config" id="mbCeilingConfig"></div>
+            <div class="mb-ceiling-stats">
+              <span>⭐ Chính: <b id="mbStatCore">0</b></span>
+              <span>🧩 Bổ trợ: <b id="mbStatSupport">0</b></span>
+              <span>⚡ Nền Công nghệ: <b id="mbStatTech">0</b></span>
+              <span>Tổng: <b id="mbStatTotal">0</b> cơ chế</span>
+              <span>Độ phức tạp: <b id="mbStatLoad">0</b>đ</span>
+            </div>
+            <div class="mb-load-track" id="mbLoadTrack"></div>
+            <div class="mb-ceiling-alert" id="mbCeilingAlert"></div>
+          </div>
+
+          <div class="mb-tiers">
+            <div class="mb-tier mb-tier-core" data-tier="core">
+              <div class="mb-tier-head">
+                <div class="mb-tier-title"><i class="mb-tier-dot"></i> 1. Cơ chế Chính (Core Pillars)</div>
+                <span class="mb-tier-hint">Xương sống định danh gameplay · Kéo thả vào đây</span>
+              </div>
+              <div class="mb-slot-grid" id="mbZone-core"></div>
+            </div>
+            <div class="mb-tier mb-tier-support" data-tier="support">
+              <div class="mb-tier-head">
+                <div class="mb-tier-title"><i class="mb-tier-dot"></i> 2. Cơ chế Bổ trợ (Supporting)</div>
+                <span class="mb-tier-hint">Mở rộng nhịp chơi, cảm giác tay &amp; vòng lặp</span>
+              </div>
+              <div class="mb-slot-grid" id="mbZone-support"></div>
+            </div>
+            <div class="mb-tier mb-tier-tech" data-tier="tech">
+              <div class="mb-tier-head">
+                <div class="mb-tier-title"><i class="mb-tier-dot"></i> 3. Cơ chế gắn Công nghệ (Tech Enablers)</div>
+                <span class="mb-tier-hint">Chỉ phần Công nghệ tác động trực tiếp lên luật chơi</span>
+              </div>
+              <div class="mb-slot-grid" id="mbZone-tech"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="mb-col-right">
+          <section class="mb-panel">
+            <div class="mb-panel-head">
+              <div>
+                <h2 class="mb-panel-title">Phạm vi Tác động</h2>
+                <div class="mb-panel-sub">Theo 09 · My Lens System &amp; Elemental Tetrad</div>
+              </div>
+            </div>
+            <div class="mb-scope-grid">
+              <div class="mb-scope-cell active-full">
+                <b style="color:var(--m-core)">⚙ CƠ CHẾ (100%)</b>
+                <span id="mbScopeMec">Trọng tâm lắp ghép</span>
+              </div>
+              <div class="mb-scope-cell active-part">
+                <b style="color:var(--m-tech)">⚡ CÔNG NGHỆ (1 phần)</b>
+                <span id="mbScopeTech">Chỉ phần nâng đỡ luật chơi</span>
+              </div>
+              <div class="mb-scope-cell locked-out">
+                <b>📖 CỐT TRUYỆN</b>
+                <span>Không chịu tác động của bảng</span>
+              </div>
+              <div class="mb-scope-cell locked-out">
+                <b>🎨 THẨM MỸ</b>
+                <span>Đồ họa &amp; Âm nhạc độc lập</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="mb-panel">
+            <div class="mb-panel-head">
+              <div>
+                <h2 class="mb-panel-title">Dấu ấn Lịch sử (DNA)</h2>
+                <div class="mb-panel-sub">Bấm để mở thẳng bài trong 07 · Gaming Evolution</div>
+              </div>
+            </div>
+            <div class="mb-dna-list" id="mbDnaList"></div>
+          </section>
+
+          <section class="mb-panel">
+            <div class="mb-panel-head">
+              <div>
+                <h2 class="mb-panel-title">Chi tiết Cơ chế</h2>
+                <div class="mb-panel-sub">Bấm vào bất kỳ thẻ cơ chế nào để soi</div>
+              </div>
+            </div>
+            <div id="mbInspector"></div>
+          </section>
+        </aside>
+      </div>
+    `;
+
+    // Wire static controls once
+    $("#mbSearch").addEventListener("input", e => { mb.search = e.target.value; render(); });
+    $("#mbGameTitle").addEventListener("input", e => { mb.gameTitle = e.target.value; saveState(); });
+    $("#mbOpenCatalogNote").addEventListener("click", () => openHistoryNote("10-Game-Design/11-Atomic-Mechanics/mechanics-catalog"));
+    $("#mbClearBoard").addEventListener("click", () => {
+      mb.board = { core: [], support: [], tech: [] };
+      mb.activePreset = "blank";
+      mb.gameTitle = "Ý tưởng Game mới";
+      mb.blockMsg = "";
+      saveState();
+      render();
+    });
+    $("#mbCeilingModes").querySelectorAll(".mb-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mb.ceilingMode = btn.dataset.cmode;
+        mb.blockMsg = "";
+        saveState();
+        render();
+      });
+    });
+    root.querySelectorAll(".mb-tier").forEach(zone => {
+      zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("drag-over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        if (id) addToBoard(id, zone.dataset.tier);
+      });
+    });
+
+    const modal = $("#mbExportModal");
+    $("#mbExportBtn").addEventListener("click", () => {
+      $("#mbExportPreview").textContent = buildExportMarkdown();
+      modal.classList.add("open");
+    });
+    $("#mbCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    $("#mbCopyExport").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("#mbExportPreview").textContent);
+        $("#mbCopyExport").textContent = "Đã sao chép ✓";
+        setTimeout(() => $("#mbCopyExport").textContent = "Sao chép vào Clipboard", 1500);
+      } catch {}
+    });
+  }
+
+  function getBoardCost(byId, board = mb.board) {
+    return [...board.core, ...board.support, ...board.tech].reduce((s, id) => s + (byId[id]?.cost || 0), 0);
+  }
+
+  function checkCeiling(byId, id, targetTier) {
+    if (mb.ceilingMode === "off" || mb.ceilingMode === "soft") return null;
+    const next = {
+      core: mb.board.core.filter(x => x !== id),
+      support: mb.board.support.filter(x => x !== id),
+      tech: mb.board.tech.filter(x => x !== id)
+    };
+    next[targetTier].push(id);
+    const lbl = { core: "Cơ chế Chính", support: "Bổ trợ", tech: "Nền Công nghệ" }[targetTier];
+    if (mb.ceilingMode === "slot" && next[targetTier].length > mb.limits[targetTier]) {
+      return `⛔ Đã chạm trần ${mb.limits[targetTier]} slot của tầng "${lbl}". Gỡ bớt hoặc nới trần để lắp tiếp.`;
+    }
+    if (mb.ceilingMode === "budget") {
+      const nc = getBoardCost(byId, next);
+      if (nc > mb.limits.budget) {
+        return `⛔ Vượt ngân sách độ phức tạp (${nc}/${mb.limits.budget}đ). Cơ chế này tốn ${byId[id]?.cost || 0}đ.`;
+      }
+    }
+    return null;
+  }
+
+  function addToBoard(id, targetTier) {
+    const cat = getCatalog();
+    const byId = Object.fromEntries(cat.map(m => [m.id, m]));
+    const mec = byId[id];
+    if (!mec) return;
+    const tier = targetTier || (mec.scope === "tech" ? "tech" : (mb.board.core.length < mb.limits.core ? "core" : "support"));
+    const err = checkCeiling(byId, id, tier);
+    if (err) { mb.blockMsg = err; render(); return; }
+    mb.blockMsg = "";
+    for (const t of ["core", "support", "tech"]) mb.board[t] = mb.board[t].filter(x => x !== id);
+    mb.board[tier].push(id);
+    mb.selectedId = id;
+    mb.activePreset = null;
+    saveState();
+    render();
+  }
+
+  function removeFromBoard(id) {
+    for (const t of ["core", "support", "tech"]) mb.board[t] = mb.board[t].filter(x => x !== id);
+    mb.activePreset = null;
+    mb.blockMsg = "";
+    saveState();
+    render();
+  }
+
+  function moveTier(id, newTier) {
+    const cat = getCatalog();
+    const byId = Object.fromEntries(cat.map(m => [m.id, m]));
+    const err = checkCeiling(byId, id, newTier);
+    if (err) { mb.blockMsg = err; render(); return; }
+    mb.blockMsg = "";
+    for (const t of ["core", "support", "tech"]) mb.board[t] = mb.board[t].filter(x => x !== id);
+    mb.board[newTier].push(id);
+    mb.selectedId = id;
+    mb.activePreset = null;
+    saveState();
+    render();
+  }
+
+  function loadPreset(pid) {
+    const p = PRESETS.find(x => x.id === pid);
+    if (!p) return;
+    mb.activePreset = p.id;
+    mb.gameTitle = p.title;
+    mb.blockMsg = "";
+    mb.board = { core: [...p.core], support: [...p.support], tech: [...p.tech] };
+    mb.selectedId = p.core[0] || p.support[0] || p.tech[0] || "MEC-01";
+    saveState();
+    render();
+  }
+
+  function buildExportMarkdown() {
+    const cat = getCatalog();
+    const byId = Object.fromEntries(cat.map(m => [m.id, m]));
+    const title = (mb.gameTitle || "Untitled Game").trim();
+    const fmt = ids => ids.length
+      ? ids.filter(id => byId[id]).map(id => {
+          const m = byId[id];
+          return `  - "${m.id}: ${m.name} (${m.viName})" # [[${m.historyNote}|${m.historyLabel}]]`;
+        }).join("\n")
+      : "  []";
+    return `---
+game: "${title}"
+mechanics_blueprint:
+  scope: "Mechanics + Tech Enablers (Excluded: Story, Aesthetics)"
+  core_pillars:
+${fmt(mb.board.core)}
+  supporting:
+${fmt(mb.board.support)}
+  tech_enablers:
+${fmt(mb.board.tech)}
+---
+
+## ⚙ Bản rã Cơ chế: ${title}
+- **Cơ chế Chính (${mb.board.core.length}):** ${mb.board.core.map(id => byId[id]?.name || id).join(", ") || "—"}
+- **Cơ chế Bổ trợ (${mb.board.support.length}):** ${mb.board.support.map(id => byId[id]?.name || id).join(", ") || "—"}
+- **Nền tảng Công nghệ (${mb.board.tech.length}):** ${mb.board.tech.map(id => byId[id]?.name || id).join(", ") || "—"}
+`;
+  }
+
+  function render() {
+    ensureShell();
+    const cat = getCatalog();
+    const byId = Object.fromEntries(cat.map(m => [m.id, m]));
+    const placed = new Set([...mb.board.core, ...mb.board.support, ...mb.board.tech]);
+    const categories = ["Tất cả", ...new Set(cat.map(m => m.category))];
+
+    if ($("#mbGameTitle") && $("#mbGameTitle").value !== mb.gameTitle) $("#mbGameTitle").value = mb.gameTitle;
+
+    // 1. Filters
+    const fWrap = $("#mbCatFilters");
+    fWrap.innerHTML = categories.map(c => `<span class="mb-chip ${mb.category === c ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</span>`).join("");
+    fWrap.querySelectorAll(".mb-chip").forEach(el => {
+      el.onclick = () => { mb.category = el.dataset.cat; render(); };
+    });
+
+    // 2. Catalog list
+    const q = mb.search.trim().toLowerCase();
+    const filtered = cat.filter(m => {
+      if (mb.category !== "Tất cả" && m.category !== mb.category) return false;
+      if (!q) return true;
+      return (m.name + " " + m.viName + " " + m.short + " " + m.historyLabel + " " + (m.games || []).join(" ")).toLowerCase().includes(q);
+    });
+    $("#mbCatalogCount").textContent = `${filtered.length}/${cat.length} cơ chế · Atomic · Đa game`;
+    const cList = $("#mbCatalogList");
+    cList.innerHTML = filtered.map(m => {
+      const isP = placed.has(m.id);
+      return `
+        <article class="mb-mec-card ${m.scope === "tech" ? "tech-tag" : ""} ${isP ? "in-board" : ""} ${mb.selectedId === m.id ? "selected" : ""}" draggable="true" data-id="${esc(m.id)}">
+          <div class="mb-mec-top">
+            <span class="mb-mec-name">${esc(m.name)}</span>
+            <span class="mb-mec-code">${esc(m.id)}</span>
+          </div>
+          <div class="mb-mec-desc">${esc(m.viName)} — ${esc(m.short)}</div>
+          <div class="mb-mec-foot">
+            <div class="mb-mec-tags">
+              <span class="mb-tag ${m.scope === "tech" ? "tech" : ""}">${m.scope === "tech" ? "⚙ + ⚡ Công nghệ" : "⚙ Cơ chế"}</span>
+              <span class="mb-tag hist">🎞 ${esc(m.originYear)}</span>
+              <span class="mb-tag">${m.cost}đ</span>
+            </div>
+            <button type="button" class="mb-mini-add" data-add="${esc(m.id)}">${isP ? "Đã lắp ✓" : "+ Lắp"}</button>
+          </div>
+        </article>`;
+    }).join("");
+    cList.querySelectorAll(".mb-mec-card").forEach(el => {
+      const id = el.dataset.id;
+      el.onclick = e => { if (!e.target.closest("button")) { mb.selectedId = id; render(); } };
+      el.ondragstart = e => e.dataTransfer.setData("text/plain", id);
+    });
+    cList.querySelectorAll("[data-add]").forEach(btn => {
+      btn.onclick = e => { e.stopPropagation(); placed.has(btn.dataset.add) ? removeFromBoard(btn.dataset.add) : addToBoard(btn.dataset.add); };
+    });
+
+    // 3. Presets
+    const pBar = $("#mbPresetBar");
+    pBar.innerHTML = `<span>Phân rã nhanh từ Case Study:</span>` + PRESETS.map(p =>
+      `<button type="button" class="mb-preset-btn ${mb.activePreset === p.id ? "active" : ""}" data-preset="${esc(p.id)}">${esc(p.label)}</button>`
+    ).join("");
+    pBar.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => loadPreset(b.dataset.preset));
+
+    // 4. Ceiling controls & stats
+    $("#mbCeilingModes").querySelectorAll(".mb-mode-btn").forEach(b => b.classList.toggle("active", b.dataset.cmode === mb.ceilingMode));
+    const descMap = { off: "Đang mở tự do", slot: "Khóa cứng số slot theo từng tầng", budget: "Khóa cứng theo tổng điểm độ phức tạp", soft: "Cảnh báo quá tải nhưng vẫn cho lắp" };
+    $("#mbCeilingDesc").textContent = descMap[mb.ceilingMode];
+    const cfg = $("#mbCeilingConfig");
+    if (mb.ceilingMode === "off") cfg.innerHTML = `<span>Chọn chế độ A, B hoặc C ở trên để áp dụng luật Giới hạn / Trần cơ chế.</span>`;
+    else if (mb.ceilingMode === "budget") cfg.innerHTML = `<label>Trần Ngân sách (điểm): <input type="number" min="4" max="30" data-lim="budget" value="${mb.limits.budget}"></label><span>(Mỗi cơ chế tiêu 1–3đ)</span>`;
+    else cfg.innerHTML = `
+      <label>Trần Chính: <input type="number" min="1" max="6" data-lim="core" value="${mb.limits.core}"></label>
+      <label>Trần Bổ trợ: <input type="number" min="1" max="10" data-lim="support" value="${mb.limits.support}"></label>
+      <label>Trần Công nghệ: <input type="number" min="0" max="6" data-lim="tech" value="${mb.limits.tech}"></label>
+      ${mb.ceilingMode === "soft" ? `<label>Ngưỡng điểm: <input type="number" min="4" max="30" data-lim="budget" value="${mb.limits.budget}"></label>` : ""}`;
+    cfg.querySelectorAll("[data-lim]").forEach(inp => {
+      inp.onchange = () => { mb.limits[inp.dataset.lim] = Math.max(0, parseInt(inp.value, 10) || 0); mb.blockMsg = ""; saveState(); render(); };
+    });
+
+    const c = mb.board.core.length, s = mb.board.support.length, t = mb.board.tech.length, total = c + s + t;
+    const load = getBoardCost(byId);
+    $("#mbStatCore").textContent = (mb.ceilingMode === "slot" || mb.ceilingMode === "soft") ? `${c}/${mb.limits.core}` : c;
+    $("#mbStatSupport").textContent = (mb.ceilingMode === "slot" || mb.ceilingMode === "soft") ? `${s}/${mb.limits.support}` : s;
+    $("#mbStatTech").textContent = (mb.ceilingMode === "slot" || mb.ceilingMode === "soft") ? `${t}/${mb.limits.tech}` : t;
+    $("#mbStatTotal").textContent = total;
+    $("#mbStatLoad").textContent = (mb.ceilingMode === "budget" || mb.ceilingMode === "soft") ? `${load}/${mb.limits.budget}` : load;
+
+    const box = $("#mbCeilingBox"), alertEl = $("#mbCeilingAlert");
+    box.classList.remove("over-soft", "over-hard");
+    alertEl.classList.remove("show", "hard");
+    alertEl.textContent = "";
+    const warns = [];
+    if (mb.ceilingMode === "slot" || mb.ceilingMode === "soft") {
+      if (c > mb.limits.core) warns.push(`Chính vượt trần (${c}/${mb.limits.core})`);
+      if (s > mb.limits.support) warns.push(`Bổ trợ vượt trần (${s}/${mb.limits.support})`);
+      if (t > mb.limits.tech) warns.push(`Công nghệ vượt trần (${t}/${mb.limits.tech})`);
+    }
+    if ((mb.ceilingMode === "budget" || mb.ceilingMode === "soft") && load > mb.limits.budget) {
+      warns.push(`Độ phức tạp vượt ngân sách (${load}/${mb.limits.budget}đ)`);
+    }
+    if (mb.blockMsg) {
+      box.classList.add("over-hard"); alertEl.classList.add("show", "hard"); alertEl.textContent = mb.blockMsg;
+    } else if (warns.length) {
+      const isHard = mb.ceilingMode === "slot" || mb.ceilingMode === "budget";
+      box.classList.add(isHard ? "over-hard" : "over-soft");
+      alertEl.classList.add("show");
+      if (isHard) alertEl.classList.add("hard");
+      alertEl.textContent = (isHard ? "⚠ Tổ hợp đang vượt trần: " : "⚠ Cảnh báo quá tải (Mềm): ") + warns.join(" · ");
+    }
+
+    const track = $("#mbLoadTrack");
+    if (mb.ceilingMode === "budget") {
+      const pct = Math.min(100, Math.round((load / Math.max(1, mb.limits.budget)) * 100));
+      track.innerHTML = `<div class="mb-load-seg" style="width:${pct}%;background:${load > mb.limits.budget ? "var(--co-danger,#ff4757)" : "var(--m-tech)"}"></div>`;
+    } else if (!total) track.innerHTML = "";
+    else track.innerHTML = `
+      <div class="mb-load-seg" style="width:${(c/total)*100}%;background:var(--m-core)"></div>
+      <div class="mb-load-seg" style="width:${(s/total)*100}%;background:var(--m-support)"></div>
+      <div class="mb-load-seg" style="width:${(t/total)*100}%;background:var(--m-tech)"></div>`;
+
+    // 5. Scope counts
+    const allIds = [...mb.board.core, ...mb.board.support, ...mb.board.tech];
+    const techCount = allIds.filter(id => byId[id]?.scope === "tech").length;
+    const mecCount = allIds.length - techCount;
+    $("#mbScopeMec").textContent = mecCount ? `${mecCount} cơ chế thuần đang lắp` : "Chưa có cơ chế thuần";
+    $("#mbScopeTech").textContent = techCount ? `${techCount} nền tảng công nghệ tham gia` : "0 cơ chế cần công nghệ đặc thù";
+
+    // 6. Three Tiers
+    for (const tier of ["core", "support", "tech"]) {
+      const grid = $(`#mbZone-${tier}`);
+      const ids = mb.board[tier].filter(id => byId[id]);
+      if (!ids.length) {
+        grid.innerHTML = `<div class="mb-slot-empty">Kéo thả cơ chế vào tầng này hoặc bấm <b>+ Lắp</b> từ Kho bên trái</div>`;
+        continue;
+      }
+      grid.innerHTML = ids.map(id => {
+        const m = byId[id];
+        return `
+          <div class="mb-placed" draggable="true" data-id="${esc(m.id)}">
+            <div class="mb-placed-top">
+              <span class="mb-placed-name" data-inspect="${esc(m.id)}">${esc(m.name)}</span>
+              <button type="button" class="mb-btn-x" data-remove="${esc(m.id)}" title="Gỡ khỏi bảng">✕</button>
+            </div>
+            <div class="mb-placed-origin">${esc(m.viName)} · <i>${esc(m.originGame)} (${esc(m.originYear)})</i></div>
+            <div class="mb-placed-actions">
+              <select data-move="${esc(m.id)}" title="Chuyển tầng cơ chế">
+                <option value="core" ${tier === "core" ? "selected" : ""}>⭐ Cơ chế Chính</option>
+                <option value="support" ${tier === "support" ? "selected" : ""}>🧩 Bổ trợ</option>
+                <option value="tech" ${tier === "tech" ? "selected" : ""}>⚡ Nền Công nghệ</option>
+              </select>
+              <span class="mb-mec-code">${esc(m.id)} · ${m.cost}đ</span>
+            </div>
+          </div>`;
+      }).join("");
+      grid.querySelectorAll(".mb-placed").forEach(el => el.ondragstart = e => e.dataTransfer.setData("text/plain", el.dataset.id));
+      grid.querySelectorAll("[data-inspect]").forEach(el => el.onclick = () => { mb.selectedId = el.dataset.inspect; render(); });
+      grid.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => removeFromBoard(b.dataset.remove));
+      grid.querySelectorAll("[data-move]").forEach(sel => sel.onchange = () => moveTier(sel.dataset.move, sel.value));
+    }
+
+    // 7. Historical DNA
+    const dnaEl = $("#mbDnaList");
+    const weighted = [
+      ...mb.board.core.map(id => ({ id, w: 2 })),
+      ...mb.board.support.map(id => ({ id, w: 1 })),
+      ...mb.board.tech.map(id => ({ id, w: 1 }))
+    ].filter(x => byId[x.id]);
+    if (!weighted.length) {
+      dnaEl.innerHTML = `<div class="mb-panel-sub">Lắp ít nhất 1 cơ chế để xem dấu ấn phả hệ lịch sử hình thành.</div>`;
+    } else {
+      const map = new Map();
+      let sumW = 0;
+      for (const it of weighted) {
+        const m = byId[it.id];
+        sumW += it.w;
+        const prev = map.get(m.historyNote) || { label: m.historyLabel, path: m.historyNote, w: 0, count: 0 };
+        prev.w += it.w; prev.count += 1;
+        map.set(m.historyNote, prev);
+      }
+      const rows = [...map.values()].sort((a, b) => b.w - a.w);
+      dnaEl.innerHTML = rows.map(r => {
+        const pct = Math.round((r.w / sumW) * 100);
+        return `
+          <div class="mb-dna-row">
+            <div class="mb-dna-meta">
+              <button type="button" class="mb-dna-link" data-hist="${esc(r.path)}" title="Mở bài Lịch sử trong Reader">🎞 ${esc(r.label)}</button>
+              <span><b>${pct}%</b> (${r.count})</span>
+            </div>
+            <div class="mb-dna-bar"><div class="mb-dna-fill" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join("");
+      dnaEl.querySelectorAll("[data-hist]").forEach(b => b.onclick = () => openHistoryNote(b.dataset.hist));
+    }
+
+    // 8. Inspector
+    const m = byId[mb.selectedId] || cat[0];
+    if (m) {
+      $("#mbInspector").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+          <strong style="font-size:14px;color:var(--text)">${esc(m.name)}</strong>
+          <span class="mb-mec-code">${esc(m.id)} · ${m.cost}đ</span>
+        </div>
+        <div class="mb-panel-sub" style="margin:3px 0 8px">${esc(m.viName)}</div>
+        <p style="font-size:12.3px;line-height:1.5;margin:0 0 8px;color:var(--text)">${esc(m.short)}</p>
+        <div class="mb-insp-kv">
+          <div class="mb-insp-k">Tính Atomic</div><div class="mb-insp-v">${esc(m.atomicTest)}</div>
+          <div class="mb-insp-k">Phạm vi</div><div class="mb-insp-v">${m.scope === "tech" ? "⚡ Cơ chế + 1 phần Công nghệ" : "⚙ Cơ chế thuần"}</div>
+          <div class="mb-insp-k">Khởi nguồn</div><div class="mb-insp-v">${esc(m.originGame)} (${esc(m.originYear)})</div>
+          <div class="mb-insp-k">Lịch sử</div><div class="mb-insp-v"><button type="button" class="mb-dna-link" data-hist="${esc(m.historyNote)}">→ ${esc(m.historyLabel)}</button></div>
+        </div>
+        <div class="mb-panel-sub" style="margin-top:8px">Game tiêu biểu cùng sử dụng:</div>
+        <div class="mb-insp-games">${(m.games || []).map(g => `<span class="mb-game-chip">${esc(g)}</span>`).join("")}</div>`;
+      $("#mbInspector").querySelectorAll("[data-hist]").forEach(b => b.onclick = () => openHistoryNote(b.dataset.hist));
+    }
+  }
+
+  return { getCatalog, render };
+})();
 
 /* =========================================================
    UI WIRING

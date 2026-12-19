@@ -34,6 +34,8 @@ graph TD
     GD --> P8["08 · UI/UX & Accessibility"]
     GD --> P9["09 · My Lens System"]
     GD --> P10["10 · Classics & Foundations"]
+    GD --> P11["11 · Atomic Mechanics"]
+    P11 -.-> P7
     P8 -.-> HCI["60 · HCI"]
     P1 -.-> CYB["40 · Cybernetics"]
     P1 -.-> ECO["30 · Economics"]
