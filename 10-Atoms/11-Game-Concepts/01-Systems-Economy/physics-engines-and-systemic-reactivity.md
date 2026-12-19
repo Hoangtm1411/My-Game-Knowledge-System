@@ -6,6 +6,7 @@ type: concept
 section: 10-Atoms
 pillar: "01"
 status: blueprint
+reviewed: false
 tags: [game-design, gaming-history, systems-thinking, physics]
 sources: []
 created: 2026-12-03

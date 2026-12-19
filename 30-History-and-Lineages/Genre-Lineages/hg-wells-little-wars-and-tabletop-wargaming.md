@@ -8,6 +8,7 @@ type: concept
 section: 30-History-and-Lineages
 pillar: "07"
 status: evergreen
+reviewed: false
 tags: [game-design, history, wargaming, tabletop, turn-based, game-balance]
 sources:
   - "H. G. Wells – Little Wars (1913), Project Gutenberg eBook #3691"

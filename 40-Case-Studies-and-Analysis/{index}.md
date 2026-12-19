@@ -6,6 +6,7 @@ aliases:
 type: moc
 section: 40-Case-Studies-and-Analysis
 status: scaffold
+reviewed: false
 tags: [moc, case-study, field-notes, analysis]
 created: 2026-11-29
 updated: 2026-12-19

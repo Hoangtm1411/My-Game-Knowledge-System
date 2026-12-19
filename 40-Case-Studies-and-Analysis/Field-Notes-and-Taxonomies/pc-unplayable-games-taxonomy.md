@@ -7,6 +7,7 @@ aliases:
 type: field-note
 section: 40-Case-Studies-and-Analysis
 status: landmark
+reviewed: false
 tags:
   - field-notes
   - pc-gaming

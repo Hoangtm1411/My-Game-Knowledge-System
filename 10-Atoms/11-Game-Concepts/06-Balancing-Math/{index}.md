@@ -4,6 +4,7 @@ type: moc
 section: 10-Atoms
 pillar: 06
 status: blueprint
+reviewed: false
 tags: [moc, game-design, balancing, math]
 created: 2026-11-29
 updated: 2026-11-29

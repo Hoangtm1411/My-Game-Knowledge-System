@@ -7,6 +7,7 @@ type: auteur
 section: 30-History-and-Lineages
 pillar: "07"
 status: blueprint
+reviewed: false
 tags:
   - auteur
   - gaming-history

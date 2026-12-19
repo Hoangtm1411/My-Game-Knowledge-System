@@ -8,6 +8,7 @@ type: concept
 section: 50-Synthesis-and-My-Lenses
 pillar: "09"
 status: scaffold
+reviewed: false
 tags:
   - game-design
   - lens-system

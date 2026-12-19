@@ -4,6 +4,7 @@ type: moc
 section: 10-Atoms
 pillar: 05
 status: blueprint
+reviewed: false
 tags: [moc, game-design, level-design, spatial]
 created: 2026-11-29
 updated: 2026-11-29

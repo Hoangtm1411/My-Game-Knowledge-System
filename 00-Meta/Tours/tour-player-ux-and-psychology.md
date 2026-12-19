@@ -3,6 +3,7 @@ title: "Tour 02 · Tâm lý Người chơi, UI/UX & Cái 'Chất'"
 type: tour
 section: 00-Meta
 status: landmark
+reviewed: false
 order: 2
 difficulty: Trung cấp
 duration: ~25 phút

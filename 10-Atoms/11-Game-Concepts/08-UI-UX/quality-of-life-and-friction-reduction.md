@@ -9,6 +9,7 @@ type: concept
 section: 10-Atoms
 pillar: "08"
 status: scaffold
+reviewed: false
 tags:
   - game-design
   - ui-ux

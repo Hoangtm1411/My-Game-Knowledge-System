@@ -10,6 +10,7 @@ type: concept
 section: 10-Atoms
 pillar: "01"
 status: landmark
+reviewed: false
 tags:
   - game-design
   - systems-thinking

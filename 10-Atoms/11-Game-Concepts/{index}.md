@@ -7,6 +7,7 @@ aliases:
 type: moc
 section: 10-Atoms
 status: scaffold
+reviewed: false
 tags: [moc, game-design, atoms, theory]
 created: 2026-11-29
 updated: 2026-12-19

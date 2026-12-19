@@ -7,6 +7,7 @@ aliases:
 type: moc
 section: 10-Atoms
 status: scaffold
+reviewed: false
 tags:
   - moc
   - zettelkasten

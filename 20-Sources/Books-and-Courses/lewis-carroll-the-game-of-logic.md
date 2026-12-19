@@ -8,6 +8,7 @@ type: concept
 section: 20-Sources
 pillar: "10"
 status: evergreen
+reviewed: false
 tags: [game-design, history, puzzle-design, logic, board-game, formal-systems]
 sources:
   - "Lewis Carroll (Charles Lutwidge Dodgson) – The Game of Logic (1886), Project Gutenberg"

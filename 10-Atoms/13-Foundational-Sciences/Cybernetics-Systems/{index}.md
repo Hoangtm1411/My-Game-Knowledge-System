@@ -3,6 +3,7 @@ title: Cybernetics & Systems Theory
 type: moc
 section: 10-Atoms
 status: blueprint
+reviewed: false
 tags: [moc, cybernetics, systems-theory]
 created: 2026-11-29
 updated: 2026-11-29

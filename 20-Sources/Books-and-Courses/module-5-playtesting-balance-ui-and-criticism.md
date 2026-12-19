@@ -7,6 +7,7 @@ type: concept
 section: 20-Sources
 pillar: "10"
 status: evergreen
+reviewed: false
 tags: [game-design, playtesting, blindtesting, game-balance, ui-ux, craftsmanship, criticism]
 sources:
   - "Ian Schreiber – Game Design Concepts, Levels 11–20 (2009), https://gamedesignconcepts.wordpress.com"

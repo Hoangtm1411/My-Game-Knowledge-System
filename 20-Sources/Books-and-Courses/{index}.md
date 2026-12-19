@@ -9,6 +9,7 @@ type: moc
 section: 20-Sources
 pillar: "10"
 status: evergreen
+reviewed: false
 tags: [game-design, moc, foundations, course, playtesting, balance, narrative, ui-ux]
 sources:
   - "Ian Schreiber – Game Design Concepts (2009), https://gamedesignconcepts.wordpress.com"

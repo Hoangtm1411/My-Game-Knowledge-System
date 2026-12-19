@@ -9,6 +9,7 @@ type: concept
 section: 10-Atoms
 pillar: "03"
 status: landmark
+reviewed: false
 tags:
   - game-design
   - psychology

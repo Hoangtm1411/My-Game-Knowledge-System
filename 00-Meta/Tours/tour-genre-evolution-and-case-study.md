@@ -3,6 +3,7 @@ title: "Tour 03 · Tiến hóa Thể loại & Case Study Thực chiến"
 type: tour
 section: 00-Meta
 status: scaffold
+reviewed: false
 order: 3
 difficulty: Thực chiến
 duration: ~20 phút

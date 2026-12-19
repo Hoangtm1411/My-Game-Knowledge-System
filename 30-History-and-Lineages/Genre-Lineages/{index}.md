@@ -8,6 +8,7 @@ type: moc
 section: 30-History-and-Lineages
 pillar: "07"
 status: scaffold
+reviewed: false
 tags:
   - moc
   - game-design

@@ -7,6 +7,7 @@ aliases:
 type: meta
 section: 00-Meta
 status: landmark
+reviewed: false
 tags: [meta, reference, copyright, license, ludo-school, library]
 sources:
   - "alexchristine/ludo-books (https://github.com/alexchristine/ludo-books)"

@@ -4,6 +4,7 @@ type: concept
 section: 10-Atoms
 pillar: "06"
 status: scaffold
+reviewed: false
 tags: [game-design, balancing, frame-data, animation, sakurai]
 sources:
   - "Masahiro Sakurai on Creating Games (G-3, G-4, G-5, G-6, G-16)"

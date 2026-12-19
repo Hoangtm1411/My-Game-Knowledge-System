@@ -6,6 +6,7 @@ type: concept
 section: 10-Atoms
 pillar: "02"
 status: blueprint
+reviewed: false
 tags: [game-design, gaming-history, game-feel, aesthetics]
 sources: []
 created: 2026-12-03

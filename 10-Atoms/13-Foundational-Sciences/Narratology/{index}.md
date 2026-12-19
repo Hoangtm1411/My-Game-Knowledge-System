@@ -3,6 +3,7 @@ title: Narratology & Dramaturgy
 type: moc
 section: 10-Atoms
 status: blueprint
+reviewed: false
 tags: [moc, narratology, dramaturgy]
 created: 2026-11-29
 updated: 2026-11-29

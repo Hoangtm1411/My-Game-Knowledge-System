@@ -4,6 +4,7 @@ type: concept
 section: 10-Atoms
 pillar: "05"
 status: scaffold
+reviewed: false
 tags: [game-design, level-design, visual-clarity, tutorials, sakurai]
 sources:
   - "Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)"

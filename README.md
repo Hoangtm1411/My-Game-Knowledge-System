@@ -3,6 +3,7 @@ title: README – Knowledge System
 type: meta
 section: root
 status: scaffold
+reviewed: false
 tags: [meta, readme, zettelkasten]
 created: 2026-11-29
 updated: 2026-12-19

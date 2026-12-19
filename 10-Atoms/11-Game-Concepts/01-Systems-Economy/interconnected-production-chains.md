@@ -7,6 +7,7 @@ type: concept
 section: 10-Atoms
 pillar: "01"
 status: landmark
+reviewed: false
 tags: [game-design, systems, economy]
 sources:
   - "Michael Sellers – Advanced Game Design"
@@ -21,8 +22,7 @@ updated: 2026-12-14
 > [!abstract] Tóm tắt cốt lõi
 > **🔗 Chuỗi sản xuất liên kết** là mạng lưới kết nối các [[#📖 Chú thích thuật ngữ (Glossary)|⚙️ bộ chuyển đổi]], [[#📖 Chú thích thuật ngữ (Glossary)|📦 kho chứa]] và [[#📖 Chú thích thuật ngữ (Glossary)|🌊 dòng chảy tài nguyên]] để biến [[#📖 Chú thích thuật ngữ (Glossary)|🪨 tài nguyên thô]] thành [[#📖 Chú thích thuật ngữ (Glossary)|⚔️ tài nguyên phức hợp]] có giá trị cao hơn.
 >
-> Điểm ăn tiền của hệ thống này không phải là "nhặt đồ rồi ghép", mà là buộc người chơi chọn giữa **tiêu ngay cho nhu cầu trước mắt** hay **đầu tư vào dây chuyền để mạnh hơn về sau**.
-
+> Mấu chốt của hệ thống này không phải là "nhặt đồ rồi ghép", mà là buộc người chơi chọn giữa **tiêu ngay cho nhu cầu trước mắt** hay **chấp nhận yếu ở giai đoạn ban đầu để mạnh hơn về sau**.
 ## 💡 Tình huống áp dụng (Ví dụ mở đầu)
 
 > [!example] Bài toán đặt ra

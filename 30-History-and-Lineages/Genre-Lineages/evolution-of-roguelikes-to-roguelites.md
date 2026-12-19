@@ -9,6 +9,7 @@ type: concept
 section: 30-History-and-Lineages
 pillar: "07"
 status: landmark
+reviewed: false
 tags:
   - game-design
   - genre-evolution

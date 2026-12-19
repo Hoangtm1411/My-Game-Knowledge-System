@@ -7,6 +7,7 @@ type: concept
 section: 20-Sources
 pillar: "10"
 status: evergreen
+reviewed: false
 tags: [game-design, mda, mechanics, dynamics, feedback-loops, emergence, art-games]
 sources:
   - "Ian Schreiber – Game Design Concepts, Levels 5–6 (2009), https://gamedesignconcepts.wordpress.com"

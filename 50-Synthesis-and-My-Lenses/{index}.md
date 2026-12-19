@@ -7,6 +7,7 @@ aliases:
 type: moc
 section: 50-Synthesis-and-My-Lenses
 status: scaffold
+reviewed: false
 tags:
   - moc
   - game-design

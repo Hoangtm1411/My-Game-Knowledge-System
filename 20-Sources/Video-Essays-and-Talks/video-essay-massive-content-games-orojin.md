@@ -7,6 +7,7 @@ aliases:
 type: field-note
 section: 20-Sources
 status: landmark
+reviewed: false
 tags:
   - field-notes
   - video-essay

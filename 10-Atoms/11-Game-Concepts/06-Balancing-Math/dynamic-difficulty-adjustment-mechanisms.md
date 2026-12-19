@@ -4,6 +4,7 @@ type: concept
 section: 10-Atoms
 pillar: "06"
 status: scaffold
+reviewed: false
 tags: [game-design, balancing, difficulty, accessibility, sakurai]
 sources:
   - "Masahiro Sakurai on Creating Games (B-5, B-29, C-29, D-14)"

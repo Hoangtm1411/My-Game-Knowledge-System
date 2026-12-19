@@ -3,6 +3,7 @@ title: "Tour 01 · Tư duy Hệ thống & Kinh tế Game"
 type: tour
 section: 00-Meta
 status: landmark
+reviewed: false
 order: 1
 difficulty: Nền tảng
 duration: ~25 phút

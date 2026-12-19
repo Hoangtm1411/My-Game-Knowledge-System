@@ -3,6 +3,7 @@ title: Economics & Market Systems
 type: moc
 section: 10-Atoms
 status: blueprint
+reviewed: false
 tags: [moc, economics, markets]
 created: 2026-11-29
 updated: 2026-11-29

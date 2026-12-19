@@ -4,6 +4,7 @@ type: concept
 section: 10-Atoms
 pillar: "02"
 status: scaffold
+reviewed: false
 tags: [game-design, game-feel, kinesthetics, sakurai]
 sources:
   - "Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)"

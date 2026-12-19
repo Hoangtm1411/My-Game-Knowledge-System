@@ -3,6 +3,7 @@ title: Psychology & Cognitive Science
 type: moc
 section: 10-Atoms
 status: blueprint
+reviewed: false
 tags: [moc, psychology, cognitive-science]
 created: 2026-11-29
 updated: 2026-11-29

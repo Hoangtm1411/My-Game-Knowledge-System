@@ -7,6 +7,7 @@ type: concept
 section: 20-Sources
 pillar: "10"
 status: evergreen
+reviewed: false
 tags: [game-design, narrative, storytelling, nonlinear, branching, hero-journey, ludology]
 sources:
   - "Ian Schreiber – Game Design Concepts, Levels 9–10 (2009), https://gamedesignconcepts.wordpress.com"

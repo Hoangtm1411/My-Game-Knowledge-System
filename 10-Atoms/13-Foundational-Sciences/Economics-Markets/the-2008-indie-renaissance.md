@@ -5,6 +5,7 @@ aliases:
 type: concept
 section: 10-Atoms
 status: blueprint
+reviewed: false
 tags: [game-design, gaming-history, indie]
 sources: []
 created: 2026-12-03

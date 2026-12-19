@@ -4,6 +4,7 @@ type: concept
 section: 10-Atoms
 pillar: "06"
 status: scaffold
+reviewed: false
 tags: [game-design, balancing, risk-reward, sakurai]
 sources:
   - "Masahiro Sakurai on Creating Games (B-1, B-2, B-5, B-28)"

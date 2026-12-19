@@ -7,6 +7,7 @@ type: concept
 section: 20-Sources
 pillar: "10"
 status: evergreen
+reviewed: false
 tags: [game-design, decisions, flow-theory, kinds-of-fun, bartle-taxonomy, psychology]
 sources:
   - "Ian Schreiber – Game Design Concepts, Levels 7–8 (2009), https://gamedesignconcepts.wordpress.com"

@@ -3,6 +3,7 @@ title: Physics, Ergonomics & HCI
 type: moc
 section: 10-Atoms
 status: blueprint
+reviewed: false
 tags: [moc, hci, ergonomics]
 created: 2026-11-29
 updated: 2026-11-29

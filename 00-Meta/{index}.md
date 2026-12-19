@@ -3,6 +3,7 @@ title: Cổng chào – Bản đồ Tri thức Tổng quan
 type: moc
 section: 00-Meta
 status: scaffold
+reviewed: false
 tags: [moc, meta, home, zettelkasten]
 created: 2026-11-29
 updated: 2026-12-19

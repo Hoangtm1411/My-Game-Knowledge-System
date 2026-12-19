@@ -7,6 +7,7 @@ type: reference
 section: 10-Atoms
 pillar: "11"
 status: scaffold
+reviewed: false
 tags:
   - game-design
   - mechanics

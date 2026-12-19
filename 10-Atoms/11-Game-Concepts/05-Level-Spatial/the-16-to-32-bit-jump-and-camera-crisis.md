@@ -6,6 +6,7 @@ type: concept
 section: 10-Atoms
 pillar: "05"
 status: blueprint
+reviewed: false
 tags: [game-design, gaming-history, camera, 3d-design]
 sources: []
 created: 2026-12-03
