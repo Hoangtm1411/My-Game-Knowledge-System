@@ -14,8 +14,9 @@ sources:
   - "Robin Hunicke, Marc LeBlanc & Robert Zubek – MDA: A Formal Approach to Game Design and Game Research (2004)"
   - "Scott McCloud – Understanding Comics"
   - "Ludo School Library (https://lab.ludo.school)"
+  - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0), Level 5–6, tr. 79–124"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 # Module 2 – Mechanics, Dynamics & Games as Art (Levels 5–6)
 ↑ [[20-Sources/Books-and-Courses/{index}|10 · Game Design Concepts (Ian Schreiber)]]

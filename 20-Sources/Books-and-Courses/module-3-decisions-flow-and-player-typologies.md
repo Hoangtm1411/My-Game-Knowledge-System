@@ -15,8 +15,9 @@ sources:
   - "Marc LeBlanc – 8 Kinds of Fun"
   - "Richard Bartle – Hearts, Clubs, Diamonds, Spades: Players Who Suit MUDs (1996)"
   - "Ludo School Library (https://lab.ludo.school)"
+  - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0), Level 7–8, tr. 125–169"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 # Module 3 – Ra quyết định, Flow & Phân loại Người chơi (Levels 7–8)
 ↑ [[20-Sources/Books-and-Courses/{index}|10 · Game Design Concepts (Ian Schreiber)]]

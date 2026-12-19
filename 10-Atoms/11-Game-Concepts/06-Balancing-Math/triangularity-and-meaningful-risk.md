@@ -8,8 +8,10 @@ reviewed: false
 tags: [game-design, balancing, risk-reward, sakurai]
 sources:
   - "Masahiro Sakurai on Creating Games (B-1, B-2, B-5, B-28)"
+  - "Design Doc – What Makes A Good Super Move? (YouTube, 2023)"
+  - "Design Doc – What Makes A Good Luck Mechanic? (YouTube, 2024)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Triangularity & Meaningful Risk
@@ -48,3 +50,15 @@ updated: 2026-12-13
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect|Loss Aversion & Endowment Effect]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls|Case Study – Dark Souls]]
+
+## Đối chiếu trường phái & Nguồn gốc
+
+| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
+|---|---|---|
+| **Masahiro Sakurai** | Bản chất game = push & pull giữa rủi ro và phần thưởng. Khuếch đại cả điểm mạnh lẫn điểm yếu. | [Masahiro Sakurai on Creating Games](https://www.youtube.com/@sora_sakurai_en) *(B-1, B-28)* · [[#🎯 Lý giải thực chiến từ Masahiro Sakurai\|mục phía trên]] |
+| **Design Doc** · *What Makes A Good Super Move?* | Super cân bằng bằng rủi ro–thời điểm (Star Punch trong Punch-Out!!), chi phí, cooldown và tần suất. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`5:30`](https://www.youtube.com/watch?v=ejXt7PwSvvo&t=330s) |
+| **Design Doc** · *What Makes A Good Luck Mechanic?* | Cho người chơi "nắn" vận may từng chút (Balatro, item chỉnh xúc xắc của Mario Party). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`13:19`](https://www.youtube.com/watch?v=4cmGSMDOrfc&t=799s) |
+
+- **Điểm hội tụ:** Cả hai coi sức mạnh lớn phải đi kèm một cái giá hoặc rủi ro tương xứng.
+- **Điểm va chạm (Tension):** Sakurai xuất phát từ khoảnh khắc trải nghiệm (một pha nhảy giẫm Koopa). Design Doc xuất phát từ hệ thống đòn bẩy (meter, cooldown, catch-up) và cảnh báo rằng super làm cơ chế bắt kịp có thể phá cảm giác công bằng (X-Factor, Final Smash).
+- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_

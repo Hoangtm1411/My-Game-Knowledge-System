@@ -17,8 +17,9 @@ sources:
   - "Scott McCloud – Understanding Comics"
   - "Ernest Adams – Interactive Storytelling"
   - "Ludo School Library (https://lab.ludo.school)"
+  - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0), Level 9–10, tr. 170–214"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 # Module 4 – Cốt truyện & Kể chuyện Phi tuyến tính (Levels 9–10)
 ↑ [[20-Sources/Books-and-Courses/{index}|10 · Game Design Concepts (Ian Schreiber)]]

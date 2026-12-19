@@ -14,8 +14,9 @@ sources:
   - "Jesse Schell – The Art of Game Design"
   - "Donald Norman – The Design of Everyday Things"
   - "Ludo School Library (https://lab.ludo.school)"
+  - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0), Level 11–20, tr. 215–320"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 # Module 5 – Playtesting, Cân bằng, UI & Phê bình Game (Levels 11–20)
 ↑ [[20-Sources/Books-and-Courses/{index}|10 · Game Design Concepts (Ian Schreiber)]]

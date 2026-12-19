@@ -14,8 +14,9 @@ tags: [game-design, moc, foundations, course, playtesting, balance, narrative, u
 sources:
   - "Ian Schreiber – Game Design Concepts (2009), https://gamedesignconcepts.wordpress.com"
   - "Ludo School Library (https://lab.ludo.school)"
+  - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0, PDF 320 tr.)"
 created: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 # MOC – Classics & Foundations (Kinh điển & Giáo trình Nền tảng)
 ↑ [[10-Atoms/11-Game-Concepts/{index}|10 · Game Design]]
@@ -69,6 +70,36 @@ flowchart LR
    - Level 16: Game Balance (Transitive, Intransitive, Fruity & 3 kỹ thuật cân bằng)
    - Level 17: User Interfaces (Designer Model vs User Model, màu sắc & usability)
    - Levels 18–20: Final Iteration, Craftsmanship, Game Criticism & Next Steps
+
+---
+
+## 🇻🇳 Bản dịch tiếng Việt — Tọa độ tra cứu (Mức 0)
+
+> [!info] Ấn bản
+> **Các khái niệm thiết kế game**, bản dịch tiếng Việt của *Game Design Concepts* (Ian Schreiber), do **Ludo School** thực hiện và phát hành theo giấy phép [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), giống bản gốc. Bản PDF khổ A5 dài 320 trang, tải từ [Ludo School Library](https://lab.ludo.school). Số trang bên dưới tính theo bản PDF này. Nội dung đã được tóm tắt ở 5 Module, nên bảng này chỉ dùng để mở đúng trang bản dịch khi cần đọc lại nguyên văn tiếng Việt (chiến thuật Just-in-Time).
+
+| Level | Tên bản dịch | Trang (PDF tiếng Việt) | Nguyên tác | Module tóm tắt |
+|:-:|---|:-:|:-:|:-:|
+| 1 | Tổng quan / Game là gì? | tr. 4–17 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/06/29/level-1-overview-what-is-a-game/) | [[20-Sources/Books-and-Courses/module-1-foundations-iteration-and-formal-elements\|Module 1]] |
+| 2 | Thiết kế game / Lặp và làm mẫu nhanh | tr. 18–28 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/02/level-2-game-design-iteration-and-rapid-prototyping/) | [[20-Sources/Books-and-Courses/module-1-foundations-iteration-and-formal-elements\|Module 1]] |
+| 3 | Các yếu tố hình thức của game | tr. 29–51 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/06/level-3-formal-elements-of-games/) | [[20-Sources/Books-and-Courses/module-1-foundations-iteration-and-formal-elements\|Module 1]] |
+| 4 | Những giai đoạn đầu của quy trình thiết kế | tr. 52–78 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/09/level-4-the-early-stages-of-the-design-process/) | [[20-Sources/Books-and-Courses/module-1-foundations-iteration-and-formal-elements\|Module 1]] |
+| 5 | Cơ chế và Động lực (dynamics) | tr. 79–102 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/13/level-5-mechanics-and-dynamics/) | [[20-Sources/Books-and-Courses/module-2-mechanics-dynamics-and-games-as-art\|Module 2]] |
+| 6 | Game và nghệ thuật | tr. 103–124 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/16/level-6-games-and-art/) | [[20-Sources/Books-and-Courses/module-2-mechanics-dynamics-and-games-as-art\|Module 2]] |
+| 7 | Ra quyết định và lý thuyết dòng chảy (flow) | tr. 125–148 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/20/level-7-decision-making-and-flow-theory/) | [[20-Sources/Books-and-Courses/module-3-decisions-flow-and-player-typologies\|Module 3]] |
+| 8 | Các loại niềm vui, các kiểu người chơi | tr. 149–169 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/23/level-8-kinds-of-fun-kinds-of-players/) | [[20-Sources/Books-and-Courses/module-3-decisions-flow-and-player-typologies\|Module 3]] |
+| 9 | Câu chuyện và game | tr. 170–192 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/27/level-9-stories-and-games/) | [[20-Sources/Books-and-Courses/module-4-narrative-and-nonlinear-storytelling\|Module 4]] |
+| 10 | Kể chuyện phi tuyến tính | tr. 193–214 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/07/30/level-10-nonlinear-storytelling/) | [[20-Sources/Books-and-Courses/module-4-narrative-and-nonlinear-storytelling\|Module 4]] |
+| 11 | Tổng quan dự án thiết kế | tr. 215–224 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/03/level-11-design-project-overview/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 12 | Tự playtest một mình | tr. 225–236 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/06/level-12-solo-testing/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 13 | Chơi cùng các nhà thiết kế | tr. 237–246 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/10/level-13-playing-with-designers/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 14 | Chơi cùng những người không phải nhà thiết kế | tr. 247–255 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/13/level-14-playing-with-non-designers/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 15 | Playtest mù | tr. 256–264 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/17/level-15-blindtesting/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 16 | Cân bằng game | tr. 265–284 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/20/level-16-game-balance/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 17 | Giao diện người dùng | tr. 285–297 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/24/level-17-user-interfaces/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 18 | Lần lặp cuối cùng | tr. 298–307 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/27/level-18-the-final-iteration/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 19 | Phê bình và phân tích game | tr. 308–313 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/08/31/level-19-game-criticism-and-analysis/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
+| 20 | Tổng kết khoá học và những bước tiếp theo | tr. 314–320 | [Bài gốc 2009](https://gamedesignconcepts.wordpress.com/2009/09/03/level-20-course-summary-and-next-steps/) | [[20-Sources/Books-and-Courses/module-5-playtesting-balance-ui-and-criticism\|Module 5]] |
 
 ---
 

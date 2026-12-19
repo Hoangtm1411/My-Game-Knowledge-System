@@ -27,8 +27,11 @@ sources:
   - "GDC stuffs"
   - "Juniper Dev"
   - "Masahiro Sakurai on Creating Games (B-14, C-30, D-17, J-1, J-3, J-09, J-10, J-11, J-12, J-13, J-14)"
+  - "Design Doc – What's the Deal with Fast Travel? (YouTube, 2023)"
+  - "Design Doc – How Can You Make Backtracking Fun? (YouTube, 2023)"
+  - "Design Doc – How Can I Stop Item Hoarding In Games? (YouTube, 2020)"
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 # Quality of Life and Friction Reduction
 
@@ -175,3 +178,16 @@ flowchart TD
 - **Case study phân tích:**
   - `[[Case Study - The Witcher 3 (Post-Launch UI Overhaul)]]`
   - `[[Case Study - Monster Hunter World (In-Game Knowledge Systems)]]`
+
+## Đối chiếu trường phái & Nguồn gốc
+
+| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
+|---|---|---|
+| **Design Doc** · *What's the Deal with Fast Travel?* | Fast travel chỉ có nghĩa khi di chuyển tốn thời gian và không gian. Trước khi cắt chi phí đó, phải hỏi nó được đặt vào để làm gì. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:21`](https://www.youtube.com/watch?v=eDSL6fNk758&t=141s) |
+| **Design Doc** · *What's the Deal with Fast Travel?* | Phổ giải pháp: teleport, mạng lưới có phí, shortcut trong level design, làm cho việc di chuyển tự nó vui. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`8:30`](https://www.youtube.com/watch?v=eDSL6fNk758&t=510s) |
+| **Design Doc** · *How Can You Make Backtracking Fun?* | Backtracking nhàm là lỗi thiết kế nhiệm vụ (fetch quest không có gì mới), không phải lỗi địa lý. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:46`](https://www.youtube.com/watch?v=wM4WF4MnZCc&t=166s) |
+| **Design Doc** · *How Can I Stop Item Hoarding In Games?* | Minh bạch thông tin trong game (nơi rơi, tỉ lệ rơi) giảm bớt tích trữ và việc phải tra wiki. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`11:21`](https://www.youtube.com/watch?v=HT-Z03YVBPI&t=681s) |
+
+- **Điểm hội tụ:** _(chưa có nguồn thứ hai để đối chiếu)_
+- **Điểm va chạm (Tension):** _(chưa có)_
+- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_

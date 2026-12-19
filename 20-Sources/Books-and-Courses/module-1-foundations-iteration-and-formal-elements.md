@@ -15,8 +15,9 @@ sources:
   - "Jesse Schell – The Art of Game Design"
   - "Raph Koster – A Theory of Fun"
   - "Ludo School Library (https://lab.ludo.school)"
+  - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0), Level 1–4, tr. 4–78"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 # Module 1 – Nền tảng, Iteration & Yếu tố Hình thức (Levels 1–4)
 ↑ [[20-Sources/Books-and-Courses/{index}|10 · Game Design Concepts (Ian Schreiber)]]

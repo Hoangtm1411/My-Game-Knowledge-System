@@ -26,8 +26,11 @@ sources:
   - "Extra Credits"
   - "Tim Ruswick"
   - "Design Doc"
+  - "Design Doc – What Makes A Good Luck Mechanic? (YouTube, 2024)"
+  - "Design Doc – What Makes A Game Replayable? (YouTube, 2020)"
+  - "Design Doc – What's The Point of a Day-Night Cycle in Games? (YouTube, 2022)"
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 # State Space & Emergence
 
@@ -166,3 +169,15 @@ flowchart TD
   - `[[Complexity Science - Upward and Downward Causality]]`
 - **Case study phân tích:**
   - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study: Zelda – Breath of the Wild (Chemistry Engine)]]
+
+## Đối chiếu trường phái & Nguồn gốc
+
+| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
+|---|---|---|
+| **Design Doc** · *What Makes A Good Luck Mechanic?* | Các hiệu ứng ngẫu nhiên cộng dồn có thể khuếch đại hành vi người chơi thành lối chơi emergent. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:41`](https://www.youtube.com/watch?v=4cmGSMDOrfc&t=161s) |
+| **Design Doc** · *What Makes A Game Replayable?* | Novelty từ nhánh rẽ / procedural và Evolution từ chiều sâu hệ thống là các nguồn chơi lại. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:22`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=142s) |
+| **Design Doc** · *What's The Point of a Day-Night Cycle in Games?* | Chu kỳ ngày–đêm nhân đôi trạng thái của cùng một không gian (NPC, quái, sự kiện). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`6:46`](https://www.youtube.com/watch?v=9LgVqx-pV2k&t=406s) |
+
+- **Điểm hội tụ:** _(chưa có nguồn thứ hai để đối chiếu)_
+- **Điểm va chạm (Tension):** _(chưa có)_
+- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
