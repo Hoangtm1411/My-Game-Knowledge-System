@@ -5,11 +5,11 @@ section: 10-Atoms
 pillar: "02"
 status: scaffold
 reviewed: false
-tags: [game-design, game-feel, kinesthetics, sakurai]
+tags: [game-design, game-feel, kinesthetics]
 sources:
   - "Masahiro Sakurai on Creating Games (C-1, C-9, D-6, M-1)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Human Perceptual Processor Latency
@@ -17,23 +17,43 @@ updated: 2026-12-13
 ↑ [[10-Atoms/11-Game-Concepts/02-Game-Feel/{index}|02 · Game Feel & Kinesthetics]]
 
 > [!abstract] Tóm tắt cốt lõi
-> Độ trễ giữa thao tác tay và phản hồi hình ảnh (tính bằng **frame** và **mili-giây**) quyết định ranh giới giữa cảm giác điều khiển tức thì và cảm giác "ì ạch", đứt gãy vòng lặp tương tác.
+> Độ trễ giữa thao tác tay và phản hồi hình ảnh trên màn hình (đo bằng **frame** và **mili-giây**) quyết định ranh giới giữa cảm giác điều khiển tức thì và cảm giác ì ạch, đứt gãy vòng lặp tương tác giữa người chơi với hệ thống.
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Cơ chế cốt lõi
 
-### 1. Frame là đơn vị đo thời gian cốt lõi (*C-1: Frame Rates* & *C-9: Learn to Count Frames!*)
-- Trong game, chuyển động tuân theo phương trình `Quãng đường = Thời gian × Vận tốc`, và **frame** chính là đơn vị đo thời gian (ở 60fps, 1 frame ≈ 16.67ms; 30 frame = 0.5 giây; 15 frame = 0.25 giây).
-- Sự khác biệt giữa **60fps và 30fps** không chỉ nằm ở độ mượt thị giác mà ảnh hưởng trực tiếp đến cảm giác điều khiển vì khoảng cách phản hồi bị giãn đôi.
-- Sakurai coi việc **tập cảm nhận độ dài của 15f / 30f / 60f bằng trực giác** là kỹ năng bắt buộc với mọi game designer để ước lượng chuẩn tốc độ, khoảng cách di chuyển và nhịp hành động.
+### 1. Frame là đơn vị đo thời gian trong thiết kế game
+- Mọi chuyển động trong game đều vận hành theo công thức `Quãng đường = Thời gian × Vận tốc`, với **frame** làm đơn vị rời rạc:
+  - Ở **60fps:** `1 frame ≈ 16.67ms` · `15 frame = 0.25s` · `30 frame = 0.5s`.
+  - Ở **30fps:** `1 frame ≈ 33.33ms` — khoảng cách phản hồi tối thiểu bị giãn đôi so với 60fps.
+- Vì vậy, chênh lệch giữa 60fps và 30fps không chỉ là độ mượt hình ảnh mà ảnh hưởng trực tiếp tới độ sắc của thao tác điều khiển. Khả năng ước lượng trực giác độ dài `15f / 30f / 60f` là kỹ năng nền tảng để canh tốc độ di chuyển, cửa sổ né đòn và nhịp hành động.
 
-### 2. "Kẻ thù" Input Lag từ môi trường hiển thị (*M-1: Down with Lag!*)
-- Dù bản thân game có thời gian phản hồi xuất sắc, **độ trễ đầu vào (input delay / lag)** từ màn hình LCD hoặc thiết lập hiển thị vẫn có thể phá hủy hoàn toàn cảm giác chơi.
-- Sakurai kể lại sự cố tại sự kiện *E3 2018 Treehouse: Live* khi giới thiệu *Super Smash Bros. Ultimate*: ngay khi cầm tay cầm chơi thử trực tiếp trước khán giả, ông nhận ra độ trễ màn hình quá cao làm hỏng cảm giác điều khiển và lập tức yêu cầu đội kỹ thuật khắc phục trước khi tiếp tục.
+### 2. Chuỗi độ trễ đầu cuối (End-to-End Input Latency)
+Tổng độ trễ người chơi cảm nhận là tổng cộng dồn của nhiều khâu, chỉ cần 1 khâu nghẽn là hỏng toàn bộ cảm giác chơi:
 
-### 3. "Nói không với sự chậm chạp" (*D-6: Say No to Slow!*)
-- Sakurai nhận định có nhiều gu chơi game khác nhau, nhưng có **một cái bẫy chung khiến không ai yêu nổi tựa game của bạn**: đó là **làm game bị chậm** — bao gồm cả nhân vật di chuyển quá ì ạch lẫn những khoảng thời gian chết kéo dài khiến người chơi không thực sự được điều khiển trò chơi.
+1. **Phần cứng đầu vào:** Độ trễ lấy mẫu (*polling rate*) của tay cầm, chuột, bàn phím hoặc kết nối Bluetooth.
+2. **Xử lý trong game:** Thời gian đọc input, chạy logic vật lý và chờ frame render tiếp theo (V-Sync, bộ đệm khung hình).
+3. **Hoạt ảnh khởi phát:** Số frame nội suy trước khi nhân vật thể hiện rõ tín hiệu phản hồi trên màn hình.
+4. **Môi trường hiển thị:** Độ trễ xử lý ảnh của màn hình TV/LCD (nếu bật hậu kỳ hình ảnh mà không bật *Game Mode*).
+
+### 3. Hai dạng "chậm" phá hủy cảm giác chơi
+- **Chậm ở cấp độ phản hồi (Input Lag):** Bấm nút xong phải chờ mới thấy phản ứng → người chơi mất niềm tin vào tay cầm và cảm thấy điều khiển như "lội bùn".
+- **Chậm ở cấp độ nhịp độ (Dead Time & Sluggishness):** Nhân vật di chuyển quá ì ạch hoặc game nhồi quá nhiều khoảng thời gian chết tước quyền điều khiển của người chơi → dòng trải nghiệm liên tục bị cắt vụn.
+
+---
+
+## Nguyên tắc ứng dụng
+
+- **Ưu tiên phản hồi ngay Frame 1:** Dù đòn đánh cần thời gian lấy đà để cân bằng, hình ảnh hoặc âm thanh xác nhận lệnh bấm nên xuất hiện ngay lập tức.
+- **Kiểm thử trên phần cứng thực tế:** Không chỉ đo FPS trong engine mà phải kiểm tra tổng độ trễ từ nút bấm tới màn hình hiển thị (đặc biệt khi trình diễn trên màn hình ngoài hoặc TV).
+- **Cắt tối đa thời gian chết:** Rút ngắn chuyển cảnh, tăng tốc phản hồi menu và hạn chế khóa điều khiển không cần thiết.
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Masahiro Sakurai:** Bàn về frame rate và kỹ năng đếm frame (`C-1`, `C-9`), sự cố độ trễ màn hình thực tế (`M-1`) và nguyên tắc tránh làm game bị chậm (`D-6`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm C — Frame, Đầu vào Thân thiện & Dẫn dắt Người mới *(C-1, C-6, C-9, C-10, C-12, C-29, C-30)*|Masahiro Sakurai on Creating Games (C-1, C-9, D-6, M-1)]].
 
 ---
 

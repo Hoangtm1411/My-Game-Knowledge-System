@@ -5,11 +5,11 @@ section: 10-Atoms
 pillar: "02"
 status: scaffold
 reviewed: false
-tags: [game-design, game-feel, kinesthetics, sakurai]
+tags: [game-design, game-feel, kinesthetics]
 sources:
   - "Masahiro Sakurai on Creating Games (D-1, D-4, H-5, H-6)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Hitstop & Screen Shake
@@ -17,29 +17,42 @@ updated: 2026-12-13
 ↑ [[10-Atoms/11-Game-Concepts/02-Game-Feel/{index}|02 · Game Feel & Kinesthetics]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Hitstop** (dừng hình khoảnh khắc va chạm) và **Screen Shake** (rung lắc màn hình) là hai kỹ thuật phi mô phỏng quan trọng bậc nhất để truyền tải **trọng lượng** và **uy lực** của đòn đánh. Theo **Masahiro Sakurai**, có hay không có hiệu ứng dừng hình sẽ thay đổi hoàn toàn cảm giác nặng – nhẹ của trò chơi (*D-1*).
+> **Hitstop** (dừng hình khoảnh khắc va chạm) và **Screen Shake** (rung lắc màn hình) là hai kỹ thuật phi mô phỏng dùng để truyền tải **trọng lượng**, **xung lực** và **sức nặng chiến thắng** qua phản hồi thị giác — biến một cú va chạm số học khô khan thành cảm giác tác động thật trên tay người chơi.
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Cơ chế cốt lõi
 
-### 1. Hitstop & "Boss Stop" (*D-1: Stop for Big Moments!*)
-- **Hitstop** là khoảnh khắc tạm dừng chuyển động rất ngắn của cả người đánh lẫn mục tiêu ngay tại frame va chạm (kinh điển từ *Final Fight* đến *Super Smash Bros.*). Không có hitstop, đòn đánh trông như lướt qua không khí.
-- **Boss Stop:** Thuật ngữ Sakurai đặt cho hiệu ứng dừng hình dài hơn và kịch tính hơn tại các khoảnh khắc cao trào (như hạ gục boss hoặc *Finish Zoom* trong *Super Smash Bros. Ultimate*). Dừng nhịp đúng lúc giúp não bộ người chơi "tiêu hóa" trọn vẹn sức nặng của chiến thắng.
+### 1. Hitstop (Đóng băng khoảnh khắc va chạm)
+- **Nguyên lý:** Tạm dừng chuyển động của nhân vật ra đòn và mục tiêu trúng đòn trong vài frame ngay tại thời điểm hitbox chạm hurtbox. Không có hitstop, vũ khí trông như chém xuyên qua không khí.
+- **Tỷ lệ thời lượng:** Thời gian dừng tỷ lệ thuận với uy lực đòn đánh — đòn nhẹ chỉ cần 2–4 frame, đòn nặng có thể kéo dài 8–15 frame, còn các khoảnh khắc kết liễu cao trào (*Boss Stop* / *Finish Zoom*) có thể dừng dài hơn hẳn để não bộ kịp "tiêu hóa" cú chốt hạ.
+- **Rung vi mô bất đối xứng:** Hitstop hiệu quả nhất không phải là đứng im tuyệt đối mà có thêm độ rung nhỏ (*micro-shake*), trong đó **mục tiêu chịu đòn rung mạnh hơn người ra đòn** để mắt phân biệt tức thì bên nào đang áp đảo.
+- **Tư thế điểm chạm (*Attack Pose*):** Vì frame bị đóng băng sẽ lưu lại trong mắt người chơi lâu nhất, tư thế đúng khoảnh khắc đó cần có dáng (*silhouette*) rõ nét và phóng đại.
 
-### 2. Kỹ thuật Hitstop nâng cao trong *Smash Bros.* (*D-4: Eight Hit Stop Techniques*)
-- Sakurai nhấn mạnh: hitstop không nên chỉ là **đứng yên hoàn toàn** — luôn cần đi kèm một chút **rung vi mô (shake)** để truyền tải lực tác động.
-- **Nguyên tắc bất đối xứng:** Trong khoảnh khắc hitstop, **nhân vật chịu đòn phải rung mạnh hơn** nhân vật ra đòn — giúp người chơi phân biệt tức thì ai là bên áp đảo và ai đang hứng chịu xung lực.
-- Tư thế va chạm (*Attack Pose*) đúng vào frame bị đóng băng bởi hitstop là khoảnh khắc đọng lại lâu nhất trong mắt người chơi, nên cần được điêu khắc rõ nét và phóng đại hình khối (*G-5*).
+### 2. Screen Shake (Rung màn hình)
+Tạo ảo giác chấn động không gian sau đòn đánh nặng, vụ nổ hoặc cú tiếp đất mạnh. Có hai cách triển khai phổ biến:
 
-### 3. Screen Shake: Hai cách triển khai & Giới hạn (*H-5: Screen Shake*)
-Sakurai sử dụng screen shake liên tục từ thời *Kirby's Adventure*, nhưng cảnh báo **không được rung quá mức** làm mờ tầm nhìn. Ông phân biệt hai kỹ thuật:
-1. **Rung Camera trong không gian 3D:** Di chuyển vị trí camera. Ưu điểm là giữ nguyên UI, nhưng các vật thể ở xa camera gần như không rung — cần tính toán biên độ theo chiều sâu.
-2. **Rung toàn bộ khung hình sau khi render (Post-render Shake):** Dịch chuyển cả ảnh đầu ra. Rõ rệt hơn nhưng kéo rung cả UI và có thể lộ khoảng trống đen ở mép màn hình nếu không phóng dư biên.
+| Kỹ thuật | Cách hoạt động | Ưu điểm | Nhược điểm |
+| :--- | :--- | :--- | :--- |
+| **Rung Camera 3D** | Dịch chuyển vị trí hoặc góc quay của camera trong không gian game | Giữ nguyên UI/HUD ổn định, dễ đọc chữ | Vật thể ở xa camera gần như không rung; cần tính biên độ theo chiều sâu |
+| **Post-render Shake** | Dịch chuyển toàn bộ khung hình sau khi render | Độ rung rõ rệt, đồng đều toàn khung hình | Kéo rung cả UI; dễ lộ viền đen ở mép nếu không phóng dư khung hình (*overscan*) |
 
-### 4. Hit Marks — Hiệu ứng điểm chạm đi kèm (*H-6: Hit Marks*)
-- Hiệu ứng tia lửa/vệt chém tại điểm va chạm phải có **độ hoành tráng tỷ lệ thuận với sát thương/uy lực** của đòn đánh.
-- Tùy phong cách nghệ thuật của game mà chọn ngôn ngữ thị giác phù hợp (tia sáng hoạt hình trong *Smash Bros.* so với vệt máu trong game tả thực), nhưng mục tiêu chung luôn là **phản hồi thị giác tức thì và khoái cảm cho người chơi**.
+### 3. Hit Marks (Hiệu ứng điểm chạm đi kèm)
+- Tia lửa, vòng sóng hoặc vệt máu bật ra tại đúng tọa độ va chạm đóng vai trò xác nhận cú đánh đã trúng và truyền tải mức độ sát thương.
+- Kích thước và độ hoành tráng của hit mark phải tỷ lệ thuận với lực đánh, đồng thời khớp với ngôn ngữ mỹ thuật chung của game.
+
+---
+
+## Các bẫy thường gặp khi áp dụng
+
+- **Lạm dụng Screen Shake:** Rung quá mạnh hoặc quá lâu làm mờ tầm nhìn, khiến người chơi khó đọc đòn tiếp theo và dễ gây say chuyển động (*motion sickness*). Luôn cần giới hạn biên độ và cung cấp tùy chọn tắt/giảm rung trong phần cài đặt.
+- **Hitstop làm đứt nhịp trong game đông người:** Trong game co-op hoặc đối kháng nhiều người chơi, dừng toàn bộ thế giới (*global hitstop*) vì đòn đánh của 1 người sẽ làm giật nhịp của tất cả người còn lại — lúc đó chỉ nên dừng cục bộ hai đối tượng tham gia va chạm (*local hitstop*).
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Masahiro Sakurai:** Phân tích chi tiết *Hitstop & Boss Stop* (`D-1`), rung bất đối xứng trong hitstop (`D-4`), hai kỹ thuật *Screen Shake* (`H-5`) và *Hit Marks* (`H-6`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Game Feel, Vật lý Chuyển động & Handicap *(D-1, D-2, D-3, D-4, D-6, D-8, D-11, D-14, D-17)*|Masahiro Sakurai on Creating Games (D-1, D-4, H-5, H-6)]].
 
 ---
 

@@ -5,11 +5,11 @@ section: 10-Atoms
 pillar: "02"
 status: scaffold
 reviewed: false
-tags: [game-design, game-feel, kinesthetics, sakurai]
+tags: [game-design, game-feel, kinesthetics]
 sources:
   - "Masahiro Sakurai on Creating Games (B-18, C-6, C-12, D-2, D-11)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Input Sensitivity & Filtering
@@ -17,27 +17,35 @@ updated: 2026-12-13
 ↑ [[10-Atoms/11-Game-Concepts/02-Game-Feel/{index}|02 · Game Feel & Kinesthetics]]
 
 > [!abstract] Tóm tắt cốt lõi
-> Cách trò chơi tiếp nhận, lọc và diễn giải tín hiệu đầu vào từ tay cầm/bàn phím quyết định trực tiếp **độ nhạy**, **sự tin cậy** và thậm chí cả **ảo giác về trọng lượng vật lý** của chính nút bấm.
+> Cách hệ thống tiếp nhận, lọc và diễn giải tín hiệu từ tay cầm, chuột hay bàn phím quyết định trực tiếp **độ nhạy**, **sự tin cậy**, **chiều sâu thao tác** và cả **ảo giác trọng lượng vật lý** của từng nút bấm.
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Các tầng xử lý tín hiệu đầu vào
 
-### 1. Tạo "trọng lượng ảo" cho nút bấm (*D-2: Giving "Weight" to Buttons*)
-- Không cần đến cò rung kháng lực như DualSense, **cùng một nút bấm vật lý trên tay cầm NES** vẫn có thể mang lại cảm giác "nhẹ bẫng" hoặc "nặng trịch" tùy thuộc vào phản hồi trên màn hình: tốc độ di chuyển, quán tính (*inertia*), vật lý nhảy, độ trễ và tốc độ khung hình.
-- Sakurai xem việc điều khiển cảm giác nặng/nhẹ này là một công cụ thiết kế mạnh mẽ để định hình cá tính của từng nhân vật và tựa game.
+### 1. Biến đổi tín hiệu vật lý thành ngôn ngữ gameplay
+Một nút bấm hay cần gạt đơn giản có thể mang nhiều lớp thông tin hơn trạng thái bật/tắt cơ bản:
+- **Từ 1 nút bấm duy nhất:** Có thể tách thành 4 lớp tương tác khác nhau: nhấn liên tục (*rapid tapping*), căn nhịp (*timing-based*), phản xạ (*reaction-based*) và luân phiên (*alternating*).
+- **Từ cần analog 360°:** Ngoài **hướng** và **độ nghiêng** (đi bộ vs. chạy), hệ thống còn có thể đo **tốc độ gạt cần chạm biên (*Flick Input*)** — giúp phân biệt thao tác gạt nhẹ với cú vẩy mạnh để lướt (*Dash*) hoặc tung đòn mạnh mà không cần bấm đúp hay giữ thêm nút.
+- **Lọc nhiễu (*Deadzone* & *Smoothing*):** Đặt vùng chết (*deadzone*) hợp lý để tránh trôi cần analog, nhưng không làm vùng chết quá rộng gây cảm giác điều khiển bị trễ.
 
-### 2. Flick Input — Khai thác tốc độ gạt cần Analog (*D-11: Flick Input*)
-- Khi Nintendo 64 giới thiệu cần analog (3D stick), hầu hết game chỉ dùng nó để điều hướng 360° và chỉnh độ nghiêng chậm/nhanh.
-- Sakurai chú ý đến một thông số thứ ba: **thời gian cần gạt chạm tới biên (tốc độ gạt — *flick*)**. Từ đó ông sáng tạo ra cơ chế **Flick Input** đặc trưng của *Super Smash Bros.* (gạt mạnh để Dash hoặc tung Smash Attack), loại bỏ nhu cầu bấm đúp (tap-tap) hay giữ thêm nút chạy mà vẫn tạo cảm giác vật lý cực kỳ trực quan.
+### 2. Ảo giác "trọng lượng" của nút bấm
+- Cảm giác nút bấm "nhẹ bẫng" hay "nặng trịch" không nhất thiết phụ thuộc phần cứng (như cò kháng lực).
+- Cùng một phím vật lý có thể tạo cảm giác trọng lượng hoàn toàn khác nhau thông qua **tốc độ phản hồi trên màn hình**: gia tốc khởi phát, quán tính, độ trễ lấy đà, tốc độ khung hình và âm thanh va chạm đi kèm.
 
-### 3. Độ khó thao tác như một biến cân bằng (*B-18: The Shoryuken Command*)
-- Trong *Street Fighter* (1987), *Shoryuken* cực mạnh (2–3 đòn KO) nhưng tổ hợp hướng bấm rất khó thực hiện. Sang *Street Fighter II*, thao tác trở nên dễ bấm hơn nên sát thương cũng được giảm tương ứng.
-- Điều này cho thấy **rào cản thực thi đầu vào (execution barrier)** gắn chặt với cán cân rủi ro – phần thưởng.
+### 3. Rào cản thao tác như một biến cân bằng (Execution Barrier)
+- Độ khó khi bấm tổ hợp nút là một đòn bẩy cân bằng trực tiếp gắn với rủi ro – phần thưởng.
+- Khi một chiêu thức cực mạnh yêu cầu tổ hợp khó bấm (xác suất bấm trượt cao), chính rào cản thao tác đóng vai trò chi phí kìm hãm sức mạnh; nếu đơn giản hóa thao tác để dễ tiếp cận hơn, sát thương hoặc độ an toàn của chiêu cũng phải điều chỉnh tương ứng.
 
-### 4. Thiết kế nút thân thiện: Không để nút "chết" & Tiềm năng 1 nút (*C-6, C-12*)
-- **Đừng để tay cầm im lặng (*C-12: Don't Be Unresponsive*):** Giao tiếp trong game là luồng hai chiều từ tay → máy → mắt/tai. Trong menu hoặc game đơn giản, nên gán nhiều nút cùng chức năng (ví dụ nhiều nút đều xác nhận được) — *"dư thừa chức năng còn hơn bấm vào mà không có gì xảy ra."*
-- **Tiềm năng của 1 nút duy nhất (*C-6*):** Ngay cả với một nút bấm (*Kirby* minigames), vẫn có thể tạo ra 4 lớp cơ chế giàu chiều sâu: **nhấn liên tục** (*rapid tapping*), **căn nhịp** (*timing-based* như *Crane Fever*, *Megaton Punch*), **phản xạ** (*reaction-based*) và **luân phiên** (*alternating*).
+### 4. Nguyên tắc phản hồi hai chiều: Không để nút "chết"
+- Giao tiếp trong game là luồng hai chiều: tay người chơi → hệ thống → mắt/tai.
+- Trong menu hoặc các ngữ cảnh điều khiển đơn giản, nên tránh để quá nhiều nút bấm vào mà không có bất kỳ phản hồi nào; gán dư thừa chức năng cho các nút hợp lý (hoặc phát tín hiệu âm thanh khi nút không khả dụng) giúp người chơi không bị cảm giác tay cầm "đơ".
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Masahiro Sakurai:** Bàn về ảo giác trọng lượng nút bấm (`D-2`), cơ chế *Flick Input* trên cần analog N64 (`D-11`), ví dụ *Shoryuken* giữa *Street Fighter* 1 và 2 (`B-18`), chiều sâu 1 nút bấm (`C-6`) và tránh nút "chết" (`C-12`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Game Feel, Vật lý Chuyển động & Handicap *(D-1, D-2, D-3, D-4, D-6, D-8, D-11, D-14, D-17)*|Masahiro Sakurai on Creating Games (B-18, C-6, C-12, D-2, D-11)]].
 
 ---
 

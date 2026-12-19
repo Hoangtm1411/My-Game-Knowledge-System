@@ -5,7 +5,7 @@ section: 10-Atoms
 pillar: "06"
 status: scaffold
 reviewed: false
-tags: [game-design, balancing, risk-reward, sakurai]
+tags: [game-design, balancing, risk-reward]
 sources:
   - "Masahiro Sakurai on Creating Games (B-1, B-2, B-5, B-28)"
   - "Design Doc – What Makes A Good Super Move? (YouTube, 2023)"
@@ -19,30 +19,40 @@ updated: 2026-12-19
 ↑ [[10-Atoms/11-Game-Concepts/06-Balancing-Math/{index}|06 · Game Balancing & Decision Math]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Triangularity** (tam giác hóa lựa chọn) và **Risk & Reward** là hạt nhân của quyết định có ý nghĩa trong game: đặt người chơi trước sự đánh đổi giữa phương án an toàn/thưởng thấp và phương án rủi ro cao/thưởng lớn.
+> **Triangularity** (tam giác hóa lựa chọn) và **Risk & Reward** là hạt nhân của quyết định có ý nghĩa trong game: đặt người chơi trước sự đánh đổi thực sự giữa phương án **an toàn / thưởng thấp** và phương án **rủi ro cao / thưởng lớn**, không có một nước đi nào vừa an toàn tuyệt đối vừa lợi ích tối đa.
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Cơ chế cốt lõi
 
-### 1. "Game Essence" = Push & Pull / Risk & Reward (*B-1: Risk and Reward*)
-- Sakurai định nghĩa bản chất của trò chơi (*Game Essence*) chính là **cơ chế đánh đổi rủi ro để lấy phần thưởng** (*push and pull*), còn **Chiến thuật (Strategy)** là cách người chơi vận dụng óc sáng tạo để giảm rủi ro mà vẫn chạm tới phần thưởng.
-- **Ví dụ 1 — *Space Invaders* (1978):**
-  - Khi pháo nằm xa quân xâm lược → trạng thái *không rủi ro, không phần thưởng*.
-  - Tiến vào tầm đạn để bắn trúng → rủi ro và phần thưởng cùng tăng. Vì quân địch di chuyển ngang, vùng nguy hiểm thực sự nằm **chéo**, nên chiến thuật tối ưu là **đón đầu từ phía đối diện** thay vì đuổi theo từ phía sau (cùng mức rủi ro nhưng chỉ đón đầu mới có tầm bắn).
-  - **Wall of Death (Nagoya Attack):** Khi địch hạ xuống sát đáy (sai 1 ly là Game Over — rủi ro cực đại), tia đạn của địch lại bắn xuất phát thấp hơn hitbox của pháo nên pháo trở nên bất tử — tạo ra trạng thái *rủi ro tối đa, phần thưởng tối đa*.
-- **Ví dụ 2 — *Super Mario Bros.*:** Khoảnh khắc Mario chỉ có thể nhảy lên giẫm Koopa Troopa chính là lúc Mario ở sát kẻ địch nhất (rủi ro bị chạm cao nhất) — niềm vui nằm gọn ngay tại điểm giao cắt đó.
+### 1. Bản chất Push & Pull (Đánh đổi Rủi ro – Phần thưởng)
+- Mọi tình huống chơi hấp dẫn đều xoay quanh lực kéo ngược nhau: tiến gần nguy hiểm hơn để chạm tới phần thưởng lớn hơn.
+- **Chiến thuật (Strategy)** xuất hiện ngay tại đây: đó là cách người chơi vận dụng quan sát và kỹ năng để **giảm rủi ro** nhưng vẫn thu về **phần thưởng tương đương hoặc cao hơn** (ví dụ canh góc đón đầu quỹ đạo địch trong *Space Invaders*, hay chọn thời điểm nhảy giẫm kẻ địch khi khoảng cách vừa đủ an toàn).
 
-### 2. Nén và Giải tỏa (*B-2: Squeeze and Release*)
-- Bản thân áp lực (stress) không vui, nhưng việc **ép người chơi chịu áp lực cao rồi bất ngờ giải phóng họ** (*squeeze and release*) lại tạo ra khoái cảm cực mạnh.
-- Do đó không nên triệt tiêu hết khó chịu hay trở ngại trong game — chính sức nén từ kẻ địch/chướng ngại vật mới làm khoảnh khắc vượt qua trở nên đã tay.
+### 2. Nén và Giải tỏa (Squeeze and Release)
+- Bản thân áp lực không mang lại niềm vui, nhưng **sự tương phản** giữa lúc bị dồn ép căng thẳng và khoảnh khắc vượt thoát thành công lại tạo ra khoái cảm mạnh.
+- Vì vậy, mục tiêu của cân bằng không phải là triệt tiêu mọi trở ngại khó chịu — nếu xóa sạch áp lực, phần thưởng cũng mất luôn sức nặng.
 
-### 3. Tự chọn mức Rủi ro – Phần thưởng: *The Fiend's Cauldron* (*B-5*)
-- Thay vì chỉ chọn Easy / Normal / Hard tĩnh, trong *Kid Icarus: Uprising*, Sakurai cho người chơi **rót tiền tệ (Hearts)** vào vạc *Fiend's Cauldron* để nâng độ khó (*Intensity*) trước mỗi màn: độ khó càng cao → thưởng càng lớn, nhưng nếu thua sẽ mất một phần tiền cược và tụt Intensity.
+### 3. Đòn bẩy điều chỉnh cán cân Rủi ro – Phần thưởng
+Khi thiết kế một kỹ năng, vật phẩm hoặc quyết định có sức mạnh lớn, designer có nhiều đòn bẩy để gắn cái giá tương xứng:
+- **Thời điểm & Khoảng sơ hở:** Chiêu mạnh phải có thời gian lấy đà hoặc hồi chiêu dài, buộc người chơi tự tạo hoặc chờ đúng cửa sổ sơ hở.
+- **Chi phí tài nguyên & Chi phí cơ hội:** Tiêu hao thanh năng lượng, máu, tiền tệ đặt cược (như cơ chế cược *Hearts* nâng độ khó trong *Kid Icarus: Uprising*) hoặc bỏ qua phương án an toàn hơn.
+- **Khuếch đại cả sở trường lẫn sở đoản:** Khi cân bằng nhiều nhân vật hoặc lối build, tránh bẫy "gọt bớt điểm mạnh và vá điểm yếu" làm mọi lựa chọn trở nên na ná nhau. Đẩy rõ cả ưu lẫn nhược điểm giữ cho mỗi lựa chọn mang một bài toán rủi ro riêng.
+- **Kiểm soát xác suất có giới hạn:** Trong các cơ chế có yếu tố may rủi, cho người chơi một chút quyền "nắn" vận may (xây bộ bài, vật phẩm chỉnh xúc xắc) biến rủi ro thụ động thành quyết định chiến thuật.
 
-### 4. Cân bằng bằng cách khuếch đại cả Điểm mạnh lẫn Điểm yếu (*B-28*)
-- Khi cân bằng dàn nhân vật (*Smash Bros.*), bẫy phổ biến là "gọt bớt điểm mạnh và vá điểm yếu" — làm vậy sẽ biến mọi nhân vật thành giống hệt nhau và nhạt nhẽo.
-- Sakurai ưu tiên **giữ và đẩy rõ cả sở trường lẫn sở đoản** để mỗi nhân vật duy trì một bài toán rủi ro – phần thưởng riêng biệt.
+---
+
+## Đối chiếu trường phái & Nguồn gốc
+
+| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
+| :--- | :--- | :--- |
+| **Masahiro Sakurai** | Bản chất game = *push & pull* giữa rủi ro và phần thưởng; *squeeze & release*; khuếch đại cả điểm mạnh lẫn điểm yếu. | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm B — Bản chất Game, Rủi ro & Cân bằng *(B-1, B-2, B-5, B-14, B-18, B-28, B-29)*\|Masahiro Sakurai on Creating Games]] *(B-1, B-2, B-5, B-28)* |
+| **Design Doc** · *What Makes A Good Super Move?* | Super cân bằng bằng rủi ro–thời điểm (*Star Punch* trong *Punch-Out!!*), chi phí, cooldown và tần suất. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`5:30`](https://www.youtube.com/watch?v=ejXt7PwSvvo&t=330s) |
+| **Design Doc** · *What Makes A Good Luck Mechanic?* | Cho người chơi "nắn" vận may từng chút (*Balatro*, item chỉnh xúc xắc của *Mario Party*). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`13:19`](https://www.youtube.com/watch?v=4cmGSMDOrfc&t=799s) |
+
+- **Điểm hội tụ:** Cả hai nguồn đều khẳng định sức mạnh lớn phải đi kèm một cái giá hoặc rủi ro tương xứng; không có lựa chọn "miễn phí".
+- **Điểm va chạm (Tension):** Sakurai xuất phát từ khoảnh khắc trải nghiệm vi mô (một pha nhảy giẫm *Koopa*, *Wall of Death* trong *Space Invaders*). Design Doc xuất phát từ hệ thống đòn bẩy (*meter*, *cooldown*, *catch-up*) và cảnh báo rằng super làm cơ chế bắt kịp có thể phá cảm giác công bằng (*X-Factor*, *Final Smash*).
+- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
 ---
 
@@ -50,15 +60,3 @@ updated: 2026-12-19
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect|Loss Aversion & Endowment Effect]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls|Case Study – Dark Souls]]
-
-## Đối chiếu trường phái & Nguồn gốc
-
-| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
-|---|---|---|
-| **Masahiro Sakurai** | Bản chất game = push & pull giữa rủi ro và phần thưởng. Khuếch đại cả điểm mạnh lẫn điểm yếu. | [Masahiro Sakurai on Creating Games](https://www.youtube.com/@sora_sakurai_en) *(B-1, B-28)* · [[#🎯 Lý giải thực chiến từ Masahiro Sakurai\|mục phía trên]] |
-| **Design Doc** · *What Makes A Good Super Move?* | Super cân bằng bằng rủi ro–thời điểm (Star Punch trong Punch-Out!!), chi phí, cooldown và tần suất. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`5:30`](https://www.youtube.com/watch?v=ejXt7PwSvvo&t=330s) |
-| **Design Doc** · *What Makes A Good Luck Mechanic?* | Cho người chơi "nắn" vận may từng chút (Balatro, item chỉnh xúc xắc của Mario Party). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`13:19`](https://www.youtube.com/watch?v=4cmGSMDOrfc&t=799s) |
-
-- **Điểm hội tụ:** Cả hai coi sức mạnh lớn phải đi kèm một cái giá hoặc rủi ro tương xứng.
-- **Điểm va chạm (Tension):** Sakurai xuất phát từ khoảnh khắc trải nghiệm (một pha nhảy giẫm Koopa). Design Doc xuất phát từ hệ thống đòn bẩy (meter, cooldown, catch-up) và cảnh báo rằng super làm cơ chế bắt kịp có thể phá cảm giác công bằng (X-Factor, Final Smash).
-- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_

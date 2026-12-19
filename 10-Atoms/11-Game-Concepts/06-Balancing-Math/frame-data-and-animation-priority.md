@@ -5,11 +5,11 @@ section: 10-Atoms
 pillar: "06"
 status: scaffold
 reviewed: false
-tags: [game-design, balancing, frame-data, animation, sakurai]
+tags: [game-design, balancing, frame-data, animation]
 sources:
   - "Masahiro Sakurai on Creating Games (G-3, G-4, G-5, G-6, G-16)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Frame Data & Animation Priority
@@ -17,30 +17,44 @@ updated: 2026-12-13
 ↑ [[10-Atoms/11-Game-Concepts/06-Balancing-Math/{index}|06 · Game Balancing & Decision Math]]
 
 > [!abstract] Tóm tắt cốt lõi
-> Cấu trúc vi mô của mỗi hành động chiến đấu được chia theo từng **frame** (Khởi động – Hiệu lực – Hồi chiêu), vừa quyết định độ nhạy điều khiển, vừa là nền tảng toán học cho cân bằng đối kháng và khả năng đọc đòn (*telegraphing*).
+> **Frame Data** chia cấu trúc vi mô của mỗi hành động chiến đấu theo từng khung hình (Khởi động – Hiệu lực – Hồi chiêu). Đây vừa là công cụ điều chỉnh độ nhạy điều khiển, vừa là nền tảng toán học cho cân bằng rủi ro – phần thưởng và khả năng đọc đòn (*telegraphing*).
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Giải phẫu 4 pha của một hành động chiến đấu
 
-### 1. Giải phẫu 4 pha của một hoạt ảnh tấn công (*G-3: Breaking Down Attack Animations*)
-Sakurai chia mọi đòn đánh thành 4 pha liên tiếp:
-1. **Standby (Tư thế chờ):** Gốc xuất phát của mọi động tác (trên mặt đất và trên không) — phải chốt cố định từ đầu để mọi hoạt ảnh nối vào đều ăn khớp.
-2. **Lead-in / Anticipation (Đà lấy lực / Startup):** Tư thế chuẩn bị vung vũ khí/ra đòn.
-3. **Attack (Pha đánh / Active):** Khoảnh khắc hitbox có hiệu lực và tạo va chạm.
-4. **Follow-through / Recovery (Hậu chiêu / Hồi đòn):** Khoảng thời gian nhân vật sơ hở sau khi tung đòn.
+Mọi đòn tấn công trong game hành động / đối kháng đều vận hành qua 4 pha nối tiếp:
 
-### 2. Lead-in phải "nhảy cóc" ngay Frame 1 (*G-4: Making Lead-ins Instant and Impactful*)
-- Thông thường animator thích nội suy mượt (*interpolate*) từ tư thế đứng sang tư thế lấy đà. Nhưng trong game hành động tốc độ cao như *Smash Bros.*, nội suy mượt làm **trễ phản hồi**.
-- Sakurai cố tình để nhân vật **nhảy thẳng sang một tư thế lấy đà phóng đại ngay ở frame đầu tiên** khi bấm nút: người chơi thấy ngay lệnh bấm đã được nhận (bù đắp phần nào độ trễ mạng/màn hình), đồng thời đối thủ cũng có tín hiệu thị giác rõ ràng để phản xạ né đòn.
+1. **Standby (Tư thế chờ):** Tư thế gốc cố định trên mặt đất và trên không — phải chốt chuẩn từ đầu để mọi hoạt ảnh nối vào và quay về đều khớp mượt.
+2. **Startup / Lead-in (Khởi động / Lấy đà):** Số frame từ lúc bấm nút đến ngay trước khi đòn bắt đầu gây sát thương. Pha này tạo tín hiệu báo trước (*telegraph*) để đối thủ có cửa sổ phản xạ né hoặc đỡ.
+3. **Active (Hiệu lực):** Số frame mà vùng va chạm tấn công (*hitbox*) thực sự hoạt động và có thể chạm vào vùng nhận sát thương (*hurtbox*) của đối thủ.
+4. **Recovery / Follow-through (Hậu chiêu / Hồi đòn):** Số frame nhân vật bị khóa hành động sau khi pha Active kết thúc. Đây là khoảng sơ hở để đối thủ phản công (*punish*).
 
-### 3. Attack Pose & Hitbox bám trục giữa (*G-5 & G-16*)
-- **Tư thế trúng đòn (*G-5*):** Vì hitstop sẽ đóng băng đúng khoảnh khắc va chạm, tư thế Attack Pose phải phóng đại rõ silhouette và hướng đòn phải bám sát trục trung tâm — nếu vung lệch vào sâu hoặc hướng ra ngoài màn hình, đòn dễ hụt khó hiểu.
-- **Hitbox rộng hơn mô hình vũ khí (*G-16*):** Trong game có tốc độ di chuyển nhanh như *Smash Bros.*, vùng va chạm tấn công (*attack collision*) không bó sát 1:1 vào lưỡi kiếm/nắm đấm mà được mở rộng hơn và đi qua đường trục giữa để tránh gây ức chế vì đánh "sượt" vô lý.
+---
 
-### 4. Follow-Through chiếm thời lượng dài nhất và tạo Push & Pull (*G-6*)
-- Đừng xem nhẹ hậu chiêu: với các đòn đánh thường kết thúc dưới 1 giây, pha ra đòn diễn ra rất sớm ở đầu hoạt ảnh, nên **Follow-through mới là phần chiếm nhiều thời gian hiển thị trên màn hình nhất**.
-- Đòn càng mạnh phải có khoảng sơ hở hậu chiêu tỷ lệ thuận — nếu đánh mạnh mà hồi chiêu quá nhanh, sự giằng co (*push and pull*) sẽ sụp đổ và trò chơi trở nên thô kệch.
+## Nguyên tắc thiết kế Frame Data & Hitbox
+
+### 1. Cân bằng tốc độ phản hồi bằng "nhảy cóc" Frame 1
+- Trong hoạt ảnh phim truyền thống, animator thường nội suy mượt (*interpolate*) từ tư thế đứng sang tư thế lấy đà. Nhưng trong game hành động tốc độ cao, nội suy mượt tạo cảm giác trễ phản hồi.
+- **Giải pháp:** Cho nhân vật chuyển thẳng sang một tư thế lấy đà phóng đại ngay ở **Frame 1** khi nhận lệnh. Người chơi thấy ngay nút bấm đã ăn (bù đắp phần nào độ trễ màn hình/mạng), còn đối thủ nhận được tín hiệu thị giác tức thì để phản xạ.
+
+### 2. Follow-Through chiếm thời lượng lớn nhất và giữ nhịp Push & Pull
+- Với một đòn đánh thường kết thúc dưới 1 giây, pha Startup và Active diễn ra rất sớm ở đầu hoạt ảnh, nên **Recovery/Follow-through mới là phần chiếm nhiều thời gian hiển thị nhất**.
+- Đòn càng mạnh, tầm càng xa hoặc tốc độ khởi động càng nhanh thì khoảng sơ hở hậu chiêu phải càng dài. Nếu đòn mạnh mà hồi chiêu quá nhanh, thế giằng co (*push and pull*) sẽ sụp đổ.
+
+### 3. Attack Pose & Hitbox ưu tiên sự công bằng cảm nhận
+- **Tư thế điểm chạm (*Attack Pose*):** Vì hitstop sẽ đóng băng đúng khoảnh khắc trúng đòn, tư thế ở pha Active cần silhouette rõ ràng và hướng vung bám sát trục trung tâm — tránh vung lệch vào chiều sâu 3D gây cảm giác đánh hụt khó hiểu.
+- **Hitbox rộng hơn mô hình trực quan:** Trong game tốc độ cao, hitbox tấn công thường được mở rộng nhỉnh hơn lưỡi kiếm/nắm đấm và đi qua trục giữa để giảm các pha đánh "sượt" gây ức chế; ngược lại, hurtbox của nhân vật người chơi đôi khi được thu nhỏ nhẹ để tạo cảm giác né đòn hào phóng.
+
+### 4. Animation Priority & Cancel Windows
+- **Độ ưu tiên hoạt ảnh:** Quy định rõ hành động nào được phép ngắt ngang hành động nào (ví dụ: né đòn *dodge* có thể cắt ngang pha Recovery của đòn nhẹ, nhưng không cắt được giữa đòn siêu nặng).
+- Cửa sổ ngắt đòn (*cancel window*) quyết định game mang nhịp **cam kết cao** (như *Dark Souls*, *Monster Hunter*) hay **linh hoạt tốc độ cao** (như *Devil May Cry*, *Bayonetta*).
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Masahiro Sakurai:** Phân tích 4 pha hoạt ảnh tấn công (`G-3`), kỹ thuật nhảy cóc lấy đà ở Frame 1 (`G-4`), *Attack Pose* (`G-5`), vai trò của *Follow-through* (`G-6`) và thiết kế *Attack Hitboxes* trong *Smash Bros.* (`G-16`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm G — Hoạt ảnh Chiến đấu & Hitbox *(G-2, G-3, G-4, G-5, G-6, G-9, G-16)*|Masahiro Sakurai on Creating Games (G-3, G-4, G-5, G-6, G-16)]].
 
 ---
 

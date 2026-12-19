@@ -28,3 +28,4 @@ updated: 2026-12-19
 | :--- | :--- | :--- |
 | [[20-Sources/Video-Essays-and-Talks/video-essay-massive-content-games-orojin\|Làm sao game nhồi hàng trăm giờ nội dung mà vẫn cuốn?]] | Orojin | Phân tích 4 case (*Warframe*, *Persona 5 Royal*, *Terraria*, *Baldur's Gate 3*) về cách chia nhỏ nội dung lớn thành từng mảnh vừa sức |
 | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc – Chuỗi video phân tích thiết kế game]] | Design Doc | 15 tập về các trope thiết kế (backtracking, fast travel, level up, NG+, hoarding, luck, super move…), chia 5 cụm, mỗi ý có link timestamp |
+| [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games\|Masahiro Sakurai on Creating Games]] | Masahiro Sakurai | Hệ thống bài học thực chiến về Push & Pull, frame data, game feel (hitstop, nhảy, input), đồ họa, hiệu ứng, âm thanh và UI |

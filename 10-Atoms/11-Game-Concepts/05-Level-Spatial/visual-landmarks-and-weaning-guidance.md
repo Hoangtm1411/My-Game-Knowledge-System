@@ -5,11 +5,11 @@ section: 10-Atoms
 pillar: "05"
 status: scaffold
 reviewed: false
-tags: [game-design, level-design, visual-clarity, tutorials, sakurai]
+tags: [game-design, level-design, visual-clarity, tutorials]
 sources:
   - "Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Visual Landmarks & Weaning Guidance
@@ -17,24 +17,39 @@ updated: 2026-12-13
 ↑ [[10-Atoms/11-Game-Concepts/05-Level-Spatial/{index}|05 · Level Design & Spatial Aesthetics]]
 
 > [!abstract] Tóm tắt cốt lõi
-> Khả năng dẫn dắt tầm mắt người chơi thông qua **phân cấp thị giác**, **ánh sáng** và **tách bạch vật thể tương tác với hậu cảnh** cho phép trò chơi dạy luật chơi một cách tự nhiên mà không cần nhồi nhét bảng hướng dẫn.
+> **Visual Landmarks** (điểm mốc thị giác) và **Weaning Guidance** (dẫn dắt rồi giảm dần trợ giúp) giúp người chơi định hướng không gian và tự học luật chơi trực tiếp qua hình ảnh màn chơi — thay vì phải đọc tường chữ hướng dẫn hay phụ thuộc vào mũi tên chỉ đường.
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Nguyên lý phân cấp thị giác trong không gian chơi
 
-### 1. Nhấn mạnh vật thể có Collision, làm dịu hậu cảnh (*F-2: Emphasize Objects with Collision*)
-- Trong không gian 3D phối cảnh (*perspective view*), ranh giới mặt sàn và chướng ngại vật rất dễ bị lẫn vào bối cảnh trang trí.
-- Khi giám sát mọi sân đấu *Smash Bros.*, nguyên tắc sống còn Sakurai luôn nhắc đi nhắc lại: **làm nổi bật rõ ràng những phần có va chạm (collision/địa hình đứng được)** và **chủ động tiết chế độ tương phản/chi tiết ở những phần không có va chạm** để người chơi không bao giờ phải đoán xem mình đang đứng ở đâu.
+### 1. Tách bạch tuyệt đối vật thể có Collision với hậu cảnh
+- Trong góc nhìn phối cảnh 3D hoặc cảnh nền giàu chi tiết, ranh giới mặt sàn đứng được và chướng ngại vật rất dễ hòa lẫn vào phần trang trí.
+- **Quy tắc nền tảng:** Đẩy cao độ tương phản, độ nét viền và độ bão hòa cho những đối tượng có tương tác/va chạm (*collision*); đồng thời chủ động làm dịu độ tương phản, độ sáng và mật độ chi tiết ở hậu cảnh không va chạm để người chơi không bao giờ phải đoán xem chân mình đang đứng ở đâu.
 
-### 2. Vẽ ánh sáng phản xạ, không chỉ vẽ vật thể (*F-1: Draw the Light, Not the Asset*)
-- Mắt người không nhìn thấy "màu gốc của đồ vật" mà nhìn thấy **ánh sáng phản xạ từ vật thể đó**. Họa sĩ bối cảnh cần kiểm soát hướng sáng, độ tương phản và bóng đổ để định hình không gian và dẫn dắt ánh nhìn.
+### 2. Dẫn mắt bằng ánh sáng phản xạ thay vì chỉ tô màu vật thể
+- Mắt người không đọc "màu gốc" (*albedo*) của đồ vật mà đọc **ánh sáng phản xạ**, độ tương phản sáng–tối và bóng đổ.
+- Đặt nguồn sáng hướng về cửa thoát, vật phẩm quan trọng hoặc điểm mốc lớn (*weenies / landmarks*) giúp định hướng người chơi một cách vô thức mà không cần giao diện nhắc nhở.
 
-### 3. Phân biệt Yếu tố Chính – Phụ theo vùng tập trung của mắt (*F-3*)
-- Vì hiệu năng phần cứng luôn có hạn, cần phân bổ mức độ chi tiết theo nơi người chơi thực sự nhìn: trong *Smash Bros.*, mắt người chơi tập trung chủ yếu ở **vùng trung tâm khung hình** (nhân vật & mặt sàn tương tác), còn các phần nền rìa hoặc bệ móng thường khuất khỏi màn hình cần được tiết giảm.
+### 3. Phân bổ mật độ chi tiết theo vùng tập trung của mắt
+- Ngân sách đồ họa và khả năng chú ý của người chơi đều có hạn.
+- Cần tập trung độ rõ và chi tiết vào **vùng mắt thực sự nhìn** (khu vực nhân vật, sàn tương tác, tâm khung hình) và tiết giảm các phần rìa hoặc bệ móng thường khuất tầm nhìn.
 
-### 4. Hướng dẫn tự nhiên qua chính thử thách màn chơi (*C-10: Making Tutorials Feel Natural*)
-- Thay vì nhốt người chơi vào phòng tập đánh hình nộm rồi đọc tường chữ, cách tốt hơn là **đưa thẳng thử thách thực tế an toàn** để họ tự học qua hành động (như cách *Donkey Kong Country 3* xếp chuối thành hình nút bấm ngay trong màn chơi đầu tiên).
+---
+
+## Dẫn dắt tự nhiên & Giảm dần trợ giúp (Weaning)
+
+Thay vì nhốt người chơi vào phòng tập đánh hình nộm rồi bật liên tiếp bảng chữ hướng dẫn, màn chơi có thể dạy luật theo 3 bước giảm dần:
+
+1. **Giới thiệu an toàn trong thực địa:** Đặt ngay một tình huống đơn giản, không có hình phạt nặng để người chơi tự thử thao tác (ví dụ xếp vật phẩm thu thập thành đường dẫn quỹ đạo nhảy hoặc hình nút bấm).
+2. **Gợi ý môi trường thay cho chữ:** Dùng ánh sáng, màu sắc nhất quán, vật thể lặp lại để người chơi tự nhận ra quy luật.
+3. **Tháo giàn giáo (Weaning):** Khi người chơi đã nắm quy tắc, bỏ dần gợi ý trực quan và nâng dần độ phức tạp hoặc ghép chung với cơ chế khác để kiểm tra khả năng vận dụng.
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Masahiro Sakurai:** Bàn về tách bạch vật thể có *collision* trong *Smash Bros.* (`F-2`), vẽ ánh sáng phản xạ (`F-1`), phân bổ chi tiết theo vùng nhìn (`F-3`) và dạy thao tác tự nhiên qua màn chơi như *Donkey Kong Country 3* (`C-10`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm F — Đồ họa & Phân cấp Thị giác *(F-1, F-2, F-3)*|Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)]].
 
 ---
 

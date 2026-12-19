@@ -5,11 +5,11 @@ section: 10-Atoms
 pillar: "02"
 status: scaffold
 reviewed: false
-tags: [game-design, game-feel, kinesthetics, sakurai]
+tags: [game-design, game-feel, kinesthetics]
 sources:
   - "Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)"
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # Sensory Polish & Juice
@@ -17,28 +17,37 @@ updated: 2026-12-13
 ↑ [[10-Atoms/11-Game-Concepts/02-Game-Feel/{index}|02 · Game Feel & Kinesthetics]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Juice** (độ "mọng" / phản hồi giác quan phi mô phỏng) là tổng hòa các chi tiết phóng đại về chuyển động, hiệu ứng thị giác và âm thanh giúp thế giới ảo có sức sống và độ nảy vượt xa mô phỏng vật lý thuần túy.
+> **Juice** (phản hồi giác quan phi mô phỏng) là tổng hòa các lớp phóng đại về hoạt ảnh, hiệu ứng thị giác và âm thanh đi kèm tương tác. Juice không thay đổi luật chơi cốt lõi, nhưng biến các thao tác cơ bản thành cảm giác có sức sống, có độ nảy và thỏa mãn vượt xa mô phỏng vật lý thuần túy.
 
 ---
 
-## 🎯 Lý giải thực chiến từ Masahiro Sakurai
+## Ba trụ cột cấu thành Juice
 
-### 1. "Quá tay mới là vừa đủ" (*G-2: Too Much is Just Right*)
-- Vì nhân vật trên màn hình thường khá nhỏ và hành động diễn ra trong tích tắc, lỗi phổ biến nhất khi làm hoạt ảnh chiến đấu không phải là "lố quá" mà là **chưa đủ mạnh**.
-- Sakurai lấy ví dụ cú đá xoay của *Kazuya* trong *Smash Bros.* vặn xoắn khung xương đến sát giới hạn: *"Nếu bạn nhìn thấy chuyển động đã 'ổn rồi', nghĩa là bạn vẫn còn dư địa để đẩy nó mạnh hơn nữa."*
+### 1. Phóng đại hoạt ảnh (Animation Exaggeration)
+- **Đẩy quá tay để đọc rõ ở kích thước nhỏ:** Nhân vật trong game thường chỉ chiếm một phần nhỏ màn hình và hành động diễn ra trong vài phần mười giây. Vì vậy, lỗi thường gặp không phải là "làm quá lố" mà là **chưa đủ mạnh** để mắt người bắt được hình khối (*silhouette*) và lực đánh.
+- **Khai thác phép co giãn (*Squash & Stretch*):** Trong 3 phép biến đổi đồ họa cơ bản (*translation*, *rotation*, *scaling*), *scaling* thường bị bỏ quên nhất. Chỉ cần thêm nén – giãn theo trục vận động (như bóng nảy, nhân vật lấy đà nhảy, nút UI nảy khi bấm), vật thể lập tức có cảm giác đàn hồi và sờ nắm được.
 
-### 2. Squash & Stretch qua phép co giãn (*G-9: Squashing and Scaling*)
-- Trong 3 phép biến đổi đồ họa cơ bản (*translation*, *rotation*, *scaling*), nhiều đội ngũ thường bỏ quên **scaling**.
-- Chỉ cần bổ sung nén – giãn (*squash and stretch*) vào một quả bóng nảy đơn giản, cảm giác vật lý thay đổi hoàn toàn — *"như thể bạn có thể vươn tay ra chạm vào nó vậy."*
+### 2. Hiệu ứng thị giác có cấu trúc (Visual Effects)
+- **Tương phản thay vì chỉ cộng sáng (*Additive Blending*):** Hòa trộn cộng làm hiệu ứng sáng lên về phía màu trắng nên dễ chìm nghỉm trên nền sáng. Hiệu ứng rõ nét cần có tương phản màu/sắc độ để "bật" (*pop*) khỏi hậu cảnh.
+- **Cấu trúc vụ nổ 3 nhịp (*Flash → Blast → Smoke*):** Thay vì chỉ phun một đám lửa đơn điệu, tách biến cố mạnh thành 3 pha nối tiếp: **lóe sáng tức thì (Flash)** báo hiệu va chạm → **khối nổ mở rộng (Blast)** truyền tải quy mô → **tan thành khói (Smoke)** xả nhịp và tạo dư âm.
+- **Vệt chuyển động (*Motion / Blade Trails*):** Dùng dải polygon quét theo quỹ đạo vũ khí hoặc vệt mờ mở rộng cho đấm/đá giúp mắt người nối được quỹ đạo của các đòn tốc độ cao giữa các frame.
 
-### 3. Hiệu ứng Thị giác: Nổi khối, 3 nhịp nổ & Vệt chém (*H-1, H-3, H-08*)
-- **Đừng ỷ lại hoàn toàn vào Additive Blending (*H-1*):** Hòa trộn cộng (cộng màu sáng dần về trắng) cho kết quả nhanh nhưng dễ nhạt nhòa trên nền sáng; hiệu ứng tốt cần có tương phản rõ ràng để "bật" (*pop*) khỏi bối cảnh.
-- **Công thức vụ nổ 3 nhịp (*H-3: Flash, Blast, and Smoke*):** Học từ *Star Force* (1984) và áp dụng cho *Smash Bros.* — một vụ nổ đã mắt không chỉ phun lửa mà luôn đi theo 3 pha: **lóe sáng tức thì (Flash)** báo hiệu biến cố mạnh → **khối nổ (Blast)** → **tan thành khói (Smoke)**.
-- **Blade Trails (*H-08*):** Dùng dải polygon (như nan quạt xòe theo đường kiếm) hoặc vệt mờ mở rộng cho cả đấm/đá để mắt người kịp đọc quỹ đạo chuyển động tốc độ cao.
+### 3. Âm thanh phản hồi (Audio Feedback)
+- **Phân cấp âm lượng theo mức độ liên quan:** Trong khung cảnh hỗn loạn, âm thanh càng ảnh hưởng trực tiếp tới người chơi (trúng đòn, hạ gục, cảnh báo nguy hiểm) càng phải nổi trội hơn âm thanh nền.
+- **Thiết kế dạng sóng cắt xuyên hỗn âm (*Strong Attack, Light Reverb*):** Khi nhiều âm thanh chồng chéo cùng lúc (đặc biệt trong game nhiều người chơi), SFX va chạm nên có **đầu âm (attack) ngắn, đập đỉnh gắt** để tách bạch khỏi nền, và **đuôi vang (reverb) gọn, nhẹ** để không làm đục các tiếng tiếp theo.
 
-### 4. Âm thanh phản hồi: Độ ưu tiên & Dạng sóng (*I-2, I-09*)
-- **Quy tắc âm lượng theo mức độ liên quan (*I-2*):** Trong trận đấu hỗn loạn, *"âm thanh nào càng liên quan trực tiếp đến người chơi thì càng phải to hơn"* (ví dụ tiếng KO trong *Smash Bros.* luôn phải to nhất).
-- **Strong Attack, Light Reverb (*I-09*):** Với game nhiều người chơi cùng lúc (4–8 người), âm thanh va chạm dễ bị loãng và ồn. Sakurai chỉnh dạng sóng SFX theo 2 quy tắc: **đầu âm (attack) ngắn và đập đỉnh thật gắt** để cắt xuyên hỗn âm, còn **đuôi vang (reverb) nhẹ và gọn** để không làm đục các tiếng kế tiếp.
+---
+
+## Giới hạn cần tránh
+
+- **Nhiễu thị giác (Visual Clutter):** Juice quá dày đặc mà thiếu phân cấp sẽ che mất hitbox, đạn bay hoặc tín hiệu né đòn — làm hại khả năng đọc trạng thái game (*readability*).
+- **Juice không cứu được core loop rỗng:** Phản hồi giác quan chỉ khuếch đại niềm vui của một cơ chế đã vững; nó không thể thay thế chiều sâu quyết định.
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Masahiro Sakurai:** Bàn về phóng đại chuyển động (`G-2`), *Squash & Stretch* (`G-9`), vượt qua giới hạn *Additive Blending* (`H-1`), công thức vụ nổ 3 nhịp (`H-3`), *Blade Trails* (`H-08`) và phân cấp/dạng sóng âm thanh (`I-2`, `I-09`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm H — Hiệu ứng Thị giác *(H-1, H-3, H-5, H-6, H-08)*|Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)]].
 
 ---
 
