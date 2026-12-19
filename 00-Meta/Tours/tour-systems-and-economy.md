@@ -13,10 +13,10 @@ tags:
   - economy
   - game-design
 steps:
-  - 10-Game-Design/01-Systems-Thinking-Economy/system-engines-economies-ecologies.md
-  - 10-Game-Design/01-Systems-Thinking-Economy/interconnected-production-chains.md
-  - 10-Game-Design/01-Systems-Thinking-Economy/virtual-faucets-drains-and-inflation.md
-  - 10-Game-Design/01-Systems-Thinking-Economy/state-space-and-emergence.md
+  - 10-Atoms/11-Game-Concepts/01-Systems-Economy/system-engines-economies-ecologies.md
+  - 10-Atoms/11-Game-Concepts/01-Systems-Economy/interconnected-production-chains.md
+  - 10-Atoms/11-Game-Concepts/01-Systems-Economy/virtual-faucets-drains-and-inflation.md
+  - 10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence.md
 created: 2026-12-12
 updated: 2026-12-12
 ---

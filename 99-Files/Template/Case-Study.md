@@ -1,7 +1,7 @@
 ---
 title: "Case Study – {{title}}"
 type: case-study
-section: 70-Field-Notes-Reviews
+section: 40-Case-Studies-and-Analysis
 status: seed
 tags: [case-study]
 game: 
@@ -28,4 +28,4 @@ updated: {{date}}
 ## Bài học rút ra
 
 ## Liên kết liên quan
-- [[70-Field-Notes-Reviews/{index}|Field Notes & Reviews]]
+- [[40-Case-Studies-and-Analysis/{index}|Field Notes & Reviews]]

@@ -3,53 +3,45 @@ title: Cổng chào – Bản đồ Tri thức Tổng quan
 type: moc
 section: 00-Meta
 status: scaffold
-tags: [moc, meta, home]
+tags: [moc, meta, home, zettelkasten]
 created: 2026-11-29
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
-# 🏙️ Cổng chào – Bản đồ Đô thị Tri thức
+# 🏙️ Cổng chào – Bản đồ Đô thị Tri thức (Zettelkasten 5 Lớp)
 
 > [!abstract] Về Đô thị Tri thức này
-> Đây là **Knowledge City (Đô thị Tri thức)** về Game Design và các lĩnh vực khoa học nền tảng (Tâm lý học, Kinh tế học, Điều khiển học, Tự sự học, HCI). Đô thị bắt đầu từ phân khu trung tâm Thiết kế Game và mở rộng sang các *hệ thống của thế giới thực* thông qua mạng lưới ghi chú nguyên tử (atomic notes) liên kết chéo.
+> Hệ thống được tổ chức theo **kiến trúc Zettelkasten × Johnny-Decimal 5 Lớp Tri thức**, tách bạch hoàn toàn giữa **Lý thuyết/Cơ chế nguyên tử** (`10-Atoms`), **Nguồn sách/tài liệu** (`20-Sources`), **Lịch sử & Phả hệ** (`30-History-and-Lineages`), **Phân tích & Case Study** (`40-Case-Studies-and-Analysis`) và **Góc nhìn tổng hợp cá nhân** (`50-Synthesis-and-My-Lenses`).
 
-## 🎯 Định nghĩa & Vai trò
-
-- **Định nghĩa:** 
-- **Vai trò:** 
-
-## 🗺️ Bản đồ phân khu cấp cao
+## 🗺️ Luồng Tri thức 1 Chiều
 
 ```mermaid
 graph TD
-    META["00 · Meta"] --> GD["10 · Game Design"]
-    GD --> PSY["20 · Psychology & Cognitive Science"]
-    GD --> ECO["30 · Economics & Market Systems"]
-    GD --> CYB["40 · Cybernetics & Systems Theory"]
-    GD --> NAR["50 · Narratology & Dramaturgy"]
-    GD --> HCI["60 · Physics, Ergonomics & HCI"]
-    GD --> FN["70 · Field Notes & Reviews"]
-    FN -.-> GD
+    META["00 · Meta & Điều hướng"] --> SRC["20 · Sources (Literature Notes)"]
+    SRC -- "chiết xuất" --> ATM["10 · Atoms (Lý thuyết & Cơ chế Nguyên tử)"]
+    ATM -- "lắp ghép & trích dẫn" --> HIS["30 · History & Lineages"]
+    ATM -- "kiểm chứng thực địa" --> CS["40 · Case Studies & Analysis"]
+    HIS -.-> CS
+    ATM -- "tổng hợp" --> SYN["50 · Synthesis & My Lenses"]
+    CS -.-> SYN
 ```
 
-## 🏛️ Các phân khu tri thức (Districts)
+## 🏛️ 5 Lớp Tri thức Chính
 
-| Phân khu | Vai trò | Cổng vào |
+| Lớp | Vai trò | Cổng vào |
 | :--- | :--- | :--- |
-| 10 · Game Design | Trục trung tâm – 6 trụ cột thiết kế game | [[10-Game-Design/{index}\|Game Design MOC]] |
-| 20 · Psychology & Cognitive Science | Nguyên lý tâm lý học hành vi & nhận thức | [[20-Psychology-Cognitive-Science/{index}\|Psychology MOC]] |
-| 30 · Economics & Market Systems | Kinh tế học vĩ mô & cân bằng thị trường | [[30-Economics-Market-Systems/{index}\|Economics MOC]] |
-| 40 · Cybernetics & Systems Theory | Điều khiển học & hệ thống phức hợp | [[40-Cybernetics-Systems-Theory/{index}\|Cybernetics MOC]] |
-| 50 · Narratology & Dramaturgy | Tự sự học & nghệ thuật kịch | [[50-Narratology-Dramaturgy/{index}\|Narratology MOC]] |
-| 60 · Physics, Ergonomics & HCI | Công thái học & tương tác người – máy | [[60-Physics-Ergonomics-HCI/{index}\|HCI MOC]] |
-| 70 · Field Notes & Reviews | Nghiên cứu điển hình (Case Studies) | [[70-Field-Notes-Reviews/{index}\|Field Notes MOC]] |
+| **10 · Atoms** | ★ Lý thuyết & Cơ chế nguyên tử (1 file = 1 ý, tái sử dụng đa game & đa ngành) | [[10-Atoms/{index}\|10 · Atoms MOC]] |
+| **20 · Sources** | ★ Ghi chép trung thành theo nguồn đọc/xem (Sách, Giáo trình, Video Essay) | [[20-Sources/{index}\|20 · Sources MOC]] |
+| **30 · History & Lineages** | ★ Lịch sử tiến hóa thể loại & hồ sơ nhà làm game / studio | [[30-History-and-Lineages/{index}\|30 · History & Lineages MOC]] |
+| **40 · Case Studies & Analysis** | ★ Phân tích thực địa, Case Study game, Khảo sát & Media | [[40-Case-Studies-and-Analysis/{index}\|40 · Case Studies & Analysis MOC]] |
+| **50 · Synthesis & My Lenses** | ★ Góc nhìn, lăng kính & khung tư duy tổng hợp riêng | [[50-Synthesis-and-My-Lenses/{index}\|50 · Synthesis & My Lenses MOC]] |
 
 ## 🧭 Ghi chú định hướng (Meta)
 
-- [[00-Meta/about-this-garden|Mục đích & Phạm vi]] — Tuyên ngôn tác giả, lý do bắt đầu từ Game Design và lộ trình mở rộng sang Kinh tế, Điều khiển học, Tâm lý nhận thức.
+- [[00-Meta/about-this-garden|Mục đích & Phạm vi]] — Tuyên ngôn tác giả, lý do bắt đầu từ Game Design và lộ trình mở rộng sang các ngành khoa học nền tảng.
 - [[00-Meta/digital-gardening-philosophy|Triết lý quy hoạch Đô thị Tri thức]] — Quy ước tiến độ công trình ghi chú: `#blueprint` → `#scaffold` → `#landmark`.
-- [[00-Meta/taxonomy-and-reading-guide|Hướng dẫn đọc & điều hướng]] — Cách dùng Backlinks, chuyển đổi giữa nhánh `10` và nhánh `20–60`, cùng 2 lộ trình đọc gợi ý.
-- [[00-Meta/ludo-books-catalog-and-licenses|Danh mục Sách & Chính sách Bản quyền – Ludo Books]] — Tổng hợp đầy đủ 69 nguồn sách/tư liệu từ `alexchristine/ludo-books` kèm 6 mức bản quyền (`A`, `B1`, `B2`, `E`, `C`, `D`) để đối chiếu nguồn hợp pháp.
+- [[00-Meta/taxonomy-and-reading-guide|Hướng dẫn đọc & điều hướng]] — Cách dùng Backlinks, luồng liên kết 5 lớp và lộ trình đọc gợi ý.
+- [[00-Meta/ludo-books-catalog-and-licenses|Danh mục Sách & Chính sách Bản quyền – Ludo Books]] — Tổng hợp 69 nguồn sách/tư liệu từ `alexchristine/ludo-books` kèm 6 mức bản quyền (`A`, `B1`, `B2`, `E`, `C`, `D`).
 
 ## 🏗️ Quy ước tiến độ công trình
 
@@ -64,8 +56,8 @@ graph TD
 ```yaml
 ---
 title: Tên ghi chú
-type: concept | moc | matrix | case-study | field-note | template | meta
-section: 10-Game-Design
+type: concept | mechanic | moc | matrix | case-study | field-note | template | meta | reference
+section: 10-Atoms | 20-Sources | 30-History-and-Lineages | 40-Case-Studies-and-Analysis | 50-Synthesis-and-My-Lenses
 status: blueprint | scaffold | landmark
 tags: [tag-1, tag-2]
 created: YYYY-MM-DD
@@ -74,4 +66,4 @@ updated: YYYY-MM-DD
 ```
 
 > [!tip] Dashboard
-> Mở file `Knowledge-Dashboard.html` ở thư mục gốc để xem tổng quan tiến độ, đồ thị liên kết và danh sách ghi chú đang được lên kế hoạch.
+> Mở `Knowledge-Dashboard.html` (hoặc bản web GitHub Pages) để duyệt cây 3 cấp, đồ thị liên kết, Tour hướng dẫn và **Bảng Lắp ghép Cơ chế**.

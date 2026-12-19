@@ -8,13 +8,11 @@ const SITE_DIR = path.join(ROOT, "_site")
 
 const CONTENT_DIRS = [
   "00-Meta",
-  "10-Game-Design",
-  "20-Psychology-Cognitive-Science",
-  "30-Economics-Market-Systems",
-  "40-Cybernetics-Systems-Theory",
-  "50-Narratology-Dramaturgy",
-  "60-Physics-Ergonomics-HCI",
-  "70-Field-Notes-Reviews",
+  "10-Atoms",
+  "20-Sources",
+  "30-History-and-Lineages",
+  "40-Case-Studies-and-Analysis",
+  "50-Synthesis-and-My-Lenses",
 ]
 
 // Explicit public web theme whitelist (never copy dmc5*.css or 99-Files/Fonts)
@@ -156,7 +154,7 @@ function slugifyRoutePart(s) {
 }
 function computeBaseRoute(noteId) {
   const clean = String(noteId || "").replace(/\.md$/i, "").replace(/\\/g, "/")
-  const reviewMatch = clean.match(/^70-Field-Notes-Reviews\/case-study-(.+)$/i)
+  const reviewMatch = clean.match(/(?:^|\/)case-study-([^/]+)$/i)
   if (reviewMatch) return "/review/" + slugifyRoutePart(reviewMatch[1])
   const parts = clean.split("/").filter(Boolean)
   const last = parts[parts.length - 1] || ""

@@ -745,6 +745,10 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 .md .md-table-wrap tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 .md .md-table-wrap tbody tr:hover { background: var(--soft); }
 .md .md-table-wrap td code { word-break: break-word; font-size: 12px; }
+/* 3-level sidebar tree support */
+.nav-item.sub.sub2 { padding-left: 34px; font-size: 12px; color: var(--muted); }
+.nav-item.sub.sub2.active { color: var(--text); }
+.nav-item.file.sub2-file { padding-left: 52px; font-size: 12px; }
 
 @media (max-width: 1180px) {
   .wiki-reader-grid { grid-template-columns: 200px minmax(0, 1fr); }
@@ -1032,7 +1036,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
           <h2 class="mb-panel-title">Blueprint Lắp ghép (Markdown / YAML)</h2>
           <button type="button" id="mbCloseModal">Đóng</button>
         </div>
-        <p class="mb-panel-sub" style="margin-top:0">Dán trực tiếp vào ghi chú Case Study trong <code>70-Field-Notes-Reviews/</code> hoặc bài thiết kế của bạn.</p>
+        <p class="mb-panel-sub" style="margin-top:0">Dán trực tiếp vào ghi chú Case Study trong <code>40-Case-Studies-and-Analysis/Game-Case-Studies/</code> hoặc bài thiết kế của bạn.</p>
         <pre id="mbExportPreview"></pre>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
           <button type="button" id="mbCopyExport" class="primary">Sao chép vào Clipboard</button>
@@ -1137,24 +1141,20 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
    ========================================================= */
 const SECTION_COLOR_VARS = {      // tên biến màu trong Cyberpunk.css
   "00-Meta":"--branch-meta",
-  "10-Game-Design":"--branch-game-design",
-  "20-Psychology-Cognitive-Science":"--branch-psychology",
-  "30-Economics-Market-Systems":"--branch-economics",
-  "40-Cybernetics-Systems-Theory":"--branch-cybernetics",
-  "50-Narratology-Dramaturgy":"--branch-narratology",
-  "60-Physics-Ergonomics-HCI":"--branch-physics",
-  "70-Field-Notes-Reviews":"--branch-field-notes",
+  "10-Atoms":"--branch-game-design",
+  "20-Sources":"--branch-economics",
+  "30-History-and-Lineages":"--branch-narratology",
+  "40-Case-Studies-and-Analysis":"--branch-field-notes",
+  "50-Synthesis-and-My-Lenses":"--branch-psychology",
   "root":"--branch-root"
 };
 const SECTION_LABELS = {
-  "00-Meta":"Meta",
-  "10-Game-Design":"Game Design",
-  "20-Psychology-Cognitive-Science":"Psychology & Cognitive Science",
-  "30-Economics-Market-Systems":"Economics & Market Systems",
-  "40-Cybernetics-Systems-Theory":"Cybernetics & Systems Theory",
-  "50-Narratology-Dramaturgy":"Narratology & Dramaturgy",
-  "60-Physics-Ergonomics-HCI":"Physics, Ergonomics & HCI",
-  "70-Field-Notes-Reviews":"Field Notes & Reviews",
+  "00-Meta":"00 · Meta & Điều hướng",
+  "10-Atoms":"10 · Lý thuyết & Cơ chế Nguyên tử",
+  "20-Sources":"20 · Nguồn Sách & Tài liệu",
+  "30-History-and-Lineages":"30 · Lịch sử & Phả hệ Game",
+  "40-Case-Studies-and-Analysis":"40 · Phân tích & Case Study",
+  "50-Synthesis-and-My-Lenses":"50 · Tổng hợp & Góc nhìn riêng",
   "root":"Gốc vault"
 };
 const STATUSES = ["blueprint","scaffold","landmark","none"];
@@ -1175,7 +1175,7 @@ function slugifyRoutePart(s){
 }
 function computeBaseRoute(noteId){
   const clean = String(noteId || "").replace(/\.md$/i, "").replace(/\\/g, "/");
-  const reviewMatch = clean.match(/^70-Field-Notes-Reviews\/case-study-(.+)$/i);
+  const reviewMatch = clean.match(/(?:^|\/)case-study-([^/]+)$/i);
   if (reviewMatch) return "/review/" + slugifyRoutePart(reviewMatch[1]);
   const parts = clean.split("/").filter(Boolean);
   const last = parts[parts.length - 1] || "";
@@ -1335,6 +1335,7 @@ function parseNote(file){
   const folder = parts.slice(0,-1).join("/");
   const section = parts.length>1 ? parts[0] : "root";
   const sub = parts.length>2 ? parts[1] : null;
+  const sub2 = parts.length>3 ? parts[2] : null;
   const h1 = (body.match(/^#\s+(.+)$/m)||[])[1];
   const title = (fm.title && String(fm.title)) || (h1 ? stripMd(h1) : prettify(base));
   let tags = toArr(fm.tags).map(t=>String(t).replace(/^#/,""));
@@ -1350,7 +1351,7 @@ function parseNote(file){
   const type = String(fm.type || (/^\{?index\}?$/i.test(base) ? "moc" : "note")).toLowerCase();
   const words = (noCode.replace(/[#>*_\-|`\[\]]/g," ").match(/\S+/g)||[]).length;
   const isEmpty = !body.trim() && words === 0;
-  return { id, path:file.path, base, folder, section, sub, title, fm, body, tags, status, type, words, isEmpty,
+  return { id, path:file.path, base, folder, section, sub, sub2, title, fm, body, tags, status, type, words, isEmpty,
            modified:file.modified||0, rawLinks:extractLinks(body), out:[], outPlanned:[], in:[] };
 }
 
@@ -1386,8 +1387,10 @@ function buildIndex(files){
       if (!planned.has(key)){
         const parts = full.split("/");
         planned.set(key, { key, full, base: parts[parts.length-1],
+          folder: parts.slice(0,-1).join("/"),
           section: parts.length>1 ? parts[0] : n.section,
-          sub: parts.length>2 ? parts[1] : null, refs:new Set() });
+          sub: parts.length>2 ? parts[1] : null,
+          sub2: parts.length>3 ? parts[2] : null, refs:new Set() });
       }
       planned.get(key).refs.add(n.id); plans.add(key);
     }
@@ -1565,18 +1568,18 @@ async function boot(){
 /* =========================================================
    FILTERS & HELPERS
    ========================================================= */
-function inScope(id, section, sub){
+function inScope(folder, section){
   if (!state.section) return true;
-  const [s, ss] = state.section.split("/");
-  if (s !== section) return false;
-  return !ss || ss === sub;
+  if (state.section === "root") return section === "root";
+  const f = folder || (section === "root" ? "" : section);
+  return f === state.section || f.startsWith(state.section + "/");
 }
 function matchesSearch(n){
   const q = state.search.trim().toLowerCase(); if (!q) return true;
   return n.title.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) || n.tags.some(t=>t.toLowerCase().includes(q));
 }
-function scopedNotes(){ return state.notes.filter(n=>inScope(n.id,n.section,n.sub)); }
-function scopedPlanned(){ return [...state.planned.values()].filter(p=>inScope(p.key,p.section,p.sub)); }
+function scopedNotes(){ return state.notes.filter(n=>inScope(n.folder,n.section)); }
+function scopedPlanned(){ return [...state.planned.values()].filter(p=>inScope(p.folder,p.section)); }
 function filteredNotes(){
   return scopedNotes().filter(n => matchesSearch(n) && (!state.status || n.status===state.status) && (!state.type || n.type===state.type));
 }
@@ -1592,6 +1595,12 @@ function subList(sec){
   const set = new Set();
   state.notes.forEach(n=>{ if(n.section===sec && n.sub) set.add(n.sub); });
   state.planned.forEach(p=>{ if(p.section===sec && p.sub) set.add(p.sub); });
+  return [...set].sort();
+}
+function sub2List(sec, sub){
+  const set = new Set();
+  state.notes.forEach(n=>{ if(n.section===sec && n.sub===sub && n.sub2) set.add(n.sub2); });
+  state.planned.forEach(p=>{ if(p.section===sec && p.sub===sub && p.sub2) set.add(p.sub2); });
   return [...set].sort();
 }
 const isIndexBase = b => /^\{?index\}?$/i.test(b);
@@ -1623,8 +1632,8 @@ function statusBar(st, lg){
 const pill = s => `<span class="pill ${s}">${STATUS_LABEL[s]}</span>`;
 const scopeLabel = () => {
   if (!state.section) return "Toàn bộ vault";
-  const [s,ss] = state.section.split("/");
-  return labelOf(s) + (ss ? " › " + prettify(ss) : "");
+  const [s,ss,sss] = state.section.split("/");
+  return labelOf(s) + (ss ? " › " + prettify(ss) : "") + (sss ? " › " + prettify(sss) : "");
 };
 const obsidianUri = (action, file) => `obsidian://${action}?vault=${encodeURIComponent(state.vaultName)}&file=${encodeURIComponent(file)}`;
 
@@ -1652,10 +1661,10 @@ function renderAll(){
 function renderNav(){
   const all = state.notes.length;
   let html = `<div class="nav-item ${!state.section?"active":""}" data-sec=""><span class="chev"></span><span class="dot" style="background:var(--line-2)"></span><span class="lbl">Tất cả</span><span class="count">${all}</span></div>`;
-  const renderFiles = (files, isSub) => files
+  const renderFiles = (files, cls) => files
     .filter(n => !isIndexBase(n.base))
     .sort((a,b) => a.base.localeCompare(b.base))
-    .map(n => `<div class="nav-item file ${isSub?"sub-file":""} ${n.isEmpty?"empty-file":""} ${Drawer.current===n.id?"active":""}" data-open="${esc(n.id)}" title="${esc(n.path)}${n.isEmpty?" (trống)":""}"><span class="fdot ${n.isEmpty?"":"filled"}"></span><span class="lbl">${esc(n.title)}</span></div>`)
+    .map(n => `<div class="nav-item file ${cls||""} ${n.isEmpty?"empty-file":""} ${Drawer.current===n.id?"active":""}" data-open="${esc(n.id)}" title="${esc(n.path)}${n.isEmpty?" (trống)":""}"><span class="fdot ${n.isEmpty?"":"filled"}"></span><span class="lbl">${esc(n.title)}</span></div>`)
     .join("");
 
   for (const s of sectionList()){
@@ -1674,16 +1683,32 @@ function renderNav(){
       for (const ss of subs){
         const key = s + "/" + ss;
         const subNotes = secNotes.filter(n=>n.sub===ss);
-        const subFiles = subNotes.filter(n=>!isIndexBase(n.base));
+        const subs2 = sub2List(s, ss);
+        const subDirectFiles = subNotes.filter(n=>!n.sub2 && !isIndexBase(n.base));
+        const subHasKids = subs2.length > 0 || subDirectFiles.length > 0;
         const subExp = state.expanded.has(key);
         html += `<div class="nav-item sub ${state.section===key?"active":""}" data-sec="${esc(key)}">
-          <span class="chev" ${subFiles.length?`data-toggle="${esc(key)}"`:""} title="${subExp?"Thu gọn":"Mở rộng"}">${subFiles.length?(subExp?"▾":"▸"):""}</span>
+          <span class="chev" ${subHasKids?`data-toggle="${esc(key)}"`:""} title="${subExp?"Thu gọn":"Mở rộng"}">${subHasKids?(subExp?"▾":"▸"):""}</span>
           <span class="lbl">${esc(prettify(ss))}</span>
           <span class="count">${subNotes.length}</span>
         </div>`;
-        if (subExp) html += renderFiles(subFiles, true);
+        if (subExp){
+          for (const sss of subs2){
+            const key2 = key + "/" + sss;
+            const sub2Notes = subNotes.filter(n=>n.sub2===sss);
+            const sub2Files = sub2Notes.filter(n=>!isIndexBase(n.base));
+            const sub2Exp = state.expanded.has(key2);
+            html += `<div class="nav-item sub sub2 ${state.section===key2?"active":""}" data-sec="${esc(key2)}">
+              <span class="chev" ${sub2Files.length?`data-toggle="${esc(key2)}"`:""} title="${sub2Exp?"Thu gọn":"Mở rộng"}">${sub2Files.length?(sub2Exp?"▾":"▸"):""}</span>
+              <span class="lbl">${esc(prettify(sss))}</span>
+              <span class="count">${sub2Notes.length}</span>
+            </div>`;
+            if (sub2Exp) html += renderFiles(sub2Files, "sub2-file");
+          }
+          html += renderFiles(subDirectFiles, "sub-file");
+        }
       }
-      html += renderFiles(directOther, false);
+      html += renderFiles(directOther, "");
     }
   }
   $("#nav").innerHTML = html;
@@ -1692,17 +1717,23 @@ function expandOnly(key){
   state.expanded = new Set();
   if (!key) return;
   const parts = key.split("/");
-  state.expanded.add(parts[0]);
-  if (parts.length > 1) state.expanded.add(key);
+  let acc = "";
+  for (const p of parts){
+    acc = acc ? (acc + "/" + p) : p;
+    state.expanded.add(acc);
+  }
 }
 function toggleFolder(key){
   if (state.expanded.has(key)){
     state.expanded.delete(key);
-    if (!key.includes("/")){
-      for (const k of [...state.expanded]) if (k.startsWith(key + "/")) state.expanded.delete(k);
-    }
+    for (const k of [...state.expanded]) if (k.startsWith(key + "/")) state.expanded.delete(k);
   } else {
-    expandOnly(key);
+    const parts = key.split("/");
+    let acc = "";
+    for (const p of parts){
+      acc = acc ? (acc + "/" + p) : p;
+      state.expanded.add(acc);
+    }
   }
 }
 $("#nav").addEventListener("click", e => {
@@ -1767,17 +1798,25 @@ function renderOverview(){
   const tags = Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).slice(0,40);
   const hubs = [...notes].sort((a,b)=>(b.in.length)-(a.in.length)).filter(n=>n.in.length).slice(0,8);
 
-  // section cards
+  // section cards (supports up to 3 levels: district -> sub -> sub2)
   let secs;
   if (!state.section) secs = sectionList().map(s=>({key:s, label:labelOf(s), color:colorOf(s),
       notes:state.notes.filter(n=>n.section===s), planned:[...state.planned.values()].filter(p=>p.section===s)}));
   else {
-    const s = state.section.split("/")[0];
-    const subs = subList(s);
-    secs = subs.length && !state.section.includes("/")
-      ? subs.map(ss=>({key:s+"/"+ss, label:prettify(ss), color:colorOf(s),
-          notes:state.notes.filter(n=>n.section===s&&n.sub===ss), planned:[...state.planned.values()].filter(p=>p.section===s&&p.sub===ss)}))
-      : [];
+    const parts = state.section.split("/");
+    if (parts.length === 1){
+      const s = parts[0];
+      const subs = subList(s);
+      secs = subs.map(ss=>({key:s+"/"+ss, label:prettify(ss), color:colorOf(s),
+          notes:state.notes.filter(n=>n.section===s&&n.sub===ss), planned:[...state.planned.values()].filter(p=>p.section===s&&p.sub===ss)}));
+    } else if (parts.length === 2){
+      const [s, ss] = parts;
+      const subs2 = sub2List(s, ss);
+      secs = subs2.map(sss=>({key:s+"/"+ss+"/"+sss, label:prettify(sss), color:colorOf(s),
+          notes:state.notes.filter(n=>n.section===s&&n.sub===ss&&n.sub2===sss), planned:[...state.planned.values()].filter(p=>p.section===s&&p.sub===ss&&p.sub2===sss)}));
+    } else {
+      secs = [];
+    }
   }
 
   const idxNote = getActiveIndex();
@@ -3124,20 +3163,22 @@ const MainMenu = {
     if (!body) return;
     const suggestions = this.getSuggestions();
     const gocNhin = [
-      ["10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/{index}", "10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/", "Tiến hóa Thể loại game"],
-      ["10-Game-Design/07-Gaming-Evolution-History/04-Auteurs-and-Studios/{index}", "10-Game-Design/07-Gaming-Evolution-History/04-Auteurs-and-Studios/", "Studio & Nhà làm game"],
-      ["70-Field-Notes-Reviews/{index}", "70-Field-Notes-Reviews/", "Case Study & Review thực tế"],
-      ["10-Game-Design/09-My-Lens-System/{index}", "10-Game-Design/09-My-Lens-System/", "My Lens System"]
+      ["30-History-and-Lineages/Genre-Lineages/{index}", "30-History-and-Lineages/Genre-Lineages/", "Tiến hóa Thể loại game"],
+      ["30-History-and-Lineages/Auteurs-and-Studios/{index}", "30-History-and-Lineages/Auteurs-and-Studios/", "Studio & Nhà làm game"],
+      ["40-Case-Studies-and-Analysis/Game-Case-Studies/{index}", "40-Case-Studies-and-Analysis/Game-Case-Studies/", "Case Study & Phân tích thực tế"],
+      ["50-Synthesis-and-My-Lenses/{index}", "50-Synthesis-and-My-Lenses/", "My Lens & Tổng hợp"]
     ];
     const soTay = [
-      ["10-Game-Design/01-Systems-Thinking-Economy/{index}", "10-Game-Design/01-Systems-Thinking-Economy/", "Hệ thống & Kinh tế"],
-      ["10-Game-Design/02-Game-Feel-Kinesthetics/{index}", "10-Game-Design/02-Game-Feel-Kinesthetics/", "Game Feel & Điều khiển"],
-      ["10-Game-Design/03-Player-Psychology-Behavior/{index}", "10-Game-Design/03-Player-Psychology-Behavior/", "Tâm lý & Hành vi người chơi"],
-      ["10-Game-Design/04-Narrative-Architecture/{index}", "10-Game-Design/04-Narrative-Architecture/", "Tự sự & Kể chuyện"],
-      ["10-Game-Design/05-Level-Design-Spatial-Aesthetics/{index}", "10-Game-Design/05-Level-Design-Spatial-Aesthetics/", "Level Design & Không gian"],
-      ["10-Game-Design/06-Game-Balancing-Decision-Math/{index}", "10-Game-Design/06-Game-Balancing-Decision-Math/", "Cân bằng & Đường cong"],
-      ["10-Game-Design/08-UI-UX-and-Accessibility/{index}", "10-Game-Design/08-UI-UX-and-Accessibility/", "UI/UX & Trải nghiệm"],
-      ["10-Game-Design/10-Classics-and-Foundations/{index}", "10-Game-Design/10-Classics-and-Foundations/", "Kinh điển & Nền tảng"]
+      ["10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}", "10-Atoms/11-Game-Concepts/01-Systems-Economy/", "Hệ thống & Kinh tế"],
+      ["10-Atoms/11-Game-Concepts/02-Game-Feel/{index}", "10-Atoms/11-Game-Concepts/02-Game-Feel/", "Game Feel & Điều khiển"],
+      ["10-Atoms/11-Game-Concepts/03-Player-Psychology/{index}", "10-Atoms/11-Game-Concepts/03-Player-Psychology/", "Tâm lý & Hành vi người chơi"],
+      ["10-Atoms/11-Game-Concepts/04-Narrative/{index}", "10-Atoms/11-Game-Concepts/04-Narrative/", "Tự sự & Kể chuyện"],
+      ["10-Atoms/11-Game-Concepts/05-Level-Spatial/{index}", "10-Atoms/11-Game-Concepts/05-Level-Spatial/", "Level Design & Không gian"],
+      ["10-Atoms/11-Game-Concepts/06-Balancing-Math/{index}", "10-Atoms/11-Game-Concepts/06-Balancing-Math/", "Cân bằng & Đường cong"],
+      ["10-Atoms/11-Game-Concepts/08-UI-UX/{index}", "10-Atoms/11-Game-Concepts/08-UI-UX/", "UI/UX & Trải nghiệm"],
+      ["10-Atoms/12-Atomic-Mechanics/{index}", "10-Atoms/12-Atomic-Mechanics/", "Kho Cơ chế Nguyên tử"],
+      ["10-Atoms/13-Foundational-Sciences/{index}", "10-Atoms/13-Foundational-Sciences/", "Khoa học Nền tảng"],
+      ["20-Sources/Books-and-Courses/{index}", "20-Sources/Books-and-Courses/", "Nguồn Sách & Giáo trình"]
     ];
     const curId = (Drawer.current || "").toLowerCase();
     const renderBranch = ([id, prefix, label]) => {
@@ -3388,27 +3429,27 @@ const Graph = {
 /* =========================================================
    MECHANICS ASSEMBLY BOARD (Kho Cơ chế Nguyên tử & Bàn Lắp ghép)
    Nguồn chân lý đọc Read-Only từ Vault:
-   - 10-Game-Design/11-Atomic-Mechanics/mechanics-catalog.md (```json mechanics-catalog)
+   - 10-Atoms/12-Atomic-Mechanics/mechanics-catalog.md (```json mechanics-catalog)
    - Bất kỳ ghi chú nào có frontmatter `type: mechanic`
    ========================================================= */
 const MechanicsBoard = (() => {
   const FALLBACK_CATALOG = [
-    { id:"MEC-01", name:"Ability-Gated Progression", viName:"Mở khóa bản đồ bằng kỹ năng", category:"Tiến trình", scope:"mechanic", cost:3, short:"Kỹ năng di chuyển/tương tác mới đóng vai trò như chìa khóa mở khu vực bị khóa trước đó.", atomicTest:"Đứng độc lập được chỉ với bản đồ liên kết + chướng ngại vật (không cần chiến đấu hay cốt truyện).", originYear:1986, originGame:"Metroid", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-metroidvania", historyLabel:"Evolution of Metroidvania", games:["Metroid","Castlevania: SotN","Hollow Knight","Ori","Zelda: A Link to the Past"] },
-    { id:"MEC-02", name:"Coyote Time & Jump Buffering", viName:"Ân hạn mép vực & Đệm nút nhảy", category:"Di chuyển", scope:"mechanic", cost:1, short:"Cho phép nhảy trong vài frame sau khi rời mép bục, và ghi nhớ nút nhảy bấm sớm trước khi chạm đất.", atomicTest:"Chỉ cần 1 nhân vật nhảy qua bục là cơ chế đã vận hành trọn vẹn.", originYear:1994, originGame:"Donkey Kong Country", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Hollow Knight","Super Meat Boy","Donkey Kong Country"] },
-    { id:"MEC-03", name:"Air Dash / Directional Boost", viName:"Lướt định hướng trên không", category:"Di chuyển", scope:"mechanic", cost:2, short:"Đoạn bứt tốc ngắn theo 4 hoặc 8 hướng trên không, thường có giới hạn số lần cho tới khi chạm đất.", atomicTest:"Độc lập hoàn toàn: biến không gian 2D/3D thành bài toán quỹ đạo và căn thời điểm.", originYear:1993, originGame:"Mega Man X", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Mega Man X","Hollow Knight","Hades","Hyper Light Drifter"] },
-    { id:"MEC-04", name:"Pogo / Downward Bounce", viName:"Chém nảy xuống (Pogo)", category:"Di chuyển", scope:"mechanic", cost:1, short:"Tấn công hướng xuống dưới lên gai hoặc kẻ địch để bật ngược lên trên và làm mới trạng thái trên không.", atomicTest:"Vừa là công cụ vượt địa hình vừa là đòn đánh, hoạt động độc lập chỉ với hitbox hướng xuống.", originYear:1989, originGame:"DuckTales (NES)", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["DuckTales","Shovel Knight","Hollow Knight","Zelda II"] },
-    { id:"MEC-05", name:"Stamina Management", viName:"Quản lý Thể lực (Stamina)", category:"Tài nguyên", scope:"mechanic", cost:2, short:"Mọi hành động tấn công, né tránh, đỡ đòn tiêu hao chung một thanh tài nguyên tự hồi nhanh.", atomicTest:"Tự tạo ra nhịp đánh – nghỉ và áp lực quản trị rủi ro mà không cần thêm hệ thống phụ.", originYear:2009, originGame:"Demon's Souls", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Elden Ring","Monster Hunter","Zelda: BotW","Nioh"] },
-    { id:"MEC-06", name:"I-Frame Dodge Roll", viName:"Né có khung hình bất tử (I-Frames)", category:"Chiến đấu", scope:"mechanic", cost:2, short:"Hành động né tránh vô hiệu hóa sát thương trong một cửa sổ frame chính xác để xuyên qua đòn đánh.", atomicTest:"Đứng 1 mình biến mọi va chạm thành bài toán đọc nhịp (timing) thay vì chỉ né vị trí.", originYear:2004, originGame:"Monster Hunter / Demon's Souls", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hades","Enter the Gungeon","Monster Hunter","Bayonetta"] },
-    { id:"MEC-07", name:"Corpse Run (Soul Retrieval)", viName:"Nhặt lại tài nguyên tại nơi chết", category:"Tài nguyên", scope:"mechanic", cost:1, short:"Chết làm rơi toàn bộ tiền/điểm tích lũy tại vị trí cũ; có đúng 1 cơ hội quay lại nhặt trước khi mất vĩnh viễn.", atomicTest:"Hoạt động độc lập ở mọi thể loại có điểm hồi sinh và tài nguyên tích lũy.", originYear:2009, originGame:"Demon's Souls", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hollow Knight","Shovel Knight","Nioh","Minecraft (drop items)"] },
-    { id:"MEC-08", name:"Hitstop & Frame Advantage", viName:"Khựng đòn (Hitstop) & Lợi thế Frame", category:"Chiến đấu", scope:"mechanic", cost:1, short:"Đóng băng hoạt ảnh vài frame ngay khoảnh khắc va chạm để nhấn mạnh lực đánh và tạo cửa sổ phản ứng.", atomicTest:"Độc lập trên mọi hệ thống va chạm cận chiến hoặc đối kháng.", originYear:1991, originGame:"Street Fighter II", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Guilty Gear","Hollow Knight","Devil May Cry 5","Monster Hunter"] },
-    { id:"MEC-09", name:"Animation Cancel / Combo Link", viName:"Hủy động tác nối chuỗi (Cancel)", category:"Chiến đấu", scope:"mechanic", cost:3, short:"Ngắt phần thu đòn (recovery) của một chiêu để chuyển thẳng sang chiêu khác, tạo chuỗi combo tự do.", atomicTest:"Chỉ cần 2 động tác trở lên là đã tạo ra chiều sâu biểu đạt và kỹ năng thực thi.", originYear:1991, originGame:"Street Fighter II", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Devil May Cry 5","Guilty Gear Strive","BlazBlue Entropy Effect"] },
-    { id:"MEC-10", name:"Style / Rank Feedback Meter", viName:"Thước đo Phong cách (Style Rank)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Chấm điểm liên tục sự đa dạng đòn đánh và việc không bị trúng đòn, khuyến khích chơi sáng tạo thay vì lặp 1 chiêu tối ưu.", atomicTest:"Có thể gắn lên bất kỳ vòng lặp hành động nào để đổi mục tiêu từ 'thắng' sang 'thắng đẹp'.", originYear:2001, originGame:"Devil May Cry", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action", historyLabel:"Beat 'em Ups → Stylish Action", games:["Devil May Cry","Bayonetta","Ultrakill","Hi-Fi Rush"] },
-    { id:"MEC-11", name:"Permadeath + Meta-Progression", viName:"Chết mất lượt + Tích lũy vĩnh viễn", category:"Tiến trình", scope:"mechanic", cost:3, short:"Mỗi lượt chơi bắt đầu lại từ đầu khi thua, nhưng giữ lại một phần tài nguyên mở khóa nâng cấp dài hạn.", atomicTest:"Tự tạo ra cấu trúc vòng lặp ngắn (run) lồng trong vòng lặp dài (meta).", originYear:2008, originGame:"Spelunky / Rogue Legacy", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Hades","Dead Cells","BlazBlue Entropy Effect","Rogue Legacy","Slay the Spire"] },
-    { id:"MEC-12", name:"Draft / Boon Build Synergy", viName:"Chọn 1 trong 3 nâng cấp (Draft)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Sau mỗi chặng, người chơi chọn 1 trong số ít lựa chọn ngẫu nhiên để cộng hưởng dần thành build riêng.", atomicTest:"Độc lập ở cả game hành động, thẻ bài lẫn chiến thuật tự động.", originYear:2017, originGame:"Slay the Spire / Hades", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Slay the Spire","Hades","Vampire Survivors","BlazBlue Entropy Effect"] },
-    { id:"MEC-13", name:"Procedural Level Generation", viName:"Sinh màn chơi bằng thuật toán", category:"Công nghệ", scope:"tech", cost:3, short:"Thuật toán ghép phòng/địa hình theo quy tắc mỗi lượt chơi, biến đọc-thuộc-lòng thành ứng biến trực tiếp.", atomicTest:"Cần phần Công nghệ (thuật toán sinh & kiểm chứng đường đi) để vận hành luật tái chơi vô hạn.", originYear:1980, originGame:"Rogue", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Rogue","Spelunky","Hades","Dead Cells","Minecraft"] },
-    { id:"MEC-14", name:"Systemic Physics & Chemistry Engine", viName:"Mô phỏng Vật lý & Tương tác Nguyên tố", category:"Công nghệ", scope:"tech", cost:3, short:"Luật lửa–gió–nước–điện–trọng lực chạy nhất quán trên mọi vật thể, tạo lời giải nảy sinh ngoài kịch bản.", atomicTest:"Gắn chặt với Công nghệ engine mô phỏng; chỉ cần 1 phòng trống có vật thể là đã chơi được.", originYear:1994, originGame:"System Shock / Thief", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-immersive-sims", historyLabel:"Evolution of Immersive Sims", games:["Zelda: Breath of the Wild","Deus Ex","Prey","Noita","Divinity: OS2"] },
-    { id:"MEC-15", name:"3D Lock-On Camera (Z-Targeting)", viName:"Khóa mục tiêu Camera 3D", category:"Công nghệ", scope:"tech", cost:2, short:"Neo góc quay camera vào mục tiêu trong không gian 3D, đổi trục di chuyển sang quỹ đạo tròn quanh địch.", atomicTest:"Giải quyết bài toán công nghệ camera 3D, làm nền cho chiến đấu cận chiến 3D hiện đại.", originYear:1998, originGame:"Zelda: Ocarina of Time", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Zelda: Ocarina of Time","Dark Souls","Devil May Cry","Sekiro"] },
-    { id:"MEC-16", name:"Turn-Based Grid & Action Points", viName:"Lượt đi theo ô & Điểm hành động", category:"Hệ thống", scope:"mechanic", cost:2, short:"Không gian chia lưới và thời gian chia lượt với ngân sách điểm hành động cố định mỗi lượt.", atomicTest:"Cơ chế nguyên thủy độc lập từ wargame bàn cờ tới chiến thuật số hiện đại.", originYear:1913, originGame:"Little Wars (H.G. Wells)", historyNote:"10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming", historyLabel:"Little Wars & Tabletop Wargaming", games:["XCOM","Into the Breach","Fire Emblem","Baldur's Gate 3"] }
+    { id:"MEC-01", name:"Ability-Gated Progression", viName:"Mở khóa bản đồ bằng kỹ năng", category:"Tiến trình", scope:"mechanic", cost:3, short:"Kỹ năng di chuyển/tương tác mới đóng vai trò như chìa khóa mở khu vực bị khóa trước đó.", atomicTest:"Đứng độc lập được chỉ với bản đồ liên kết + chướng ngại vật (không cần chiến đấu hay cốt truyện).", originYear:1986, originGame:"Metroid", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-metroidvania", historyLabel:"Evolution of Metroidvania", games:["Metroid","Castlevania: SotN","Hollow Knight","Ori","Zelda: A Link to the Past"] },
+    { id:"MEC-02", name:"Coyote Time & Jump Buffering", viName:"Ân hạn mép vực & Đệm nút nhảy", category:"Di chuyển", scope:"mechanic", cost:1, short:"Cho phép nhảy trong vài frame sau khi rời mép bục, và ghi nhớ nút nhảy bấm sớm trước khi chạm đất.", atomicTest:"Chỉ cần 1 nhân vật nhảy qua bục là cơ chế đã vận hành trọn vẹn.", originYear:1994, originGame:"Donkey Kong Country", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Hollow Knight","Super Meat Boy","Donkey Kong Country"] },
+    { id:"MEC-03", name:"Air Dash / Directional Boost", viName:"Lướt định hướng trên không", category:"Di chuyển", scope:"mechanic", cost:2, short:"Đoạn bứt tốc ngắn theo 4 hoặc 8 hướng trên không, thường có giới hạn số lần cho tới khi chạm đất.", atomicTest:"Độc lập hoàn toàn: biến không gian 2D/3D thành bài toán quỹ đạo và căn thời điểm.", originYear:1993, originGame:"Mega Man X", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Mega Man X","Hollow Knight","Hades","Hyper Light Drifter"] },
+    { id:"MEC-04", name:"Pogo / Downward Bounce", viName:"Chém nảy xuống (Pogo)", category:"Di chuyển", scope:"mechanic", cost:1, short:"Tấn công hướng xuống dưới lên gai hoặc kẻ địch để bật ngược lên trên và làm mới trạng thái trên không.", atomicTest:"Vừa là công cụ vượt địa hình vừa là đòn đánh, hoạt động độc lập chỉ với hitbox hướng xuống.", originYear:1989, originGame:"DuckTales (NES)", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["DuckTales","Shovel Knight","Hollow Knight","Zelda II"] },
+    { id:"MEC-05", name:"Stamina Management", viName:"Quản lý Thể lực (Stamina)", category:"Tài nguyên", scope:"mechanic", cost:2, short:"Mọi hành động tấn công, né tránh, đỡ đòn tiêu hao chung một thanh tài nguyên tự hồi nhanh.", atomicTest:"Tự tạo ra nhịp đánh – nghỉ và áp lực quản trị rủi ro mà không cần thêm hệ thống phụ.", originYear:2009, originGame:"Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Elden Ring","Monster Hunter","Zelda: BotW","Nioh"] },
+    { id:"MEC-06", name:"I-Frame Dodge Roll", viName:"Né có khung hình bất tử (I-Frames)", category:"Chiến đấu", scope:"mechanic", cost:2, short:"Hành động né tránh vô hiệu hóa sát thương trong một cửa sổ frame chính xác để xuyên qua đòn đánh.", atomicTest:"Đứng 1 mình biến mọi va chạm thành bài toán đọc nhịp (timing) thay vì chỉ né vị trí.", originYear:2004, originGame:"Monster Hunter / Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hades","Enter the Gungeon","Monster Hunter","Bayonetta"] },
+    { id:"MEC-07", name:"Corpse Run (Soul Retrieval)", viName:"Nhặt lại tài nguyên tại nơi chết", category:"Tài nguyên", scope:"mechanic", cost:1, short:"Chết làm rơi toàn bộ tiền/điểm tích lũy tại vị trí cũ; có đúng 1 cơ hội quay lại nhặt trước khi mất vĩnh viễn.", atomicTest:"Hoạt động độc lập ở mọi thể loại có điểm hồi sinh và tài nguyên tích lũy.", originYear:2009, originGame:"Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hollow Knight","Shovel Knight","Nioh","Minecraft (drop items)"] },
+    { id:"MEC-08", name:"Hitstop & Frame Advantage", viName:"Khựng đòn (Hitstop) & Lợi thế Frame", category:"Chiến đấu", scope:"mechanic", cost:1, short:"Đóng băng hoạt ảnh vài frame ngay khoảnh khắc va chạm để nhấn mạnh lực đánh và tạo cửa sổ phản ứng.", atomicTest:"Độc lập trên mọi hệ thống va chạm cận chiến hoặc đối kháng.", originYear:1991, originGame:"Street Fighter II", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Guilty Gear","Hollow Knight","Devil May Cry 5","Monster Hunter"] },
+    { id:"MEC-09", name:"Animation Cancel / Combo Link", viName:"Hủy động tác nối chuỗi (Cancel)", category:"Chiến đấu", scope:"mechanic", cost:3, short:"Ngắt phần thu đòn (recovery) của một chiêu để chuyển thẳng sang chiêu khác, tạo chuỗi combo tự do.", atomicTest:"Chỉ cần 2 động tác trở lên là đã tạo ra chiều sâu biểu đạt và kỹ năng thực thi.", originYear:1991, originGame:"Street Fighter II", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Devil May Cry 5","Guilty Gear Strive","BlazBlue Entropy Effect"] },
+    { id:"MEC-10", name:"Style / Rank Feedback Meter", viName:"Thước đo Phong cách (Style Rank)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Chấm điểm liên tục sự đa dạng đòn đánh và việc không bị trúng đòn, khuyến khích chơi sáng tạo thay vì lặp 1 chiêu tối ưu.", atomicTest:"Có thể gắn lên bất kỳ vòng lặp hành động nào để đổi mục tiêu từ 'thắng' sang 'thắng đẹp'.", originYear:2001, originGame:"Devil May Cry", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action", historyLabel:"Beat 'em Ups → Stylish Action", games:["Devil May Cry","Bayonetta","Ultrakill","Hi-Fi Rush"] },
+    { id:"MEC-11", name:"Permadeath + Meta-Progression", viName:"Chết mất lượt + Tích lũy vĩnh viễn", category:"Tiến trình", scope:"mechanic", cost:3, short:"Mỗi lượt chơi bắt đầu lại từ đầu khi thua, nhưng giữ lại một phần tài nguyên mở khóa nâng cấp dài hạn.", atomicTest:"Tự tạo ra cấu trúc vòng lặp ngắn (run) lồng trong vòng lặp dài (meta).", originYear:2008, originGame:"Spelunky / Rogue Legacy", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Hades","Dead Cells","BlazBlue Entropy Effect","Rogue Legacy","Slay the Spire"] },
+    { id:"MEC-12", name:"Draft / Boon Build Synergy", viName:"Chọn 1 trong 3 nâng cấp (Draft)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Sau mỗi chặng, người chơi chọn 1 trong số ít lựa chọn ngẫu nhiên để cộng hưởng dần thành build riêng.", atomicTest:"Độc lập ở cả game hành động, thẻ bài lẫn chiến thuật tự động.", originYear:2017, originGame:"Slay the Spire / Hades", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Slay the Spire","Hades","Vampire Survivors","BlazBlue Entropy Effect"] },
+    { id:"MEC-13", name:"Procedural Level Generation", viName:"Sinh màn chơi bằng thuật toán", category:"Công nghệ", scope:"tech", cost:3, short:"Thuật toán ghép phòng/địa hình theo quy tắc mỗi lượt chơi, biến đọc-thuộc-lòng thành ứng biến trực tiếp.", atomicTest:"Cần phần Công nghệ (thuật toán sinh & kiểm chứng đường đi) để vận hành luật tái chơi vô hạn.", originYear:1980, originGame:"Rogue", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Rogue","Spelunky","Hades","Dead Cells","Minecraft"] },
+    { id:"MEC-14", name:"Systemic Physics & Chemistry Engine", viName:"Mô phỏng Vật lý & Tương tác Nguyên tố", category:"Công nghệ", scope:"tech", cost:3, short:"Luật lửa–gió–nước–điện–trọng lực chạy nhất quán trên mọi vật thể, tạo lời giải nảy sinh ngoài kịch bản.", atomicTest:"Gắn chặt với Công nghệ engine mô phỏng; chỉ cần 1 phòng trống có vật thể là đã chơi được.", originYear:1994, originGame:"System Shock / Thief", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-immersive-sims", historyLabel:"Evolution of Immersive Sims", games:["Zelda: Breath of the Wild","Deus Ex","Prey","Noita","Divinity: OS2"] },
+    { id:"MEC-15", name:"3D Lock-On Camera (Z-Targeting)", viName:"Khóa mục tiêu Camera 3D", category:"Công nghệ", scope:"tech", cost:2, short:"Neo góc quay camera vào mục tiêu trong không gian 3D, đổi trục di chuyển sang quỹ đạo tròn quanh địch.", atomicTest:"Giải quyết bài toán công nghệ camera 3D, làm nền cho chiến đấu cận chiến 3D hiện đại.", originYear:1998, originGame:"Zelda: Ocarina of Time", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Zelda: Ocarina of Time","Dark Souls","Devil May Cry","Sekiro"] },
+    { id:"MEC-16", name:"Turn-Based Grid & Action Points", viName:"Lượt đi theo ô & Điểm hành động", category:"Hệ thống", scope:"mechanic", cost:2, short:"Không gian chia lưới và thời gian chia lượt với ngân sách điểm hành động cố định mỗi lượt.", atomicTest:"Cơ chế nguyên thủy độc lập từ wargame bàn cờ tới chiến thuật số hiện đại.", originYear:1913, originGame:"Little Wars (H.G. Wells)", historyNote:"30-History-and-Lineages/Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming", historyLabel:"Little Wars & Tabletop Wargaming", games:["XCOM","Into the Breach","Fire Emblem","Baldur's Gate 3"] }
   ];
 
   const PRESETS = [
@@ -3462,7 +3503,7 @@ const MechanicsBoard = (() => {
     const out = [];
     const seen = new Set();
     // 1. Đọc từ ghi chú mechanics-catalog.md trong Vault nếu có
-    const catNote = state.byId.get("10-game-design/11-atomic-mechanics/mechanics-catalog");
+    const catNote = state.byId.get("10-atoms/12-atomic-mechanics/mechanics-catalog");
     if (catNote && catNote.body) {
       const m = catNote.body.match(/```json\s+mechanics-catalog\s*\r?\n([\s\S]*?)```/i);
       if (m) {
@@ -3522,7 +3563,7 @@ const MechanicsBoard = (() => {
       <div class="mb-head-bar">
         <div class="mb-head-left">
           <strong style="font-family:var(--font-display,sans-serif);letter-spacing:.04em;text-transform:uppercase">⚙ Bảng Mô tả &amp; Lắp ghép Cơ chế Game</strong>
-          <span class="mb-pill" title="Kho cơ chế đọc Read-Only từ 10-Game-Design/11-Atomic-Mechanics/mechanics-catalog.md">🔒 Kho Cơ chế: Chỉ chủ Vault thêm mới</span>
+          <span class="mb-pill" title="Kho cơ chế đọc Read-Only từ 10-Atoms/12-Atomic-Mechanics/mechanics-catalog.md">🔒 Kho Cơ chế: Chỉ chủ Vault thêm mới</span>
         </div>
         <div class="mb-head-actions">
           <button type="button" id="mbOpenCatalogNote">📄 Xem file Kho Cơ chế</button>
@@ -3657,7 +3698,7 @@ const MechanicsBoard = (() => {
     // Wire static controls once
     $("#mbSearch").addEventListener("input", e => { mb.search = e.target.value; render(); });
     $("#mbGameTitle").addEventListener("input", e => { mb.gameTitle = e.target.value; saveState(); });
-    $("#mbOpenCatalogNote").addEventListener("click", () => openHistoryNote("10-Game-Design/11-Atomic-Mechanics/mechanics-catalog"));
+    $("#mbOpenCatalogNote").addEventListener("click", () => openHistoryNote("10-Atoms/12-Atomic-Mechanics/mechanics-catalog"));
     $("#mbClearBoard").addEventListener("click", () => {
       mb.board = { core: [], support: [], tech: [] };
       mb.activePreset = "blank";
@@ -4083,7 +4124,10 @@ $("#btnExpandAll").onclick = () => {
   const allKeys = [];
   for (const s of sectionList()){
     allKeys.push(s);
-    for (const ss of subList(s)) allKeys.push(s + "/" + ss);
+    for (const ss of subList(s)){
+      allKeys.push(s + "/" + ss);
+      for (const sss of sub2List(s, ss)) allKeys.push(s + "/" + ss + "/" + sss);
+    }
   }
   const allOpen = allKeys.length && allKeys.every(k => state.expanded.has(k));
   state.expanded = allOpen ? new Set() : new Set(allKeys);

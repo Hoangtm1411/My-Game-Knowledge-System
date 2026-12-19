@@ -185,7 +185,7 @@ Tất cả 22 cuốn dưới đây đều **còn bản quyền, không có bản
 ---
 
 ## 🔗 Liên kết liên quan
-- [[10-Game-Design/10-Classics-and-Foundations/{index}|10 · Game Design Concepts (Ian Schreiber)]]
-- [[10-Game-Design/10-Classics-and-Foundations/hg-wells-floor-games-and-sandbox-play|H. G. Wells – Floor Games]]
-- [[10-Game-Design/07-Gaming-Evolution-History/02-Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming|H. G. Wells – Little Wars]]
-- [[10-Game-Design/10-Classics-and-Foundations/lewis-carroll-the-game-of-logic|Lewis Carroll – The Game of Logic]]
+- [[20-Sources/Books-and-Courses/{index}|10 · Game Design Concepts (Ian Schreiber)]]
+- [[20-Sources/Books-and-Courses/hg-wells-floor-games-and-sandbox-play|H. G. Wells – Floor Games]]
+- [[30-History-and-Lineages/Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming|H. G. Wells – Little Wars]]
+- [[20-Sources/Books-and-Courses/lewis-carroll-the-game-of-logic|Lewis Carroll – The Game of Logic]]

@@ -35,7 +35,7 @@ jobs:
       - name: Prepare Quartz content & config
         run: |
           rm -rf _quartz/content/*
-          for dir in 00-Meta 10-Game-Design 20-Psychology-Cognitive-Science 30-Economics-Market-Systems 40-Cybernetics-Systems-Theory 50-Narratology-Dramaturgy 60-Physics-Ergonomics-HCI 70-Field-Notes-Reviews; do
+          for dir in 00-Meta 10-Atoms 20-Sources 30-History-and-Lineages 40-Case-Studies-and-Analysis 50-Synthesis-and-My-Lenses; do
             if [ -d "$dir" ]; then
               cp -r "$dir" _quartz/content/
             fi
@@ -86,7 +86,7 @@ jobs:
           EOF
           node -e '
             const fs = require("fs"), path = require("path");
-            const skip = new Set(["99-Files", "_quartz", "_site", "node_modules"]);
+            const skip = new Set(["99-Files", "_quartz", "_site", "_staging", "node_modules", "scripts"]);
             const files = [];
             function walk(dir, pre) {
               for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

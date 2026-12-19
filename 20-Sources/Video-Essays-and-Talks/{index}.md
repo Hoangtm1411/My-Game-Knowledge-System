@@ -1,0 +1,28 @@
+---
+title: "Video Essays & Talks"
+aliases:
+  - Video Essays MOC
+  - Bài nói & Video phân tích
+type: moc
+section: 20-Sources
+status: scaffold
+tags:
+  - moc
+  - sources
+  - video-essay
+created: 2026-12-19
+updated: 2026-12-19
+---
+
+# 🎬 Video Essays & Talks
+
+> [!abstract] Phạm vi
+> Ghi chép và tóm tắt chi tiết từ các video essay, bài nói GDC và kênh phân tích thiết kế game.
+
+↑ [[20-Sources/{index}|20 · Sources MOC]]
+
+## 📄 Ghi chú trong nhánh
+
+| Ghi chú | Tác giả / Kênh | Nội dung cốt lõi |
+| :--- | :--- | :--- |
+| [[20-Sources/Video-Essays-and-Talks/video-essay-massive-content-games-orojin\|Làm sao game nhồi hàng trăm giờ nội dung mà vẫn cuốn?]] | Orojin | Phân tích 4 case (*Warframe*, *Persona 5 Royal*, *Terraria*, *Baldur's Gate 3*) về cách chia nhỏ nội dung lớn thành từng mảnh vừa sức |

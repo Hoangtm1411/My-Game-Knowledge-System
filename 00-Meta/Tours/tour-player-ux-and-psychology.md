@@ -13,10 +13,10 @@ tags:
   - ui-ux
   - lens-system
 steps:
-  - 10-Game-Design/03-Player-Psychology-Behavior/magic-circle-and-endogenous-value.md
-  - 10-Game-Design/03-Player-Psychology-Behavior/attentional-hierarchy-and-cognitive-load.md
-  - 10-Game-Design/08-UI-UX-and-Accessibility/quality-of-life-and-friction-reduction.md
-  - 10-Game-Design/09-My-Lens-System/game-elements-and-core-essence.md
+  - 10-Atoms/11-Game-Concepts/03-Player-Psychology/magic-circle-and-endogenous-value.md
+  - 10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load.md
+  - 10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction.md
+  - 50-Synthesis-and-My-Lenses/game-elements-and-core-essence.md
 created: 2026-12-12
 updated: 2026-12-12
 ---

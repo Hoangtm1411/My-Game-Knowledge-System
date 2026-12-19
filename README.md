@@ -3,107 +3,69 @@ title: README – Knowledge System
 type: meta
 section: root
 status: scaffold
-tags: [meta, readme]
+tags: [meta, readme, zettelkasten]
 created: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-19
 ---
 
-# 🏙️ Knowledge System – Đô thị Tri thức về Game Design & Khoa học Hệ thống
+# 🏙️ Knowledge System – Đô thị Tri thức (Zettelkasten 5 Lớp)
 
-Vault Obsidian (sẵn sàng xuất bản bằng **Quartz**) tổ chức tri thức Game Design từ 35 tài liệu nguồn (Sellers, Swink, Schell, McKee, Sakurai, GMTK, Core-A Gaming, GDC…) và mở rộng sang các lĩnh vực khoa học nền tảng qua **ghi chú nguyên tử** liên kết chéo.
+Vault Obsidian (xuất bản qua **Quartz** + **Knowledge Dashboard**) tổ chức tri thức Game Design & các khoa học nền tảng theo **5 lớp tri thức Zettelkasten × Johnny-Decimal**, đảm bảo lý thuyết nguyên tử không bị trộn lẫn với nguồn sách, lịch sử, case study hay góc nhìn cá nhân.
 
 👉 Bắt đầu tại: [[00-Meta/{index}|Cổng chào – Bản đồ Tri thức Tổng quan]]
 
-## 🎯 Mục tiêu
-1. **Truy xuất nhanh** kiến thức Game Design theo 6 trụ cột bản chất.
-2. **Cầu nối đa ngành:** mỗi khái niệm game được liên kết với nguyên lý gốc (tâm lý, kinh tế, điều khiển học, tự sự, HCI).
-3. **Kiểm chứng thực tế** qua các nghiên cứu điển hình (case studies).
-
-## 🗂️ Cấu trúc thư mục
+## 🗂️ Cấu trúc thư mục (Plan A — 5 Lớp Tri thức)
 
 ```text
 Knowledge System/
-├── README.md                     ← file này
-├── Knowledge-Dashboard.html      ← dashboard trực quan (mở bằng trình duyệt)
-├── Cyberpunk.css                 ← giao diện của dashboard (để cùng thư mục)
-├── 00-Meta/                      ← cổng chào, triết lý, hướng dẫn đọc
-├── 10-Game-Design/               ← trục trung tâm
-│   ├── 01-Systems-Thinking-Economy/
-│   ├── 02-Game-Feel-Kinesthetics/
-│   ├── 03-Player-Psychology-Behavior/
-│   ├── 04-Narrative-Architecture/
-│   ├── 05-Level-Design-Spatial-Aesthetics/
-│   ├── 06-Game-Balancing-Decision-Math/
-│   ├── 07-Gaming-Evolution-History/
-│   │   ├── 02-Genre-Lineages/
-│   │   └── 04-Auteurs-and-Studios/
-│   ├── 08-UI-UX-and-Accessibility/
-│   ├── 09-My-Lens-System/
-│   └── 10-Classics-and-Foundations/
-├── 20-Psychology-Cognitive-Science/
-├── 30-Economics-Market-Systems/
-├── 40-Cybernetics-Systems-Theory/
-├── 50-Narratology-Dramaturgy/
-├── 60-Physics-Ergonomics-HCI/
-├── 70-Field-Notes-Reviews/
-├── 99-Files/                     ← tài nguyên nội bộ (ẩn trên HTML dashboard)
-│   ├── Template/                 ← các mẫu ghi chú cho Obsidian Templates
-│   └── Images/                   ← ảnh reference game (Obsidian tự lưu vào đây)
-└── _staging/                     ← (chỉ local, KHÔNG commit) dữ liệu thô chưa qua xử lý
+├── 00-Meta/                          # Điều hướng (MOC tổng, Tours, Quy ước, Danh mục sách)
+│   ├── {index}.md
+│   ├── Tours/
+│   └── ludo-books-catalog-and-licenses.md
+│
+├── 10-Atoms/                         # ★ LỚP 1: LÝ THUYẾT & CƠ CHẾ NGUYÊN TỬ (1 file = 1 ý)
+│   ├── 11-Game-Concepts/             # 7 trụ cột Game Design (01–06, 08)
+│   ├── 12-Atomic-Mechanics/          # Kho Cơ chế Nguyên tử (cấp cho Bảng Lắp ghép Cơ chế)
+│   └── 13-Foundational-Sciences/     # 5 ngành khoa học nền tảng (Psychology, Economics, Cybernetics, Narratology, Physics-HCI)
+│
+├── 20-Sources/                       # ★ LỚP 2: LITERATURE NOTES (Ghi chép theo nguồn đọc/xem)
+│   ├── Books-and-Courses/
+│   └── Video-Essays-and-Talks/
+│
+├── 30-History-and-Lineages/          # ★ LỚP 3: LỊCH SỬ & PHẢ HỆ GAME
+│   ├── Genre-Lineages/
+│   └── Auteurs-and-Studios/
+│
+├── 40-Case-Studies-and-Analysis/     # ★ LỚP 4: PHÂN TÍCH THỰC ĐỊA & CASE STUDY
+│   ├── Game-Case-Studies/
+│   ├── Field-Notes-and-Taxonomies/
+│   └── Music-and-Media/
+│
+├── 50-Synthesis-and-My-Lenses/       # ★ LỚP 5: GÓC NHÌN & KHUNG TƯ DUY CÁ NHÂN
+│   └── game-elements-and-core-essence.md
+│
+├── 99-Files/                         # Tài nguyên nội bộ (Template, Images)
+└── _staging/                         # (chỉ local, KHÔNG commit) dữ liệu thô / UI demo
 ```
 
-| Nhánh | Nội dung | MOC |
+| Nhánh | Vai trò | MOC |
 | :--- | :--- | :--- |
-| `00` Meta | Giới thiệu, quy ước, lộ trình đọc | [[00-Meta/{index}]] |
-| `10` Game Design | 6 trụ cột × 7 ghi chú | [[10-Game-Design/{index}]] |
-| `20` Psychology | SDT, Flow, Cognitive Load, Operant Conditioning | [[20-Psychology-Cognitive-Science/{index}]] |
-| `30` Economics | Faucets/Drains, Arbitrage, Stagnation | [[30-Economics-Market-Systems/{index}]] |
-| `40` Cybernetics | Feedback, Emergence, Stocks & Flows | [[40-Cybernetics-Systems-Theory/{index}]] |
-| `50` Narratology | Narrative Gap, Value Charges, Dilemma | [[50-Narratology-Dramaturgy/{index}]] |
-| `60` HCI | Processing Thresholds, Input Mapping, Sensory Illusions | [[60-Physics-Ergonomics-HCI/{index}]] |
-| `70` Field Notes | Case studies các tựa game kinh điển | [[70-Field-Notes-Reviews/{index}]] |
+| `00-Meta` | Giới thiệu, quy ước, Tours, danh mục sách & bản quyền | [[00-Meta/{index}]] |
+| `10-Atoms` | Lý thuyết Game Design, Kho Cơ chế Nguyên tử, 5 ngành khoa học gốc | [[10-Atoms/{index}]] |
+| `20-Sources` | Sách kinh điển, giáo trình, video essay | [[20-Sources/{index}]] |
+| `30-History-and-Lineages` | Phả hệ thể loại game & hồ sơ tác giả/studio | [[30-History-and-Lineages/{index}]] |
+| `40-Case-Studies-and-Analysis` | Case study game, khảo sát thực địa, media | [[40-Case-Studies-and-Analysis/{index}]] |
+| `50-Synthesis-and-My-Lenses` | Khung tư duy & góc nhìn tổng hợp cá nhân | [[50-Synthesis-and-My-Lenses/{index}]] |
 
-**Hiện trạng:** 81 file Markdown theo cấu trúc (14 `{index}.md` + 67 ghi chú đã tạo sẵn properties, chờ điền nội dung). Thư mục `99-Files/` được ẩn khỏi dashboard HTML; khi xuất bản lên Quartz, thêm `"99-Files/Template"` vào `ignorePatterns` trong `quartz.config.ts` (giữ lại `99-Files/Images` để ảnh hiển thị).
-
-## ✍️ Quy ước viết ghi chú
-
-### Frontmatter chuẩn
+## ✍️ Frontmatter chuẩn
 ```yaml
 ---
 title: Tên ghi chú dễ đọc
-type: concept        # concept | moc | matrix | case-study | meta
-section: 10-Game-Design
+type: concept        # concept | mechanic | moc | matrix | case-study | field-note | meta | reference
+section: 10-Atoms    # 00-Meta | 10-Atoms | 20-Sources | 30-History-and-Lineages | 40-Case-Studies-and-Analysis | 50-Synthesis-and-My-Lenses
 status: blueprint    # blueprint | scaffold | landmark
 tags: [game-feel, latency]
-cover: ""            # link hình đại diện (team dev / game / band / album…)
 created: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-19
 ---
 ```
-
-### Tiến độ đô thị (Trạng thái công trình)
-- 📐 `blueprint` – bản vẽ, ghi chú thô · 🏗️ `scaffold` – đang thi công, tổng hợp · 🏛️ `landmark` – công trình biểu tượng, đã kiểm chứng.
-
-### Liên kết
-- Dùng wikilink với **đường dẫn đầy đủ** để tránh trùng tên `index`: `[[10-Game-Design/02-Game-Feel-Kinesthetics/{index}|Game Feel]]`.
-- Mỗi ghi chú nên có ít nhất 1 liên kết lên MOC cha và 1–2 liên kết cầu nối đa ngành.
-- Trực quan hóa ưu tiên: Mermaid (sơ đồ luồng), LaTeX (công thức), bảng Markdown (ma trận).
-
-### 📥 Quy tắc với thư mục `_staging` (Dữ liệu chưa qua xử lý)
-- Thư mục `_staging/` (đổi tên từ `00-Meta/Inbox/`) dùng để gom **dữ liệu thô chưa qua xử lý** trên máy local (bản nháp, ghi chú nhanh từ sách/video, tài liệu đang trích xuất).
-- **Không commit hoặc push thư mục `_staging/` lên hệ thống (GitHub / Quartz / Dashboard).** Thư mục này đã được chặn trong `.gitignore`, `quartz.config.ts` và `Knowledge-Dashboard.html`.
-- Quy trình chuẩn: ghi nháp / gom nguồn trong `_staging/` → tinh chế, chuẩn hóa frontmatter & liên kết theo template trong `99-Files/Template/` → đưa vào đúng nhánh chính (`10`–`70`) rồi mới commit.
-
-## 📊 Dashboard (`Knowledge-Dashboard.html`)
-Dashboard dạng mockup đọc trực tiếp các file `.md` trong vault:
-1. Mở `Knowledge-Dashboard.html` bằng **Chrome / Edge**.
-2. Bấm **"Mở thư mục vault"** → chọn thư mục `Knowledge System`.
-3. Dashboard hiển thị: tổng quan tiến độ, danh sách ghi chú, đồ thị liên kết, danh sách ghi chú đang lên kế hoạch (liên kết chưa có file).
-4. Bấm **"Làm mới"** sau khi chỉnh sửa trong Obsidian.
-
-Dashboard đọc các trường `title`, `type`, `status`, `tags`, `section` trong frontmatter, cùng mọi `[[wikilink]]`. Toàn bộ giao diện nằm trong `Cyberpunk.css`; chỉnh màu từng nhánh ở các biến `--branch-*` đầu file.
-
-## 🕳️ Lỗ hổng tri thức cần bổ sung
-- Toán xác suất & kinh tế lượng game (Poisson, Markov, Gini).
-- Diegetic & Spatial UI/UX, Accessibility, VR/AR.
-- Động lực học xã hội quy mô lớn (guild, anti-toxicity, live-ops).
