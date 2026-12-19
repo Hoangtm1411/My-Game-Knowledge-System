@@ -84,6 +84,28 @@
   color: var(--muted); white-space: nowrap;
 }
 .crumb-updated b { color: var(--text); font-weight: 600; }
+.pill.reviewed {
+  color: var(--landmark, #34d399) !important;
+  border-color: var(--landmark, #34d399) !important;
+  background: color-mix(in srgb, var(--landmark, #34d399) 14%, transparent) !important;
+  font-weight: 600; white-space: nowrap;
+}
+.pill.unreviewed {
+  color: var(--blueprint, #f59e0b) !important;
+  border-color: color-mix(in srgb, var(--blueprint, #f59e0b) 55%, var(--line-2)) !important;
+  background: color-mix(in srgb, var(--blueprint, #f59e0b) 10%, transparent) !important;
+  white-space: nowrap;
+}
+#graphSummary { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+#graphSummary > .card, #graphSummary > .grid { margin-top: 0 !important; }
+.graph-section-head {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 6px;
+}
+.graph-section-head .graph-heading {
+  margin: 0 8px 0 0; font-size: 12.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--text);
+}
 .reader-meta {
   display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow: hidden;
   padding-bottom: 10px; border-bottom: 1px dashed var(--line);
@@ -984,7 +1006,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
       <button id="btnShowSide" class="icon-btn show-side" title="Hiện nhánh tri thức">» Nhánh</button>
       <button class="tab active" data-view="overview">Tổng quan</button>
       <button class="tab" data-view="notes">Ghi chú <span class="badge" id="bNotes">0</span></button>
-      <button class="tab" data-view="graph">Đồ thị liên kết</button>
+      <button class="tab" data-view="graph">Tổng quát hệ thống</button>
       <button class="tab" data-view="plan">Kế hoạch <span class="badge" id="bPlan">0</span></button>
       <button class="tab" data-view="tours">Tour hướng dẫn <span class="badge" id="bTours">0</span></button>
       <button class="tab" data-view="mechanics">Lắp ghép Cơ chế <span class="badge" id="bMechanics">0</span></button>
@@ -1004,6 +1026,11 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
           <option value="none">Chưa gắn</option>
         </select>
         <select id="fType"><option value="">Mọi loại</option></select>
+        <select id="fReviewed">
+          <option value="">Mọi trạng thái duyệt</option>
+          <option value="unreviewed">Chưa duyệt</option>
+          <option value="reviewed">Đã duyệt</option>
+        </select>
         <span class="spacer"></span>
         <span class="muted" id="notesCount"></span>
       </div>
@@ -1011,7 +1038,9 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
     </section>
 
     <section class="view" id="view-graph">
-      <div class="toolbar">
+      <div id="graphSummary"></div>
+      <div class="toolbar graph-section-head">
+        <span class="graph-heading">Đồ thị liên kết</span>
         <label class="toggle"><input type="checkbox" id="gPlanned" checked> Hiện ghi chú kế hoạch (nút rỗng)</label>
         <label class="toggle"><input type="checkbox" id="gLabels"> Luôn hiện nhãn</label>
         <span class="spacer"></span>
@@ -1267,7 +1296,7 @@ const hashIdx = (s,n) => { let h=0; for (const c of s) h=(h*31+c.charCodeAt(0))>
 
 const state = {
   files: [], notes: [], tours: [], byId: new Map(), byBase: new Map(), planned: new Map(),
-  section: null, view: "overview", search: "", status: "", type: "",
+  section: null, view: "overview", search: "", status: "", type: "", reviewed: "",
   sortKey: "modified", sortAsc: false,
   dirHandle: null, vaultName: "Knowledge System", source: null, lastScan: null,
   expanded: new Set(),
@@ -1349,9 +1378,11 @@ function parseNote(file){
     status = fromTag ? (LEGACY_STATUS_MAP[fromTag] || fromTag) : "none";
   }
   const type = String(fm.type || (/^\{?index\}?$/i.test(base) ? "moc" : "note")).toLowerCase();
+  const rawRev = fm.reviewed;
+  const reviewed = rawRev === true || /^(true|yes|1|done|reviewed|đã duyệt|da duyet)$/i.test(String(rawRev ?? "").trim());
   const words = (noCode.replace(/[#>*_\-|`\[\]]/g," ").match(/\S+/g)||[]).length;
   const isEmpty = !body.trim() && words === 0;
-  return { id, path:file.path, base, folder, section, sub, sub2, title, fm, body, tags, status, type, words, isEmpty,
+  return { id, path:file.path, base, folder, section, sub, sub2, title, fm, body, tags, status, type, reviewed, words, isEmpty,
            modified:file.modified||0, rawLinks:extractLinks(body), out:[], outPlanned:[], in:[] };
 }
 
@@ -1581,7 +1612,12 @@ function matchesSearch(n){
 function scopedNotes(){ return state.notes.filter(n=>inScope(n.folder,n.section)); }
 function scopedPlanned(){ return [...state.planned.values()].filter(p=>inScope(p.folder,p.section)); }
 function filteredNotes(){
-  return scopedNotes().filter(n => matchesSearch(n) && (!state.status || n.status===state.status) && (!state.type || n.type===state.type));
+  return scopedNotes().filter(n =>
+    matchesSearch(n) &&
+    (!state.status || n.status===state.status) &&
+    (!state.type || n.type===state.type) &&
+    (!state.reviewed || (state.reviewed==="reviewed" ? n.reviewed : !n.reviewed))
+  );
 }
 function sectionList(){
   const set = new Set(Object.keys(SECTION_LABELS).filter(k=>k!=="root"));
@@ -1653,7 +1689,7 @@ function renderAll(){
   if (state.view==="plan") renderPlan();
   if (state.view==="tours") Tours.renderList();
   if (state.view==="mechanics") MechanicsBoard.render();
-  if (state.view==="graph") Graph.rebuild();
+  if (state.view==="graph") { renderGraphSummary(); Graph.rebuild(); }
   if (Drawer.current){ const n = state.byId.get(Drawer.current.toLowerCase()); n ? Drawer.open(n.id, true) : Drawer.close(); }
   else Tours.renderBar();
 }
@@ -1764,9 +1800,9 @@ function renderCrumb(){
   let right = "";
   if (state.view === "reader" && Drawer.current){
     const n = state.byId.get(Drawer.current.toLowerCase());
-    if (n) right = `<span class="crumb-updated">Cập nhật lần cuối: <b>${fmtDate(n.modified)}</b></span>`;
+    if (n) right = `<span class="crumb-updated">Cập nhật bài viết: <b>${fmtDate(n.modified)}</b></span>`;
   } else if (state.lastScan){
-    right = `<span class="crumb-updated">Cập nhật lần cuối: <b>${fmtDate(state.lastScan)}</b></span>`;
+    right = `<span class="crumb-updated">Cập nhật hệ thống: <b>${fmtDate(state.lastScan)}</b></span>`;
   }
   $("#crumb").innerHTML = left + right;
 }
@@ -1787,8 +1823,54 @@ function onboarding(){
   </div>`;
 }
 
+const reviewPill = r => r
+  ? `<span class="pill reviewed" title="Ghi chú đã duyệt">✓ Đã duyệt</span>`
+  : `<span class="pill unreviewed" title="Ghi chú chưa duyệt">○ Chưa duyệt</span>`;
+
 function renderOverview(){
   const el = $("#view-overview");
+  if (!state.notes.length){ el.innerHTML = onboarding(); return; }
+  const notes = scopedNotes(), planned = scopedPlanned();
+  const S = statsFor(notes, planned);
+  const orphans = notes.filter(n=>n.section!=="root" && !n.in.length && !n.out.length && !n.outPlanned.length);
+
+  const idxNote = getActiveIndex();
+  const idxHtml = idxNote ? `<div class="card" style="margin-top:14px">
+    <div class="index-head">
+      <span class="dot" style="background:${colorOf(idxNote.section)}"></span>
+      <span class="title">${esc(idxNote.title)}</span>
+      ${pill(idxNote.status)}
+      ${reviewPill(idxNote.reviewed)}
+      <span class="path">${esc(idxNote.path)}</span>
+      <div class="acts">
+        <button data-toggle-index="1">${state.indexCollapsed?"Xem thêm ▾":"Thu gọn ▴"}</button>
+        <a href="${obsidianUri("open", idxNote.id)}">Obsidian ↗</a>
+      </div>
+    </div>
+    <div class="index-body md ${state.indexCollapsed?"clamped":""}">${renderMd(idxNote.body, idxNote)}</div>
+    <div class="index-more"><button data-toggle-index="1">${state.indexCollapsed?"Xem thêm toàn bộ nội dung index ▾":"Thu gọn nội dung index ▴"}</button></div>
+  </div>` : "";
+
+  el.innerHTML = `
+  <div class="grid stats">
+    <div class="card stat"><div class="lbl">Tổng file .md</div><div class="num">${S.notes}</div><div class="sub">${S.written} đã viết · ${S.empty} trống · ${S.moc} MOC</div></div>
+    <div class="card stat"><div class="lbl">Chờ viết</div><div class="num">${S.empty + S.planned}</div><div class="sub">${S.empty} file trống · ${S.planned} chưa tạo</div></div>
+    <div class="card stat"><div class="lbl">Tiến độ nội dung</div><div class="num">${Math.round(S.progress*100)}%</div><div class="bar" style="margin-top:8px"><span style="width:${S.progress*100}%;background:var(--accent)"></span></div></div>
+    <div class="card stat"><div class="lbl">Liên kết</div><div class="num">${S.links}</div><div class="sub">${S.words.toLocaleString("vi-VN")} từ</div></div>
+    <div class="card stat"><div class="lbl">Ghi chú mồ côi</div><div class="num">${orphans.length}</div><div class="sub">không có liên kết nào</div></div>
+  </div>
+
+  ${idxHtml}`;
+  renderMermaid(el);
+}
+$("#view-overview").addEventListener("click", e => {
+  const ti = e.target.closest("[data-toggle-index]"); if (ti){ state.indexCollapsed = !state.indexCollapsed; renderOverview(); return; }
+  const op = e.target.closest("[data-open]"); if (op){ e.stopPropagation(); Drawer.open(op.dataset.open); return; }
+});
+
+function renderGraphSummary(){
+  const el = $("#graphSummary");
+  if (!el) return;
   if (!state.notes.length){ el.innerHTML = onboarding(); return; }
   const notes = scopedNotes(), planned = scopedPlanned();
   const S = statsFor(notes, planned);
@@ -1819,40 +1901,14 @@ function renderOverview(){
     }
   }
 
-  const idxNote = getActiveIndex();
-  const idxHtml = idxNote ? `<div class="card" style="margin-top:14px">
-    <div class="index-head">
-      <span class="dot" style="background:${colorOf(idxNote.section)}"></span>
-      <span class="title">${esc(idxNote.title)}</span>
-      ${pill(idxNote.status)}
-      <span class="path">${esc(idxNote.path)}</span>
-      <div class="acts">
-        <button data-toggle-index="1">${state.indexCollapsed?"Xem thêm ▾":"Thu gọn ▴"}</button>
-        <a href="${obsidianUri("open", idxNote.id)}">Obsidian ↗</a>
-      </div>
-    </div>
-    <div class="index-body md ${state.indexCollapsed?"clamped":""}">${renderMd(idxNote.body, idxNote)}</div>
-    <div class="index-more"><button data-toggle-index="1">${state.indexCollapsed?"Xem thêm toàn bộ nội dung index ▾":"Thu gọn nội dung index ▴"}</button></div>
-  </div>` : "";
-
   el.innerHTML = `
-  <div class="grid stats">
-    <div class="card stat"><div class="lbl">Tổng file .md</div><div class="num">${S.notes}</div><div class="sub">${S.written} đã viết · ${S.empty} trống · ${S.moc} MOC</div></div>
-    <div class="card stat"><div class="lbl">Chờ viết</div><div class="num">${S.empty + S.planned}</div><div class="sub">${S.empty} file trống · ${S.planned} chưa tạo</div></div>
-    <div class="card stat"><div class="lbl">Tiến độ nội dung</div><div class="num">${Math.round(S.progress*100)}%</div><div class="bar" style="margin-top:8px"><span style="width:${S.progress*100}%;background:var(--accent)"></span></div></div>
-    <div class="card stat"><div class="lbl">Liên kết</div><div class="num">${S.links}</div><div class="sub">${S.words.toLocaleString("vi-VN")} từ</div></div>
-    <div class="card stat"><div class="lbl">Ghi chú mồ côi</div><div class="num">${orphans.length}</div><div class="sub">không có liên kết nào</div></div>
-  </div>
-
-  ${idxHtml}
-
-  <div class="card" style="margin-top:14px">
+  <div class="card">
     <h3>Tiến độ đô thị <span class="hint">blueprint → scaffold → landmark</span></h3>
     ${statusBar(S.status, true)}
     <div class="legend">${STATUSES.map(s=>`<span><i style="background:var(--${s})"></i>${STATUS_LABEL[s]}: <b>${S.status[s]}</b></span>`).join("")}</div>
   </div>
 
-  ${secs.length ? `<div class="card" style="margin-top:14px">
+  ${secs.length ? `<div class="card">
     <h3>${state.section?"Mục con":"Các phân khu tri thức"} <span class="hint">bấm thẻ để xem nội dung phân khu</span></h3>
     <div class="grid sec-grid">${secs.map(sc=>{
       const st = statsFor(sc.notes, sc.planned);
@@ -1866,7 +1922,7 @@ function renderOverview(){
       </div>`;}).join("")}</div>
   </div>` : ""}
 
-  <div class="grid three" style="margin-top:14px">
+  <div class="grid three">
     <div class="card"><h3>Cập nhật gần đây</h3>
       <ul class="list">${recent.map(n=>`<li><span class="dot" style="background:${colorOf(n.section)}"></span><span class="t" data-open="${esc(n.id)}">${esc(n.title)}</span><span class="r">${ago(n.modified)}</span></li>`).join("") || `<li class="empty">Trống</li>`}</ul>
     </div>
@@ -1878,10 +1934,8 @@ function renderOverview(){
       ${orphans.length?`<h3 style="margin-top:16px">Mồ côi</h3><ul class="list">${orphans.slice(0,6).map(n=>`<li><span class="t" data-open="${esc(n.id)}">${esc(n.title)}</span></li>`).join("")}</ul>`:""}
     </div>
   </div>`;
-  renderMermaid(el);
 }
-$("#view-overview").addEventListener("click", e => {
-  const ti = e.target.closest("[data-toggle-index]"); if (ti){ state.indexCollapsed = !state.indexCollapsed; renderOverview(); return; }
+$("#graphSummary").addEventListener("click", e => {
   const op = e.target.closest("[data-open]"); if (op){ e.stopPropagation(); Drawer.open(op.dataset.open); return; }
   const sc = e.target.closest(".sec-card"); if (sc){ state.section = sc.dataset.sec; expandOnly(sc.dataset.sec); renderAll(); return; }
   const tg = e.target.closest("[data-tag]"); if (tg){ $("#search").value = tg.dataset.tag; state.search = tg.dataset.tag; switchView("notes"); }
@@ -1894,23 +1948,24 @@ function renderNotes(){
   if (!state.notes.length){ $("#notesTable").innerHTML = onboarding(); $("#notesCount").textContent=""; return; }
   const rows = filteredNotes();
   const k = state.sortKey, dir = state.sortAsc ? 1 : -1;
-  const val = n => ({title:n.title.toLowerCase(), section:n.id.toLowerCase(), status:STATUSES.indexOf(n.status), type:n.type,
+  const val = n => ({title:n.title.toLowerCase(), section:n.id.toLowerCase(), status:STATUSES.indexOf(n.status), reviewed:n.reviewed?1:0, type:n.type,
                      in:n.in.length, out:n.out.length+n.outPlanned.length, words:n.words, modified:n.modified})[k];
   rows.sort((a,b)=> (val(a)>val(b)?1:val(a)<val(b)?-1:0)*dir);
-  const cols = [["title","Tiêu đề"],["section","Nhánh"],["status","Trạng thái"],["type","Loại"],["tags","Tags"],["in","↙ In"],["out","↗ Out"],["words","Từ"],["modified","Cập nhật"]];
+  const cols = [["title","Tiêu đề"],["section","Nhánh"],["status","Trạng thái"],["reviewed","Duyệt"],["type","Loại"],["tags","Tags"],["in","↙ In"],["out","↗ Out"],["words","Từ"],["modified","Cập nhật"]];
   $("#notesCount").textContent = `${rows.length} / ${state.notes.length} ghi chú`;
   $("#notesTable").innerHTML = `<table><thead><tr>${cols.map(([c,l])=>`<th data-sort="${c}" class="${k===c?"sorted"+(state.sortAsc?" asc":""):""}">${l}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(n=>`<tr data-open="${esc(n.id)}">
     <td><b>${esc(n.title)}</b><span class="path">${esc(n.path)}</span></td>
     <td><span class="dot" style="background:${colorOf(n.section)};display:inline-block;margin-right:6px"></span>${esc(labelOf(n.section))}${n.sub?`<span class="path">${esc(prettify(n.sub))}</span>`:""}</td>
     <td>${pill(n.status)}</td>
+    <td>${reviewPill(n.reviewed)}</td>
     <td><span class="pill">${esc(n.type)}</span></td>
     <td><div class="tags">${n.tags.slice(0,4).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}${n.tags.length>4?`<span class="muted">+${n.tags.length-4}</span>`:""}</div></td>
     <td class="num">${n.in.length}</td>
     <td class="num">${n.out.length}${n.outPlanned.length?` <span class="muted">+${n.outPlanned.length}</span>`:""}</td>
     <td class="num">${n.words}</td>
     <td class="muted" style="white-space:nowrap">${ago(n.modified)}</td>
-  </tr>`).join("") || `<tr><td colspan="9" class="empty">Không có ghi chú phù hợp</td></tr>`}</tbody></table>`;
+  </tr>`).join("") || `<tr><td colspan="10" class="empty">Không có ghi chú phù hợp</td></tr>`}</tbody></table>`;
 }
 $("#notesTable").addEventListener("click", e => {
   const th = e.target.closest("th[data-sort]");
@@ -1919,6 +1974,7 @@ $("#notesTable").addEventListener("click", e => {
 });
 $("#fStatus").addEventListener("change", e => { state.status = e.target.value; renderAll(); });
 $("#fType").addEventListener("change", e => { state.type = e.target.value; renderAll(); });
+$("#fReviewed").addEventListener("change", e => { state.reviewed = e.target.value; renderAll(); });
 
 function renderPlan(){
   const el = $("#view-plan");
@@ -2808,7 +2864,7 @@ const Drawer = {
       rCover.removeAttribute("src"); rCover.classList.remove("show");
     }
     $("#rObsidian").href = obsidianUri("open", n.id);
-    $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}`;
+    $("#rMeta").innerHTML = `<span class="dot" style="background:${colorOf(n.section)}"></span><span class="pill">${esc(labelOf(n.section))}</span>${pill(n.status)}${reviewPill(n.reviewed)}<span class="pill">${esc(n.type)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}`;
 
     const li = (id) => { const t = state.byId.get(id.toLowerCase()); return `<li><span class="dot" style="background:${colorOf(t?t.section:"root")}"></span><span class="t" data-open="${esc(id)}">${esc(t?t.title:id)}</span></li>`; };
     const outTotal = n.out.length + n.outPlanned.length;

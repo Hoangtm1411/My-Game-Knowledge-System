@@ -95,7 +95,40 @@ fs.writeFileSync(
   "utf8",
 )
 
-// 5. Generate vault-data.json for Knowledge-Dashboard
+// 5. Generate vault-data.json for Knowledge-Dashboard (with per-file git commit timestamps)
+function buildGitModifiedMap() {
+  const map = new Map()
+  try {
+    const out = execSync('git -c core.quotepath=false log --format="::COMMIT::%ct::%s" --name-only', {
+      cwd: ROOT,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    })
+    let curTs = 0
+    let skipCommit = false
+    for (const rawLine of out.split(/\r?\n/)) {
+      const line = rawLine.trim()
+      if (!line) continue
+      if (line.startsWith("::COMMIT::")) {
+        const rest = line.slice(10)
+        const sep = rest.indexOf("::")
+        curTs = Number(sep >= 0 ? rest.slice(0, sep) : rest) * 1000
+        const subject = sep >= 0 ? rest.slice(sep + 2) : ""
+        skipCommit = /\[skip-mtime\]/i.test(subject)
+        continue
+      }
+      if (!skipCommit && curTs > 0) {
+        const norm = line.replace(/\\/g, "/")
+        if (!map.has(norm)) map.set(norm, curTs)
+      }
+    }
+  } catch (err) {
+    console.warn("[WARN] Could not read git commit timestamps, falling back to filesystem mtime:", err.message)
+  }
+  return map
+}
+const gitModMap = buildGitModifiedMap()
+
 const skip = new Set(["99-Files", "_quartz", "_site", "_staging", "node_modules", "scripts"])
 const files = []
 function walk(dir, pre) {
@@ -104,10 +137,11 @@ function walk(dir, pre) {
     const full = path.join(dir, e.name)
     if (e.isDirectory()) walk(full, `${pre}${e.name}/`)
     else if (/\.md$/i.test(e.name)) {
+      const rel = `${pre}${e.name}`
       files.push({
-        path: `${pre}${e.name}`,
+        path: rel,
         text: fs.readFileSync(full, "utf8"),
-        modified: fs.statSync(full).mtimeMs,
+        modified: gitModMap.get(rel) || fs.statSync(full).mtimeMs,
       })
     }
   }
