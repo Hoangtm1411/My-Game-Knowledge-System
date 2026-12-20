@@ -121,7 +121,7 @@ flowchart TD
 
 ---
 
-### 3. Góc nhìn thực chiến từ [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm J — Giao diện & Khả năng Tiếp cận *(J-1, J-3, J-09, J-10, J-11, J-12, J-13, J-14)*|Masahiro Sakurai (*Creating Games*)]]
+### 3. Góc nhìn thực chiến từ [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm J — UI — Giao diện & Khả năng Tiếp cận|Masahiro Sakurai (*Creating Games*)]]
 * **Tôn trọng thời gian người chơi (*C-30, B-14, D-17*):** Thời lượng chơi trước khi bắt đầu được người chơi cảm nhận như một *chi phí*. Do đó **mọi chuyển cảnh (screen transitions) phải thật nhanh** (*D-17* — *"gần như không thể làm quá nhanh"*) và **thời gian chơi lại sau khi thua (retry) phải cực ngắn** (*B-14*) để hứng thú không kịp nguội lạnh, qua đó tăng sức chịu đựng của người chơi trước độ khó cao.
 * **Cho phép bỏ qua & tạm dừng mọi lúc (*J-10 & J-12*):** Logo hãng, đoạn phim mở đầu, cắt cảnh và hội thoại cần cho phép bỏ qua (*skip*) hoặc tua nhanh từng dòng (*J-12*) bất cứ khi nào có thể — vì người chơi có thể đang chơi lại lần hai hoặc đã xem ở nơi khác.
 * **UI như một ngăn kéo gọn gàng (*J-1 & J-09*):** Giữa *Clarity* (rõ ràng) và *Style* (phong cách như *Persona*), UI tốt phải giống một ngăn kéo sắp xếp ngăn nắp để mở ra là chọn được ngay lập tức. Sakurai thậm chí nhiều lần đề xuất thêm bánh xe cuộn (*scroll wheel / jog dial*) lên tay cầm console chỉ để rút ngắn thời gian chọn menu (*J-09*).

@@ -46,9 +46,10 @@ Khi thiết kế một kỹ năng, vật phẩm hoặc quyết định có sức
 
 | Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
 | :--- | :--- | :--- |
-| **Masahiro Sakurai** | Bản chất game = *push & pull* giữa rủi ro và phần thưởng; *squeeze & release*; khuếch đại cả điểm mạnh lẫn điểm yếu. | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm B — Bản chất Game, Rủi ro & Cân bằng *(B-1, B-2, B-5, B-14, B-18, B-28, B-29)*\|Masahiro Sakurai on Creating Games]] *(B-1, B-2, B-5, B-28)* |
+| **Masahiro Sakurai** | Bản chất game = *push & pull* giữa rủi ro và phần thưởng; *squeeze & release*; khuếch đại cả điểm mạnh lẫn điểm yếu. | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm B — Game Essence — Bản chất Game, Rủi ro & Cân bằng\|Masahiro Sakurai on Creating Games]] *(B-1, B-2, B-5, B-28)* |
 | **Design Doc** · *What Makes A Good Super Move?* | Super cân bằng bằng rủi ro–thời điểm (*Star Punch* trong *Punch-Out!!*), chi phí, cooldown và tần suất. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`5:30`](https://www.youtube.com/watch?v=ejXt7PwSvvo&t=330s) |
 | **Design Doc** · *What Makes A Good Luck Mechanic?* | Cho người chơi "nắn" vận may từng chút (*Balatro*, item chỉnh xúc xắc của *Mario Party*). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`13:19`](https://www.youtube.com/watch?v=4cmGSMDOrfc&t=799s) |
+| **Phê Game** · *Parry vs. Deflect* | Đổi thế đỡ an toàn (mất lợi thế frame / mất posture) lấy cửa sổ căn nhịp rủi ro cao để cướp quyền chủ động (*SF3*, *Dark Souls*, *Sekiro*, *Nine Sols*). | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series\|Phê Game (Tập 6)]] · [`7:34`](https://www.youtube.com/watch?v=pIkiNbnFaKA&t=454s) |
 
 - **Điểm hội tụ:** Cả hai nguồn đều khẳng định sức mạnh lớn phải đi kèm một cái giá hoặc rủi ro tương xứng; không có lựa chọn "miễn phí".
 - **Điểm va chạm (Tension):** Sakurai xuất phát từ khoảnh khắc trải nghiệm vi mô (một pha nhảy giẫm *Koopa*, *Wall of Death* trong *Space Invaders*). Design Doc xuất phát từ hệ thống đòn bẩy (*meter*, *cooldown*, *catch-up*) và cảnh báo rằng super làm cơ chế bắt kịp có thể phá cảm giác công bằng (*X-Factor*, *Final Smash*).

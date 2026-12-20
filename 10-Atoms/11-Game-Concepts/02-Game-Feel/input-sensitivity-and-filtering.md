@@ -43,9 +43,21 @@ Một nút bấm hay cần gạt đơn giản có thể mang nhiều lớp thôn
 
 ---
 
+## Minigame: Input Log — 1 Nút Tấn Công Có Bao Nhiêu Đòn?
+
+Chỉ với **duy nhất 1 nút Tấn Công (`ATK`)**, kết hợp cùng **hướng 8 chiều** (Numpad `1–9`), **thời gian giữ/nhả nút (*Negative Edge*)**, **nhịp bấm (*Delay / Mash*)** và **Khóa mục tiêu (`LOCK` kiểu *Devil May Cry*)**, hệ thống phân tích đầu vào có thể tách ra tới **16 dạng input / chiêu thức hoàn toàn khác nhau**.
+
+Hãy bật chế độ **Bắt đầu tập** bên dưới, dùng **Bàn phím** (`WASD` / `Phím mũi tên` + `J` hoặc `Space` + `Shift` cho Lock-On), **Tay cầm** (`D-Pad` / `Left Stick` + `X/□` hoặc `A/✕` + `RB/R1`), hoặc **nút bấm trên màn hình** để quan sát **Input Log (tính theo frame 60fps)** và tự tìm ra đủ **16 input**!
+
+<div class="html-viz" data-widget="one-button-input-log">
+  <p><b>🎮 One-Button Input Lab (16 Motion &amp; Timing Inputs)</b> — Mở ghi chú này trên <code>Knowledge-Dashboard.html</code> để chơi trực tiếp minigame Input Log (hỗ trợ Bàn phím, Tay cầm Xbox/PlayStation và bấm trực tiếp).</p>
+</div>
+
+---
+
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về ảo giác trọng lượng nút bấm (`D-2`), cơ chế *Flick Input* trên cần analog N64 (`D-11`), ví dụ *Shoryuken* giữa *Street Fighter* 1 và 2 (`B-18`), chiều sâu 1 nút bấm (`C-6`) và tránh nút "chết" (`C-12`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Game Feel, Vật lý Chuyển động & Handicap *(D-1, D-2, D-3, D-4, D-6, D-8, D-11, D-14, D-17)*|Masahiro Sakurai on Creating Games (B-18, C-6, C-12, D-2, D-11)]].
+- **Masahiro Sakurai:** Bàn về ảo giác trọng lượng nút bấm (`D-2`), cơ chế *Flick Input* trên cần analog N64 (`D-11`), ví dụ *Shoryuken* giữa *Street Fighter* 1 và 2 (`B-18`), chiều sâu 1 nút bấm (`C-6`) và tránh nút "chết" (`C-12`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Design Specifics — Game Feel, Vật lý Chuyển động & Handicap|Masahiro Sakurai on Creating Games (B-18, C-6, C-12, D-2, D-11)]].
 
 ---
 

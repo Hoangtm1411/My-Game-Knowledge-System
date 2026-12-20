@@ -28,7 +28,7 @@ updated: 2026-12-19
 
 Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy, xoay camera, tăng ga), phản hồi vật lý hiếm khi bật/tắt tức thì mà đi qua 4 giai đoạn:
 
-1. **Attack (Khởi phát):** Thời gian để vận tốc tăng từ `0` lên đỉnh. Attack càng ngắn (1–3 frame), nhân vật càng phản ứng tức thì; Attack dài tạo cảm giác nặng nề hoặc có lực ì lớn.
+1. **Attack (Khởi phát):** Thời gian để vận tốc tăng từ `0` lên đỉnh. Attack càng ngắn (1–3 frame), nhân vật càng phản ứng tức thì⏩; Attack dài tạo cảm giác nặng nề hoặc có lực ì lớn🏋️‍♀️.
 2. **Decay (Suy giảm về ngưỡng ổn định):** Quãng giảm nhẹ sau xung khởi phát để về trạng thái duy trì. Trong bước nhảy, đây là đoạn vận tốc hướng lên giảm dần về `0` tại đỉnh nhảy dưới tác dụng của trọng lực.
 3. **Sustain (Duy trì):** Mức vận tốc ổn định khi người chơi tiếp tục giữ nút (ví dụ tốc độ chạy tối đa hoặc giữ nút nhảy để bay cao hơn).
 4. **Release (Thả nút / Hồi về 0):** Thời gian nhân vật trượt thêm do quán tính sau khi nhả nút trước khi dừng hẳn. Release ngắn cho phép phanh gấp chính xác; Release dài tạo cảm giác trơn trượt hoặc đầm nặng.
@@ -47,7 +47,6 @@ Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy,
   - Khi nhân vật có đà trượt (*Release* dài) tiến sát mép bệ, cần quyết định rõ hành động nào được phép lao qua mép (như chạy, lăn né) và hành động nào nên bị hãm lại ở rìa (như đòn tấn công có bước tới) để tránh cảm giác trượt chân oan.
 
 ---
-
 ## Đánh đổi khi thiết kế
 
 | Hướng chỉnh đường cong | Ưu điểm | Rủi ro |
@@ -60,7 +59,7 @@ Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy,
 ## Nguồn & Đối chiếu
 
 - **Steve Swink** (*Game Feel*, 2009): Áp dụng trực tiếp mô hình ADSR từ bộ tổng hợp âm thanh (*synthesizer*) để phân tích đường cong vận tốc của nhân vật điều khiển.
-- **Masahiro Sakurai:** Mổ xẻ mô hình nhảy rời rạc theo từng frame (`D-3`) và 3 cách xử lý đà trượt ở mép vực (`D-8`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Game Feel, Vật lý Chuyển động & Handicap *(D-1, D-2, D-3, D-4, D-6, D-8, D-11, D-14, D-17)*|Masahiro Sakurai on Creating Games (D-3, D-8)]].
+- **Masahiro Sakurai:** Mổ xẻ mô hình nhảy rời rạc theo từng frame (`D-3`) và 3 cách xử lý đà trượt ở mép vực (`D-8`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Design Specifics — Game Feel, Vật lý Chuyển động & Handicap|Masahiro Sakurai on Creating Games (D-3, D-8)]].
 
 ---
 

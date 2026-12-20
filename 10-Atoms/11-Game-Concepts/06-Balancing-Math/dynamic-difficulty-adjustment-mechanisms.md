@@ -43,7 +43,7 @@ updated: 2026-12-19
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về vai trò bắt buộc của *Handicap* trong *Mario Kart* (`D-14`), nguyên tắc tự chấp điểm khi cân bằng (`B-29`), bài học tôn trọng người mới từ *The King of Fighters '95* (`C-29`) và hệ thống cược *Hearts* ở *Fiend's Cauldron* (`B-5`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Game Feel, Vật lý Chuyển động & Handicap *(D-1, D-2, D-3, D-4, D-6, D-8, D-11, D-14, D-17)*|Masahiro Sakurai on Creating Games (B-5, B-29, C-29, D-14)]].
+- **Masahiro Sakurai:** Bàn về vai trò bắt buộc của *Handicap* trong *Mario Kart* (`D-14`), nguyên tắc tự chấp điểm khi cân bằng (`B-29`), bài học tôn trọng người mới từ *The King of Fighters '95* (`C-29`) và hệ thống cược *Hearts* ở *Fiend's Cauldron* (`B-5`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Design Specifics — Game Feel, Vật lý Chuyển động & Handicap|Masahiro Sakurai on Creating Games (B-5, B-29, C-29, D-14)]].
 
 ---
 
