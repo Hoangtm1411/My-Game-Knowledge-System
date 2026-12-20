@@ -962,6 +962,210 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   font-family: var(--font-mono, monospace); font-size: 12px; overflow: auto;
   max-height: 55vh; white-space: pre-wrap; color: var(--text);
 }
+
+/* =========================================================
+   FULL KEYBOARD & GAMEPAD NAVIGATION (Theme-Adaptive HUD)
+   ========================================================= */
+body.ks-input-keyboard .ks-focus,
+body.ks-input-gamepad .ks-focus {
+  outline: 2px solid var(--accent, #fcee09) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #fcee09) 22%, transparent),
+              0 0 14px color-mix(in srgb, var(--accent, #fcee09) 35%, transparent) !important;
+  position: relative;
+  z-index: 6;
+}
+body.ks-input-keyboard tr.ks-focus,
+body.ks-input-gamepad tr.ks-focus {
+  background: color-mix(in srgb, var(--accent, #fcee09) 12%, var(--panel-2)) !important;
+}
+body.ks-input-keyboard canvas.ks-focus,
+body.ks-input-gamepad canvas.ks-focus {
+  outline-offset: -3px !important;
+}
+
+/* Auto-Swap Button Prompt Bar (bottom HUD) */
+.ks-prompt-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%) translateY(16px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 24px);
+  padding: 7px 14px;
+  background: color-mix(in srgb, var(--panel, #111) 94%, transparent);
+  border: 1px solid var(--accent, #fcee09);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  color: var(--text, #eee);
+  font-size: 12px;
+  line-height: 1.2;
+  z-index: 95;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  backdrop-filter: blur(8px);
+}
+body.ks-input-keyboard .ks-prompt-bar,
+body.ks-input-gamepad .ks-prompt-bar {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.ks-prompt-zone {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  background: var(--accent, #fcee09);
+  color: var(--bg, #0b0d12);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.ks-prompt-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ks-prompt-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  color: var(--text, #eee);
+}
+.ks-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--line-2, #555);
+  background: var(--panel-2, #1b1f2a);
+  color: var(--accent, #fcee09);
+  border-radius: 3px;
+}
+.ks-keycap.gp-btn {
+  border-radius: 999px;
+  padding: 0 7px;
+}
+.ks-keycap.gp-a { color: #52e07a; border-color: #52e07a; }
+.ks-keycap.gp-b { color: #ff5c72; border-color: #ff5c72; }
+.ks-keycap.gp-x { color: #4db8ff; border-color: #4db8ff; }
+.ks-keycap.gp-y { color: #ffd24d; border-color: #ffd24d; }
+.ks-prompt-pad-toggle {
+  font-size: 11px;
+  padding: 2px 7px;
+  border: 1px solid var(--line-2, #555);
+  background: var(--panel-2, #1b1f2a);
+  color: var(--muted, #aaa);
+  cursor: pointer;
+  border-radius: 3px;
+}
+.ks-prompt-pad-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+/* Control Cheat-Sheet Modal */
+.ks-help-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim, rgba(0, 0, 0, 0.78));
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  padding: 18px;
+}
+.ks-help-backdrop.open { display: flex; }
+.ks-help-card {
+  background: var(--panel, #12151e);
+  border: 1px solid var(--accent, #fcee09);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  max-width: 920px;
+  width: 100%;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ks-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.ks-help-head h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.ks-help-head-actions { display: flex; align-items: center; gap: 8px; }
+.ks-help-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 14px;
+}
+.ks-help-sec {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+}
+.ks-help-sec h4 {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent, #fcee09);
+}
+.ks-help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12px;
+}
+.ks-help-row:last-child { border-bottom: none; }
+.ks-help-keys { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.ks-help-foot {
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Subtle HUD Toast */
+.ks-toast {
+  position: fixed;
+  top: 62px;
+  right: 18px;
+  padding: 7px 13px;
+  background: var(--panel, #12151e);
+  border: 1px solid var(--accent, #fcee09);
+  color: var(--text, #eee);
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 130;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.ks-toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
@@ -981,6 +1185,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   </div>
   <div class="search"><input id="search" placeholder="Tìm theo tiêu đề, đường dẫn, tag…  (phím /)"></div>
   <div class="actions">
+    <button id="btnControlsHelp" title="Hướng dẫn điều khiển Bàn phím & Tay cầm (phím ?)">🎮</button>
     <button id="btnThemeNext" title="Bấm để chuyển nhanh sang giao diện tiếp theo">UI</button>
     <button id="btnThemeLock" title="Khóa giao diện hiện tại (không tự đổi khi F5)">🔓</button>
   </div>
@@ -1163,6 +1368,33 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   <div id="wikiPreviewDesc" class="wiki-preview-pop-desc"></div>
 </div>
 <div id="menuFlyout" class="wiki-flyout"></div>
+
+<!-- Auto-Swap Keyboard / Gamepad Prompt Bar -->
+<div id="ksPromptBar" class="ks-prompt-bar" aria-live="polite">
+  <span id="ksPromptZone" class="ks-prompt-zone">MAIN</span>
+  <div id="ksPromptList" class="ks-prompt-list"></div>
+  <button type="button" id="ksPadStyleBtn" class="ks-prompt-pad-toggle" title="Đổi bộ ký hiệu tay cầm Xbox / PlayStation" style="display:none">Xbox</button>
+</div>
+
+<!-- Control Cheat-Sheet Modal -->
+<div id="ksHelpModal" class="ks-help-backdrop" role="dialog" aria-modal="true" aria-label="Hướng dẫn điều khiển Bàn phím và Tay cầm">
+  <div class="ks-help-card">
+    <div class="ks-help-head">
+      <h3>🎮 Điều khiển Full Bàn phím &amp; Tay cầm</h3>
+      <div class="ks-help-head-actions">
+        <button type="button" id="ksHelpPadToggle" class="wiki-mini-btn" title="Chuyển ký hiệu Xbox / PlayStation">Tay cầm: Xbox</button>
+        <button type="button" id="ksHelpClose" class="wiki-mini-btn">Đóng (Esc)</button>
+      </div>
+    </div>
+    <div id="ksHelpBody" class="ks-help-body"></div>
+    <div class="ks-help-foot">
+      <span>Tự động nhận diện thiết bị: đụng phím → hiện phím, đụng tay cầm → hiện nút tay cầm, di chuột → ẩn thanh gợi ý.</span>
+      <span id="ksGamepadStatus">Tay cầm: Chưa kết nối</span>
+    </div>
+  </div>
+</div>
+
+<div id="ksToast" class="ks-toast" role="status" aria-live="polite"></div>
 
 <script>
 /* =========================================================
@@ -3338,7 +3570,7 @@ $("#rCopyLink").onclick = async () => {
    ========================================================= */
 const Graph = {
   nodes:[], edges:[], map:new Map(), scale:1, tx:0, ty:0, alpha:1, raf:null,
-  drag:null, pan:null, hover:null, moved:0, w:0, h:0, dpr:1,
+  drag:null, pan:null, hover:null, selected:null, moved:0, w:0, h:0, dpr:1,
   init(){
     this.cv = $("#graph"); this.ctx = this.cv.getContext("2d");
     new ResizeObserver(()=>this.resize()).observe($("#graphWrap"));
@@ -3414,7 +3646,7 @@ const Graph = {
     const line = cs.getPropertyValue("--line-2").trim(), text = cs.getPropertyValue("--text").trim(), muted = cs.getPropertyValue("--muted").trim(), panel = cs.getPropertyValue("--panel").trim();
     c.setTransform(this.dpr,0,0,this.dpr,0,0); c.clearRect(0,0,this.w,this.h);
     if (!this.nodes.length){ c.fillStyle = muted; c.font = "14px Segoe UI, sans-serif"; c.textAlign="center"; c.fillText(state.notes.length?"Không có ghi chú trong phạm vi này":"Chưa có dữ liệu — mở thư mục vault", this.w/2, this.h/2); return; }
-    const H = this.hover, nb = new Set();
+    const H = this.hover || this.selected, nb = new Set();
     if (H){ nb.add(H); this.edges.forEach(([p,q])=>{ if(p===H) nb.add(q); if(q===H) nb.add(p); }); }
     c.lineWidth = 1;
     for (const [p,q] of this.edges){
@@ -3439,6 +3671,25 @@ const Graph = {
         const lb = n.label.length > 38 ? n.label.slice(0,36)+"…" : n.label;
         c.fillText(lb, x, y + r + 13);
       }
+    }
+    if (this.selected && this.nodes.includes(this.selected)){
+      const sn = this.selected;
+      const [sx, sy] = this.toScreen(sn.x, sn.y);
+      const sr = this.rad(sn) * Math.sqrt(this.scale) + 7;
+      const acc = cs.getPropertyValue("--accent").trim() || "#fcee09";
+      c.globalAlpha = 1;
+      c.strokeStyle = acc;
+      c.lineWidth = 2;
+      c.setLineDash([4, 3]);
+      c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      const tk = 5;
+      c.beginPath();
+      c.moveTo(sx - sr - tk, sy); c.lineTo(sx - sr + 2, sy);
+      c.moveTo(sx + sr - 2, sy); c.lineTo(sx + sr + tk, sy);
+      c.moveTo(sx, sy - sr - tk); c.lineTo(sx, sy - sr + 2);
+      c.moveTo(sx, sy + sr - 2); c.lineTo(sx, sy + sr + tk);
+      c.stroke();
     }
     c.globalAlpha = 1;
   },
@@ -3479,6 +3730,89 @@ const Graph = {
     this.scale = Math.min(4, Math.max(0.25, this.scale * (e.deltaY < 0 ? 1.12 : 1/1.12)));
     this.tx = x - this.w/2 - wx*this.scale; this.ty = y - this.h/2 - wy*this.scale;
     this.draw();
+  },
+  panBy(dx, dy){
+    this.tx += dx; this.ty += dy;
+    this.draw();
+    this.syncSelectedTip();
+  },
+  zoomBy(factor){
+    const cx = this.w / 2, cy = this.h / 2;
+    const [wx, wy] = this.toWorld(cx, cy);
+    this.scale = Math.min(4, Math.max(0.25, this.scale * factor));
+    this.tx = cx - this.w / 2 - wx * this.scale;
+    this.ty = cy - this.h / 2 - wy * this.scale;
+    this.draw();
+    this.syncSelectedTip();
+  },
+  syncSelectedTip(){
+    const tip = $("#graphTip");
+    if (!tip) return;
+    if (!this.selected || !this.nodes.includes(this.selected)){
+      if (!this.hover) tip.style.display = "none";
+      return;
+    }
+    const n = this.selected;
+    const [sx, sy] = this.toScreen(n.x, n.y);
+    tip.style.display = "block";
+    tip.textContent = n.planned
+      ? `◎ ${n.label} · chưa có file (Enter/A: Tạo)`
+      : `◎ ${n.label} · ↙${n.note.in.length} ↗${n.note.out.length} (Enter/A: Mở)`;
+    tip.style.left = Math.min(Math.max(10, sx + 14), Math.max(10, this.w - 220)) + "px";
+    tip.style.top = Math.min(Math.max(10, sy + 14), Math.max(10, this.h - 40)) + "px";
+  },
+  selectNode(n){
+    this.selected = n || null;
+    if (n){
+      const [sx, sy] = this.toScreen(n.x, n.y);
+      const pad = 48;
+      if (sx < pad) this.tx += (pad - sx);
+      else if (sx > this.w - pad) this.tx -= (sx - (this.w - pad));
+      if (sy < pad) this.ty += (pad - sy);
+      else if (sy > this.h - pad) this.ty -= (sy - (this.h - pad));
+    }
+    this.draw();
+    this.syncSelectedTip();
+  },
+  clearSelection(){
+    this.selected = null;
+    this.draw();
+    if (!this.hover){ const tip = $("#graphTip"); if (tip) tip.style.display = "none"; }
+  },
+  stepNode(dx, dy){
+    if (!this.nodes.length) return;
+    if (!this.selected || !this.nodes.includes(this.selected)){
+      let best = null, bd = Infinity;
+      const cx = this.w / 2, cy = this.h / 2;
+      for (const n of this.nodes){
+        const [sx, sy] = this.toScreen(n.x, n.y);
+        const d = Math.hypot(sx - cx, sy - cy);
+        if (d < bd){ bd = d; best = n; }
+      }
+      this.selectNode(best);
+      return;
+    }
+    const [ox, oy] = this.toScreen(this.selected.x, this.selected.y);
+    let best = null, bestScore = Infinity;
+    for (const n of this.nodes){
+      if (n === this.selected) continue;
+      const [nx, ny] = this.toScreen(n.x, n.y);
+      const vx = nx - ox, vy = ny - oy;
+      const proj = vx * dx + vy * dy;
+      if (proj <= 6) continue;
+      const perp = Math.abs(vx * dy - vy * dx);
+      if (perp > proj * 1.85 + 24) continue;
+      const score = proj + perp * 2.1;
+      if (score < bestScore){ bestScore = score; best = n; }
+    }
+    if (best) this.selectNode(best);
+  },
+  openSelected(){
+    const n = this.selected;
+    if (!n) return false;
+    if (n.planned) window.location.href = obsidianUri("new", n.plan.full);
+    else Drawer.open(n.id);
+    return true;
   }
 };
 
@@ -4128,6 +4462,7 @@ function switchView(v){
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active", s.id==="view-"+v));
   renderAll();
+  if (typeof InputNav !== "undefined") InputNav.renderPromptBar();
 }
 $("#tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) switchView(t.dataset.view); });
 let searchT; $("#search").addEventListener("input", e => { clearTimeout(searchT); searchT = setTimeout(()=>{ state.search = e.target.value; if (state.view === "reader" && state.search.trim()) switchView("notes"); else renderAll(); }, 150); });
@@ -4190,22 +4525,995 @@ $("#btnExpandAll").onclick = () => {
   $("#btnExpandAll").textContent = allOpen ? "▸" : "▾";
   renderNav();
 };
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") Drawer.close();
-  if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA"){
-    if (e.key === "/"){ e.preventDefault(); $("#search").focus(); }
-    if (state.view === "reader" && Drawer.mode === "chapter"){
-      if (e.key === "ArrowLeft"){ e.preventDefault(); Drawer.goChap(Drawer.chapIdx - 1); }
-      if (e.key === "ArrowRight"){ e.preventDefault(); Drawer.goChap(Drawer.chapIdx + 1); }
+/* =========================================================
+   FULL KEYBOARD & GAMEPAD NAVIGATION ENGINE (InputNav)
+   - Spatial Navigation (Arrows / WASD / D-Pad / Left Stick)
+   - 5 Focus Zones (Tab / Shift+Tab / LT / RT)
+   - Auto-Swap Bottom Prompt Bar + Control Cheat-Sheet (?)
+   - Graph Canvas Target-Lock + Pan/Zoom
+   - Auto-Hover Replacement (Glossary & Menu Flyout)
+   - Web Gamepad API (Xbox / PlayStation auto-detect)
+   ========================================================= */
+const InputNav = (() => {
+  const TAB_VIEWS = ["overview", "notes", "graph", "plan", "tours", "mechanics"];
+  const SORT_COLS = ["title", "section", "status", "type", "in", "out", "words", "modified"];
+  const FOCUS_SELECTOR = [
+    'button:not(:disabled)',
+    'a[href]', 'a[data-open]', 'a[data-toc-id]', 'a[data-mm-id]', 'a[data-fly-id]', 'a[data-jump-heading]',
+    'input:not([type="hidden"]):not(:disabled)',
+    'select:not(:disabled)',
+    'textarea:not(:disabled)',
+    'tr[data-open]', 'th[data-sort]',
+    '.sec-card', '.tag[data-tag]',
+    '.nav-item', '.nav-head', '.nav-sub', '.nav-note',
+    '[data-toggle-index]', '[data-tour-start]', '[data-tour-jump]', '[data-tour-reset]',
+    '.mb-mec-card', '.mb-placed',
+    '#graph'
+  ].join(',');
+
+  const stateNav = {
+    mode: "mouse", // "mouse" | "keyboard" | "gamepad"
+    padStyle: localStorage.getItem("ks-pad-style") || "xbox", // "xbox" | "ps"
+    focused: null,
+    zone: "main",
+    lastMouse: { x: 0, y: 0 },
+    toastTimer: null,
+    gpIndex: null,
+    gpRaf: null,
+    gpPrevBtns: [],
+    gpDirHeld: null,
+    gpDirNextAt: 0,
+    gpConnectedName: ""
+  };
+
+  function isTypingEl(el){
+    if (!el) return false;
+    const tag = el.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || el.isContentEditable;
+  }
+
+  function isVisible(el){
+    if (!el || !el.isConnected) return false;
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    const inactiveView = el.closest(".view:not(.active)");
+    if (inactiveView) return false;
+    return true;
+  }
+
+  function toast(msg){
+    const el = $("#ksToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(stateNav.toastTimer);
+    stateNav.toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  function setMode(m){
+    if (stateNav.mode === m) return;
+    stateNav.mode = m;
+    document.body.classList.toggle("ks-input-keyboard", m === "keyboard");
+    document.body.classList.toggle("ks-input-gamepad", m === "gamepad");
+    const padBtn = $("#ksPadStyleBtn");
+    if (padBtn) padBtn.style.display = m === "gamepad" ? "" : "none";
+    if (m === "mouse"){
+      clearFocusVisual();
+    } else {
+      if (!stateNav.focused || !isVisible(stateNav.focused)) ensureFocus();
+      else stateNav.focused.classList.add("ks-focus");
+    }
+    renderPromptBar();
+  }
+
+  function clearFocusVisual(){
+    if (stateNav.focused) stateNav.focused.classList.remove("ks-focus");
+  }
+
+  function getActiveOverlay(){
+    if ($("#ksHelpModal")?.classList.contains("open")) return $("#ksHelpModal");
+    if ($("#mbExportModal")?.classList.contains("open")) return $("#mbExportModal");
+    if ($("#mainMenuPop")?.classList.contains("open")) return $("#mainMenuPop");
+    return null;
+  }
+
+  function getZones(){
+    const overlay = getActiveOverlay();
+    if (overlay){
+      if (overlay.id === "mainMenuPop" && $("#menuFlyout")?.classList.contains("open")){
+        return [
+          { id: "menu", label: "MENU", root: $("#mainMenuPop") },
+          { id: "flyout", label: "NHÁNH", root: $("#menuFlyout") }
+        ];
+      }
+      return [{ id: "modal", label: overlay.id === "ksHelpModal" ? "HƯỚNG DẪN" : (overlay.id === "mbExportModal" ? "EXPORT" : "MENU"), root: overlay }];
+    }
+    const zones = [];
+    if (!state.sidebarCollapsed && isVisible($("aside.sidebar") || $("#nav"))){
+      zones.push({ id: "sidebar", label: "SIDEBAR", root: $("#nav")?.closest("aside") || $("#nav") });
+    }
+    zones.push({ id: "tabs", label: "TABS", root: $("#tabs") });
+    if (state.view === "reader"){
+      const grid = $("#rWikiGrid");
+      if (grid && !grid.classList.contains("hide-toc") && isVisible($("#rTocCol"))){
+        zones.push({ id: "toc", label: "MỤC LỤC", root: $("#rTocCol") });
+      }
+      zones.push({ id: "main", label: "BÀI ĐỌC", root: $("#view-reader .wiki-main") || $("#view-reader") });
+      if (grid && !grid.classList.contains("hide-links") && isVisible($("#rLinksCol"))){
+        zones.push({ id: "links", label: "LIÊN KẾT", root: $("#rLinksCol") });
+      }
+    } else if (state.view === "mechanics"){
+      const v = $("#view-mechanics");
+      const cat = v?.querySelector(".mb-col-catalog, .mb-catalog, #mbCatalogList")?.closest(".mb-panel") || $("#mbCatalogList");
+      const board = $("#mbZone-core")?.closest(".mb-panel, .mb-board-col") || v;
+      const insp = $("#mbInspector")?.closest(".mb-panel") || $("#mbInspector");
+      if (cat && isVisible(cat)) zones.push({ id: "mb-cat", label: "KHO CƠ CHẾ", root: cat });
+      zones.push({ id: "main", label: "BÀN LẮP GHÉP", root: board || v });
+      if (insp && isVisible(insp) && insp !== board) zones.push({ id: "mb-insp", label: "INSPECTOR", root: insp });
+    } else {
+      const viewEl = $("#view-" + state.view);
+      const labelMap = {
+        overview: "TỔNG QUAN", notes: "GHI CHÚ", graph: "ĐỒ THỊ",
+        plan: "KẾ HOẠCH", tours: "TOUR"
+      };
+      zones.push({ id: "main", label: labelMap[state.view] || "MAIN", root: viewEl || document.querySelector("main") });
+    }
+    zones.push({ id: "topbar", label: "TOP BAR", root: document.querySelector("header.topbar") });
+    return zones.filter(z => z.root && getCandidates(z.root).length > 0);
+  }
+
+  function getCandidates(root){
+    if (!root) return [];
+    const raw = [...root.querySelectorAll(FOCUS_SELECTOR)];
+    const out = [];
+    const seen = new Set();
+    for (const el of raw){
+      if (seen.has(el)) continue;
+      if (el.tagName === "INPUT" && (el.type === "file" || el.hidden)) continue;
+      if (!isVisible(el)) continue;
+      seen.add(el);
+      out.push(el);
+    }
+    return out;
+  }
+
+  function detectZoneOf(el){
+    const zones = getZones();
+    for (const z of zones){
+      if (z.root && z.root.contains(el)) return z;
+    }
+    return zones[0] || { id: "main", label: "MAIN", root: document.body };
+  }
+
+  function showGlossaryFor(el){
+    const pop = $("#wikiPreviewPop");
+    if (!pop) return false;
+    if (!el || !el.matches?.("a[data-jump-heading]") || !/glossary/i.test(el.dataset.jumpHeading || "")){
+      pop.classList.remove("show");
+      return false;
+    }
+    const m = findGlossaryEntry(el.textContent);
+    if (!m){ pop.classList.remove("show"); return false; }
+    $("#wikiPreviewTitle").textContent = m.term;
+    $("#wikiPreviewDesc").textContent = m.desc;
+    pop.classList.add("show");
+    const r = el.getBoundingClientRect();
+    pop.style.left = Math.min(window.innerWidth - 324, Math.max(12, r.left)) + "px";
+    pop.style.top = Math.min(window.innerHeight - 130, r.bottom + 8) + "px";
+    return true;
+  }
+
+  function setFocus(el, opts = {}){
+    if (!el || !isVisible(el)) return false;
+    if (stateNav.focused && stateNav.focused !== el){
+      stateNav.focused.classList.remove("ks-focus");
+    }
+    stateNav.focused = el;
+    const z = detectZoneOf(el);
+    stateNav.zone = z.id;
+    if (stateNav.mode !== "mouse") el.classList.add("ks-focus");
+    if (!opts.noScroll){
+      try { el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); } catch (e) {}
+    }
+    // Native focus for inputs/selects only when explicitly requested or interactive
+    if (opts.nativeFocus || el.tagName === "SELECT" || el.tagName === "BUTTON" || el.tagName === "A"){
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    } else if (document.activeElement && isTypingEl(document.activeElement) && document.activeElement !== el){
+      document.activeElement.blur();
+    }
+    // Auto-hover replacements
+    showGlossaryFor(el);
+    if (el.closest("#mainMenuPop") && el.dataset.branchPrefix){
+      MainMenu.showFlyout(el, el.dataset.branchPrefix, el.dataset.branchLabel, el.dataset.mmId);
+    }
+    if (el.id === "graph" && state.view === "graph" && !Graph.selected && Graph.nodes.length){
+      Graph.stepNode(0, 0);
+    } else if (el.id !== "graph" && Graph.selected){
+      Graph.clearSelection();
+    }
+    renderPromptBar();
+    return true;
+  }
+
+  function ensureFocus(preferZoneId){
+    const zones = getZones();
+    if (!zones.length) return false;
+    let z = preferZoneId ? zones.find(x => x.id === preferZoneId) : null;
+    if (!z) z = zones.find(x => x.id === "main") || zones[0];
+    const cands = getCandidates(z.root);
+    if (!cands.length) return false;
+    const preferred = cands.find(c => c.classList.contains("active")) || cands[0];
+    return setFocus(preferred);
+  }
+
+  function cycleZone(dir = 1){
+    const zones = getZones();
+    if (!zones.length) return;
+    const curIdx = zones.findIndex(z => z.id === stateNav.zone);
+    const nextIdx = curIdx < 0 ? 0 : (curIdx + dir + zones.length) % zones.length;
+    const nextZ = zones[nextIdx];
+    const cands = getCandidates(nextZ.root);
+    if (cands.length){
+      const target = cands.find(c => c.classList.contains("active")) || cands[0];
+      setFocus(target);
+      toast("Vùng: " + nextZ.label);
     }
   }
-});
+
+  function spatialMove(dx, dy){
+    // Special case: Graph Target-Lock mode
+    if (isGraphControlActive()){
+      Graph.stepNode(dx, dy);
+      return;
+    }
+    if (!stateNav.focused || !isVisible(stateNav.focused)){
+      ensureFocus();
+      return;
+    }
+    const cur = stateNav.focused;
+    // Special case: Menu <-> Flyout horizontal jump
+    if (cur.closest("#mainMenuPop") && dx > 0 && $("#menuFlyout")?.classList.contains("open")){
+      const flyCands = getCandidates($("#menuFlyout"));
+      if (flyCands.length){ setFocus(flyCands[0]); return; }
+    }
+    if (cur.closest("#menuFlyout") && dx < 0 && $("#mainMenuPop")?.classList.contains("open")){
+      const mmCands = getCandidates($("#mainMenuPop"));
+      const activeBranch = mmCands.find(c => c.dataset.branchPrefix) || mmCands[0];
+      if (activeBranch){ setFocus(activeBranch); return; }
+    }
+
+    const overlay = getActiveOverlay();
+    const curZone = detectZoneOf(cur);
+    const zoneCands = getCandidates(curZone.root);
+    let next = findBestInDirection(cur, zoneCands, dx, dy);
+
+    // If hitting the edge of the current zone, allow seamless jump across visible zones (when no modal trap)
+    if (!next && !overlay){
+      const allCands = getZones().flatMap(z => getCandidates(z.root));
+      next = findBestInDirection(cur, allCands, dx, dy);
+    }
+    if (next){
+      setFocus(next);
+    } else if (dy !== 0){
+      scrollActive(dy * 140);
+    }
+  }
+
+  function findBestInDirection(origin, candidates, dx, dy){
+    const r0 = origin.getBoundingClientRect();
+    const ox = r0.left + r0.width / 2;
+    const oy = r0.top + r0.height / 2;
+    let best = null, bestScore = Infinity;
+
+    for (const el of candidates){
+      if (el === origin) continue;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const vx = cx - ox;
+      const vy = cy - oy;
+      const proj = vx * dx + vy * dy;
+      if (proj <= 4) continue;
+      const perp = Math.abs(vx * dy - vy * dx);
+      // Favor aligned items strongly, allow moderate cone
+      if (perp > proj * 2.2 + 48) continue;
+      const score = proj + perp * 2.4;
+      if (score < bestScore){
+        bestScore = score;
+        best = el;
+      }
+    }
+    return best;
+  }
+
+  function scrollActive(deltaY){
+    const overlay = getActiveOverlay();
+    let scroller = null;
+    if (overlay){
+      scroller = overlay.querySelector(".ks-help-body, pre, #mainMenuBody") || overlay;
+    } else if (stateNav.focused?.closest("#nav")){
+      scroller = $("#nav");
+    } else if (stateNav.focused?.closest("#rTocCol")){
+      scroller = $("#rTocCol");
+    } else if (stateNav.focused?.closest("#rLinksCol")){
+      scroller = $("#rLinksCol");
+    } else {
+      scroller = document.querySelector("main") || document.scrollingElement;
+    }
+    if (scroller) scroller.scrollBy({ top: deltaY, behavior: "auto" });
+  }
+
+  function scrollToEdge(edge){
+    const scroller = document.querySelector("main") || document.scrollingElement;
+    if (!scroller) return;
+    scroller.scrollTo({ top: edge === "top" ? 0 : scroller.scrollHeight, behavior: "smooth" });
+  }
+
+  function isGraphControlActive(){
+    if (getActiveOverlay()) return false;
+    return state.view === "graph" && (stateNav.focused?.id === "graph" || !!Graph.selected);
+  }
+
+  function confirmFocused(){
+    if (isGraphControlActive()){
+      if (Graph.openSelected()) return;
+    }
+    const el = stateNav.focused;
+    if (!el || !isVisible(el)){ ensureFocus(); return; }
+    if (el.tagName === "INPUT" && (el.type === "text" || el.type === "search" || el.type === "number" || !el.type)){
+      el.focus();
+      return;
+    }
+    if (el.tagName === "SELECT"){
+      // Cycle to next option cleanly for gamepad/no-mouse users!
+      if (el.options.length){
+        el.selectedIndex = (el.selectedIndex + 1) % el.options.length;
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        toast(el.options[el.selectedIndex].textContent.trim());
+      }
+      return;
+    }
+    if (el.tagName === "INPUT" && el.type === "checkbox"){
+      el.checked = !el.checked;
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return;
+    }
+    el.click();
+  }
+
+  function backAction(){
+    if ($("#ksHelpModal")?.classList.contains("open")){ toggleHelp(false); return; }
+    if ($("#mbExportModal")?.classList.contains("open")){ $("#mbExportModal").classList.remove("open"); ensureFocus(); return; }
+    if ($("#menuFlyout")?.classList.contains("open") && stateNav.focused?.closest("#menuFlyout")){
+      $("#menuFlyout").classList.remove("open");
+      ensureFocus("menu");
+      return;
+    }
+    if ($("#mainMenuPop")?.classList.contains("open")){ MainMenu.closeAll(); ensureFocus(); return; }
+    if ($("#wikiPreviewPop")?.classList.contains("show")){ $("#wikiPreviewPop").classList.remove("show"); return; }
+    if (document.activeElement && isTypingEl(document.activeElement)){
+      document.activeElement.blur();
+      ensureFocus();
+      return;
+    }
+    if (isGraphControlActive()){
+      Graph.clearSelection();
+      setFocus($("#gReset") || $("#gPlanned"));
+      return;
+    }
+    if (state.view === "reader"){
+      Drawer.close();
+      setTimeout(() => ensureFocus("main"), 40);
+      return;
+    }
+    if (state.search.trim()){
+      $("#search").value = "";
+      state.search = "";
+      renderAll();
+      toast("Đã xóa bộ lọc tìm kiếm");
+    }
+  }
+
+  function switchTabStep(delta){
+    if (getActiveOverlay()) return;
+    if (state.view === "reader" && Drawer.mode === "chapter"){
+      Drawer.goChap(Drawer.chapIdx + delta);
+      renderPromptBar();
+      return;
+    }
+    const cur = TAB_VIEWS.indexOf(state.view);
+    const next = TAB_VIEWS[(cur < 0 ? 0 : cur + delta + TAB_VIEWS.length) % TAB_VIEWS.length];
+    switchView(next);
+    setTimeout(() => ensureFocus("main"), 40);
+  }
+
+  function switchTabIndex(idx){
+    if (idx < 0 || idx >= TAB_VIEWS.length) return;
+    if (getActiveOverlay()) MainMenu.closeAll();
+    switchView(TAB_VIEWS[idx]);
+    setTimeout(() => ensureFocus("main"), 40);
+  }
+
+  function contextActionX(){
+    const overlay = getActiveOverlay();
+    if (overlay) return;
+    if (stateNav.focused?.closest("#nav")){
+      $("#btnExpandAll")?.click();
+      return;
+    }
+    if (state.view === "reader"){
+      if (showGlossaryFor(stateNav.focused)) return;
+      if ($("#btnTourNextStep") && isVisible($("#btnTourNextStep"))){
+        $("#btnTourNextStep").click();
+        return;
+      }
+      $("#rCopyLink")?.click();
+      return;
+    }
+    if (state.view === "notes"){
+      setFocus($("#fStatus"));
+      toast("Bộ lọc Ghi chú");
+      return;
+    }
+    if (state.view === "graph"){
+      Graph.clearSelection();
+      setFocus($("#gPlanned"));
+      toast("Thanh công cụ Đồ thị");
+      return;
+    }
+    if (state.view === "mechanics"){
+      const card = stateNav.focused?.closest(".mb-mec-card");
+      if (card){
+        card.querySelector(".mb-mini-add")?.click();
+        return;
+      }
+      const placed = stateNav.focused?.closest(".mb-placed");
+      if (placed){
+        placed.querySelector(".mb-btn-x")?.click();
+        setTimeout(() => ensureFocus("main"), 30);
+        return;
+      }
+      $("#mbExportBtn")?.click();
+      return;
+    }
+    cycleZone(1);
+  }
+
+  function contextActionY(){
+    if ($("#mainMenuPop")?.classList.contains("open")){
+      $("#mmReroll")?.click();
+      toast("Đã đổi bài gợi ý");
+      return;
+    }
+    if (state.view === "reader"){
+      const nextMode = Drawer.mode === "chapter" ? "full" : "chapter";
+      const tab = document.querySelector(`.wiki-rtab[data-rmode="${nextMode}"]`);
+      if (tab && isVisible(tab)){
+        tab.click();
+        toast(nextMode === "chapter" ? "Chế độ: Đọc từng chap" : "Chế độ: Toàn bài viết");
+      }
+      return;
+    }
+    if (state.view === "graph"){
+      $("#gReset")?.click();
+      toast("Đã căn giữa đồ thị");
+      return;
+    }
+    if (state.view === "mechanics"){
+      const s = $("#mbSearch");
+      if (s){ setFocus(s, { nativeFocus: true }); }
+      return;
+    }
+    setFocus($("#search"), { nativeFocus: true });
+  }
+
+  function toggleMenu(){
+    const pop = $("#mainMenuPop");
+    if (!pop) return;
+    if (pop.classList.contains("open")){
+      MainMenu.closeAll();
+      ensureFocus();
+    } else {
+      $("#btnMainMenu")?.click();
+      setTimeout(() => ensureFocus("menu"), 30);
+    }
+  }
+
+  function togglePadStyle(){
+    stateNav.padStyle = stateNav.padStyle === "xbox" ? "ps" : "xbox";
+    try { localStorage.setItem("ks-pad-style", stateNav.padStyle); } catch (e) {}
+    syncPadStyleButtons();
+    renderPromptBar();
+    renderHelpModal();
+    toast("Ký hiệu tay cầm: " + (stateNav.padStyle === "ps" ? "PlayStation" : "Xbox"));
+  }
+
+  function syncPadStyleButtons(){
+    const lbl = stateNav.padStyle === "ps" ? "PlayStation" : "Xbox";
+    const b1 = $("#ksPadStyleBtn"), b2 = $("#ksHelpPadToggle");
+    if (b1) b1.textContent = lbl;
+    if (b2) b2.textContent = "Tay cầm: " + lbl;
+  }
+
+  function gpIcon(id){
+    const ps = stateNav.padStyle === "ps";
+    const map = {
+      a: ps ? ["✕", "gp-btn gp-x"] : ["A", "gp-btn gp-a"],
+      b: ps ? ["○", "gp-btn gp-b"] : ["B", "gp-btn gp-b"],
+      x: ps ? ["□", "gp-btn gp-x"] : ["X", "gp-btn gp-x"],
+      y: ps ? ["△", "gp-btn gp-y"] : ["Y", "gp-btn gp-y"],
+      lb: ps ? ["L1", "gp-btn"] : ["LB", "gp-btn"],
+      rb: ps ? ["R1", "gp-btn"] : ["RB", "gp-btn"],
+      lt: ps ? ["L2", "gp-btn"] : ["LT", "gp-btn"],
+      rt: ps ? ["R2", "gp-btn"] : ["RT", "gp-btn"],
+      lbrb: ps ? ["L1/R1", "gp-btn"] : ["LB/RB", "gp-btn"],
+      ltrt: ps ? ["L2/R2", "gp-btn"] : ["LT/RT", "gp-btn"],
+      dpad: ["D-Pad / LS", "gp-btn"],
+      rs: ["RS", "gp-btn"],
+      start: ps ? ["Options", "gp-btn"] : ["Start", "gp-btn"],
+      select: ps ? ["Share", "gp-btn"] : ["View", "gp-btn"]
+    };
+    return map[id] || [id, "gp-btn"];
+  }
+
+  function keyHtml(label, cls = ""){
+    return `<span class="ks-keycap ${cls}">${esc(label)}</span>`;
+  }
+
+  function renderPromptBar(){
+    const bar = $("#ksPromptBar"), zoneEl = $("#ksPromptZone"), listEl = $("#ksPromptList");
+    if (!bar || !zoneEl || !listEl) return;
+    const z = stateNav.focused ? detectZoneOf(stateNav.focused) : { label: "MAIN" };
+    zoneEl.textContent = isGraphControlActive() ? "GRAPH LOCK" : z.label;
+
+    const isGP = stateNav.mode === "gamepad";
+    const k = (kb, gpKey) => {
+      if (!isGP) return keyHtml(kb);
+      const [lbl, cls] = gpIcon(gpKey);
+      return keyHtml(lbl, cls);
+    };
+
+    const items = [];
+    if ($("#ksHelpModal")?.classList.contains("open")){
+      items.push([k("Esc", "b"), "Đóng"]);
+      items.push([k("↑↓ / J K", "rs"), "Cuộn"]);
+    } else if (isGraphControlActive()){
+      items.push([k("Arrows", "dpad"), "Khóa Node"]);
+      items.push([k("WASD", "dpad"), "Pan"]);
+      items.push([k("+/-", "ltrt"), "Zoom"]);
+      items.push([k("Enter", "a"), "Mở Node"]);
+      items.push([k("R", "y"), "Căn giữa"]);
+      items.push([k("Esc", "b"), "Thoát khóa"]);
+    } else if (state.view === "reader"){
+      items.push([k("WASD / ↑↓", "dpad"), "Di chuyển"]);
+      items.push([k("J/K", "rs"), "Cuộn"]);
+      items.push([k("Enter", "a"), "Mở"]);
+      items.push([k("Esc", "b"), "Quay lại"]);
+      if (Drawer.mode === "chapter") items.push([k("Q/E · ←/→", "lbrb"), "Đổi chap"]);
+      items.push([k("V", "y"), "Full / Chap"]);
+      items.push([k("Tab", "ltrt"), "Đổi vùng"]);
+      items.push([k("?", "select"), "Phím tắt"]);
+    } else if (state.view === "mechanics"){
+      items.push([k("WASD / ↑↓", "dpad"), "Di chuyển"]);
+      items.push([k("Enter", "a"), "Chọn / Đổi tầng"]);
+      items.push([k("Del / X", "x"), "Lắp / Gỡ"]);
+      items.push([k("N", "y"), "Tìm cơ chế"]);
+      items.push([k("Tab", "ltrt"), "Kho ↔ Bàn"]);
+      items.push([k("Q/E", "lbrb"), "Đổi tab"]);
+      items.push([k("?", "select"), "Phím tắt"]);
+    } else {
+      items.push([k("WASD / ↑↓", "dpad"), "Di chuyển"]);
+      items.push([k("Enter", "a"), "Mở"]);
+      items.push([k("Q/E · 1-6", "lbrb"), "Đổi tab"]);
+      items.push([k("Tab", "ltrt"), "Đổi vùng"]);
+      items.push([k("/", "y"), "Tìm kiếm"]);
+      items.push([k("M", "start"), "Menu"]);
+      items.push([k("?", "select"), "Phím tắt"]);
+    }
+    listEl.innerHTML = items.map(([cap, txt]) => `<span class="ks-prompt-item">${cap}<span>${esc(txt)}</span></span>`).join("");
+  }
+
+  function renderHelpModal(){
+    const body = $("#ksHelpBody");
+    if (!body) return;
+    const g = (id) => { const [l, c] = gpIcon(id); return keyHtml(l, c); };
+    const row = (label, kb, gp) => `<div class="ks-help-row"><span>${esc(label)}</span><span class="ks-help-keys">${kb}${gp ? ` <span class="muted">·</span> ${gp}` : ""}</span></div>`;
+    body.innerHTML = `
+      <div class="ks-help-sec">
+        <h4>Điều hướng cốt lõi</h4>
+        ${row("Di chuyển Focus", keyHtml("WASD") + keyHtml("↑↓←→"), g("dpad"))}
+        ${row("Cuộn trang mượt", keyHtml("J/K") + keyHtml("PgUp/Dn"), g("rs"))}
+        ${row("Đầu / Cuối trang", keyHtml("Home") + keyHtml("End"), keyHtml("L3/R3", "gp-btn"))}
+        ${row("Xác nhận / Mở / Đổi mục", keyHtml("Enter") + keyHtml("Space"), g("a"))}
+        ${row("Quay lại / Đóng lớp", keyHtml("Esc") + keyHtml("Bksp"), g("b"))}
+        ${row("Nhảy Vùng Focus (Zone)", keyHtml("Tab") + keyHtml("Shift+Tab"), g("ltrt"))}
+      </div>
+      <div class="ks-help-sec">
+        <h4>Toàn cục &amp; Hệ thống</h4>
+        ${row("Chuyển 6 Tab chính", keyHtml("Q/E") + keyHtml("1–6"), g("lbrb"))}
+        ${row("Menu nhanh 3 mục", keyHtml("M"), g("start"))}
+        ${row("Tìm kiếm nhanh", keyHtml("/"), g("y"))}
+        ${row("Ẩn/Hiện Sidebar", keyHtml("B") + keyHtml("["), "")}
+        ${row("Mở/Thu toàn bộ cây", keyHtml("Shift+["), g("x") + " (Sidebar)")}
+        ${row("Đổi / Khóa Theme UI", keyHtml("T") + keyHtml("Shift+T"), "")}
+        ${row("Mở bảng hướng dẫn này", keyHtml("?") + keyHtml("F1"), g("select"))}
+      </div>
+      <div class="ks-help-sec">
+        <h4>Chế độ Đọc bài (Reader)</h4>
+        ${row("Đổi Bài viết ↔ Từng chap", keyHtml("V"), g("y"))}
+        ${row("Chap trước / Chap sau", keyHtml("Q/E") + keyHtml("←/→"), g("lbrb"))}
+        ${row("Ẩn/Hiện TOC & Backlinks", keyHtml("[") + keyHtml("]"), g("ltrt"))}
+        ${row("Copy link / Mở Obsidian", keyHtml("C") + keyHtml("O"), "")}
+        ${row("Xem Glossary / Xong Tour", keyHtml("I") + keyHtml("Shift+Enter"), g("x"))}
+      </div>
+      <div class="ks-help-sec">
+        <h4>Đồ thị &amp; Lắp ghép Cơ chế</h4>
+        ${row("Đồ thị: Pan / Khóa Node", keyHtml("WASD") + keyHtml("↑↓←→"), g("dpad"))}
+        ${row("Đồ thị: Zoom / Căn giữa", keyHtml("+/-") + keyHtml("R"), g("ltrt") + g("y"))}
+        ${row("Đồ thị: Kế hoạch / Nhãn", keyHtml("P") + keyHtml("L"), g("x"))}
+        ${row("Ghi chú: Bộ lọc / Sort", keyHtml("F") + keyHtml("Shift+S"), g("x"))}
+        ${row("Cơ chế: Tìm / Lắp-Gỡ / Export", keyHtml("N") + keyHtml("Del") + keyHtml("X"), g("y") + g("x"))}
+      </div>
+    `;
+  }
+
+  function toggleHelp(force){
+    const modal = $("#ksHelpModal");
+    if (!modal) return;
+    const open = typeof force === "boolean" ? force : !modal.classList.contains("open");
+    modal.classList.toggle("open", open);
+    if (open){
+      renderHelpModal();
+      setTimeout(() => setFocus($("#ksHelpClose")), 20);
+    } else {
+      ensureFocus();
+    }
+    renderPromptBar();
+  }
+
+  // ---------- Keyboard Listener ----------
+  function onKeyDown(e){
+    const typing = isTypingEl(document.activeElement);
+    const key = e.key;
+
+    if (typing){
+      if (key === "Escape"){
+        e.preventDefault();
+        setMode("keyboard");
+        document.activeElement.blur();
+        ensureFocus();
+      } else if (key === "Enter" && document.activeElement?.id === "search"){
+        e.preventDefault();
+        setMode("keyboard");
+        document.activeElement.blur();
+        if (state.view !== "notes") switchView("notes");
+        setTimeout(() => {
+          const firstRow = $("#notesTable tr[data-open]");
+          if (firstRow) setFocus(firstRow);
+          else ensureFocus("main");
+        }, 60);
+      }
+      return;
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey){
+      if ((e.ctrlKey || e.metaKey) && key.toLowerCase() === "k"){
+        e.preventDefault();
+        setMode("keyboard");
+        setFocus($("#search"), { nativeFocus: true });
+      }
+      return;
+    }
+
+    // Activate keyboard mode on navigation/shortcut keys
+    const low = key.toLowerCase();
+    if (key === "?" || key === "F1"){
+      e.preventDefault(); setMode("keyboard"); toggleHelp(); return;
+    }
+    if (key === "Escape"){
+      e.preventDefault(); setMode("keyboard"); backAction(); return;
+    }
+    if (key === "Backspace"){
+      e.preventDefault(); setMode("keyboard"); backAction(); return;
+    }
+    if (key === "/"){
+      e.preventDefault(); setMode("keyboard"); setFocus($("#search"), { nativeFocus: true }); return;
+    }
+    if (key === "Tab"){
+      e.preventDefault(); setMode("keyboard"); cycleZone(e.shiftKey ? -1 : 1); return;
+    }
+
+    // Graph Canvas controls
+    if (isGraphControlActive()){
+      if (low === "w"){ e.preventDefault(); setMode("keyboard"); Graph.panBy(0, 44); return; }
+      if (low === "s"){ e.preventDefault(); setMode("keyboard"); Graph.panBy(0, -44); return; }
+      if (low === "a"){ e.preventDefault(); setMode("keyboard"); Graph.panBy(44, 0); return; }
+      if (low === "d"){ e.preventDefault(); setMode("keyboard"); Graph.panBy(-44, 0); return; }
+      if (key === "+" || key === "="){ e.preventDefault(); setMode("keyboard"); Graph.zoomBy(1.18); return; }
+      if (key === "-"){ e.preventDefault(); setMode("keyboard"); Graph.zoomBy(1 / 1.18); return; }
+      if (low === "r" || key === "0"){ e.preventDefault(); setMode("keyboard"); $("#gReset")?.click(); return; }
+      if (low === "p"){ e.preventDefault(); setMode("keyboard"); $("#gPlanned")?.click(); return; }
+      if (low === "l"){ e.preventDefault(); setMode("keyboard"); $("#gLabels")?.click(); return; }
+    }
+
+    // Directional Spatial Navigation (Arrows + WASD)
+    if (key === "ArrowUp" || low === "w"){
+      e.preventDefault(); setMode("keyboard"); spatialMove(0, -1); return;
+    }
+    if (key === "ArrowDown" || low === "s"){
+      if (low === "s" && state.view === "notes" && !getActiveOverlay() && stateNav.focused?.closest("#view-notes")){
+        // Allow 'S' to cycle sort in Notes when Shift+S or use ArrowDown; keep WASD pure for movement!
+      }
+      e.preventDefault(); setMode("keyboard"); spatialMove(0, 1); return;
+    }
+    if (key === "ArrowLeft" || low === "a"){
+      e.preventDefault(); setMode("keyboard");
+      if (key === "ArrowLeft" && state.view === "reader" && Drawer.mode === "chapter" && !getActiveOverlay() && (!stateNav.focused || stateNav.focused.closest("#rBody") || stateNav.focused.id === "rPrev" || stateNav.focused.id === "rNext")){
+        Drawer.goChap(Drawer.chapIdx - 1);
+        return;
+      }
+      spatialMove(-1, 0); return;
+    }
+    if (key === "ArrowRight" || low === "d"){
+      e.preventDefault(); setMode("keyboard");
+      if (key === "ArrowRight" && state.view === "reader" && Drawer.mode === "chapter" && !getActiveOverlay() && (!stateNav.focused || stateNav.focused.closest("#rBody") || stateNav.focused.id === "rPrev" || stateNav.focused.id === "rNext")){
+        Drawer.goChap(Drawer.chapIdx + 1);
+        return;
+      }
+      spatialMove(1, 0); return;
+    }
+
+    if (key === "Enter" || key === " "){
+      if (e.shiftKey && key === "Enter" && state.view === "reader" && $("#btnTourNextStep") && isVisible($("#btnTourNextStep"))){
+        e.preventDefault(); setMode("keyboard"); $("#btnTourNextStep").click(); return;
+      }
+      e.preventDefault(); setMode("keyboard"); confirmFocused(); return;
+    }
+
+    // Smooth Scroll
+    if (low === "j"){ e.preventDefault(); setMode("keyboard"); scrollActive(160); return; }
+    if (low === "k"){ e.preventDefault(); setMode("keyboard"); scrollActive(-160); return; }
+    if (key === "Home"){ e.preventDefault(); setMode("keyboard"); scrollToEdge("top"); return; }
+    if (key === "End"){ e.preventDefault(); setMode("keyboard"); scrollToEdge("bottom"); return; }
+
+    // Global & Context Shortcuts
+    if (low === "q"){ e.preventDefault(); setMode("keyboard"); switchTabStep(-1); return; }
+    if (low === "e"){ e.preventDefault(); setMode("keyboard"); switchTabStep(1); return; }
+    if (key >= "1" && key <= "6" && !getActiveOverlay()){
+      e.preventDefault(); setMode("keyboard"); switchTabIndex(Number(key) - 1); return;
+    }
+    if (low === "m"){ e.preventDefault(); setMode("keyboard"); toggleMenu(); return; }
+    if (low === "r" && $("#mainMenuPop")?.classList.contains("open")){
+      e.preventDefault(); setMode("keyboard"); $("#mmReroll")?.click(); toast("Đã đổi bài gợi ý"); return;
+    }
+    if (low === "t"){
+      e.preventDefault(); setMode("keyboard");
+      if (e.shiftKey) $("#btnThemeLock")?.click();
+      else $("#btnThemeNext")?.click();
+      return;
+    }
+    if (low === "b" || key === "["){
+      e.preventDefault(); setMode("keyboard");
+      if (e.shiftKey){ $("#btnExpandAll")?.click(); return; }
+      if (state.view === "reader" && key === "["){
+        $("#rWikiGrid")?.classList.toggle("hide-toc");
+      } else {
+        toggleSidebar();
+      }
+      return;
+    }
+    if (key === "]" && state.view === "reader"){
+      e.preventDefault(); setMode("keyboard");
+      $("#rWikiGrid")?.classList.toggle("hide-links");
+      return;
+    }
+    if (low === "v" && state.view === "reader"){
+      e.preventDefault(); setMode("keyboard"); contextActionY(); return;
+    }
+    if (low === "c" && state.view === "reader"){
+      e.preventDefault(); setMode("keyboard"); $("#rCopyLink")?.click(); return;
+    }
+    if (low === "o" && state.view === "reader"){
+      e.preventDefault(); setMode("keyboard"); $("#rObsidian")?.click(); return;
+    }
+    if (low === "i" && state.view === "reader"){
+      e.preventDefault(); setMode("keyboard");
+      if (!showGlossaryFor(stateNav.focused)) toast("Focus vào thuật ngữ Glossary để xem trước");
+      return;
+    }
+    if (low === "f" && state.view === "notes"){
+      e.preventDefault(); setMode("keyboard"); setFocus($("#fStatus")); return;
+    }
+    if (key === "S" && state.view === "notes"){
+      e.preventDefault(); setMode("keyboard");
+      const idx = (SORT_COLS.indexOf(state.sortKey) + 1) % SORT_COLS.length;
+      state.sortKey = SORT_COLS[idx];
+      state.sortAsc = (state.sortKey === "title" || state.sortKey === "section");
+      renderNotes();
+      toast("Sắp xếp theo: " + state.sortKey);
+      return;
+    }
+    if (state.view === "mechanics" && !getActiveOverlay()){
+      if (low === "n"){ e.preventDefault(); setMode("keyboard"); setFocus($("#mbSearch"), { nativeFocus: true }); return; }
+      if (low === "x"){ e.preventDefault(); setMode("keyboard"); $("#mbExportBtn")?.click(); return; }
+      if (key === "Delete"){
+        const placed = stateNav.focused?.closest(".mb-placed");
+        if (placed){ e.preventDefault(); setMode("keyboard"); placed.querySelector(".mb-btn-x")?.click(); setTimeout(() => ensureFocus("main"), 30); return; }
+      }
+    }
+    if (state.view === "graph" && !getActiveOverlay()){
+      if (low === "p"){ e.preventDefault(); setMode("keyboard"); $("#gPlanned")?.click(); return; }
+      if (low === "l"){ e.preventDefault(); setMode("keyboard"); $("#gLabels")?.click(); return; }
+      if (low === "r"){ e.preventDefault(); setMode("keyboard"); $("#gReset")?.click(); return; }
+    }
+  }
+
+  // ---------- Gamepad API Polling ----------
+  function detectPadBrand(idStr){
+    const s = String(idStr || "").toLowerCase();
+    if (/playstation|dualshock|dualsense|054c|ps4|ps5|wireless controller/.test(s)) return "ps";
+    return "xbox";
+  }
+
+  function updateGamepadStatusText(){
+    const el = $("#ksGamepadStatus");
+    if (!el) return;
+    el.textContent = stateNav.gpConnectedName
+      ? `Tay cầm: Đã kết nối (${stateNav.gpConnectedName.slice(0, 38)})`
+      : "Tay cầm: Chưa kết nối";
+  }
+
+  function startGamepadLoop(){
+    if (stateNav.gpRaf) return;
+    const step = (now) => {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      let gp = stateNav.gpIndex !== null ? pads[stateNav.gpIndex] : null;
+      if (!gp || !gp.connected){
+        gp = [...pads].find(p => p && p.connected) || null;
+        stateNav.gpIndex = gp ? gp.index : null;
+      }
+      if (!gp){
+        stateNav.gpRaf = null;
+        return;
+      }
+      pollGamepad(gp, now);
+      stateNav.gpRaf = requestAnimationFrame(step);
+    };
+    stateNav.gpRaf = requestAnimationFrame(step);
+  }
+
+  function pollGamepad(gp, now){
+    const btns = gp.buttons || [];
+    const axes = gp.axes || [];
+    const prev = stateNav.gpPrevBtns;
+    const pressed = (i) => !!(btns[i]?.pressed && !prev[i]);
+    const held = (i) => !!(btns[i]?.pressed);
+    const DZ = 0.30;
+
+    // Detect any activity to switch to gamepad mode
+    const anyBtn = btns.some(b => b && b.pressed);
+    const lx = Math.abs(axes[0] || 0) > DZ ? axes[0] : 0;
+    const ly = Math.abs(axes[1] || 0) > DZ ? axes[1] : 0;
+    const rx = Math.abs(axes[2] || 0) > DZ ? axes[2] : 0;
+    const ry = Math.abs(axes[3] || 0) > DZ ? axes[3] : 0;
+    if (anyBtn || lx || ly || rx || ry) setMode("gamepad");
+
+    // Continuous Graph Pan/Zoom or Right-Stick Smooth Scroll
+    if (isGraphControlActive()){
+      if (lx || ly) Graph.panBy(-lx * 10, -ly * 10);
+      if (held(7)) Graph.zoomBy(1.03); // RT zoom in
+      if (held(6)) Graph.zoomBy(1 / 1.03); // LT zoom out
+    } else {
+      if (Math.abs(ry) > 0) scrollActive(ry * 22);
+      if (pressed(6)) cycleZone(-1); // LT
+      if (pressed(7)) cycleZone(1);  // RT
+    }
+
+    // Directional input (D-Pad + Left Stick when not panning graph)
+    let dx = 0, dy = 0;
+    if (held(12)) dy = -1;
+    else if (held(13)) dy = 1;
+    else if (held(14)) dx = -1;
+    else if (held(15)) dx = 1;
+    else if (!isGraphControlActive()){
+      if (Math.abs(lx) > Math.abs(ly) && Math.abs(lx) > 0.45) dx = lx > 0 ? 1 : -1;
+      else if (Math.abs(ly) > 0.45) dy = ly > 0 ? 1 : -1;
+    }
+
+    const dirKey = dx || dy ? `${dx},${dy}` : null;
+    if (dirKey){
+      if (dirKey !== stateNav.gpDirHeld){
+        spatialMove(dx, dy);
+        stateNav.gpDirHeld = dirKey;
+        stateNav.gpDirNextAt = now + 330;
+      } else if (now >= stateNav.gpDirNextAt){
+        spatialMove(dx, dy);
+        stateNav.gpDirNextAt = now + 115;
+      }
+    } else {
+      stateNav.gpDirHeld = null;
+    }
+
+    // Face & Shoulder Buttons (Standard Mapping)
+    if (pressed(0)) confirmFocused();       // A / Cross
+    if (pressed(1)) backAction();           // B / Circle
+    if (pressed(2)) contextActionX();       // X / Square
+    if (pressed(3)) contextActionY();       // Y / Triangle
+    if (pressed(4)) switchTabStep(-1);      // LB / L1
+    if (pressed(5)) switchTabStep(1);       // RB / R1
+    if (pressed(8)) toggleHelp();           // View / Share
+    if (pressed(9)) toggleMenu();           // Start / Options
+    if (pressed(10)) scrollToEdge("top");   // L3
+    if (pressed(11)){                       // R3
+      if (isGraphControlActive()) $("#gReset")?.click();
+      else scrollToEdge("bottom");
+    }
+
+    stateNav.gpPrevBtns = btns.map(b => !!(b && b.pressed));
+  }
+
+  function init(){
+    syncPadStyleButtons();
+    renderPromptBar();
+    renderHelpModal();
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousemove", e => {
+      if (Math.hypot(e.clientX - stateNav.lastMouse.x, e.clientY - stateNav.lastMouse.y) > 8){
+        stateNav.lastMouse = { x: e.clientX, y: e.clientY };
+        if (stateNav.mode !== "mouse") setMode("mouse");
+      }
+    }, { passive: true });
+
+    $("#btnControlsHelp")?.addEventListener("click", () => toggleHelp());
+    $("#ksHelpClose")?.addEventListener("click", () => toggleHelp(false));
+    $("#ksHelpModal")?.addEventListener("click", e => { if (e.target.id === "ksHelpModal") toggleHelp(false); });
+    $("#ksPadStyleBtn")?.addEventListener("click", togglePadStyle);
+    $("#ksHelpPadToggle")?.addEventListener("click", togglePadStyle);
+
+    window.addEventListener("gamepadconnected", e => {
+      const gp = e.gamepad;
+      stateNav.gpIndex = gp.index;
+      stateNav.gpConnectedName = gp.id || "Gamepad";
+      if (!localStorage.getItem("ks-pad-style")){
+        stateNav.padStyle = detectPadBrand(gp.id);
+        syncPadStyleButtons();
+      }
+      updateGamepadStatusText();
+      setMode("gamepad");
+      toast(`🎮 Đã kết nối tay cầm (${stateNav.padStyle === "ps" ? "PlayStation" : "Xbox"})`);
+      startGamepadLoop();
+    });
+    window.addEventListener("gamepaddisconnected", () => {
+      stateNav.gpIndex = null;
+      stateNav.gpConnectedName = "";
+      updateGamepadStatusText();
+      toast("🎮 Đã ngắt kết nối tay cầm");
+    });
+
+    // Check if a gamepad is already connected on boot
+    try {
+      const existing = [...(navigator.getGamepads?.() || [])].find(p => p && p.connected);
+      if (existing){
+        stateNav.gpIndex = existing.index;
+        stateNav.gpConnectedName = existing.id || "Gamepad";
+        updateGamepadStatusText();
+        startGamepadLoop();
+      }
+    } catch (e) {}
+  }
+
+  return { init, setMode, setFocus, ensureFocus, toggleHelp, renderPromptBar };
+})();
 
 window.addEventListener("popstate", () => {
   if (!applyRouteFromLocation() && state.view === "reader") Drawer.close(true);
 });
 
 Graph.init();
+InputNav.init();
 boot();
 </script>
 </body>
