@@ -14,7 +14,7 @@ tags:
   - atomic-mechanics
   - catalog
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # ⚙ Kho Cơ chế Nguyên tử (Atomic Mechanics Catalog)
@@ -23,6 +23,14 @@ updated: 2026-12-19
 
 > [!note] Nguồn chân lý (Source of Truth — Chỉ chủ Vault chỉnh sửa)
 > Tab **Lắp ghép Cơ chế** trên `Knowledge-Dashboard.html` tự động đọc khối dữ liệu `mechanics-catalog` bên dưới (và mọi ghi chú khác trong Vault có `type: mechanic`). Người xem trên web chỉ có thể dùng kho này để lắp ghép, không thể tự thêm cơ chế mới.
+
+## 🧭 Hệ tọa độ Cảm xúc MDA (Điểm neo cho Game Design Brief)
+
+> [!info] Ghi chú phương pháp (khuynh hướng gốc `0–2`, không phải cảm xúc tuyệt đối)
+> Theo khung **MDA** (*Hunicke, LeBlanc, Zubek, 2004*), cảm xúc cuối cùng nảy sinh ở tầng **Dynamics** khi nhiều cơ chế tương tác với nhau. Mỗi cơ chế trong kho chỉ gắn **khuynh hướng gốc (`0`: không · `1`: hỗ trợ · `2`: tạo mạnh)** để hỗ trợ gợi ý khi bạn viết *Game Design Brief*:
+> - **5 trục chính (dẫn dắt trực tiếp bởi cơ chế nguyên tử):** `challenge` *(Thử thách / Kỷ luật)* · `tension` *(Căng thẳng / Rủi ro)* · `flow` *(Trơn tru / Quyền năng)* · `discovery` *(Khám phá / Tò mò)* · `expression` *(Biểu đạt / Sáng tạo)*.
+> - **3 trục phụ (MDA mở rộng — phụ thuộc ngữ cảnh/thẩm mỹ/xã hội):** `fellowship` *(Kết nối xã hội)* · `submission` *(Thư giãn / Lặp êm dịu)* · `sensation` *(Cảm giác giác quan / Juice)*.
+> - *(Hai trục `Narrative` và `Fantasy` thuộc lớp Cốt truyện & Thẩm mỹ — nằm ngoài phạm vi của Bảng Lắp ghép Cơ chế.)*
 
 ## 📋 Bảng tra cứu nhanh & Liên kết Lịch sử
 
@@ -64,7 +72,8 @@ updated: 2026-12-19
     "originGame": "Metroid",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-metroidvania",
     "historyLabel": "Evolution of Metroidvania",
-    "games": ["Metroid", "Castlevania: SotN", "Hollow Knight", "Ori", "Zelda: A Link to the Past"]
+    "games": ["Metroid", "Castlevania: SotN", "Hollow Knight", "Ori", "Zelda: A Link to the Past"],
+    "mda": { "challenge": 1, "tension": 0, "flow": 1, "discovery": 2, "expression": 0, "fellowship": 0, "submission": 0, "sensation": 0 }
   },
   {
     "id": "MEC-02",
@@ -79,7 +88,8 @@ updated: 2026-12-19
     "originGame": "Donkey Kong Country",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-platformers",
     "historyLabel": "Evolution of Platformers",
-    "games": ["Celeste", "Hollow Knight", "Super Meat Boy", "Donkey Kong Country"]
+    "games": ["Celeste", "Hollow Knight", "Super Meat Boy", "Donkey Kong Country"],
+    "mda": { "challenge": 0, "tension": 0, "flow": 2, "discovery": 0, "expression": 0, "fellowship": 0, "submission": 1, "sensation": 1 }
   },
   {
     "id": "MEC-03",
@@ -94,7 +104,8 @@ updated: 2026-12-19
     "originGame": "Mega Man X",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-platformers",
     "historyLabel": "Evolution of Platformers",
-    "games": ["Celeste", "Mega Man X", "Hollow Knight", "Hades", "Hyper Light Drifter"]
+    "games": ["Celeste", "Mega Man X", "Hollow Knight", "Hades", "Hyper Light Drifter"],
+    "mda": { "challenge": 1, "tension": 0, "flow": 2, "discovery": 1, "expression": 2, "fellowship": 0, "submission": 0, "sensation": 1 }
   },
   {
     "id": "MEC-04",
@@ -109,7 +120,8 @@ updated: 2026-12-19
     "originGame": "DuckTales (NES)",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-platformers",
     "historyLabel": "Evolution of Platformers",
-    "games": ["DuckTales", "Shovel Knight", "Hollow Knight", "Zelda II"]
+    "games": ["DuckTales", "Shovel Knight", "Hollow Knight", "Zelda II"],
+    "mda": { "challenge": 2, "tension": 1, "flow": 2, "discovery": 1, "expression": 1, "fellowship": 0, "submission": 0, "sensation": 1 }
   },
   {
     "id": "MEC-05",
@@ -124,7 +136,8 @@ updated: 2026-12-19
     "originGame": "Demon's Souls",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne",
     "historyLabel": "Evolution of Soulsborne",
-    "games": ["Dark Souls", "Elden Ring", "Monster Hunter", "Zelda: BotW", "Nioh"]
+    "games": ["Dark Souls", "Elden Ring", "Monster Hunter", "Zelda: BotW", "Nioh"],
+    "mda": { "challenge": 2, "tension": 2, "flow": 0, "discovery": 0, "expression": 0, "fellowship": 0, "submission": 0, "sensation": 0 }
   },
   {
     "id": "MEC-06",
@@ -139,7 +152,8 @@ updated: 2026-12-19
     "originGame": "Monster Hunter / Demon's Souls",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne",
     "historyLabel": "Evolution of Soulsborne",
-    "games": ["Dark Souls", "Hades", "Enter the Gungeon", "Monster Hunter", "Bayonetta"]
+    "games": ["Dark Souls", "Hades", "Enter the Gungeon", "Monster Hunter", "Bayonetta"],
+    "mda": { "challenge": 2, "tension": 2, "flow": 2, "discovery": 0, "expression": 1, "fellowship": 0, "submission": 0, "sensation": 1 }
   },
   {
     "id": "MEC-07",
@@ -154,7 +168,8 @@ updated: 2026-12-19
     "originGame": "Demon's Souls",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne",
     "historyLabel": "Evolution of Soulsborne",
-    "games": ["Dark Souls", "Hollow Knight", "Shovel Knight", "Nioh", "Minecraft (drop items)"]
+    "games": ["Dark Souls", "Hollow Knight", "Shovel Knight", "Nioh", "Minecraft (drop items)"],
+    "mda": { "challenge": 1, "tension": 2, "flow": 0, "discovery": 0, "expression": 0, "fellowship": 0, "submission": 0, "sensation": 0 }
   },
   {
     "id": "MEC-08",
@@ -169,7 +184,8 @@ updated: 2026-12-19
     "originGame": "Street Fighter II",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games",
     "historyLabel": "Evolution of Fighting Games",
-    "games": ["Street Fighter II", "Guilty Gear", "Hollow Knight", "Devil May Cry 5", "Monster Hunter"]
+    "games": ["Street Fighter II", "Guilty Gear", "Hollow Knight", "Devil May Cry 5", "Monster Hunter"],
+    "mda": { "challenge": 1, "tension": 0, "flow": 2, "discovery": 0, "expression": 0, "fellowship": 0, "submission": 0, "sensation": 2 }
   },
   {
     "id": "MEC-09",
@@ -184,7 +200,8 @@ updated: 2026-12-19
     "originGame": "Street Fighter II",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games",
     "historyLabel": "Evolution of Fighting Games",
-    "games": ["Street Fighter II", "Devil May Cry 5", "Guilty Gear Strive", "BlazBlue Entropy Effect"]
+    "games": ["Street Fighter II", "Devil May Cry 5", "Guilty Gear Strive", "BlazBlue Entropy Effect"],
+    "mda": { "challenge": 2, "tension": 0, "flow": 2, "discovery": 0, "expression": 2, "fellowship": 0, "submission": 0, "sensation": 1 }
   },
   {
     "id": "MEC-10",
@@ -199,7 +216,8 @@ updated: 2026-12-19
     "originGame": "Devil May Cry",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action",
     "historyLabel": "Beat 'em Ups → Stylish Action",
-    "games": ["Devil May Cry", "Bayonetta", "Ultrakill", "Hi-Fi Rush"]
+    "games": ["Devil May Cry", "Bayonetta", "Ultrakill", "Hi-Fi Rush"],
+    "mda": { "challenge": 2, "tension": 1, "flow": 1, "discovery": 0, "expression": 2, "fellowship": 0, "submission": 0, "sensation": 1 }
   },
   {
     "id": "MEC-11",
@@ -214,7 +232,8 @@ updated: 2026-12-19
     "originGame": "Spelunky / Rogue Legacy",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites",
     "historyLabel": "Roguelikes → Roguelites",
-    "games": ["Hades", "Dead Cells", "BlazBlue Entropy Effect", "Rogue Legacy", "Slay the Spire"]
+    "games": ["Hades", "Dead Cells", "BlazBlue Entropy Effect", "Rogue Legacy", "Slay the Spire"],
+    "mda": { "challenge": 2, "tension": 2, "flow": 0, "discovery": 1, "expression": 0, "fellowship": 0, "submission": 0, "sensation": 0 }
   },
   {
     "id": "MEC-12",
@@ -229,7 +248,8 @@ updated: 2026-12-19
     "originGame": "Slay the Spire / Hades",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites",
     "historyLabel": "Roguelikes → Roguelites",
-    "games": ["Slay the Spire", "Hades", "Vampire Survivors", "BlazBlue Entropy Effect"]
+    "games": ["Slay the Spire", "Hades", "Vampire Survivors", "BlazBlue Entropy Effect"],
+    "mda": { "challenge": 1, "tension": 0, "flow": 1, "discovery": 2, "expression": 2, "fellowship": 0, "submission": 1, "sensation": 0 }
   },
   {
     "id": "MEC-13",
@@ -244,7 +264,8 @@ updated: 2026-12-19
     "originGame": "Rogue",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites",
     "historyLabel": "Roguelikes → Roguelites",
-    "games": ["Rogue", "Spelunky", "Hades", "Dead Cells", "Minecraft"]
+    "games": ["Rogue", "Spelunky", "Hades", "Dead Cells", "Minecraft"],
+    "mda": { "challenge": 1, "tension": 1, "flow": 0, "discovery": 2, "expression": 0, "fellowship": 0, "submission": 1, "sensation": 0 }
   },
   {
     "id": "MEC-14",
@@ -259,7 +280,8 @@ updated: 2026-12-19
     "originGame": "System Shock / Thief",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-immersive-sims",
     "historyLabel": "Evolution of Immersive Sims",
-    "games": ["Zelda: Breath of the Wild", "Deus Ex", "Prey", "Noita", "Divinity: OS2"]
+    "games": ["Zelda: Breath of the Wild", "Deus Ex", "Prey", "Noita", "Divinity: OS2"],
+    "mda": { "challenge": 1, "tension": 1, "flow": 1, "discovery": 2, "expression": 2, "fellowship": 0, "submission": 1, "sensation": 1 }
   },
   {
     "id": "MEC-15",
@@ -274,7 +296,8 @@ updated: 2026-12-19
     "originGame": "Zelda: Ocarina of Time",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne",
     "historyLabel": "Evolution of Soulsborne",
-    "games": ["Zelda: Ocarina of Time", "Dark Souls", "Devil May Cry", "Sekiro"]
+    "games": ["Zelda: Ocarina of Time", "Dark Souls", "Devil May Cry", "Sekiro"],
+    "mda": { "challenge": 1, "tension": 1, "flow": 2, "discovery": 0, "expression": 0, "fellowship": 0, "submission": 0, "sensation": 0 }
   },
   {
     "id": "MEC-16",
@@ -289,7 +312,8 @@ updated: 2026-12-19
     "originGame": "Little Wars (H.G. Wells)",
     "historyNote": "30-History-and-Lineages/Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming",
     "historyLabel": "Little Wars & Tabletop Wargaming",
-    "games": ["XCOM", "Into the Breach", "Fire Emblem", "Baldur's Gate 3"]
+    "games": ["XCOM", "Into the Breach", "Fire Emblem", "Baldur's Gate 3"],
+    "mda": { "challenge": 2, "tension": 2, "flow": 0, "discovery": 1, "expression": 1, "fellowship": 1, "submission": 1, "sensation": 0 }
   }
 ]
 ```

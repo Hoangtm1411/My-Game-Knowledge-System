@@ -997,6 +997,60 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 .mb-insp-v { color: var(--text); }
 .mb-insp-games { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .mb-game-chip { font-size: 11px; padding: 2px 7px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
+/* Game Design Brief & MDA Aesthetic Anchor */
+.mb-brief-box {
+  background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--m-support);
+  padding: 10px 12px; margin-bottom: 12px;
+}
+.mb-brief-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+.mb-brief-top strong { font-size: 12px; font-family: var(--font-mono, monospace); color: var(--m-support); letter-spacing: .03em; }
+.mb-brief-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+.mb-brief-tools label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.mb-brief-tools button { font-size: 10.8px; padding: 2px 7px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+.mb-brief-tools button:hover { color: var(--text); border-color: var(--line-2); }
+.mb-brief-input {
+  width: 100%; min-height: 46px; resize: vertical; padding: 7px 9px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--text);
+  font-family: inherit; font-size: 12.2px; line-height: 1.42; margin-bottom: 8px;
+}
+.mb-brief-input:focus { outline: none; border-color: var(--m-support); }
+.mb-mda-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
+.mb-mda-axis {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 5px 8px; border: 1px solid var(--line); background: var(--panel);
+  cursor: pointer; user-select: none; font-size: 11.2px; transition: border-color .15s, background .15s;
+}
+.mb-mda-axis:hover { border-color: var(--line-2); }
+.mb-mda-axis.lv-1 { border-color: var(--m-support); background: rgba(92, 225, 230, 0.10); color: var(--text); }
+.mb-mda-axis.lv-2 { border-color: var(--accent); background: rgba(255, 88, 85, 0.14); color: var(--text); font-weight: 700; }
+.mb-mda-axis.is-sec { border-style: dashed; }
+.mb-mda-dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
+.mb-mda-dots i { width: 7px; height: 7px; border: 1px solid var(--line-2); display: inline-block; }
+.mb-mda-axis.lv-1 .mb-mda-dots i:first-child { background: var(--m-support); border-color: var(--m-support); }
+.mb-mda-axis.lv-2 .mb-mda-dots i { background: var(--accent); border-color: var(--accent); }
+.mb-mda-sec-toggle {
+  margin-top: 7px; font-size: 11px; color: var(--muted); background: none; border: none;
+  padding: 2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.mb-mda-sec-toggle:hover { color: var(--text); }
+.mb-mda-sec-wrap { margin-top: 6px; display: none; }
+.mb-mda-sec-wrap.open { display: block; }
+.mb-mda-note { margin-top: 6px; font-size: 10.6px; color: var(--faint, var(--muted)); line-height: 1.38; }
+.mb-match-badge {
+  font-size: 10px; font-family: var(--font-mono, monospace); padding: 1px 6px;
+  border: 1px solid var(--line); color: var(--muted); background: var(--panel);
+}
+.mb-match-badge.high { border-color: var(--m-ok); color: var(--m-ok); font-weight: 700; }
+.mb-match-badge.mid { border-color: var(--m-tech); color: var(--m-tech); }
+.mb-mec-card.match-top { border-left-color: var(--m-ok); background: rgba(57, 229, 140, 0.06); }
+.mb-mec-card.match-low { opacity: 0.48; }
+.mb-profile-row { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: 7px; font-size: 11.2px; margin-bottom: 5px; }
+.mb-profile-lbl { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-profile-track { position: relative; height: 7px; background: var(--track, rgba(255,255,255,0.08)); }
+.mb-profile-fill { height: 100%; background: var(--m-support); transition: width .2s; }
+.mb-profile-fill.sec { background: var(--m-tech); }
+.mb-profile-mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--accent); pointer-events: none; }
+.mb-profile-val { font-family: var(--font-mono, monospace); font-size: 10.5px; text-align: right; color: var(--text); }
 .mb-modal-backdrop {
   position: fixed; inset: 0; background: var(--scrim, rgba(0,0,0,0.78));
   display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px;
@@ -1153,6 +1207,32 @@ body.ks-input-gamepad .ks-prompt-bar {
 }
 .ks-help-head h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
 .ks-help-head-actions { display: flex; align-items: center; gap: 8px; }
+.ks-help-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px 0;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+.ks-help-tab {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.ks-help-tab:hover { color: var(--text); }
+.ks-help-tab.active {
+  color: var(--accent, #fcee09);
+  background: var(--panel);
+  border-color: var(--line);
+  border-bottom-color: var(--accent, #fcee09);
+}
 .ks-help-body {
   padding: 14px 16px;
   overflow-y: auto;
@@ -1266,6 +1346,48 @@ body.ks-input-gamepad .ks-prompt-bar {
   background: var(--accent);
   color: var(--bg, #0b0d12);
   border-color: var(--accent);
+}
+.ks-ilab-genres {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.ks-ilab-genre-tab {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ks-ilab-genre-tab:hover { color: var(--text); border-color: var(--accent); }
+.ks-ilab-genre-tab.active {
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel-2));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ks-ilab-genre-badge {
+  font-size: 10px;
+  padding: 1px 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.ks-ilab-svg-arrow {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
+}
+.ks-ilab-log .ks-ilab-svg-arrow {
+  width: 14px;
+  height: 14px;
 }
 .ks-ilab-prog-wrap {
   display: flex;
@@ -1765,9 +1887,13 @@ body.ks-input-gamepad .ks-prompt-bar {
     <div class="ks-help-head">
       <h3>🎮 Điều khiển Full Bàn phím &amp; Tay cầm</h3>
       <div class="ks-help-head-actions">
-        <button type="button" id="ksHelpPadToggle" class="wiki-mini-btn" title="Chuyển ký hiệu Xbox / PlayStation">Tay cầm: Xbox</button>
         <button type="button" id="ksHelpClose" class="wiki-mini-btn">Đóng (Esc)</button>
       </div>
+    </div>
+    <div id="ksHelpTabs" class="ks-help-tabs" role="tablist">
+      <button type="button" class="ks-help-tab active" role="tab" data-htab="keyboard">⌨️ Bàn phím</button>
+      <button type="button" class="ks-help-tab" role="tab" data-htab="xbox">🎮 Tay cầm Xbox</button>
+      <button type="button" class="ks-help-tab" role="tab" data-htab="ps">🎮 Tay cầm PlayStation</button>
     </div>
     <div id="ksHelpBody" class="ks-help-body"></div>
     <div class="ks-help-foot">
@@ -4219,23 +4345,38 @@ const Graph = {
    - Bất kỳ ghi chú nào có frontmatter `type: mechanic`
    ========================================================= */
 const MechanicsBoard = (() => {
+  const MDA_PRIMARY = [
+    { key:"challenge", label:"Challenge", tip:"Thử thách / Kỷ luật" },
+    { key:"tension", label:"Tension", tip:"Căng thẳng / Rủi ro (tách từ Challenge)" },
+    { key:"flow", label:"Flow / Power", tip:"Trơn tru / Quyền năng (tách từ Challenge & Sensation)" },
+    { key:"discovery", label:"Discovery", tip:"Khám phá / Tò mò" },
+    { key:"expression", label:"Expression", tip:"Biểu đạt / Sáng tạo" }
+  ];
+  const MDA_SECONDARY = [
+    { key:"fellowship", label:"Fellowship", tip:"Kết nối xã hội (Co-op / PvP)" },
+    { key:"submission", label:"Submission", tip:"Thư giãn / Lặp êm dịu" },
+    { key:"sensation", label:"Sensation", tip:"Cảm giác giác quan / Juice" }
+  ];
+  const MDA_ALL = [...MDA_PRIMARY, ...MDA_SECONDARY];
+  const ZERO_MDA = () => ({ challenge:0, tension:0, flow:0, discovery:0, expression:0, fellowship:0, submission:0, sensation:0 });
+
   const FALLBACK_CATALOG = [
-    { id:"MEC-01", name:"Ability-Gated Progression", viName:"Mở khóa bản đồ bằng kỹ năng", category:"Tiến trình", scope:"mechanic", cost:3, short:"Kỹ năng di chuyển/tương tác mới đóng vai trò như chìa khóa mở khu vực bị khóa trước đó.", atomicTest:"Đứng độc lập được chỉ với bản đồ liên kết + chướng ngại vật (không cần chiến đấu hay cốt truyện).", originYear:1986, originGame:"Metroid", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-metroidvania", historyLabel:"Evolution of Metroidvania", games:["Metroid","Castlevania: SotN","Hollow Knight","Ori","Zelda: A Link to the Past"] },
-    { id:"MEC-02", name:"Coyote Time & Jump Buffering", viName:"Ân hạn mép vực & Đệm nút nhảy", category:"Di chuyển", scope:"mechanic", cost:1, short:"Cho phép nhảy trong vài frame sau khi rời mép bục, và ghi nhớ nút nhảy bấm sớm trước khi chạm đất.", atomicTest:"Chỉ cần 1 nhân vật nhảy qua bục là cơ chế đã vận hành trọn vẹn.", originYear:1994, originGame:"Donkey Kong Country", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Hollow Knight","Super Meat Boy","Donkey Kong Country"] },
-    { id:"MEC-03", name:"Air Dash / Directional Boost", viName:"Lướt định hướng trên không", category:"Di chuyển", scope:"mechanic", cost:2, short:"Đoạn bứt tốc ngắn theo 4 hoặc 8 hướng trên không, thường có giới hạn số lần cho tới khi chạm đất.", atomicTest:"Độc lập hoàn toàn: biến không gian 2D/3D thành bài toán quỹ đạo và căn thời điểm.", originYear:1993, originGame:"Mega Man X", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Mega Man X","Hollow Knight","Hades","Hyper Light Drifter"] },
-    { id:"MEC-04", name:"Pogo / Downward Bounce", viName:"Chém nảy xuống (Pogo)", category:"Di chuyển", scope:"mechanic", cost:1, short:"Tấn công hướng xuống dưới lên gai hoặc kẻ địch để bật ngược lên trên và làm mới trạng thái trên không.", atomicTest:"Vừa là công cụ vượt địa hình vừa là đòn đánh, hoạt động độc lập chỉ với hitbox hướng xuống.", originYear:1989, originGame:"DuckTales (NES)", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["DuckTales","Shovel Knight","Hollow Knight","Zelda II"] },
-    { id:"MEC-05", name:"Stamina Management", viName:"Quản lý Thể lực (Stamina)", category:"Tài nguyên", scope:"mechanic", cost:2, short:"Mọi hành động tấn công, né tránh, đỡ đòn tiêu hao chung một thanh tài nguyên tự hồi nhanh.", atomicTest:"Tự tạo ra nhịp đánh – nghỉ và áp lực quản trị rủi ro mà không cần thêm hệ thống phụ.", originYear:2009, originGame:"Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Elden Ring","Monster Hunter","Zelda: BotW","Nioh"] },
-    { id:"MEC-06", name:"I-Frame Dodge Roll", viName:"Né có khung hình bất tử (I-Frames)", category:"Chiến đấu", scope:"mechanic", cost:2, short:"Hành động né tránh vô hiệu hóa sát thương trong một cửa sổ frame chính xác để xuyên qua đòn đánh.", atomicTest:"Đứng 1 mình biến mọi va chạm thành bài toán đọc nhịp (timing) thay vì chỉ né vị trí.", originYear:2004, originGame:"Monster Hunter / Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hades","Enter the Gungeon","Monster Hunter","Bayonetta"] },
-    { id:"MEC-07", name:"Corpse Run (Soul Retrieval)", viName:"Nhặt lại tài nguyên tại nơi chết", category:"Tài nguyên", scope:"mechanic", cost:1, short:"Chết làm rơi toàn bộ tiền/điểm tích lũy tại vị trí cũ; có đúng 1 cơ hội quay lại nhặt trước khi mất vĩnh viễn.", atomicTest:"Hoạt động độc lập ở mọi thể loại có điểm hồi sinh và tài nguyên tích lũy.", originYear:2009, originGame:"Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hollow Knight","Shovel Knight","Nioh","Minecraft (drop items)"] },
-    { id:"MEC-08", name:"Hitstop & Frame Advantage", viName:"Khựng đòn (Hitstop) & Lợi thế Frame", category:"Chiến đấu", scope:"mechanic", cost:1, short:"Đóng băng hoạt ảnh vài frame ngay khoảnh khắc va chạm để nhấn mạnh lực đánh và tạo cửa sổ phản ứng.", atomicTest:"Độc lập trên mọi hệ thống va chạm cận chiến hoặc đối kháng.", originYear:1991, originGame:"Street Fighter II", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Guilty Gear","Hollow Knight","Devil May Cry 5","Monster Hunter"] },
-    { id:"MEC-09", name:"Animation Cancel / Combo Link", viName:"Hủy động tác nối chuỗi (Cancel)", category:"Chiến đấu", scope:"mechanic", cost:3, short:"Ngắt phần thu đòn (recovery) của một chiêu để chuyển thẳng sang chiêu khác, tạo chuỗi combo tự do.", atomicTest:"Chỉ cần 2 động tác trở lên là đã tạo ra chiều sâu biểu đạt và kỹ năng thực thi.", originYear:1991, originGame:"Street Fighter II", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Devil May Cry 5","Guilty Gear Strive","BlazBlue Entropy Effect"] },
-    { id:"MEC-10", name:"Style / Rank Feedback Meter", viName:"Thước đo Phong cách (Style Rank)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Chấm điểm liên tục sự đa dạng đòn đánh và việc không bị trúng đòn, khuyến khích chơi sáng tạo thay vì lặp 1 chiêu tối ưu.", atomicTest:"Có thể gắn lên bất kỳ vòng lặp hành động nào để đổi mục tiêu từ 'thắng' sang 'thắng đẹp'.", originYear:2001, originGame:"Devil May Cry", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action", historyLabel:"Beat 'em Ups → Stylish Action", games:["Devil May Cry","Bayonetta","Ultrakill","Hi-Fi Rush"] },
-    { id:"MEC-11", name:"Permadeath + Meta-Progression", viName:"Chết mất lượt + Tích lũy vĩnh viễn", category:"Tiến trình", scope:"mechanic", cost:3, short:"Mỗi lượt chơi bắt đầu lại từ đầu khi thua, nhưng giữ lại một phần tài nguyên mở khóa nâng cấp dài hạn.", atomicTest:"Tự tạo ra cấu trúc vòng lặp ngắn (run) lồng trong vòng lặp dài (meta).", originYear:2008, originGame:"Spelunky / Rogue Legacy", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Hades","Dead Cells","BlazBlue Entropy Effect","Rogue Legacy","Slay the Spire"] },
-    { id:"MEC-12", name:"Draft / Boon Build Synergy", viName:"Chọn 1 trong 3 nâng cấp (Draft)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Sau mỗi chặng, người chơi chọn 1 trong số ít lựa chọn ngẫu nhiên để cộng hưởng dần thành build riêng.", atomicTest:"Độc lập ở cả game hành động, thẻ bài lẫn chiến thuật tự động.", originYear:2017, originGame:"Slay the Spire / Hades", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Slay the Spire","Hades","Vampire Survivors","BlazBlue Entropy Effect"] },
-    { id:"MEC-13", name:"Procedural Level Generation", viName:"Sinh màn chơi bằng thuật toán", category:"Công nghệ", scope:"tech", cost:3, short:"Thuật toán ghép phòng/địa hình theo quy tắc mỗi lượt chơi, biến đọc-thuộc-lòng thành ứng biến trực tiếp.", atomicTest:"Cần phần Công nghệ (thuật toán sinh & kiểm chứng đường đi) để vận hành luật tái chơi vô hạn.", originYear:1980, originGame:"Rogue", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Rogue","Spelunky","Hades","Dead Cells","Minecraft"] },
-    { id:"MEC-14", name:"Systemic Physics & Chemistry Engine", viName:"Mô phỏng Vật lý & Tương tác Nguyên tố", category:"Công nghệ", scope:"tech", cost:3, short:"Luật lửa–gió–nước–điện–trọng lực chạy nhất quán trên mọi vật thể, tạo lời giải nảy sinh ngoài kịch bản.", atomicTest:"Gắn chặt với Công nghệ engine mô phỏng; chỉ cần 1 phòng trống có vật thể là đã chơi được.", originYear:1994, originGame:"System Shock / Thief", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-immersive-sims", historyLabel:"Evolution of Immersive Sims", games:["Zelda: Breath of the Wild","Deus Ex","Prey","Noita","Divinity: OS2"] },
-    { id:"MEC-15", name:"3D Lock-On Camera (Z-Targeting)", viName:"Khóa mục tiêu Camera 3D", category:"Công nghệ", scope:"tech", cost:2, short:"Neo góc quay camera vào mục tiêu trong không gian 3D, đổi trục di chuyển sang quỹ đạo tròn quanh địch.", atomicTest:"Giải quyết bài toán công nghệ camera 3D, làm nền cho chiến đấu cận chiến 3D hiện đại.", originYear:1998, originGame:"Zelda: Ocarina of Time", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Zelda: Ocarina of Time","Dark Souls","Devil May Cry","Sekiro"] },
-    { id:"MEC-16", name:"Turn-Based Grid & Action Points", viName:"Lượt đi theo ô & Điểm hành động", category:"Hệ thống", scope:"mechanic", cost:2, short:"Không gian chia lưới và thời gian chia lượt với ngân sách điểm hành động cố định mỗi lượt.", atomicTest:"Cơ chế nguyên thủy độc lập từ wargame bàn cờ tới chiến thuật số hiện đại.", originYear:1913, originGame:"Little Wars (H.G. Wells)", historyNote:"30-History-and-Lineages/Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming", historyLabel:"Little Wars & Tabletop Wargaming", games:["XCOM","Into the Breach","Fire Emblem","Baldur's Gate 3"] }
+    { id:"MEC-01", name:"Ability-Gated Progression", viName:"Mở khóa bản đồ bằng kỹ năng", category:"Tiến trình", scope:"mechanic", cost:3, short:"Kỹ năng di chuyển/tương tác mới đóng vai trò như chìa khóa mở khu vực bị khóa trước đó.", atomicTest:"Đứng độc lập được chỉ với bản đồ liên kết + chướng ngại vật (không cần chiến đấu hay cốt truyện).", originYear:1986, originGame:"Metroid", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-metroidvania", historyLabel:"Evolution of Metroidvania", games:["Metroid","Castlevania: SotN","Hollow Knight","Ori","Zelda: A Link to the Past"], mda:{challenge:1,tension:0,flow:1,discovery:2,expression:0,fellowship:0,submission:0,sensation:0} },
+    { id:"MEC-02", name:"Coyote Time & Jump Buffering", viName:"Ân hạn mép vực & Đệm nút nhảy", category:"Di chuyển", scope:"mechanic", cost:1, short:"Cho phép nhảy trong vài frame sau khi rời mép bục, và ghi nhớ nút nhảy bấm sớm trước khi chạm đất.", atomicTest:"Chỉ cần 1 nhân vật nhảy qua bục là cơ chế đã vận hành trọn vẹn.", originYear:1994, originGame:"Donkey Kong Country", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Hollow Knight","Super Meat Boy","Donkey Kong Country"], mda:{challenge:0,tension:0,flow:2,discovery:0,expression:0,fellowship:0,submission:1,sensation:1} },
+    { id:"MEC-03", name:"Air Dash / Directional Boost", viName:"Lướt định hướng trên không", category:"Di chuyển", scope:"mechanic", cost:2, short:"Đoạn bứt tốc ngắn theo 4 hoặc 8 hướng trên không, thường có giới hạn số lần cho tới khi chạm đất.", atomicTest:"Độc lập hoàn toàn: biến không gian 2D/3D thành bài toán quỹ đạo và căn thời điểm.", originYear:1993, originGame:"Mega Man X", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["Celeste","Mega Man X","Hollow Knight","Hades","Hyper Light Drifter"], mda:{challenge:1,tension:0,flow:2,discovery:1,expression:2,fellowship:0,submission:0,sensation:1} },
+    { id:"MEC-04", name:"Pogo / Downward Bounce", viName:"Chém nảy xuống (Pogo)", category:"Di chuyển", scope:"mechanic", cost:1, short:"Tấn công hướng xuống dưới lên gai hoặc kẻ địch để bật ngược lên trên và làm mới trạng thái trên không.", atomicTest:"Vừa là công cụ vượt địa hình vừa là đòn đánh, hoạt động độc lập chỉ với hitbox hướng xuống.", originYear:1989, originGame:"DuckTales (NES)", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-platformers", historyLabel:"Evolution of Platformers", games:["DuckTales","Shovel Knight","Hollow Knight","Zelda II"], mda:{challenge:2,tension:1,flow:2,discovery:1,expression:1,fellowship:0,submission:0,sensation:1} },
+    { id:"MEC-05", name:"Stamina Management", viName:"Quản lý Thể lực (Stamina)", category:"Tài nguyên", scope:"mechanic", cost:2, short:"Mọi hành động tấn công, né tránh, đỡ đòn tiêu hao chung một thanh tài nguyên tự hồi nhanh.", atomicTest:"Tự tạo ra nhịp đánh – nghỉ và áp lực quản trị rủi ro mà không cần thêm hệ thống phụ.", originYear:2009, originGame:"Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Elden Ring","Monster Hunter","Zelda: BotW","Nioh"], mda:{challenge:2,tension:2,flow:0,discovery:0,expression:0,fellowship:0,submission:0,sensation:0} },
+    { id:"MEC-06", name:"I-Frame Dodge Roll", viName:"Né có khung hình bất tử (I-Frames)", category:"Chiến đấu", scope:"mechanic", cost:2, short:"Hành động né tránh vô hiệu hóa sát thương trong một cửa sổ frame chính xác để xuyên qua đòn đánh.", atomicTest:"Đứng 1 mình biến mọi va chạm thành bài toán đọc nhịp (timing) thay vì chỉ né vị trí.", originYear:2004, originGame:"Monster Hunter / Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hades","Enter the Gungeon","Monster Hunter","Bayonetta"], mda:{challenge:2,tension:2,flow:2,discovery:0,expression:1,fellowship:0,submission:0,sensation:1} },
+    { id:"MEC-07", name:"Corpse Run (Soul Retrieval)", viName:"Nhặt lại tài nguyên tại nơi chết", category:"Tài nguyên", scope:"mechanic", cost:1, short:"Chết làm rơi toàn bộ tiền/điểm tích lũy tại vị trí cũ; có đúng 1 cơ hội quay lại nhặt trước khi mất vĩnh viễn.", atomicTest:"Hoạt động độc lập ở mọi thể loại có điểm hồi sinh và tài nguyên tích lũy.", originYear:2009, originGame:"Demon's Souls", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Dark Souls","Hollow Knight","Shovel Knight","Nioh","Minecraft (drop items)"], mda:{challenge:1,tension:2,flow:0,discovery:0,expression:0,fellowship:0,submission:0,sensation:0} },
+    { id:"MEC-08", name:"Hitstop & Frame Advantage", viName:"Khựng đòn (Hitstop) & Lợi thế Frame", category:"Chiến đấu", scope:"mechanic", cost:1, short:"Đóng băng hoạt ảnh vài frame ngay khoảnh khắc va chạm để nhấn mạnh lực đánh và tạo cửa sổ phản ứng.", atomicTest:"Độc lập trên mọi hệ thống va chạm cận chiến hoặc đối kháng.", originYear:1991, originGame:"Street Fighter II", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Guilty Gear","Hollow Knight","Devil May Cry 5","Monster Hunter"], mda:{challenge:1,tension:0,flow:2,discovery:0,expression:0,fellowship:0,submission:0,sensation:2} },
+    { id:"MEC-09", name:"Animation Cancel / Combo Link", viName:"Hủy động tác nối chuỗi (Cancel)", category:"Chiến đấu", scope:"mechanic", cost:3, short:"Ngắt phần thu đòn (recovery) của một chiêu để chuyển thẳng sang chiêu khác, tạo chuỗi combo tự do.", atomicTest:"Chỉ cần 2 động tác trở lên là đã tạo ra chiều sâu biểu đạt và kỹ năng thực thi.", originYear:1991, originGame:"Street Fighter II", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games", historyLabel:"Evolution of Fighting Games", games:["Street Fighter II","Devil May Cry 5","Guilty Gear Strive","BlazBlue Entropy Effect"], mda:{challenge:2,tension:0,flow:2,discovery:0,expression:2,fellowship:0,submission:0,sensation:1} },
+    { id:"MEC-10", name:"Style / Rank Feedback Meter", viName:"Thước đo Phong cách (Style Rank)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Chấm điểm liên tục sự đa dạng đòn đánh và việc không bị trúng đòn, khuyến khích chơi sáng tạo thay vì lặp 1 chiêu tối ưu.", atomicTest:"Có thể gắn lên bất kỳ vòng lặp hành động nào để đổi mục tiêu từ 'thắng' sang 'thắng đẹp'.", originYear:2001, originGame:"Devil May Cry", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action", historyLabel:"Beat 'em Ups → Stylish Action", games:["Devil May Cry","Bayonetta","Ultrakill","Hi-Fi Rush"], mda:{challenge:2,tension:1,flow:1,discovery:0,expression:2,fellowship:0,submission:0,sensation:1} },
+    { id:"MEC-11", name:"Permadeath + Meta-Progression", viName:"Chết mất lượt + Tích lũy vĩnh viễn", category:"Tiến trình", scope:"mechanic", cost:3, short:"Mỗi lượt chơi bắt đầu lại từ đầu khi thua, nhưng giữ lại một phần tài nguyên mở khóa nâng cấp dài hạn.", atomicTest:"Tự tạo ra cấu trúc vòng lặp ngắn (run) lồng trong vòng lặp dài (meta).", originYear:2008, originGame:"Spelunky / Rogue Legacy", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Hades","Dead Cells","BlazBlue Entropy Effect","Rogue Legacy","Slay the Spire"], mda:{challenge:2,tension:2,flow:0,discovery:1,expression:0,fellowship:0,submission:0,sensation:0} },
+    { id:"MEC-12", name:"Draft / Boon Build Synergy", viName:"Chọn 1 trong 3 nâng cấp (Draft)", category:"Hệ thống", scope:"mechanic", cost:2, short:"Sau mỗi chặng, người chơi chọn 1 trong số ít lựa chọn ngẫu nhiên để cộng hưởng dần thành build riêng.", atomicTest:"Độc lập ở cả game hành động, thẻ bài lẫn chiến thuật tự động.", originYear:2017, originGame:"Slay the Spire / Hades", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Slay the Spire","Hades","Vampire Survivors","BlazBlue Entropy Effect"], mda:{challenge:1,tension:0,flow:1,discovery:2,expression:2,fellowship:0,submission:1,sensation:0} },
+    { id:"MEC-13", name:"Procedural Level Generation", viName:"Sinh màn chơi bằng thuật toán", category:"Công nghệ", scope:"tech", cost:3, short:"Thuật toán ghép phòng/địa hình theo quy tắc mỗi lượt chơi, biến đọc-thuộc-lòng thành ứng biến trực tiếp.", atomicTest:"Cần phần Công nghệ (thuật toán sinh & kiểm chứng đường đi) để vận hành luật tái chơi vô hạn.", originYear:1980, originGame:"Rogue", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites", historyLabel:"Roguelikes → Roguelites", games:["Rogue","Spelunky","Hades","Dead Cells","Minecraft"], mda:{challenge:1,tension:1,flow:0,discovery:2,expression:0,fellowship:0,submission:1,sensation:0} },
+    { id:"MEC-14", name:"Systemic Physics & Chemistry Engine", viName:"Mô phỏng Vật lý & Tương tác Nguyên tố", category:"Công nghệ", scope:"tech", cost:3, short:"Luật lửa–gió–nước–điện–trọng lực chạy nhất quán trên mọi vật thể, tạo lời giải nảy sinh ngoài kịch bản.", atomicTest:"Gắn chặt với Công nghệ engine mô phỏng; chỉ cần 1 phòng trống có vật thể là đã chơi được.", originYear:1994, originGame:"System Shock / Thief", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-immersive-sims", historyLabel:"Evolution of Immersive Sims", games:["Zelda: Breath of the Wild","Deus Ex","Prey","Noita","Divinity: OS2"], mda:{challenge:1,tension:1,flow:1,discovery:2,expression:2,fellowship:0,submission:1,sensation:1} },
+    { id:"MEC-15", name:"3D Lock-On Camera (Z-Targeting)", viName:"Khóa mục tiêu Camera 3D", category:"Công nghệ", scope:"tech", cost:2, short:"Neo góc quay camera vào mục tiêu trong không gian 3D, đổi trục di chuyển sang quỹ đạo tròn quanh địch.", atomicTest:"Giải quyết bài toán công nghệ camera 3D, làm nền cho chiến đấu cận chiến 3D hiện đại.", originYear:1998, originGame:"Zelda: Ocarina of Time", historyNote:"30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne", historyLabel:"Evolution of Soulsborne", games:["Zelda: Ocarina of Time","Dark Souls","Devil May Cry","Sekiro"], mda:{challenge:1,tension:1,flow:2,discovery:0,expression:0,fellowship:0,submission:0,sensation:0} },
+    { id:"MEC-16", name:"Turn-Based Grid & Action Points", viName:"Lượt đi theo ô & Điểm hành động", category:"Hệ thống", scope:"mechanic", cost:2, short:"Không gian chia lưới và thời gian chia lượt với ngân sách điểm hành động cố định mỗi lượt.", atomicTest:"Cơ chế nguyên thủy độc lập từ wargame bàn cờ tới chiến thuật số hiện đại.", originYear:1913, originGame:"Little Wars (H.G. Wells)", historyNote:"30-History-and-Lineages/Genre-Lineages/hg-wells-little-wars-and-tabletop-wargaming", historyLabel:"Little Wars & Tabletop Wargaming", games:["XCOM","Into the Breach","Fire Emblem","Baldur's Gate 3"], mda:{challenge:2,tension:2,flow:0,discovery:1,expression:1,fellowship:1,submission:1,sensation:0} }
   ];
 
   const PRESETS = [
@@ -4255,12 +4396,54 @@ const MechanicsBoard = (() => {
     selectedId: "MEC-01",
     activePreset: "hollow-knight",
     gameTitle: "Hollow Knight (Phân rã mẫu)",
+    briefText: "",
+    briefMda: ZERO_MDA(),
+    autoSortMatch: true,
+    showSecMda: false,
     ceilingMode: "off",
     limits: { core: 2, support: 4, tech: 2, budget: 12 },
     blockMsg: "",
     board: { core: ["MEC-01", "MEC-04"], support: ["MEC-02", "MEC-03", "MEC-07", "MEC-08"], tech: [] },
     initialized: false
   };
+
+  function hasActiveBriefMda() {
+    return MDA_ALL.some(a => (mb.briefMda[a.key] || 0) > 0);
+  }
+  function computeMdaMatch(mec) {
+    if (!hasActiveBriefMda()) return null;
+    const mv = mec?.mda || {};
+    let dot = 0, normB = 0, normM = 0;
+    for (const a of MDA_ALL) {
+      const w = MDA_PRIMARY.includes(a) ? 1 : 0.65;
+      const b = (mb.briefMda[a.key] || 0) * w;
+      const v = (mv[a.key] || 0) * w;
+      dot += b * v;
+      normB += b * b;
+      normM += v * v;
+    }
+    if (!normB || !normM) return 0;
+    return Math.round((dot / (Math.sqrt(normB) * Math.sqrt(normM))) * 100);
+  }
+  function computeBoardMdaProfile(byId) {
+    const weighted = [
+      ...mb.board.core.map(id => ({ id, w: 2 })),
+      ...mb.board.support.map(id => ({ id, w: 1 })),
+      ...mb.board.tech.map(id => ({ id, w: 1 }))
+    ].filter(x => byId[x.id]);
+    const sums = ZERO_MDA();
+    let maxVal = 0;
+    for (const it of weighted) {
+      const mv = byId[it.id].mda || {};
+      for (const a of MDA_ALL) {
+        sums[a.key] += (mv[a.key] || 0) * it.w;
+      }
+    }
+    for (const a of MDA_PRIMARY) if (sums[a.key] > maxVal) maxVal = sums[a.key];
+    const norm = {};
+    for (const a of MDA_ALL) norm[a.key] = maxVal ? Math.min(2, (sums[a.key] / maxVal) * 2) : 0;
+    return { raw: sums, norm, count: weighted.length };
+  }
 
   function loadSaved() {
     try {
@@ -4270,6 +4453,9 @@ const MechanicsBoard = (() => {
       if (d && d.board && Array.isArray(d.board.core)) {
         mb.board = { core: d.board.core, support: d.board.support || [], tech: d.board.tech || [] };
         if (d.gameTitle) mb.gameTitle = d.gameTitle;
+        if (typeof d.briefText === "string") mb.briefText = d.briefText;
+        if (d.briefMda) mb.briefMda = { ...ZERO_MDA(), ...d.briefMda };
+        if (typeof d.autoSortMatch === "boolean") mb.autoSortMatch = d.autoSortMatch;
         if (d.ceilingMode) mb.ceilingMode = d.ceilingMode;
         if (d.limits) Object.assign(mb.limits, d.limits);
         mb.activePreset = d.activePreset ?? null;
@@ -4279,8 +4465,9 @@ const MechanicsBoard = (() => {
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        board: mb.board, gameTitle: mb.gameTitle, ceilingMode: mb.ceilingMode,
-        limits: mb.limits, activePreset: mb.activePreset
+        board: mb.board, gameTitle: mb.gameTitle,
+        briefText: mb.briefText, briefMda: mb.briefMda, autoSortMatch: mb.autoSortMatch,
+        ceilingMode: mb.ceilingMode, limits: mb.limits, activePreset: mb.activePreset
       }));
     } catch {}
   }
@@ -4380,6 +4567,24 @@ const MechanicsBoard = (() => {
             </div>
           </div>
           <input id="mbGameTitle" class="mb-game-title" placeholder="Nhập tên game hoặc ý tưởng game đang lắp...">
+
+          <div class="mb-brief-box">
+            <div class="mb-brief-top">
+              <strong>🧭 GAME DESIGN BRIEF · ĐIỂM NEO CẢM XÚC (MDA)</strong>
+              <div class="mb-brief-tools">
+                <label title="Tự đưa các cơ chế khớp tọa độ MDA nhất lên đầu Kho bên trái"><input type="checkbox" id="mbAutoSortMatch"> Tự xếp theo độ khớp</label>
+                <button type="button" id="mbResetBrief">Đặt lại Brief</button>
+              </div>
+            </div>
+            <textarea id="mbBriefText" class="mb-brief-input" placeholder="Ghi nhanh tầm nhìn cho level/game này (vd: Muốn người chơi thấy căng thẳng khi chọn đánh hay rút, nhịp chậm nhưng mỗi cú né đều đã tay)..."></textarea>
+            <div class="mb-mda-grid" id="mbMdaPrimary"></div>
+            <button type="button" class="mb-mda-sec-toggle" id="mbToggleSecMda">▸ 3 trục phụ (MDA mở rộng: Fellowship · Submission · Sensation)</button>
+            <div class="mb-mda-sec-wrap" id="mbMdaSecWrap">
+              <div class="mb-mda-grid" id="mbMdaSecondary"></div>
+              <div class="mb-mda-note">Hai trục <b>Narrative</b> &amp; <b>Fantasy</b> thuộc lớp Cốt truyện &amp; Thẩm mỹ — nằm ngoài phạm vi bảng này. Bấm từng trục để đổi mức <b>0 → 1 (Hỗ trợ) → 2 (Tạo mạnh)</b>.</div>
+            </div>
+          </div>
+
           <div class="mb-preset-bar" id="mbPresetBar"></div>
 
           <div class="mb-ceiling-box" id="mbCeilingBox">
@@ -4461,8 +4666,18 @@ const MechanicsBoard = (() => {
           <section class="mb-panel">
             <div class="mb-panel-head">
               <div>
+                <h2 class="mb-panel-title">Hồ sơ Cảm xúc MDA</h2>
+                <div class="mb-panel-sub">Tổ hợp đã lắp vs. điểm neo Brief (vạch đỏ)</div>
+              </div>
+            </div>
+            <div id="mbMdaProfile"></div>
+          </section>
+
+          <section class="mb-panel">
+            <div class="mb-panel-head">
+              <div>
                 <h2 class="mb-panel-title">Dấu ấn Lịch sử (DNA)</h2>
-                <div class="mb-panel-sub">Bấm để mở thẳng bài trong 07 · Gaming Evolution</div>
+                <div class="mb-panel-sub">Bấm để mở thẳng bài trong 30 · History &amp; Lineages</div>
               </div>
             </div>
             <div class="mb-dna-list" id="mbDnaList"></div>
@@ -4484,6 +4699,19 @@ const MechanicsBoard = (() => {
     // Wire static controls once
     $("#mbSearch").addEventListener("input", e => { mb.search = e.target.value; render(); });
     $("#mbGameTitle").addEventListener("input", e => { mb.gameTitle = e.target.value; saveState(); });
+    $("#mbBriefText").addEventListener("input", e => { mb.briefText = e.target.value; saveState(); });
+    $("#mbAutoSortMatch").addEventListener("change", e => { mb.autoSortMatch = e.target.checked; saveState(); render(); });
+    $("#mbResetBrief").addEventListener("click", () => {
+      mb.briefText = "";
+      mb.briefMda = ZERO_MDA();
+      saveState();
+      render();
+    });
+    $("#mbToggleSecMda").addEventListener("click", () => {
+      mb.showSecMda = !mb.showSecMda;
+      $("#mbMdaSecWrap").classList.toggle("open", mb.showSecMda);
+      $("#mbToggleSecMda").textContent = (mb.showSecMda ? "▾ " : "▸ ") + "3 trục phụ (MDA mở rộng: Fellowship · Submission · Sensation)";
+    });
     $("#mbOpenCatalogNote").addEventListener("click", () => openHistoryNote("10-Atoms/12-Atomic-Mechanics/mechanics-catalog"));
     $("#mbClearBoard").addEventListener("click", () => {
       mb.board = { core: [], support: [], tech: [] };
@@ -4608,6 +4836,9 @@ const MechanicsBoard = (() => {
     const cat = getCatalog();
     const byId = Object.fromEntries(cat.map(m => [m.id, m]));
     const title = (mb.gameTitle || "Untitled Game").trim();
+    const brief = (mb.briefText || "").trim();
+    const activeTargets = MDA_ALL.filter(a => (mb.briefMda[a.key] || 0) > 0)
+      .map(a => `${a.key}: ${mb.briefMda[a.key]}`);
     const fmt = ids => ids.length
       ? ids.filter(id => byId[id]).map(id => {
           const m = byId[id];
@@ -4616,6 +4847,8 @@ const MechanicsBoard = (() => {
       : "  []";
     return `---
 game: "${title}"
+brief: "${brief.replace(/"/g, '\\"')}"
+mda_target: { ${activeTargets.join(", ")} }
 mechanics_blueprint:
   scope: "Mechanics + Tech Enablers (Excluded: Story, Aesthetics)"
   core_pillars:
@@ -4627,7 +4860,7 @@ ${fmt(mb.board.tech)}
 ---
 
 ## ⚙ Bản rã Cơ chế: ${title}
-- **Cơ chế Chính (${mb.board.core.length}):** ${mb.board.core.map(id => byId[id]?.name || id).join(", ") || "—"}
+${brief ? `> **Game Design Brief:** ${brief}\n\n` : ""}${activeTargets.length ? `- **Điểm neo MDA:** ${activeTargets.join(" · ")}\n` : ""}- **Cơ chế Chính (${mb.board.core.length}):** ${mb.board.core.map(id => byId[id]?.name || id).join(", ") || "—"}
 - **Cơ chế Bổ trợ (${mb.board.support.length}):** ${mb.board.support.map(id => byId[id]?.name || id).join(", ") || "—"}
 - **Nền tảng Công nghệ (${mb.board.tech.length}):** ${mb.board.tech.map(id => byId[id]?.name || id).join(", ") || "—"}
 `;
@@ -4641,6 +4874,27 @@ ${fmt(mb.board.tech)}
     const categories = ["Tất cả", ...new Set(cat.map(m => m.category))];
 
     if ($("#mbGameTitle") && $("#mbGameTitle").value !== mb.gameTitle) $("#mbGameTitle").value = mb.gameTitle;
+    if ($("#mbBriefText") && $("#mbBriefText").value !== mb.briefText) $("#mbBriefText").value = mb.briefText;
+    if ($("#mbAutoSortMatch")) $("#mbAutoSortMatch").checked = !!mb.autoSortMatch;
+
+    // 0. MDA Anchor controls
+    const renderMdaButtons = (axes, isSec) => axes.map(a => {
+      const lv = mb.briefMda[a.key] || 0;
+      return `<button type="button" class="mb-mda-axis ${isSec ? "is-sec" : ""} lv-${lv}" data-mda="${a.key}" title="${esc(a.tip)} · Bấm để đổi 0 → 1 → 2">
+        <span>${esc(a.label)}</span>
+        <span class="mb-mda-dots"><i></i><i></i></span>
+      </button>`;
+    }).join("");
+    $("#mbMdaPrimary").innerHTML = renderMdaButtons(MDA_PRIMARY, false);
+    $("#mbMdaSecondary").innerHTML = renderMdaButtons(MDA_SECONDARY, true);
+    $("#view-mechanics").querySelectorAll("[data-mda]").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.mda;
+        mb.briefMda[k] = ((mb.briefMda[k] || 0) + 1) % 3;
+        saveState();
+        render();
+      };
+    });
 
     // 1. Filters
     const fWrap = $("#mbCatFilters");
@@ -4649,19 +4903,25 @@ ${fmt(mb.board.tech)}
       el.onclick = () => { mb.category = el.dataset.cat; render(); };
     });
 
-    // 2. Catalog list
+    // 2. Catalog list (with optional MDA match ranking)
     const q = mb.search.trim().toLowerCase();
-    const filtered = cat.filter(m => {
+    const mdaActive = hasActiveBriefMda();
+    let filtered = cat.filter(m => {
       if (mb.category !== "Tất cả" && m.category !== mb.category) return false;
       if (!q) return true;
       return (m.name + " " + m.viName + " " + m.short + " " + m.historyLabel + " " + (m.games || []).join(" ")).toLowerCase().includes(q);
-    });
-    $("#mbCatalogCount").textContent = `${filtered.length}/${cat.length} cơ chế · Atomic · Đa game`;
+    }).map(m => ({ m, score: computeMdaMatch(m) }));
+    if (mdaActive && mb.autoSortMatch) {
+      filtered.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.m.id.localeCompare(b.m.id));
+    }
+    $("#mbCatalogCount").textContent = `${filtered.length}/${cat.length} cơ chế${mdaActive ? " · đang xếp theo Brief MDA" : " · Atomic · Đa game"}`;
     const cList = $("#mbCatalogList");
-    cList.innerHTML = filtered.map(m => {
+    cList.innerHTML = filtered.map(({ m, score }) => {
       const isP = placed.has(m.id);
+      const matchCls = (score === null) ? "" : (score >= 70 ? "match-top" : (score < 35 ? "match-low" : ""));
+      const badgeCls = (score === null) ? "" : (score >= 70 ? "high" : (score >= 45 ? "mid" : ""));
       return `
-        <article class="mb-mec-card ${m.scope === "tech" ? "tech-tag" : ""} ${isP ? "in-board" : ""} ${mb.selectedId === m.id ? "selected" : ""}" draggable="true" data-id="${esc(m.id)}">
+        <article class="mb-mec-card ${m.scope === "tech" ? "tech-tag" : ""} ${isP ? "in-board" : ""} ${matchCls} ${mb.selectedId === m.id ? "selected" : ""}" draggable="true" data-id="${esc(m.id)}">
           <div class="mb-mec-top">
             <span class="mb-mec-name">${esc(m.name)}</span>
             <span class="mb-mec-code">${esc(m.id)}</span>
@@ -4672,6 +4932,7 @@ ${fmt(mb.board.tech)}
               <span class="mb-tag ${m.scope === "tech" ? "tech" : ""}">${m.scope === "tech" ? "⚙ + ⚡ Công nghệ" : "⚙ Cơ chế"}</span>
               <span class="mb-tag hist">🎞 ${esc(m.originYear)}</span>
               <span class="mb-tag">${m.cost}đ</span>
+              ${score !== null ? `<span class="mb-match-badge ${badgeCls}" title="Độ khớp tọa độ MDA với Game Design Brief">${score}% khớp</span>` : ""}
             </div>
             <button type="button" class="mb-mini-add" data-add="${esc(m.id)}">${isP ? "Đã lắp ✓" : "+ Lắp"}</button>
           </div>
@@ -4790,6 +5051,26 @@ ${fmt(mb.board.tech)}
       grid.querySelectorAll("[data-move]").forEach(sel => sel.onchange = () => moveTier(sel.dataset.move, sel.value));
     }
 
+    // 6b. MDA Profile (Assembled vs Brief anchor)
+    const profEl = $("#mbMdaProfile");
+    if (profEl) {
+      const prof = computeBoardMdaProfile(byId);
+      const secActive = MDA_SECONDARY.filter(a => (prof.raw[a.key] || 0) > 0 || (mb.briefMda[a.key] || 0) > 0);
+      const rowHtml = (a, isSec) => {
+        const curPct = Math.round((prof.norm[a.key] / 2) * 100);
+        const tgtLv = mb.briefMda[a.key] || 0;
+        const tgtMark = tgtLv > 0 ? `<span class="mb-profile-mark" style="left:${tgtLv === 1 ? "50" : "98"}%" title="Mục tiêu Brief: ${tgtLv}/2"></span>` : "";
+        return `<div class="mb-profile-row" title="${esc(a.tip)}">
+          <span class="mb-profile-lbl">${esc(a.label)}</span>
+          <div class="mb-profile-track"><div class="mb-profile-fill ${isSec ? "sec" : ""}" style="width:${curPct}%"></div>${tgtMark}</div>
+          <span class="mb-profile-val">${prof.norm[a.key].toFixed(1)}</span>
+        </div>`;
+      };
+      profEl.innerHTML = MDA_PRIMARY.map(a => rowHtml(a, false)).join("") +
+        (secActive.length ? `<div class="mb-panel-sub" style="margin:6px 0 4px">Trục phụ đang có tín hiệu:</div>` + secActive.map(a => rowHtml(a, true)).join("") : "") +
+        `<div class="mb-mda-note">Vạch đứng đỏ = mục tiêu trong <b>Game Design Brief</b>. Thanh màu = khuynh hướng cộng dồn (Chính ×2, Bổ trợ ×1).</div>`;
+    }
+
     // 7. Historical DNA
     const dnaEl = $("#mbDnaList");
     const weighted = [
@@ -4827,6 +5108,16 @@ ${fmt(mb.board.tech)}
     // 8. Inspector
     const m = byId[mb.selectedId] || cat[0];
     if (m) {
+      const mv = m.mda || {};
+      const mdaRows = MDA_ALL.filter(a => MDA_PRIMARY.includes(a) || (mv[a.key] || 0) > 0).map(a => {
+        const v = mv[a.key] || 0;
+        const isSec = MDA_SECONDARY.includes(a);
+        return `<div class="mb-profile-row" title="${esc(a.tip)}">
+          <span class="mb-profile-lbl">${esc(a.label)}</span>
+          <div class="mb-profile-track"><div class="mb-profile-fill ${isSec ? "sec" : ""}" style="width:${(v/2)*100}%"></div></div>
+          <span class="mb-profile-val">${v}/2</span>
+        </div>`;
+      }).join("");
       $("#mbInspector").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
           <strong style="font-size:14px;color:var(--text)">${esc(m.name)}</strong>
@@ -4840,6 +5131,8 @@ ${fmt(mb.board.tech)}
           <div class="mb-insp-k">Khởi nguồn</div><div class="mb-insp-v">${esc(m.originGame)} (${esc(m.originYear)})</div>
           <div class="mb-insp-k">Lịch sử</div><div class="mb-insp-v"><button type="button" class="mb-dna-link" data-hist="${esc(m.historyNote)}">→ ${esc(m.historyLabel)}</button></div>
         </div>
+        <div class="mb-panel-sub" style="margin:8px 0 4px">Khuynh hướng cảm xúc MDA (0–2):</div>
+        ${mdaRows}
         <div class="mb-panel-sub" style="margin-top:8px">Game tiêu biểu cùng sử dụng:</div>
         <div class="mb-insp-games">${(m.games || []).map(g => `<span class="mb-game-chip">${esc(g)}</span>`).join("")}</div>`;
       $("#mbInspector").querySelectorAll("[data-hist]").forEach(b => b.onclick = () => openHistoryNote(b.dataset.hist));
@@ -4950,6 +5243,7 @@ const InputNav = (() => {
   const stateNav = {
     mode: "mouse", // "mouse" | "keyboard" | "gamepad"
     padStyle: localStorage.getItem("ks-pad-style") || "xbox", // "xbox" | "ps"
+    helpTab: "keyboard", // "keyboard" | "xbox" | "ps"
     focused: null,
     zone: "main",
     lastMouse: { x: 0, y: 0 },
@@ -5313,6 +5607,12 @@ const InputNav = (() => {
   }
 
   function switchTabStep(delta){
+    if ($("#ksHelpModal")?.classList.contains("open")){
+      const order = ["keyboard", "xbox", "ps"];
+      const idx = order.indexOf(stateNav.helpTab);
+      setHelpTab(order[(idx < 0 ? 0 : idx + delta + order.length) % order.length]);
+      return;
+    }
     if (getActiveOverlay()) return;
     if (state.view === "reader" && Drawer.mode === "chapter"){
       Drawer.goChap(Drawer.chapIdx + delta);
@@ -5433,8 +5733,8 @@ const InputNav = (() => {
     if (b2) b2.textContent = "Tay cầm: " + lbl;
   }
 
-  function gpIcon(id){
-    const ps = stateNav.padStyle === "ps";
+  function gpIconFor(style, id){
+    const ps = style === "ps";
     const map = {
       a: ps ? ["✕", "gp-btn gp-x"] : ["A", "gp-btn gp-a"],
       b: ps ? ["○", "gp-btn gp-b"] : ["B", "gp-btn gp-b"],
@@ -5448,11 +5748,13 @@ const InputNav = (() => {
       ltrt: ps ? ["L2/R2", "gp-btn"] : ["LT/RT", "gp-btn"],
       dpad: ["D-Pad / LS", "gp-btn"],
       rs: ["RS", "gp-btn"],
+      l3r3: ["L3 / R3", "gp-btn"],
       start: ps ? ["Options", "gp-btn"] : ["Start", "gp-btn"],
       select: ps ? ["Share", "gp-btn"] : ["View", "gp-btn"]
     };
     return map[id] || [id, "gp-btn"];
   }
+  function gpIcon(id){ return gpIconFor(stateNav.padStyle, id); }
 
   function keyHtml(label, cls = ""){
     return `<span class="ks-keycap ${cls}">${esc(label)}</span>`;
@@ -5473,8 +5775,9 @@ const InputNav = (() => {
 
     const items = [];
     if ($("#ksHelpModal")?.classList.contains("open")){
-      items.push([k("Esc", "b"), "Đóng"]);
+      items.push([k("Q / E", "lbrb"), "Đổi tab binding"]);
       items.push([k("↑↓ / J K", "rs"), "Cuộn"]);
+      items.push([k("Esc", "b"), "Đóng"]);
     } else if (isGraphControlActive()){
       items.push([k("Arrows", "dpad"), "Khóa Node"]);
       items.push([k("WASD", "dpad"), "Pan"]);
@@ -5511,46 +5814,106 @@ const InputNav = (() => {
     listEl.innerHTML = items.map(([cap, txt]) => `<span class="ks-prompt-item">${cap}<span>${esc(txt)}</span></span>`).join("");
   }
 
+  function setHelpTab(tab){
+    if (!["keyboard", "xbox", "ps"].includes(tab)) tab = "keyboard";
+    stateNav.helpTab = tab;
+    if (tab === "xbox" || tab === "ps"){
+      stateNav.padStyle = tab;
+      try { localStorage.setItem("ks-pad-style", tab); } catch (e) {}
+      syncPadStyleButtons();
+      renderPromptBar();
+    }
+    $("#ksHelpTabs")?.querySelectorAll("[data-htab]").forEach(btn => {
+      const act = btn.dataset.htab === tab;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", act ? "true" : "false");
+    });
+    renderHelpModal();
+  }
+
   function renderHelpModal(){
     const body = $("#ksHelpBody");
     if (!body) return;
-    const g = (id) => { const [l, c] = gpIcon(id); return keyHtml(l, c); };
-    const row = (label, kb, gp) => `<div class="ks-help-row"><span>${esc(label)}</span><span class="ks-help-keys">${kb}${gp ? ` <span class="muted">·</span> ${gp}` : ""}</span></div>`;
+    const tab = stateNav.helpTab || "keyboard";
+    const row = (label, keys) => `<div class="ks-help-row"><span>${esc(label)}</span><span class="ks-help-keys">${keys}</span></div>`;
+
+    if (tab === "keyboard"){
+      body.innerHTML = `
+        <div class="ks-help-sec">
+          <h4>Điều hướng cốt lõi</h4>
+          ${row("Di chuyển Focus", keyHtml("WASD") + keyHtml("↑↓←→"))}
+          ${row("Cuộn trang mượt", keyHtml("J / K") + keyHtml("PgUp / PgDn"))}
+          ${row("Đầu / Cuối trang", keyHtml("Home") + keyHtml("End"))}
+          ${row("Xác nhận / Mở / Đổi mục", keyHtml("Enter") + keyHtml("Space"))}
+          ${row("Quay lại / Đóng lớp", keyHtml("Esc") + keyHtml("Backspace"))}
+          ${row("Nhảy Vùng Focus (Zone)", keyHtml("Tab") + keyHtml("Shift+Tab"))}
+        </div>
+        <div class="ks-help-sec">
+          <h4>Toàn cục &amp; Hệ thống</h4>
+          ${row("Chuyển 6 Tab chính", keyHtml("Q / E") + keyHtml("1–6"))}
+          ${row("Menu nhanh 3 mục", keyHtml("M"))}
+          ${row("Đổi gợi ý (trong Menu)", keyHtml("R"))}
+          ${row("Tìm kiếm nhanh", keyHtml("/") + keyHtml("Ctrl+K"))}
+          ${row("Ẩn/Hiện Sidebar", keyHtml("B") + keyHtml("["))}
+          ${row("Mở/Thu toàn bộ cây thư mục", keyHtml("Shift+["))}
+          ${row("Đổi / Khóa Theme UI", keyHtml("T") + keyHtml("Shift+T"))}
+          ${row("Mở bảng hướng dẫn này", keyHtml("?") + keyHtml("F1"))}
+        </div>
+        <div class="ks-help-sec">
+          <h4>Chế độ Đọc bài (Reader)</h4>
+          ${row("Đổi Bài viết ↔ Từng chap", keyHtml("V"))}
+          ${row("Chap trước / Chap sau", keyHtml("Q / E") + keyHtml("← / →"))}
+          ${row("Ẩn/Hiện TOC & Backlinks", keyHtml("[") + keyHtml("]"))}
+          ${row("Copy link / Mở Obsidian", keyHtml("C") + keyHtml("O"))}
+          ${row("Xem Glossary / Xong bài Tour", keyHtml("I") + keyHtml("Shift+Enter"))}
+        </div>
+        <div class="ks-help-sec">
+          <h4>Đồ thị, Ghi chú &amp; Lắp ghép Cơ chế</h4>
+          ${row("Đồ thị: Pan / Khóa Node", keyHtml("WASD") + keyHtml("↑↓←→"))}
+          ${row("Đồ thị: Zoom / Căn giữa", keyHtml("+ / -") + keyHtml("R"))}
+          ${row("Đồ thị: Kế hoạch / Nhãn", keyHtml("P") + keyHtml("L"))}
+          ${row("Ghi chú: Bộ lọc / Sort", keyHtml("F") + keyHtml("Shift+S"))}
+          ${row("Cơ chế: Tìm / Gỡ / Export", keyHtml("N") + keyHtml("Del") + keyHtml("X"))}
+        </div>
+      `;
+      return;
+    }
+
+    const g = (id) => { const [l, c] = gpIconFor(tab, id); return keyHtml(l, c); };
     body.innerHTML = `
       <div class="ks-help-sec">
         <h4>Điều hướng cốt lõi</h4>
-        ${row("Di chuyển Focus", keyHtml("WASD") + keyHtml("↑↓←→"), g("dpad"))}
-        ${row("Cuộn trang mượt", keyHtml("J/K") + keyHtml("PgUp/Dn"), g("rs"))}
-        ${row("Đầu / Cuối trang", keyHtml("Home") + keyHtml("End"), keyHtml("L3/R3", "gp-btn"))}
-        ${row("Xác nhận / Mở / Đổi mục", keyHtml("Enter") + keyHtml("Space"), g("a"))}
-        ${row("Quay lại / Đóng lớp", keyHtml("Esc") + keyHtml("Bksp"), g("b"))}
-        ${row("Nhảy Vùng Focus (Zone)", keyHtml("Tab") + keyHtml("Shift+Tab"), g("ltrt"))}
+        ${row("Di chuyển Focus", g("dpad"))}
+        ${row("Cuộn trang mượt", g("rs"))}
+        ${row("Đầu / Cuối trang", g("l3r3"))}
+        ${row("Xác nhận / Mở / Đổi mục", g("a"))}
+        ${row("Quay lại / Đóng lớp", g("b"))}
+        ${row("Nhảy Vùng Focus (Zone)", g("ltrt"))}
       </div>
       <div class="ks-help-sec">
         <h4>Toàn cục &amp; Hệ thống</h4>
-        ${row("Chuyển 6 Tab chính", keyHtml("Q/E") + keyHtml("1–6"), g("lbrb"))}
-        ${row("Menu nhanh 3 mục", keyHtml("M"), g("start"))}
-        ${row("Tìm kiếm nhanh", keyHtml("/"), g("y"))}
-        ${row("Ẩn/Hiện Sidebar", keyHtml("B") + keyHtml("["), "")}
-        ${row("Mở/Thu toàn bộ cây", keyHtml("Shift+["), g("x") + " (Sidebar)")}
-        ${row("Đổi / Khóa Theme UI", keyHtml("T") + keyHtml("Shift+T"), "")}
-        ${row("Mở bảng hướng dẫn này", keyHtml("?") + keyHtml("F1"), g("select"))}
+        ${row("Chuyển 6 Tab chính", g("lbrb"))}
+        ${row("Menu nhanh 3 mục", g("start"))}
+        ${row("Đổi gợi ý (trong Menu)", g("y"))}
+        ${row("Tìm kiếm nhanh", g("y"))}
+        ${row("Mở/Thu cây thư mục (Sidebar)", g("x"))}
+        ${row("Mở bảng hướng dẫn này", g("select"))}
       </div>
       <div class="ks-help-sec">
         <h4>Chế độ Đọc bài (Reader)</h4>
-        ${row("Đổi Bài viết ↔ Từng chap", keyHtml("V"), g("y"))}
-        ${row("Chap trước / Chap sau", keyHtml("Q/E") + keyHtml("←/→"), g("lbrb"))}
-        ${row("Ẩn/Hiện TOC & Backlinks", keyHtml("[") + keyHtml("]"), g("ltrt"))}
-        ${row("Copy link / Mở Obsidian", keyHtml("C") + keyHtml("O"), "")}
-        ${row("Xem Glossary / Xong Tour", keyHtml("I") + keyHtml("Shift+Enter"), g("x"))}
+        ${row("Đổi Bài viết ↔ Từng chap", g("y"))}
+        ${row("Chap trước / Chap sau", g("lbrb"))}
+        ${row("Nhảy sang TOC / Backlinks", g("ltrt"))}
+        ${row("Xem Glossary / Xong bài Tour", g("x"))}
+        ${row("Thoát bài đọc", g("b"))}
       </div>
       <div class="ks-help-sec">
-        <h4>Đồ thị &amp; Lắp ghép Cơ chế</h4>
-        ${row("Đồ thị: Pan / Khóa Node", keyHtml("WASD") + keyHtml("↑↓←→"), g("dpad"))}
-        ${row("Đồ thị: Zoom / Căn giữa", keyHtml("+/-") + keyHtml("R"), g("ltrt") + g("y"))}
-        ${row("Đồ thị: Kế hoạch / Nhãn", keyHtml("P") + keyHtml("L"), g("x"))}
-        ${row("Ghi chú: Bộ lọc / Sort", keyHtml("F") + keyHtml("Shift+S"), g("x"))}
-        ${row("Cơ chế: Tìm / Lắp-Gỡ / Export", keyHtml("N") + keyHtml("Del") + keyHtml("X"), g("y") + g("x"))}
+        <h4>Đồ thị, Ghi chú &amp; Lắp ghép Cơ chế</h4>
+        ${row("Đồ thị: Pan / Khóa Node", keyHtml("LS", "gp-btn") + keyHtml("D-Pad", "gp-btn"))}
+        ${row("Đồ thị: Zoom / Căn giữa", g("ltrt") + g("y"))}
+        ${row("Đồ thị: Thanh công cụ", g("x"))}
+        ${row("Ghi chú: Nhảy tới Bộ lọc", g("x"))}
+        ${row("Cơ chế: Tìm / Lắp-Gỡ nhanh", g("y") + g("x"))}
       </div>
     `;
   }
@@ -5561,8 +5924,8 @@ const InputNav = (() => {
     const open = typeof force === "boolean" ? force : !modal.classList.contains("open");
     modal.classList.toggle("open", open);
     if (open){
-      renderHelpModal();
-      setTimeout(() => setFocus($("#ksHelpClose")), 20);
+      setHelpTab(stateNav.mode === "gamepad" ? stateNav.padStyle : "keyboard");
+      setTimeout(() => setFocus($("#ksHelpTabs .ks-help-tab.active") || $("#ksHelpClose")), 20);
     } else {
       ensureFocus();
     }
@@ -5869,7 +6232,10 @@ const InputNav = (() => {
     $("#ksHelpClose")?.addEventListener("click", () => toggleHelp(false));
     $("#ksHelpModal")?.addEventListener("click", e => { if (e.target.id === "ksHelpModal") toggleHelp(false); });
     $("#ksPadStyleBtn")?.addEventListener("click", togglePadStyle);
-    $("#ksHelpPadToggle")?.addEventListener("click", togglePadStyle);
+    $("#ksHelpTabs")?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-htab]");
+      if (btn) setHelpTab(btn.dataset.htab);
+    });
 
     window.addEventListener("gamepadconnected", e => {
       const gp = e.gamepad;
@@ -5933,69 +6299,119 @@ const NoteWidgets = (() => {
   }
 
   function mountOneButtonInputLab(host){
-    const STORE_KEY = "ks-input-lab-v1";
-    const DIR_ARROW = { 7:"↖", 8:"↑", 9:"↗", 4:"←", 5:"•", 6:"→", 1:"↙", 2:"↓", 3:"↘" };
-    const MOVES = [
-      // Nhóm 1: 1 nút thuần (Timing / Hold / Mash)
-      { id:"neutral_tap", group:"timing", name:"Neutral Slash", cmd:"5 + ATK", hint:"Bấm đơn giản khi đứng yên", game:"Mọi game hành động", desc:"Tín hiệu cơ bản nhất: bấm 1 nút không kèm hướng." },
-      { id:"mash", group:"timing", name:"Million Stab / Hundred Hand", cmd:"ATK × 4 (nhanh)", hint:"Bấm dồn liên tiếp thật nhanh", game:"DMC / Street Fighter", desc:"Đếm mật độ nhấn (Rapid Tapping) trong cửa sổ < 900ms." },
-      { id:"hold_release", group:"timing", name:"Charge Shot / Negative Edge", cmd:"Giữ ATK (≥0.42s) → Nhả", hint:"Giữ nút đủ đầy thanh rồi nhả ra", game:"DMC / Mega Man / SF", desc:"Kích hoạt chiêu ở thời điểm NHẢ nút (Release Trigger)." },
-      { id:"delay_combo", group:"timing", name:"DMC Combo B (Delay)", cmd:"ATK → ATK … nghỉ … ATK", hint:"Bấm 2 nhịp liền, dừng 0.3–0.6s rồi bấm nhịp 3", game:"Devil May Cry / Bayonetta", desc:"Đo khoảng nghỉ (Pause Window) để rẽ nhánh combo chỉ với 1 nút." },
+    const STORE_KEY = "ks-input-lab-v2";
 
-      // Nhóm 2: Hướng đơn & Lock-On (DMC Style)
-      { id:"cmd_fwd", group:"dmc", name:"Forward Overhead", cmd:"6 (→) + ATK", hint:"Giữ Tiến + ATK", game:"Fighting / Action", desc:"Command Normal theo hướng tiến." },
-      { id:"cmd_back", group:"dmc", name:"Retreat Backfist", cmd:"4 (←) + ATK", hint:"Giữ Lùi + ATK", game:"Fighting / Action", desc:"Command Normal theo hướng lùi." },
-      { id:"cmd_down", group:"dmc", name:"Low Sweep", cmd:"2 (↓) + ATK", hint:"Giữ Xuống + ATK", game:"Fighting / Smash", desc:"Command Normal ngồi / quét thấp." },
-      { id:"dmc_stinger", group:"dmc", name:"Stinger", cmd:"LOCK + 6 (→) + ATK", hint:"Giữ Shift/R1 + Tiến + ATK", game:"Devil May Cry", desc:"Tầng modifier Lock-On nhân đôi toàn bộ bộ chiêu 1 nút." },
-      { id:"dmc_hightime", group:"dmc", name:"High Time", cmd:"LOCK + 4 (←) + ATK", hint:"Giữ Shift/R1 + Lùi + ATK", game:"Devil May Cry", desc:"Đòn hất tung đối thủ lên không kinh điển của Dante/Vergil." },
+    // Uniform inline SVG arrows (exact same stroke weight & arrowhead across all 8 directions & fonts)
+    function dirSvg(d){
+      if (d === 5){
+        return `<svg class="ks-ilab-svg-arrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>`;
+      }
+      const DEG = { 8:0, 9:45, 6:90, 3:135, 2:180, 1:225, 4:270, 7:315 };
+      const rot = DEG[d] ?? 0;
+      return `<svg class="ks-ilab-svg-arrow" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(${rot} 12 12)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5.5"/><polyline points="6.5,11 12,5 17.5,11"/></g></svg>`;
+    }
 
-      // Nhóm 3: Motion Inputs (Fighting Games & DMC nâng cao)
-      { id:"qcf", group:"motion", name:"Hadouken (QCF)", cmd:"236 (↓↘→) + ATK", hint:"Miết cung 1/4 từ Xuống sang Tiến + ATK", game:"Street Fighter", desc:"Motion input chuẩn mực nhất lịch sử game đối kháng." },
-      { id:"qcb", group:"motion", name:"Tatsumaki (QCB)", cmd:"214 (↓↙←) + ATK", hint:"Miết cung 1/4 từ Xuống sang Lùi + ATK", game:"Street Fighter", desc:"Cung 1/4 ngược chiều — cùng 1 nút nhưng đổi quỹ đạo hướng." },
-      { id:"dp", group:"motion", name:"Shoryuken (Dragon Punch)", cmd:"623 (→↓↘) + ATK", hint:"Miết chữ Z: Tiến → Xuống → Tiến/Chéo + ATK", game:"Street Fighter (Sakurai B-18)", desc:"Ví dụ kinh điển về Execution Barrier như một biến cân bằng." },
-      { id:"hcf", group:"motion", name:"Half Circle Forward", cmd:"41236 (←↙↓↘→) + ATK", hint:"Miết nửa vòng từ Lùi qua Xuống sang Tiến + ATK", game:"Guilty Gear / KOF", desc:"Độ dài chuỗi lớn hơn → rủi ro trượt cao hơn → sát thương cao hơn." },
-      { id:"b2f", group:"motion", name:"Shuffle / Back-to-Forward", cmd:"4 → 6 (← →) + ATK", hint:"Gạt Lùi rồi vẩy nhanh Tiến + ATK", game:"DMC / Guile (SF)", desc:"Đảo chiều đột ngột trong ~340ms (Back-to-Forward / Charge)." },
-      { id:"double_fwd", group:"motion", name:"Dash Attack / Flick", cmd:"6, 6 (→ →) + ATK", hint:"Nhấp đúp Tiến thật nhanh + ATK", game:"Smash / Action RPG", desc:"Phát hiện 2 lần chạm cùng hướng có neutral ở giữa." },
-      { id:"full_360", group:"motion", name:"360° Spinning Piledriver", cmd:"360° (↑↓←→) + ATK", hint:"Xoay đủ 4 hướng chính rồi bấm ATK", game:"Street Fighter (Zangief)", desc:"Input buffer chấp nhận đủ 4 hướng chính trong 550ms (SF6 leniency)." }
+    const GENRES = [
+      {
+        id: "fighting",
+        label: "🥊 Đối kháng (Fighting Games)",
+        subtitle: "Street Fighter · Guilty Gear · Tekken · KOF — Motion Inputs, Command Normals & Negative Edge",
+        useLock: false,
+        groups: [
+          ["timing", "Nhóm 1 · 1 Nút Thuần — Nhịp độ & Negative Edge"],
+          ["normal", "Nhóm 2 · Command Normals (Hướng đơn & Hướng chéo)"],
+          ["motion", "Nhóm 3 · Motion Inputs Kinh Điển (Cần gạt 8 hướng)"]
+        ],
+        moves: [
+          { id:"fg_neutral", group:"timing", name:"Standing Normal", cmd:"5 + ATK", hint:"Bấm ATK khi đứng yên", game:"Mọi game đối kháng", desc:"Đòn đứng cơ bản ở trạng thái Neutral." },
+          { id:"fg_mash", group:"timing", name:"Hundred Hand Slap (Mash)", cmd:"ATK × 4 (nhanh)", hint:"Bấm dồn ATK liên tiếp ≥ 4 lần", game:"Street Fighter (E. Honda / Chun-Li)", desc:"Tách chiêu đặc biệt bằng tần suất bấm nhanh (Rapid Tapping)." },
+          { id:"fg_neg_edge", group:"timing", name:"Negative Edge (Release)", cmd:"Giữ ATK (≥0.42s) → Nhả", hint:"Giữ ATK đầy thanh rồi NHẢ nút", game:"Street Fighter / Guilty Gear", desc:"Kích hoạt chiêu ở cạnh xuống (Release Trigger) thay vì lúc bấm." },
+
+          { id:"fg_fwd", group:"normal", name:"Forward Overhead", cmd:"6 (→) + ATK", hint:"Giữ Tiến + ATK", game:"Street Fighter / Tekken", desc:"Command Normal tiến tới — thường dùng để phá thế thủ ngồi." },
+          { id:"fg_back", group:"normal", name:"Back Command Normal", cmd:"4 (←) + ATK", hint:"Giữ Lùi + ATK", game:"Fighting Games", desc:"Đòn lùi giữ khoảng cách hoặc anti-air nhanh." },
+          { id:"fg_down", group:"normal", name:"Crouching Low", cmd:"2 (↓) + ATK", hint:"Giữ Xuống + ATK", game:"Fighting Games", desc:"Đòn ngồi đánh tầm thấp." },
+          { id:"fg_diag", group:"normal", name:"Down-Forward Sweep (Chéo)", cmd:"3 (↘) + ATK", hint:"Giữ Xuống + Tiến (chéo 3) + ATK", game:"Tekken / Guilty Gear", desc:"Command Normal hướng chéo — kiểm tra khả năng nhận tổ hợp 2 trục đồng thời." },
+
+          { id:"fg_qcf", group:"motion", name:"Hadouken (QCF)", cmd:"236 (↓↘→) + ATK", hint:"Miết cung 1/4 tiến: Xuống → Chéo → Tiến + ATK", game:"Street Fighter", desc:"Motion input phổ biến nhất lịch sử game đối kháng." },
+          { id:"fg_qcb", group:"motion", name:"Tatsumaki (QCB)", cmd:"214 (↓↙←) + ATK", hint:"Miết cung 1/4 lùi: Xuống → Chéo → Lùi + ATK", game:"Street Fighter", desc:"Cung 1/4 ngược chiều — tách thêm chiêu cùng 1 nút ATK." },
+          { id:"fg_dp", group:"motion", name:"Shoryuken (Dragon Punch)", cmd:"623 (→↓↘) + ATK", hint:"Miết chữ Z: Tiến → Xuống → Chéo/Tiến + ATK", game:"Street Fighter (Sakurai B-18)", desc:"Ví dụ kinh điển về Execution Barrier như một biến cân bằng sức mạnh." },
+          { id:"fg_hcf", group:"motion", name:"Half Circle Forward", cmd:"41236 (←↙↓↘→) + ATK", hint:"Miết nửa vòng từ Lùi qua Xuống sang Tiến + ATK", game:"Guilty Gear / KOF", desc:"Chuỗi dài hơn → khó bấm hơn trong thực chiến → thưởng sát thương cao hơn." },
+          { id:"fg_charge", group:"motion", name:"Sonic Boom (Back → Forward)", cmd:"4 → 6 (← rồi →) + ATK", hint:"Gạt Lùi rồi vẩy nhanh Tiến + ATK", game:"Street Fighter (Guile)", desc:"Đảo chiều ngang đột ngột từ thủ sang công." },
+          { id:"fg_360", group:"motion", name:"360° Spinning Piledriver", cmd:"360° (↑↓←→) + ATK", hint:"Xoay đủ 4 hướng chính trong 0.56s + ATK", game:"Street Fighter (Zangief)", desc:"Input buffer chấp nhận đủ 4 hướng chính (SF6 shortcut leniency)." }
+        ]
+      },
+      {
+        id: "stylish",
+        label: "⚔️ Stylish Action (DMC / Bayonetta)",
+        subtitle: "Devil May Cry · Bayonetta · Ninja Gaiden — Delay Combo, Lock-On Directional & Charge",
+        useLock: true,
+        groups: [
+          ["timing", "Nhóm 1 · 1 Nút Thuần — Combo Nhịp, Mash & Charge"],
+          ["lockon", "Nhóm 2 · Lock-On + Hướng (Đặc sản Devil May Cry)"],
+          ["motion", "Nhóm 3 · Motion & Flick Nâng Cao"]
+        ],
+        moves: [
+          { id:"sa_combo_a", group:"timing", name:"Combo A (Neutral Slash)", cmd:"5 + ATK", hint:"Bấm ATK ở trạng thái tự do", game:"Devil May Cry / Bayonetta", desc:"Chuỗi chém cơ bản khi bấm đều tay." },
+          { id:"sa_delay", group:"timing", name:"Combo B (Delay Pause)", cmd:"ATK → ATK … nghỉ … ATK", hint:"Bấm 2 nhịp nhanh, nghỉ 0.26–0.68s rồi bấm nhịp 3", game:"Devil May Cry / Bayonetta", desc:"Đo khoảng nghỉ giữa các lần bấm để rẽ nhánh combo chỉ với 1 nút." },
+          { id:"sa_mash", group:"timing", name:"Million Stab (Crazy Mash)", cmd:"ATK × 4 (nhanh)", hint:"Bấm dồn ATK liên tiếp ≥ 4 lần", game:"Devil May Cry 3/4/5", desc:"Bấm dồn liên tục để nối chuỗi đâm tốc độ cao." },
+          { id:"sa_charge", group:"timing", name:"Charge Shot / Round Trip", cmd:"Giữ ATK (≥0.42s) → Nhả", hint:"Giữ ATK đầy thanh rồi NHẢ nút", game:"Devil May Cry (Nero / Dante)", desc:"Vừa đánh chiêu khác vừa giữ nút, nhả ra đúng nhịp để bắn đạn nạp." },
+
+          { id:"sa_stinger", group:"lockon", name:"Stinger", cmd:"LOCK + 6 (→) + ATK", hint:"Giữ Shift/R1 + Tiến + ATK", game:"Devil May Cry", desc:"Tầng modifier Lock-On biến hướng Tiến + ATK thành đòn lao xuyên cực nhanh." },
+          { id:"sa_hightime", group:"lockon", name:"High Time", cmd:"LOCK + 4 (←) + ATK", hint:"Giữ Shift/R1 + Lùi + ATK", game:"Devil May Cry", desc:"Giữ Lock-On + Lùi + ATK để hất tung đối thủ lên không mở Aerial Combo." },
+          { id:"sa_lock_down", group:"lockon", name:"Helm Breaker / Slam", cmd:"LOCK + 2 (↓) + ATK", hint:"Giữ Shift/R1 + Xuống + ATK", game:"Devil May Cry", desc:"Biến thể Lock-On hướng xuống." },
+          { id:"sa_lock_diag", group:"lockon", name:"Diagonal Lock-On Slash", cmd:"LOCK + 3/1 (↘/↙) + ATK", hint:"Giữ Shift/R1 + Chéo xuống (3 hoặc 1) + ATK", game:"Stylish Action", desc:"Kiểm tra nhận diện hướng chéo khi đang giữ nút Modifier Lock-On." },
+
+          { id:"sa_shuffle", group:"motion", name:"Shuffle / Back-to-Forward", cmd:"(LOCK) 4 → 6 + ATK", hint:"Gạt Lùi rồi vẩy nhanh Tiến + ATK (có/không Lock)", game:"Devil May Cry 4/5 (Nero)", desc:"Lùi né đòn rồi vẩy tới phản công chỉ với 1 nút chém." },
+          { id:"sa_dash", group:"motion", name:"Dash Slash (Double-Tap)", cmd:"6, 6 (→ →) + ATK", hint:"Nhấp đúp Tiến nhanh + ATK", game:"Action RPG / Stylish Action", desc:"Bắt 2 lần gạt cùng hướng có neutral ở giữa để kích hoạt đòn lướt chém." },
+          { id:"sa_360", group:"motion", name:"360° Red Hot Night / Spin", cmd:"360° (↑↓←→) + ATK", hint:"Xoay đủ 4 hướng chính rồi bấm ATK", game:"Devil May Cry 5 / Ninja Gaiden", desc:"Đòn xoay 360° đặc biệt cho phép bổ sung thêm chiêu lớn mà không cần thêm nút." }
+        ]
+      }
     ];
 
-    let found = {};
-    try { found = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { found = {}; }
+    let store = { genre: "fighting", found: {} };
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (parsed && typeof parsed === "object"){
+        store.genre = GENRES.some(g => g.id === parsed.genre) ? parsed.genre : "fighting";
+        store.found = parsed.found && typeof parsed.found === "object" ? parsed.found : {};
+      }
+    } catch (e) {}
+
     let showHints = false;
     let capturing = false;
     let rafId = null;
     let lastTick = performance.now();
 
-    // Live input state
-    const keys = { u:false, d:false, l:false, r:false, atk:false, lock:false };
+    // Live input state (use physical e.code Set to support IME, Shift & flawless diagonals!)
+    const pressedCodes = new Set();
     const padState = { dir:5, atk:false, lock:false };
-    const mouseState = { dir:5, atk:false, lock:false };
+    const mouseState = { dir:5, atk:false, lock:false, draggingGate:false };
     let curDir = 5, curAtk = false, curLock = false;
     let atkDownAt = 0;
-    let dirHist = [];   // { dir, t }
-    let tapTimes = [];  // timestamps of recent ATK presses
-    let logRows = [];   // { dir, atk, rel, lock, frames }
-    let gpPrevAtk = false, gpPrevSelect = false;
+    let dirHist = [];
+    let tapTimes = [];
+    let logRows = [];
+    let gpPrevSelect = false;
 
-    function saveFound(){
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(found)); } catch (e) {}
-    }
+    function activeGenre(){ return GENRES.find(g => g.id === store.genre) || GENRES[0]; }
+    function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
 
     host.innerHTML = `
       <div class="ks-ilab" id="ksIlabRoot">
         <div class="ks-ilab-head">
           <div class="ks-ilab-title">
             <b>🎮 One-Button Input Lab — 1 Nút Tấn Công Có Bao Nhiêu Đòn?</b>
-            <small>Chỉ dùng 1 nút <b>ATK</b> + Hướng 8 chiều + Timing + Lock-On để khám phá 16 dạng input (Fighting Games &amp; DMC)</small>
+            <small id="ilabGenreSub"></small>
           </div>
           <div class="ks-ilab-controls">
             <button type="button" class="ks-ilab-btn" id="ilabToggleCapture">▶ Bắt đầu tập (Khóa phím/tay cầm)</button>
             <button type="button" class="ks-ilab-btn" id="ilabToggleHint">👁 Hiện công thức</button>
-            <button type="button" class="ks-ilab-btn" id="ilabReset">↺ Reset</button>
+            <button type="button" class="ks-ilab-btn" id="ilabReset">↺ Reset dòng game này</button>
           </div>
         </div>
+        <div class="ks-ilab-genres" id="ilabGenreTabs"></div>
         <div class="ks-ilab-prog-wrap">
-          <b id="ilabCount">0 / ${MOVES.length}</b>
+          <b id="ilabCount">0 / 0</b>
           <div class="ks-ilab-prog-bar"><i id="ilabProgFill"></i></div>
           <span class="muted" id="ilabStatus">Sẵn sàng — bấm nút trên màn hình hoặc bật "Bắt đầu tập"</span>
         </div>
@@ -6008,13 +6424,13 @@ const NoteWidgets = (() => {
             <div class="ks-ilab-banner" id="ilabBanner">
               <div>
                 <div class="ks-ilab-move-name" id="ilabMoveName">Chờ tín hiệu đầu vào...</div>
-                <div class="ks-ilab-move-meta" id="ilabMoveMeta">Thử bấm ATK, giữ rồi nhả, bấm dồn 4 lần, hoặc miết ↓↘→ + ATK!</div>
+                <div class="ks-ilab-move-meta" id="ilabMoveMeta">Thử bấm ATK, giữ chéo (↓+→), giữ rồi nhả, hoặc miết ↓↘→ + ATK!</div>
               </div>
               <span class="ks-ilab-new-badge" id="ilabNewBadge" style="display:none">MỚI KHÁM PHÁ!</span>
             </div>
             <div class="ks-ilab-pad-row">
               <div class="ks-ilab-gate" id="ilabGate">
-                ${[7,8,9,4,5,6,1,2,3].map(d => `<button type="button" class="ks-ilab-dir-btn" data-dir="${d}" title="Hướng ${d}">${DIR_ARROW[d]}</button>`).join("")}
+                ${[7,8,9,4,5,6,1,2,3].map(d => `<button type="button" class="ks-ilab-dir-btn" data-dir="${d}" title="Hướng ${d}">${dirSvg(d)}</button>`).join("")}
               </div>
               <div class="ks-ilab-actions">
                 <button type="button" class="ks-ilab-atk-btn" id="ilabAtkBtn"><span>ATK</span><small>J / Space / X</small></button>
@@ -6027,8 +6443,8 @@ const NoteWidgets = (() => {
               <span id="ilabChargeLabel">0ms</span>
             </div>
             <div class="ks-ilab-hint-bar">
-              <span>⌨️ <b>WASD / ↑↓←→</b>: Hướng · <b>J / Space</b>: ATK · <b>Shift</b>: Lock-On · <b>Esc</b>: Thoát chế độ tập</span>
-              <span>🎮 <b>D-Pad / LS</b>: Hướng · <b>A/✕ · X/□</b>: ATK · <b>RB/R1</b>: Lock-On</span>
+              <span>⌨️ <b>WASD / ↑↓←→</b>: 8 hướng (giữ 2 phím cho chéo) · <b>J / Space</b>: ATK · <b>Shift</b>: Lock-On · <b>Esc</b>: Thoát</span>
+              <span>🎮 <b>D-Pad / LS</b>: 8 hướng · <b>A/✕ · X/□</b>: ATK · <b>RB/R1</b>: Lock-On</span>
             </div>
           </div>
         </div>
@@ -6047,10 +6463,12 @@ const NoteWidgets = (() => {
     const chargeLabelEl = q("#ilabChargeLabel");
     const captureBtn = q("#ilabToggleCapture");
     const hintBtn = q("#ilabToggleHint");
+    const lockBtn = q("#ilabLockBtn");
 
     function setCapturing(on){
       capturing = !!on;
       window.__KS_WIDGET_CAPTURE__ = capturing;
+      if (!capturing) pressedCodes.clear();
       rootEl.classList.toggle("is-capturing", capturing);
       captureBtn.classList.toggle("active", capturing);
       captureBtn.textContent = capturing ? "⏹ Đang ghi nhận Input (Esc để thoát)" : "▶ Bắt đầu tập (Khóa phím/tay cầm)";
@@ -6059,9 +6477,13 @@ const NoteWidgets = (() => {
         : "Sẵn sàng — bấm nút trên màn hình hoặc bật \"Bắt đầu tập\"";
     }
 
-    function computeDirFromKeys(){
-      const dx = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
-      const dy = (keys.u ? 1 : 0) - (keys.d ? 1 : 0);
+    function computeDirFromKeyboard(){
+      const u = pressedCodes.has("KeyW") || pressedCodes.has("ArrowUp");
+      const d = pressedCodes.has("KeyS") || pressedCodes.has("ArrowDown");
+      const l = pressedCodes.has("KeyA") || pressedCodes.has("ArrowLeft");
+      const r = pressedCodes.has("KeyD") || pressedCodes.has("ArrowRight");
+      const dx = (r ? 1 : 0) - (l ? 1 : 0);
+      const dy = (u ? 1 : 0) - (d ? 1 : 0);
       return 5 + dx + dy * 3;
     }
 
@@ -6075,7 +6497,7 @@ const NoteWidgets = (() => {
       logEl.innerHTML = logRows.map(r => `
         <div class="ks-ilab-log-row ${r.atk ? "has-atk" : ""} ${r.rel ? "has-rel" : ""}">
           <span class="ks-ilab-f">${Math.min(99, r.frames)}f</span>
-          <span class="ks-ilab-arrow">${DIR_ARROW[r.dir] || "•"}</span>
+          <span class="ks-ilab-arrow">${dirSvg(r.dir)}</span>
           <span style="color:var(--muted);font-size:10px">${r.dir}</span>
           ${r.atk ? `<span class="ks-ilab-tag atk">ATK</span>` : ""}
           ${r.rel ? `<span class="ks-ilab-tag rel">REL</span>` : ""}
@@ -6103,66 +6525,62 @@ const NoteWidgets = (() => {
       return false;
     }
 
+    function has360(now){
+      const recent = dirHist.filter(x => now - x.t <= 560).map(x => x.dir);
+      const hitU = recent.some(d => d === 7 || d === 8 || d === 9);
+      const hitD = recent.some(d => d === 1 || d === 2 || d === 3);
+      const hitL = recent.some(d => d === 1 || d === 4 || d === 7);
+      const hitR = recent.some(d => d === 3 || d === 6 || d === 9);
+      return hitU && hitD && hitL && hitR;
+    }
+
     function detectOnPress(now){
       tapTimes.push(now);
       tapTimes = tapTimes.filter(t => now - t <= 950);
+      const g = activeGenre().id;
 
-      // 1. 360° (all 4 cardinals in 560ms)
-      const recent360 = dirHist.filter(x => now - x.t <= 560).map(x => x.dir);
-      const hitU = recent360.some(d => d === 7 || d === 8 || d === 9);
-      const hitD = recent360.some(d => d === 1 || d === 2 || d === 3);
-      const hitL = recent360.some(d => d === 1 || d === 4 || d === 7);
-      const hitR = recent360.some(d => d === 3 || d === 6 || d === 9);
-      if (hitU && hitD && hitL && hitR) return "full_360";
+      if (g === "fighting"){
+        if (has360(now)) return "fg_360";
+        if (hasSeq([[4,1], [2,1,3], [6,3]], 500, now) && (curDir === 6 || curDir === 3)) return "fg_hcf";
+        if (hasSeq([[6,3], [2,1,3], [3,6]], 400, now) && (curDir === 3 || curDir === 6)) return "fg_dp";
+        if (hasSeq([[2], [3,6]], 340, now) && curDir === 6) return "fg_qcf";
+        if (hasSeq([[2], [1,4]], 340, now) && curDir === 4) return "fg_qcb";
+        if (hasSeq([[4,1], [6,3]], 360, now) && (curDir === 6 || curDir === 3)) return "fg_charge";
+        if (tapTimes.length >= 4) return "fg_mash";
+        if (curDir === 3) return "fg_diag";
+        if (curDir === 6 || curDir === 9) return "fg_fwd";
+        if (curDir === 4 || curDir === 7 || curDir === 1) return "fg_back";
+        if (curDir === 2) return "fg_down";
+        return "fg_neutral";
+      }
 
-      // 2. Half Circle Forward (4 -> 2 -> 6)
-      if (hasSeq([[4,1], [2,1,3], [6,3]], 500, now) && (curDir === 6 || curDir === 3 || recent360.at(-1) === 6)) return "hcf";
-
-      // 3. Dragon Punch / Shoryuken (6 -> 2 -> 3/6)
-      if (hasSeq([[6,3], [2,1,3], [3,6]], 400, now) && (curDir === 3 || curDir === 6)) return "dp";
-
-      // 4. Quarter Circle Forward (2 -> 3/6 -> 6 or 2 -> 6 fast)
-      if (hasSeq([[2], [3,6]], 340, now) && (curDir === 6 || curDir === 3)) return "qcf";
-
-      // 5. Quarter Circle Back (2 -> 1/4 -> 4 or 2 -> 4 fast)
-      if (hasSeq([[2], [1,4]], 340, now) && (curDir === 4 || curDir === 1)) return "qcb";
-
-      // 6. Back-to-Forward (4 -> 6)
-      if (hasSeq([[4,1], [6,3]], 360, now) && (curDir === 6 || curDir === 3)) return "b2f";
-
-      // 7. Double Tap Forward (6 -> 5 -> 6)
-      if (hasSeq([6, 5, 6], 380, now) && curDir === 6) return "double_fwd";
-
-      // 8. Rapid Mash (>= 4 presses in 900ms)
-      if (tapTimes.length >= 4) return "mash";
-
-      // 9. Delay Combo (press1 -> <260ms -> press2 -> 260..680ms -> press3)
+      // Stylish Action (DMC / Bayonetta)
+      if (has360(now)) return "sa_360";
+      if (hasSeq([[4,1], [6,3]], 380, now) && (curDir === 6 || curDir === 3)) return "sa_shuffle";
+      if (hasSeq([6, 5, 6], 380, now) && curDir === 6) return "sa_dash";
+      if (tapTimes.length >= 4) return "sa_mash";
       if (tapTimes.length >= 3){
         const n = tapTimes.length;
         const gap1 = tapTimes[n - 2] - tapTimes[n - 3];
         const gap2 = tapTimes[n - 1] - tapTimes[n - 2];
-        if (gap1 <= 260 && gap2 >= 260 && gap2 <= 680) return "delay_combo";
+        if (gap1 <= 260 && gap2 >= 260 && gap2 <= 680) return "sa_delay";
       }
-
-      // 10-11. DMC Lock-On specials
-      if (curLock && (curDir === 6 || curDir === 3 || curDir === 9)) return "dmc_stinger";
-      if (curLock && (curDir === 4 || curDir === 1 || curDir === 7)) return "dmc_hightime";
-
-      // 12-14. Command Normals
-      if (curDir === 6 || curDir === 3 || curDir === 9) return "cmd_fwd";
-      if (curDir === 4 || curDir === 1 || curDir === 7) return "cmd_back";
-      if (curDir === 2) return "cmd_down";
-
-      // 15. Neutral Tap
-      return "neutral_tap";
+      if (curLock){
+        if (curDir === 3 || curDir === 1) return "sa_lock_diag";
+        if (curDir === 6 || curDir === 9) return "sa_stinger";
+        if (curDir === 4 || curDir === 7) return "sa_hightime";
+        if (curDir === 2) return "sa_lock_down";
+      }
+      return "sa_combo_a";
     }
 
     function triggerMove(id){
-      const m = MOVES.find(x => x.id === id);
+      const g = activeGenre();
+      const m = g.moves.find(x => x.id === id);
       if (!m) return;
-      const isNew = !found[id];
-      found[id] = (found[id] || 0) + 1;
-      saveFound();
+      const isNew = !store.found[id];
+      store.found[id] = (store.found[id] || 0) + 1;
+      saveStore();
 
       moveNameEl.textContent = `${m.name}  [${m.cmd}]`;
       moveMetaEl.textContent = `${m.game} — ${m.desc}`;
@@ -6170,29 +6588,54 @@ const NoteWidgets = (() => {
       bannerEl.classList.remove("flash");
       void bannerEl.offsetWidth;
       bannerEl.classList.add("flash");
+      renderGenreTabs();
+      renderChecklist();
+    }
+
+    function renderGenreTabs(){
+      q("#ilabGenreTabs").innerHTML = GENRES.map(g => {
+        const done = g.moves.filter(m => store.found[m.id] > 0).length;
+        return `<button type="button" class="ks-ilab-genre-tab ${g.id === store.genre ? "active" : ""}" data-genre="${g.id}">
+          <span>${esc(g.label)}</span>
+          <span class="ks-ilab-genre-badge">${done}/${g.moves.length}</span>
+        </button>`;
+      }).join("");
+      q("#ilabGenreTabs").querySelectorAll("[data-genre]").forEach(btn => {
+        btn.onclick = () => {
+          store.genre = btn.dataset.genre;
+          saveStore();
+          dirHist = [];
+          tapTimes = [];
+          syncGenreUI();
+        };
+      });
+    }
+
+    function syncGenreUI(){
+      const g = activeGenre();
+      q("#ilabGenreSub").textContent = g.subtitle;
+      lockBtn.style.opacity = g.useLock ? "1" : "0.42";
+      lockBtn.title = g.useLock ? "Giữ Lock-On (Shift / R1) để tung chiêu DMC" : "Dòng Đối kháng không yêu cầu Lock-On";
+      renderGenreTabs();
       renderChecklist();
     }
 
     function renderChecklist(){
-      const total = MOVES.length;
-      const done = MOVES.filter(m => found[m.id] > 0).length;
+      const g = activeGenre();
+      const total = g.moves.length;
+      const done = g.moves.filter(m => store.found[m.id] > 0).length;
       q("#ilabCount").textContent = `${done} / ${total} dạng Input`;
       q("#ilabProgFill").style.width = `${Math.round((done / total) * 100)}%`;
 
-      const groups = [
-        ["timing", "Nhóm 1 · 1 Nút Thuần — Nhịp độ & Giữ/Thả (Timing / Negative Edge)"],
-        ["dmc", "Nhóm 2 · Hướng Đơn & Lock-On (Devil May Cry Style)"],
-        ["motion", "Nhóm 3 · Motion Inputs (Game Đối Kháng & Action Nâng Cao)"]
-      ];
-      q("#ilabChecklist").innerHTML = groups.map(([gid, title]) => {
-        const list = MOVES.filter(m => m.group === gid);
-        const gDone = list.filter(m => found[m.id] > 0).length;
+      q("#ilabChecklist").innerHTML = g.groups.map(([gid, title]) => {
+        const list = g.moves.filter(m => m.group === gid);
+        const gDone = list.filter(m => store.found[m.id] > 0).length;
         return `
           <div>
             <div class="ks-ilab-ghead">${esc(title)} (${gDone}/${list.length})</div>
             <div class="ks-ilab-grid">
               ${list.map(m => {
-                const cnt = found[m.id] || 0;
+                const cnt = store.found[m.id] || 0;
                 const ok = cnt > 0;
                 return `
                   <div class="ks-ilab-card ${ok ? "found" : ""}">
@@ -6216,7 +6659,7 @@ const NoteWidgets = (() => {
         b.classList.toggle("lit", Number(b.dataset.dir) === curDir);
       });
       q("#ilabAtkBtn").classList.toggle("lit", curAtk);
-      q("#ilabLockBtn").classList.toggle("lit", curLock);
+      lockBtn.classList.toggle("lit", curLock);
       if (curAtk && atkDownAt){
         const heldMs = Math.round(now - atkDownAt);
         const pct = Math.min(100, Math.round((heldMs / 420) * 100));
@@ -6229,10 +6672,13 @@ const NoteWidgets = (() => {
     }
 
     function syncState(now){
-      const kbDir = computeDirFromKeys();
+      const kbDir = computeDirFromKeyboard();
+      const kbAtk = pressedCodes.has("KeyJ") || pressedCodes.has("Space");
+      const kbLock = pressedCodes.has("ShiftLeft") || pressedCodes.has("ShiftRight");
+
       const nextDir = mouseState.dir !== 5 ? mouseState.dir : (padState.dir !== 5 ? padState.dir : kbDir);
-      const nextAtk = !!(keys.atk || padState.atk || mouseState.atk);
-      const nextLock = !!(keys.lock || padState.lock || mouseState.lock);
+      const nextAtk = !!(kbAtk || padState.atk || mouseState.atk);
+      const nextLock = !!(kbLock || padState.lock || mouseState.lock);
 
       const dirChanged = nextDir !== curDir;
       const atkPressed = nextAtk && !curAtk;
@@ -6257,7 +6703,7 @@ const NoteWidgets = (() => {
         atkDownAt = 0;
         if (heldMs >= 420){
           pushLog(curDir, false, true, curLock);
-          triggerMove("hold_release");
+          triggerMove(activeGenre().id === "fighting" ? "fg_neg_edge" : "sa_charge");
         } else {
           pushLog(curDir, false, false, curLock);
         }
@@ -6267,7 +6713,7 @@ const NoteWidgets = (() => {
       updateVisuals(now);
     }
 
-    function pollWidgetGamepad(now){
+    function pollWidgetGamepad(){
       if (!capturing) return;
       const pads = navigator.getGamepads ? navigator.getGamepads() : [];
       const gp = [...pads].find(p => p && p.connected);
@@ -6278,20 +6724,33 @@ const NoteWidgets = (() => {
       if (sel && !gpPrevSelect){ setCapturing(false); gpPrevSelect = sel; return; }
       gpPrevSelect = sel;
 
-      let dx = 0, dy = 0;
-      if (b[14]?.pressed || (ax[0] || 0) < -0.35) dx = -1;
-      else if (b[15]?.pressed || (ax[0] || 0) > 0.35) dx = 1;
-      if (b[12]?.pressed || (ax[1] || 0) < -0.35) dy = 1;
-      else if (b[13]?.pressed || (ax[1] || 0) > 0.35) dy = -1;
+      // 1) D-Pad 8-way (independent axes so Up+Right / Down+Right diagonals always work)
+      let dx = (b[15]?.pressed ? 1 : 0) - (b[14]?.pressed ? 1 : 0);
+      let dy = (b[12]?.pressed ? 1 : 0) - (b[13]?.pressed ? 1 : 0);
+
+      // 2) Left Stick 8-way polar sector (radial deadzone 0.26, 45° equal slices → smooth diagonals!)
+      if (dx === 0 && dy === 0){
+        const lx = ax[0] || 0;
+        const ly = -(ax[1] || 0); // invert Y so +1 is Up
+        const mag = Math.hypot(lx, ly);
+        if (mag > 0.26){
+          const deg = ((Math.atan2(ly, lx) * 180 / Math.PI) + 360) % 360;
+          const sector = Math.round(deg / 45) % 8;
+          // sector: 0=R, 1=UR, 2=U, 3=UL, 4=L, 5=DL, 6=D, 7=DR
+          const MAP_DX = [1, 1, 0, -1, -1, -1, 0, 1];
+          const MAP_DY = [0, 1, 1, 1, 0, -1, -1, -1];
+          dx = MAP_DX[sector];
+          dy = MAP_DY[sector];
+        }
+      }
       padState.dir = 5 + dx + dy * 3;
       padState.atk = !!(b[0]?.pressed || b[2]?.pressed); // A/Cross or X/Square
       padState.lock = !!(b[5]?.pressed || b[7]?.pressed); // RB/R1 or RT/R2
-      gpPrevAtk = padState.atk;
     }
 
     function loop(now){
       if (!host.isConnected){ cleanup(); return; }
-      pollWidgetGamepad(now);
+      pollWidgetGamepad();
       syncState(now);
       if (now - lastTick >= 16.6){
         const steps = Math.max(1, Math.floor((now - lastTick) / 16.6));
@@ -6305,27 +6764,27 @@ const NoteWidgets = (() => {
       rafId = requestAnimationFrame(loop);
     }
 
-    // Keyboard listeners (only active when capturing)
+    const TRACKED_CODES = new Set([
+      "KeyW","KeyA","KeyS","KeyD",
+      "ArrowUp","ArrowDown","ArrowLeft","ArrowRight",
+      "KeyJ","Space","ShiftLeft","ShiftRight"
+    ]);
     function onKey(e, down){
       if (!capturing) return;
-      const k = e.key.toLowerCase();
-      if (down && e.key === "Escape"){ e.preventDefault(); setCapturing(false); return; }
-      let handled = true;
-      if (k === "w" || e.key === "ArrowUp") keys.u = down;
-      else if (k === "s" || e.key === "ArrowDown") keys.d = down;
-      else if (k === "a" || e.key === "ArrowLeft") keys.l = down;
-      else if (k === "d" || e.key === "ArrowRight") keys.r = down;
-      else if (k === "j" || e.key === " ") keys.atk = down;
-      else if (e.key === "Shift") keys.lock = down;
-      else handled = false;
-      if (handled){ e.preventDefault(); syncState(performance.now()); }
+      if (down && e.code === "Escape"){ e.preventDefault(); setCapturing(false); return; }
+      if (!TRACKED_CODES.has(e.code)) return;
+      e.preventDefault();
+      if (down) pressedCodes.add(e.code);
+      else pressedCodes.delete(e.code);
+      syncState(performance.now());
     }
     const onKD = e => onKey(e, true);
     const onKU = e => onKey(e, false);
+    const onBlur = () => { pressedCodes.clear(); syncState(performance.now()); };
     window.addEventListener("keydown", onKD, true);
     window.addEventListener("keyup", onKU, true);
+    window.addEventListener("blur", onBlur);
 
-    // On-screen clickable arcade controls
     captureBtn.onclick = () => setCapturing(!capturing);
     hintBtn.onclick = () => {
       showHints = !showHints;
@@ -6334,38 +6793,56 @@ const NoteWidgets = (() => {
       renderChecklist();
     };
     q("#ilabReset").onclick = () => {
-      found = {};
-      saveFound();
+      const g = activeGenre();
+      for (const m of g.moves) delete store.found[m.id];
+      saveStore();
       logRows = [];
       dirHist = [];
       tapTimes = [];
       renderLog();
+      renderGenreTabs();
       renderChecklist();
-      moveNameEl.textContent = "Đã đặt lại tiến độ!";
-      moveMetaEl.textContent = "Thử tìm lại toàn bộ 16 dạng input từ 1 nút tấn công.";
+      moveNameEl.textContent = "Đã đặt lại tiến độ dòng game này!";
+      moveMetaEl.textContent = "Thử khám phá lại toàn bộ các dạng input.";
       newBadgeEl.style.display = "none";
     };
+
+    // On-screen 3x3 gate supports clicking AND rolling/sliding across directions with pointer held
+    const stopGateDrag = () => {
+      if (mouseState.draggingGate){
+        mouseState.draggingGate = false;
+        mouseState.dir = 5;
+        syncState(performance.now());
+      }
+    };
+    window.addEventListener("pointerup", stopGateDrag);
     q("#ilabGate").querySelectorAll("[data-dir]").forEach(btn => {
       const d = Number(btn.dataset.dir);
       btn.addEventListener("pointerdown", e => {
         e.preventDefault();
+        mouseState.draggingGate = true;
         mouseState.dir = d;
         syncState(performance.now());
       });
-      btn.addEventListener("pointerup", () => { mouseState.dir = 5; syncState(performance.now()); });
-      btn.addEventListener("pointerleave", () => { if (mouseState.dir === d){ mouseState.dir = 5; syncState(performance.now()); } });
+      btn.addEventListener("pointerenter", () => {
+        if (mouseState.draggingGate){
+          mouseState.dir = d;
+          syncState(performance.now());
+        }
+      });
     });
+
     const atkBtn = q("#ilabAtkBtn");
     atkBtn.addEventListener("pointerdown", e => { e.preventDefault(); mouseState.atk = true; syncState(performance.now()); });
     const releaseMouseAtk = () => { if (mouseState.atk){ mouseState.atk = false; syncState(performance.now()); } };
     atkBtn.addEventListener("pointerup", releaseMouseAtk);
     atkBtn.addEventListener("pointerleave", releaseMouseAtk);
-    q("#ilabLockBtn").onclick = () => {
+    lockBtn.onclick = () => {
       mouseState.lock = !mouseState.lock;
       syncState(performance.now());
     };
 
-    renderChecklist();
+    syncGenreUI();
     pushLog(5, false, false, false);
     rafId = requestAnimationFrame(loop);
 
@@ -6373,6 +6850,8 @@ const NoteWidgets = (() => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", onKD, true);
       window.removeEventListener("keyup", onKU, true);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("pointerup", stopGateDrag);
       window.__KS_WIDGET_CAPTURE__ = false;
     };
   }
