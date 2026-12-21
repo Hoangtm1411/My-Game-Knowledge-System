@@ -390,6 +390,52 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 }
 .track-btns a.yt-music:hover { filter: brightness(1.12); }
 
+/* Global YouTube Video & Playlist Hover Preview (Linkin Park popover style) */
+.yt-hover-link {
+  border-bottom: 1px dashed var(--line-2);
+  transition: color .15s, border-color .15s;
+}
+.yt-hover-link:hover, .yt-hover-link:focus-visible {
+  border-bottom-color: var(--accent);
+}
+#yt-hover-pop {
+  display: none; position: fixed; z-index: 9999;
+  width: 276px; max-width: 92vw;
+  pointer-events: auto;
+}
+#yt-hover-pop.open { display: block; }
+#yt-hover-pop .track-pop-card {
+  padding: 10px 11px 11px; gap: 8px;
+}
+#yt-hover-pop .yt-pop-title {
+  color: var(--text); font-weight: 700; text-transform: none; letter-spacing: 0;
+  font-size: 12px; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#yt-hover-pop .yt-pop-kind {
+  color: var(--accent); font-family: var(--font-mono, monospace);
+  font-size: 10px; font-weight: 700; letter-spacing: .06em; flex: 0 0 auto;
+}
+#yt-hover-pop .track-thumb {
+  height: auto; aspect-ratio: 16 / 9; border-color: var(--accent);
+}
+#yt-hover-pop .yt-pl-rail {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 34%;
+  background: rgba(8, 10, 14, 0.82); backdrop-filter: blur(2px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: #f3f4f6; font-family: var(--font-mono, monospace);
+  border-left: 1px solid rgba(255,255,255,0.16);
+}
+#yt-hover-pop .yt-pl-rail strong { font-size: 13px; color: var(--accent); }
+#yt-hover-pop .yt-pl-rail span { font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+#yt-hover-pop .yt-pl-fallback {
+  height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: var(--panel-2); border: 1px solid var(--accent); color: var(--text);
+  text-decoration: none; font-family: var(--font-mono, monospace);
+}
+#yt-hover-pop .yt-pl-fallback strong { color: var(--accent); font-size: 14px; letter-spacing: .06em; }
+#yt-hover-pop .yt-pl-fallback span { font-size: 11px; color: var(--muted); }
+
 /* Inline Markdown image previews */
 .md-img-wrap {
   margin: 10px 0 14px; padding: 8px;
@@ -1166,6 +1212,343 @@ body.ks-input-gamepad .ks-prompt-bar {
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 .ks-toast.show { opacity: 1; transform: translateY(0); }
+
+/* =========================================================
+   MINIGAME WIDGET: ONE-BUTTON INPUT LAB (SF / DMC Style)
+   ========================================================= */
+.ks-ilab {
+  margin: 16px 0;
+  background: var(--panel, #12151e);
+  border: 1px solid var(--line-2, #333);
+  border-top: 3px solid var(--accent, #fcee09);
+  padding: 14px;
+  color: var(--text, #eee);
+  user-select: none;
+}
+.ks-ilab.is-capturing {
+  border-color: var(--accent, #fcee09);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #fcee09) 25%, transparent),
+              0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.ks-ilab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ks-ilab-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ks-ilab-title b { font-size: 15px; letter-spacing: 0.02em; }
+.ks-ilab-title small { font-size: 12px; color: var(--muted); }
+.ks-ilab-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ks-ilab-btn {
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.ks-ilab-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ks-ilab-btn.active {
+  background: var(--accent);
+  color: var(--bg, #0b0d12);
+  border-color: var(--accent);
+}
+.ks-ilab-prog-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 12px;
+  font-size: 12px;
+}
+.ks-ilab-prog-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.ks-ilab-prog-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent, #fcee09);
+  transition: width 0.22s ease;
+}
+.ks-ilab-stage {
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+@media (max-width: 780px) {
+  .ks-ilab-stage { grid-template-columns: 1fr; }
+}
+.ks-ilab-log {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 290px;
+  overflow: hidden;
+}
+.ks-ilab-log-head {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.ks-ilab-log-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}
+.ks-ilab-log-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 5px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  border-left: 2px solid var(--line-2);
+}
+.ks-ilab-log-row.has-atk { border-left-color: var(--accent, #fcee09); }
+.ks-ilab-log-row.has-rel { border-left-color: #4db8ff; }
+.ks-ilab-f { min-width: 28px; text-align: right; color: var(--muted); font-size: 11px; }
+.ks-ilab-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.ks-ilab-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+.ks-ilab-tag.atk { background: var(--accent, #fcee09); color: var(--bg, #0b0d12); }
+.ks-ilab-tag.rel { background: #4db8ff; color: #09131c; }
+.ks-ilab-tag.lock { background: #a855f7; color: #fff; }
+.ks-ilab-arena {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ks-ilab-banner {
+  min-height: 58px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.ks-ilab-banner.flash {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.ks-ilab-move-name { font-size: 16px; font-weight: 800; color: var(--accent); }
+.ks-ilab-move-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ks-ilab-new-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  background: #22c55e;
+  color: #052e16;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ks-ilab-pad-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ks-ilab-gate {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  grid-template-rows: repeat(3, 38px);
+  gap: 4px;
+}
+.ks-ilab-dir-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+}
+.ks-ilab-dir-btn.lit {
+  background: var(--accent);
+  color: var(--bg, #0b0d12);
+  border-color: var(--accent);
+}
+.ks-ilab-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ks-ilab-atk-btn {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3px solid var(--accent, #fcee09);
+  background: color-mix(in srgb, var(--accent, #fcee09) 14%, var(--panel));
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.06s ease, background 0.08s ease;
+}
+.ks-ilab-atk-btn small { font-size: 10px; font-weight: 500; color: var(--muted); }
+.ks-ilab-atk-btn.lit {
+  transform: scale(0.93);
+  background: var(--accent);
+  color: var(--bg, #0b0d12);
+}
+.ks-ilab-atk-btn.lit small { color: var(--bg, #0b0d12); }
+.ks-ilab-lock-btn {
+  padding: 10px 14px;
+  border: 2px solid var(--line-2);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ks-ilab-lock-btn.lit {
+  border-color: #a855f7;
+  background: color-mix(in srgb, #a855f7 24%, var(--panel));
+  color: #e9d5ff;
+}
+.ks-ilab-charge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ks-ilab-charge-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.ks-ilab-charge-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #4db8ff;
+}
+.ks-ilab-hint-bar {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+}
+.ks-ilab-groups {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ks-ilab-ghead {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.ks-ilab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 7px;
+}
+.ks-ilab-card {
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.15s ease;
+}
+.ks-ilab-card.found {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel-2));
+}
+.ks-ilab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+}
+.ks-ilab-card-cmd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--accent);
+}
+.ks-ilab-card-desc { font-size: 11px; color: var(--muted); line-height: 1.35; }
 </style>
 </head>
 <body>
@@ -2560,7 +2943,19 @@ function inline(s, src){
        .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,"$1<em>$2</em>")
        .replace(/~~([^~]+)~~/g,"<del>$1</del>").replace(/==([^=]+)==/g,"<mark>$1</mark>")
        .replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, (_, alt, url) => `<figure class="md-img-wrap"><a href="${url}" target="_blank" rel="noopener" title="Mở ảnh gốc"><img src="${url}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer"></a>${alt ? `<figcaption>${alt}</figcaption>` : ""}</figure>`)
-       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, label, url) => {
+         const rawUrl = url.replace(/&amp;/g, "&");
+         const vid = ytVideoId(rawUrl);
+         const plm = !vid ? rawUrl.match(/[?&]list=([A-Za-z0-9_-]+)/) : null;
+         if (vid || plm){
+           const tsm = rawUrl.match(/[?&]t=(\d+)/);
+           const attrs = vid
+             ? ` data-yt-vid="${vid}"${tsm ? ` data-yt-ts="${tsm[1]}"` : ""}`
+             : ` data-yt-pl="${plm[1]}"`;
+           return `<a class="yt-hover-link" href="${url}"${attrs} target="_blank" rel="noopener">${label}</a>`;
+         }
+         return `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+       })
        .replace(/\[([^\]]+)\]\(#sec:([^)]+)\)/g,'<button type="button" class="track-chap-btn" data-sec="$2" title="Nhảy tới mục $2">$1</button>');
   s = s.replace(/\u0001(\d+)\u0001/g, (m,i)=>{
     const inner = links[+i]; const [t, alias] = inner.split("|");
@@ -3204,6 +3599,7 @@ function extractChapterArt(md){
     }
 
     renderMermaid(body);
+    NoteWidgets.mount(body);
     renderReaderToc();
     wireGlossaryPopups(body);
     if (scrollTop) {
@@ -4457,7 +4853,7 @@ ${fmt(mb.board.tech)}
    UI WIRING
    ========================================================= */
 function switchView(v){
-  if (v !== "reader"){ Drawer.current = null; state.activeTourId = null; syncRouteUrl(null, false); }
+  if (v !== "reader"){ Drawer.current = null; state.activeTourId = null; syncRouteUrl(null, false); NoteWidgets.cleanup(); }
   state.view = v;
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active", s.id==="view-"+v));
@@ -5175,6 +5571,7 @@ const InputNav = (() => {
 
   // ---------- Keyboard Listener ----------
   function onKeyDown(e){
+    if (window.__KS_WIDGET_CAPTURE__) return;
     const typing = isTypingEl(document.activeElement);
     const key = e.key;
 
@@ -5385,6 +5782,7 @@ const InputNav = (() => {
   }
 
   function pollGamepad(gp, now){
+    if (window.__KS_WIDGET_CAPTURE__) return;
     const btns = gp.buttons || [];
     const axes = gp.axes || [];
     const prev = stateNav.gpPrevBtns;
@@ -5512,8 +5910,615 @@ window.addEventListener("popstate", () => {
   if (!applyRouteFromLocation() && state.view === "reader") Drawer.close(true);
 });
 
+/* =========================================================
+   NOTE INTERACTIVE WIDGETS (Mounted inside Reader Markdown)
+   - data-widget="one-button-input-log": 1-Button Motion & Timing Input Lab
+   ========================================================= */
+const NoteWidgets = (() => {
+  let activeCleanups = [];
+
+  function cleanup(){
+    window.__KS_WIDGET_CAPTURE__ = false;
+    for (const fn of activeCleanups){ try { fn(); } catch (e) {} }
+    activeCleanups = [];
+  }
+
+  function mount(root){
+    cleanup();
+    if (!root) return;
+    root.querySelectorAll('[data-widget="one-button-input-log"]').forEach(host => {
+      const dispose = mountOneButtonInputLab(host);
+      if (dispose) activeCleanups.push(dispose);
+    });
+  }
+
+  function mountOneButtonInputLab(host){
+    const STORE_KEY = "ks-input-lab-v1";
+    const DIR_ARROW = { 7:"↖", 8:"↑", 9:"↗", 4:"←", 5:"•", 6:"→", 1:"↙", 2:"↓", 3:"↘" };
+    const MOVES = [
+      // Nhóm 1: 1 nút thuần (Timing / Hold / Mash)
+      { id:"neutral_tap", group:"timing", name:"Neutral Slash", cmd:"5 + ATK", hint:"Bấm đơn giản khi đứng yên", game:"Mọi game hành động", desc:"Tín hiệu cơ bản nhất: bấm 1 nút không kèm hướng." },
+      { id:"mash", group:"timing", name:"Million Stab / Hundred Hand", cmd:"ATK × 4 (nhanh)", hint:"Bấm dồn liên tiếp thật nhanh", game:"DMC / Street Fighter", desc:"Đếm mật độ nhấn (Rapid Tapping) trong cửa sổ < 900ms." },
+      { id:"hold_release", group:"timing", name:"Charge Shot / Negative Edge", cmd:"Giữ ATK (≥0.42s) → Nhả", hint:"Giữ nút đủ đầy thanh rồi nhả ra", game:"DMC / Mega Man / SF", desc:"Kích hoạt chiêu ở thời điểm NHẢ nút (Release Trigger)." },
+      { id:"delay_combo", group:"timing", name:"DMC Combo B (Delay)", cmd:"ATK → ATK … nghỉ … ATK", hint:"Bấm 2 nhịp liền, dừng 0.3–0.6s rồi bấm nhịp 3", game:"Devil May Cry / Bayonetta", desc:"Đo khoảng nghỉ (Pause Window) để rẽ nhánh combo chỉ với 1 nút." },
+
+      // Nhóm 2: Hướng đơn & Lock-On (DMC Style)
+      { id:"cmd_fwd", group:"dmc", name:"Forward Overhead", cmd:"6 (→) + ATK", hint:"Giữ Tiến + ATK", game:"Fighting / Action", desc:"Command Normal theo hướng tiến." },
+      { id:"cmd_back", group:"dmc", name:"Retreat Backfist", cmd:"4 (←) + ATK", hint:"Giữ Lùi + ATK", game:"Fighting / Action", desc:"Command Normal theo hướng lùi." },
+      { id:"cmd_down", group:"dmc", name:"Low Sweep", cmd:"2 (↓) + ATK", hint:"Giữ Xuống + ATK", game:"Fighting / Smash", desc:"Command Normal ngồi / quét thấp." },
+      { id:"dmc_stinger", group:"dmc", name:"Stinger", cmd:"LOCK + 6 (→) + ATK", hint:"Giữ Shift/R1 + Tiến + ATK", game:"Devil May Cry", desc:"Tầng modifier Lock-On nhân đôi toàn bộ bộ chiêu 1 nút." },
+      { id:"dmc_hightime", group:"dmc", name:"High Time", cmd:"LOCK + 4 (←) + ATK", hint:"Giữ Shift/R1 + Lùi + ATK", game:"Devil May Cry", desc:"Đòn hất tung đối thủ lên không kinh điển của Dante/Vergil." },
+
+      // Nhóm 3: Motion Inputs (Fighting Games & DMC nâng cao)
+      { id:"qcf", group:"motion", name:"Hadouken (QCF)", cmd:"236 (↓↘→) + ATK", hint:"Miết cung 1/4 từ Xuống sang Tiến + ATK", game:"Street Fighter", desc:"Motion input chuẩn mực nhất lịch sử game đối kháng." },
+      { id:"qcb", group:"motion", name:"Tatsumaki (QCB)", cmd:"214 (↓↙←) + ATK", hint:"Miết cung 1/4 từ Xuống sang Lùi + ATK", game:"Street Fighter", desc:"Cung 1/4 ngược chiều — cùng 1 nút nhưng đổi quỹ đạo hướng." },
+      { id:"dp", group:"motion", name:"Shoryuken (Dragon Punch)", cmd:"623 (→↓↘) + ATK", hint:"Miết chữ Z: Tiến → Xuống → Tiến/Chéo + ATK", game:"Street Fighter (Sakurai B-18)", desc:"Ví dụ kinh điển về Execution Barrier như một biến cân bằng." },
+      { id:"hcf", group:"motion", name:"Half Circle Forward", cmd:"41236 (←↙↓↘→) + ATK", hint:"Miết nửa vòng từ Lùi qua Xuống sang Tiến + ATK", game:"Guilty Gear / KOF", desc:"Độ dài chuỗi lớn hơn → rủi ro trượt cao hơn → sát thương cao hơn." },
+      { id:"b2f", group:"motion", name:"Shuffle / Back-to-Forward", cmd:"4 → 6 (← →) + ATK", hint:"Gạt Lùi rồi vẩy nhanh Tiến + ATK", game:"DMC / Guile (SF)", desc:"Đảo chiều đột ngột trong ~340ms (Back-to-Forward / Charge)." },
+      { id:"double_fwd", group:"motion", name:"Dash Attack / Flick", cmd:"6, 6 (→ →) + ATK", hint:"Nhấp đúp Tiến thật nhanh + ATK", game:"Smash / Action RPG", desc:"Phát hiện 2 lần chạm cùng hướng có neutral ở giữa." },
+      { id:"full_360", group:"motion", name:"360° Spinning Piledriver", cmd:"360° (↑↓←→) + ATK", hint:"Xoay đủ 4 hướng chính rồi bấm ATK", game:"Street Fighter (Zangief)", desc:"Input buffer chấp nhận đủ 4 hướng chính trong 550ms (SF6 leniency)." }
+    ];
+
+    let found = {};
+    try { found = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { found = {}; }
+    let showHints = false;
+    let capturing = false;
+    let rafId = null;
+    let lastTick = performance.now();
+
+    // Live input state
+    const keys = { u:false, d:false, l:false, r:false, atk:false, lock:false };
+    const padState = { dir:5, atk:false, lock:false };
+    const mouseState = { dir:5, atk:false, lock:false };
+    let curDir = 5, curAtk = false, curLock = false;
+    let atkDownAt = 0;
+    let dirHist = [];   // { dir, t }
+    let tapTimes = [];  // timestamps of recent ATK presses
+    let logRows = [];   // { dir, atk, rel, lock, frames }
+    let gpPrevAtk = false, gpPrevSelect = false;
+
+    function saveFound(){
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(found)); } catch (e) {}
+    }
+
+    host.innerHTML = `
+      <div class="ks-ilab" id="ksIlabRoot">
+        <div class="ks-ilab-head">
+          <div class="ks-ilab-title">
+            <b>🎮 One-Button Input Lab — 1 Nút Tấn Công Có Bao Nhiêu Đòn?</b>
+            <small>Chỉ dùng 1 nút <b>ATK</b> + Hướng 8 chiều + Timing + Lock-On để khám phá 16 dạng input (Fighting Games &amp; DMC)</small>
+          </div>
+          <div class="ks-ilab-controls">
+            <button type="button" class="ks-ilab-btn" id="ilabToggleCapture">▶ Bắt đầu tập (Khóa phím/tay cầm)</button>
+            <button type="button" class="ks-ilab-btn" id="ilabToggleHint">👁 Hiện công thức</button>
+            <button type="button" class="ks-ilab-btn" id="ilabReset">↺ Reset</button>
+          </div>
+        </div>
+        <div class="ks-ilab-prog-wrap">
+          <b id="ilabCount">0 / ${MOVES.length}</b>
+          <div class="ks-ilab-prog-bar"><i id="ilabProgFill"></i></div>
+          <span class="muted" id="ilabStatus">Sẵn sàng — bấm nút trên màn hình hoặc bật "Bắt đầu tập"</span>
+        </div>
+        <div class="ks-ilab-stage">
+          <div class="ks-ilab-log">
+            <div class="ks-ilab-log-head"><span>Input Log (60fps)</span><span>Frames</span></div>
+            <div class="ks-ilab-log-list" id="ilabLogList"></div>
+          </div>
+          <div class="ks-ilab-arena">
+            <div class="ks-ilab-banner" id="ilabBanner">
+              <div>
+                <div class="ks-ilab-move-name" id="ilabMoveName">Chờ tín hiệu đầu vào...</div>
+                <div class="ks-ilab-move-meta" id="ilabMoveMeta">Thử bấm ATK, giữ rồi nhả, bấm dồn 4 lần, hoặc miết ↓↘→ + ATK!</div>
+              </div>
+              <span class="ks-ilab-new-badge" id="ilabNewBadge" style="display:none">MỚI KHÁM PHÁ!</span>
+            </div>
+            <div class="ks-ilab-pad-row">
+              <div class="ks-ilab-gate" id="ilabGate">
+                ${[7,8,9,4,5,6,1,2,3].map(d => `<button type="button" class="ks-ilab-dir-btn" data-dir="${d}" title="Hướng ${d}">${DIR_ARROW[d]}</button>`).join("")}
+              </div>
+              <div class="ks-ilab-actions">
+                <button type="button" class="ks-ilab-atk-btn" id="ilabAtkBtn"><span>ATK</span><small>J / Space / X</small></button>
+                <button type="button" class="ks-ilab-lock-btn" id="ilabLockBtn"><span>LOCK-ON</span><small>Shift / R1</small></button>
+              </div>
+            </div>
+            <div class="ks-ilab-charge-wrap">
+              <span>Charge (Negative Edge):</span>
+              <div class="ks-ilab-charge-bar"><i id="ilabChargeFill"></i></div>
+              <span id="ilabChargeLabel">0ms</span>
+            </div>
+            <div class="ks-ilab-hint-bar">
+              <span>⌨️ <b>WASD / ↑↓←→</b>: Hướng · <b>J / Space</b>: ATK · <b>Shift</b>: Lock-On · <b>Esc</b>: Thoát chế độ tập</span>
+              <span>🎮 <b>D-Pad / LS</b>: Hướng · <b>A/✕ · X/□</b>: ATK · <b>RB/R1</b>: Lock-On</span>
+            </div>
+          </div>
+        </div>
+        <div class="ks-ilab-groups" id="ilabChecklist"></div>
+      </div>
+    `;
+
+    const q = sel => host.querySelector(sel);
+    const rootEl = q("#ksIlabRoot");
+    const logEl = q("#ilabLogList");
+    const bannerEl = q("#ilabBanner");
+    const moveNameEl = q("#ilabMoveName");
+    const moveMetaEl = q("#ilabMoveMeta");
+    const newBadgeEl = q("#ilabNewBadge");
+    const chargeFillEl = q("#ilabChargeFill");
+    const chargeLabelEl = q("#ilabChargeLabel");
+    const captureBtn = q("#ilabToggleCapture");
+    const hintBtn = q("#ilabToggleHint");
+
+    function setCapturing(on){
+      capturing = !!on;
+      window.__KS_WIDGET_CAPTURE__ = capturing;
+      rootEl.classList.toggle("is-capturing", capturing);
+      captureBtn.classList.toggle("active", capturing);
+      captureBtn.textContent = capturing ? "⏹ Đang ghi nhận Input (Esc để thoát)" : "▶ Bắt đầu tập (Khóa phím/tay cầm)";
+      q("#ilabStatus").textContent = capturing
+        ? "Đang bắt toàn bộ Bàn phím & Tay cầm (bấm Esc để trả lại điều hướng trang)"
+        : "Sẵn sàng — bấm nút trên màn hình hoặc bật \"Bắt đầu tập\"";
+    }
+
+    function computeDirFromKeys(){
+      const dx = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+      const dy = (keys.u ? 1 : 0) - (keys.d ? 1 : 0);
+      return 5 + dx + dy * 3;
+    }
+
+    function pushLog(dir, atk, rel, lock){
+      logRows.unshift({ dir, atk, rel, lock, frames: 1 });
+      if (logRows.length > 26) logRows.pop();
+      renderLog();
+    }
+
+    function renderLog(){
+      logEl.innerHTML = logRows.map(r => `
+        <div class="ks-ilab-log-row ${r.atk ? "has-atk" : ""} ${r.rel ? "has-rel" : ""}">
+          <span class="ks-ilab-f">${Math.min(99, r.frames)}f</span>
+          <span class="ks-ilab-arrow">${DIR_ARROW[r.dir] || "•"}</span>
+          <span style="color:var(--muted);font-size:10px">${r.dir}</span>
+          ${r.atk ? `<span class="ks-ilab-tag atk">ATK</span>` : ""}
+          ${r.rel ? `<span class="ks-ilab-tag rel">REL</span>` : ""}
+          ${r.lock ? `<span class="ks-ilab-tag lock">LOCK</span>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function recordDir(d, now){
+      dirHist.push({ dir: d, t: now });
+      const cutoff = now - 850;
+      while (dirHist.length && dirHist[0].t < cutoff) dirHist.shift();
+    }
+
+    function hasSeq(seq, windowMs, now){
+      const slice = dirHist.filter(x => now - x.t <= windowMs);
+      let idx = 0;
+      for (const item of slice){
+        const want = seq[idx];
+        if (Array.isArray(want) ? want.includes(item.dir) : item.dir === want){
+          idx++;
+          if (idx === seq.length) return true;
+        }
+      }
+      return false;
+    }
+
+    function detectOnPress(now){
+      tapTimes.push(now);
+      tapTimes = tapTimes.filter(t => now - t <= 950);
+
+      // 1. 360° (all 4 cardinals in 560ms)
+      const recent360 = dirHist.filter(x => now - x.t <= 560).map(x => x.dir);
+      const hitU = recent360.some(d => d === 7 || d === 8 || d === 9);
+      const hitD = recent360.some(d => d === 1 || d === 2 || d === 3);
+      const hitL = recent360.some(d => d === 1 || d === 4 || d === 7);
+      const hitR = recent360.some(d => d === 3 || d === 6 || d === 9);
+      if (hitU && hitD && hitL && hitR) return "full_360";
+
+      // 2. Half Circle Forward (4 -> 2 -> 6)
+      if (hasSeq([[4,1], [2,1,3], [6,3]], 500, now) && (curDir === 6 || curDir === 3 || recent360.at(-1) === 6)) return "hcf";
+
+      // 3. Dragon Punch / Shoryuken (6 -> 2 -> 3/6)
+      if (hasSeq([[6,3], [2,1,3], [3,6]], 400, now) && (curDir === 3 || curDir === 6)) return "dp";
+
+      // 4. Quarter Circle Forward (2 -> 3/6 -> 6 or 2 -> 6 fast)
+      if (hasSeq([[2], [3,6]], 340, now) && (curDir === 6 || curDir === 3)) return "qcf";
+
+      // 5. Quarter Circle Back (2 -> 1/4 -> 4 or 2 -> 4 fast)
+      if (hasSeq([[2], [1,4]], 340, now) && (curDir === 4 || curDir === 1)) return "qcb";
+
+      // 6. Back-to-Forward (4 -> 6)
+      if (hasSeq([[4,1], [6,3]], 360, now) && (curDir === 6 || curDir === 3)) return "b2f";
+
+      // 7. Double Tap Forward (6 -> 5 -> 6)
+      if (hasSeq([6, 5, 6], 380, now) && curDir === 6) return "double_fwd";
+
+      // 8. Rapid Mash (>= 4 presses in 900ms)
+      if (tapTimes.length >= 4) return "mash";
+
+      // 9. Delay Combo (press1 -> <260ms -> press2 -> 260..680ms -> press3)
+      if (tapTimes.length >= 3){
+        const n = tapTimes.length;
+        const gap1 = tapTimes[n - 2] - tapTimes[n - 3];
+        const gap2 = tapTimes[n - 1] - tapTimes[n - 2];
+        if (gap1 <= 260 && gap2 >= 260 && gap2 <= 680) return "delay_combo";
+      }
+
+      // 10-11. DMC Lock-On specials
+      if (curLock && (curDir === 6 || curDir === 3 || curDir === 9)) return "dmc_stinger";
+      if (curLock && (curDir === 4 || curDir === 1 || curDir === 7)) return "dmc_hightime";
+
+      // 12-14. Command Normals
+      if (curDir === 6 || curDir === 3 || curDir === 9) return "cmd_fwd";
+      if (curDir === 4 || curDir === 1 || curDir === 7) return "cmd_back";
+      if (curDir === 2) return "cmd_down";
+
+      // 15. Neutral Tap
+      return "neutral_tap";
+    }
+
+    function triggerMove(id){
+      const m = MOVES.find(x => x.id === id);
+      if (!m) return;
+      const isNew = !found[id];
+      found[id] = (found[id] || 0) + 1;
+      saveFound();
+
+      moveNameEl.textContent = `${m.name}  [${m.cmd}]`;
+      moveMetaEl.textContent = `${m.game} — ${m.desc}`;
+      newBadgeEl.style.display = isNew ? "" : "none";
+      bannerEl.classList.remove("flash");
+      void bannerEl.offsetWidth;
+      bannerEl.classList.add("flash");
+      renderChecklist();
+    }
+
+    function renderChecklist(){
+      const total = MOVES.length;
+      const done = MOVES.filter(m => found[m.id] > 0).length;
+      q("#ilabCount").textContent = `${done} / ${total} dạng Input`;
+      q("#ilabProgFill").style.width = `${Math.round((done / total) * 100)}%`;
+
+      const groups = [
+        ["timing", "Nhóm 1 · 1 Nút Thuần — Nhịp độ & Giữ/Thả (Timing / Negative Edge)"],
+        ["dmc", "Nhóm 2 · Hướng Đơn & Lock-On (Devil May Cry Style)"],
+        ["motion", "Nhóm 3 · Motion Inputs (Game Đối Kháng & Action Nâng Cao)"]
+      ];
+      q("#ilabChecklist").innerHTML = groups.map(([gid, title]) => {
+        const list = MOVES.filter(m => m.group === gid);
+        const gDone = list.filter(m => found[m.id] > 0).length;
+        return `
+          <div>
+            <div class="ks-ilab-ghead">${esc(title)} (${gDone}/${list.length})</div>
+            <div class="ks-ilab-grid">
+              ${list.map(m => {
+                const cnt = found[m.id] || 0;
+                const ok = cnt > 0;
+                return `
+                  <div class="ks-ilab-card ${ok ? "found" : ""}">
+                    <div class="ks-ilab-card-top">
+                      <span>${ok ? "✓ " : "○ "}${esc(ok || showHints ? m.name : "??? (Chưa khám phá)")}</span>
+                      ${ok ? `<span class="muted">×${cnt}</span>` : ""}
+                    </div>
+                    <div class="ks-ilab-card-cmd">${esc(ok || showHints ? m.cmd : m.hint)}</div>
+                    <div class="ks-ilab-card-desc">${esc(ok ? m.desc : m.game)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateVisuals(now){
+      q("#ilabGate").querySelectorAll("[data-dir]").forEach(b => {
+        b.classList.toggle("lit", Number(b.dataset.dir) === curDir);
+      });
+      q("#ilabAtkBtn").classList.toggle("lit", curAtk);
+      q("#ilabLockBtn").classList.toggle("lit", curLock);
+      if (curAtk && atkDownAt){
+        const heldMs = Math.round(now - atkDownAt);
+        const pct = Math.min(100, Math.round((heldMs / 420) * 100));
+        chargeFillEl.style.width = pct + "%";
+        chargeLabelEl.textContent = heldMs >= 420 ? `${heldMs}ms · READY (Nhả!)` : `${heldMs}ms`;
+      } else {
+        chargeFillEl.style.width = "0%";
+        chargeLabelEl.textContent = "0ms";
+      }
+    }
+
+    function syncState(now){
+      const kbDir = computeDirFromKeys();
+      const nextDir = mouseState.dir !== 5 ? mouseState.dir : (padState.dir !== 5 ? padState.dir : kbDir);
+      const nextAtk = !!(keys.atk || padState.atk || mouseState.atk);
+      const nextLock = !!(keys.lock || padState.lock || mouseState.lock);
+
+      const dirChanged = nextDir !== curDir;
+      const atkPressed = nextAtk && !curAtk;
+      const atkReleased = !nextAtk && curAtk;
+      const lockChanged = nextLock !== curLock;
+
+      if (dirChanged){
+        curDir = nextDir;
+        recordDir(curDir, now);
+      }
+      curLock = nextLock;
+
+      if (atkPressed){
+        curAtk = true;
+        atkDownAt = now;
+        pushLog(curDir, true, false, curLock);
+        const moveId = detectOnPress(now);
+        triggerMove(moveId);
+      } else if (atkReleased){
+        const heldMs = now - atkDownAt;
+        curAtk = false;
+        atkDownAt = 0;
+        if (heldMs >= 420){
+          pushLog(curDir, false, true, curLock);
+          triggerMove("hold_release");
+        } else {
+          pushLog(curDir, false, false, curLock);
+        }
+      } else if (dirChanged || lockChanged){
+        pushLog(curDir, curAtk, false, curLock);
+      }
+      updateVisuals(now);
+    }
+
+    function pollWidgetGamepad(now){
+      if (!capturing) return;
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      const gp = [...pads].find(p => p && p.connected);
+      if (!gp){ padState.dir = 5; padState.atk = false; padState.lock = false; return; }
+      const b = gp.buttons || [];
+      const ax = gp.axes || [];
+      const sel = !!(b[8]?.pressed);
+      if (sel && !gpPrevSelect){ setCapturing(false); gpPrevSelect = sel; return; }
+      gpPrevSelect = sel;
+
+      let dx = 0, dy = 0;
+      if (b[14]?.pressed || (ax[0] || 0) < -0.35) dx = -1;
+      else if (b[15]?.pressed || (ax[0] || 0) > 0.35) dx = 1;
+      if (b[12]?.pressed || (ax[1] || 0) < -0.35) dy = 1;
+      else if (b[13]?.pressed || (ax[1] || 0) > 0.35) dy = -1;
+      padState.dir = 5 + dx + dy * 3;
+      padState.atk = !!(b[0]?.pressed || b[2]?.pressed); // A/Cross or X/Square
+      padState.lock = !!(b[5]?.pressed || b[7]?.pressed); // RB/R1 or RT/R2
+      gpPrevAtk = padState.atk;
+    }
+
+    function loop(now){
+      if (!host.isConnected){ cleanup(); return; }
+      pollWidgetGamepad(now);
+      syncState(now);
+      if (now - lastTick >= 16.6){
+        const steps = Math.max(1, Math.floor((now - lastTick) / 16.6));
+        lastTick = now;
+        if (logRows.length){
+          logRows[0].frames = Math.min(99, logRows[0].frames + steps);
+          const firstF = logEl.querySelector(".ks-ilab-f");
+          if (firstF) firstF.textContent = logRows[0].frames + "f";
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    // Keyboard listeners (only active when capturing)
+    function onKey(e, down){
+      if (!capturing) return;
+      const k = e.key.toLowerCase();
+      if (down && e.key === "Escape"){ e.preventDefault(); setCapturing(false); return; }
+      let handled = true;
+      if (k === "w" || e.key === "ArrowUp") keys.u = down;
+      else if (k === "s" || e.key === "ArrowDown") keys.d = down;
+      else if (k === "a" || e.key === "ArrowLeft") keys.l = down;
+      else if (k === "d" || e.key === "ArrowRight") keys.r = down;
+      else if (k === "j" || e.key === " ") keys.atk = down;
+      else if (e.key === "Shift") keys.lock = down;
+      else handled = false;
+      if (handled){ e.preventDefault(); syncState(performance.now()); }
+    }
+    const onKD = e => onKey(e, true);
+    const onKU = e => onKey(e, false);
+    window.addEventListener("keydown", onKD, true);
+    window.addEventListener("keyup", onKU, true);
+
+    // On-screen clickable arcade controls
+    captureBtn.onclick = () => setCapturing(!capturing);
+    hintBtn.onclick = () => {
+      showHints = !showHints;
+      hintBtn.classList.toggle("active", showHints);
+      hintBtn.textContent = showHints ? "🙈 Ẩn công thức" : "👁 Hiện công thức";
+      renderChecklist();
+    };
+    q("#ilabReset").onclick = () => {
+      found = {};
+      saveFound();
+      logRows = [];
+      dirHist = [];
+      tapTimes = [];
+      renderLog();
+      renderChecklist();
+      moveNameEl.textContent = "Đã đặt lại tiến độ!";
+      moveMetaEl.textContent = "Thử tìm lại toàn bộ 16 dạng input từ 1 nút tấn công.";
+      newBadgeEl.style.display = "none";
+    };
+    q("#ilabGate").querySelectorAll("[data-dir]").forEach(btn => {
+      const d = Number(btn.dataset.dir);
+      btn.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        mouseState.dir = d;
+        syncState(performance.now());
+      });
+      btn.addEventListener("pointerup", () => { mouseState.dir = 5; syncState(performance.now()); });
+      btn.addEventListener("pointerleave", () => { if (mouseState.dir === d){ mouseState.dir = 5; syncState(performance.now()); } });
+    });
+    const atkBtn = q("#ilabAtkBtn");
+    atkBtn.addEventListener("pointerdown", e => { e.preventDefault(); mouseState.atk = true; syncState(performance.now()); });
+    const releaseMouseAtk = () => { if (mouseState.atk){ mouseState.atk = false; syncState(performance.now()); } };
+    atkBtn.addEventListener("pointerup", releaseMouseAtk);
+    atkBtn.addEventListener("pointerleave", releaseMouseAtk);
+    q("#ilabLockBtn").onclick = () => {
+      mouseState.lock = !mouseState.lock;
+      syncState(performance.now());
+    };
+
+    renderChecklist();
+    pushLog(5, false, false, false);
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", onKD, true);
+      window.removeEventListener("keyup", onKU, true);
+      window.__KS_WIDGET_CAPTURE__ = false;
+    };
+  }
+
+  return { mount, cleanup };
+})();
+
+const YtHover = (() => {
+  const PLAYLIST_META = {
+    "PLgKCjZ2WsVLSHTbG4lQadRRtjzjARK69h": { vid: "jlFkxfkICO8", title: "A: Work Ethic", count: 23 },
+    "PLgKCjZ2WsVLScUWJZ7ppkHGlCUIXEj5Io": { vid: "FXqEykD5Ub4", title: "B: Game Essence", count: 29 },
+    "PLgKCjZ2WsVLSmJwGC258l2HhWgf-P877B": { vid: "Rjdmi7628GM", title: "C: Planning & Game Design", count: 30 },
+    "PLgKCjZ2WsVLQUWyKv2-ee6ds7uxtFiZeO": { vid: "OdVkEOzdCPw", title: "D: Design Specifics", count: 18 },
+    "PLgKCjZ2WsVLRwtBHwxMGSIDD1OB4PiMBg": { vid: "40ryMOr36fw", title: "E: Team Management", count: 15 },
+    "PLgKCjZ2WsVLSO4Zq-JuJzGvhTe1QqRSZ5": { vid: "FuAtKjEuck8", title: "F: Graphics", count: 20 },
+    "PLgKCjZ2WsVLQ3AFFCkbSXKhsvH1Z7WFXn": { vid: "fV8xIP480qk", title: "G: Animation", count: 18 },
+    "PLgKCjZ2WsVLS_VcVMrFF6eeiI_ER7c6a2": { vid: "kcYDrtRvuKg", title: "H: Effects", count: 11 },
+    "PLgKCjZ2WsVLR75Vl5-HdeHrrACZQydllk": { vid: "hGp2Jw5dLH8", title: "I: Audio", count: 14 },
+    "PLgKCjZ2WsVLTVcEHQFioJF263Ip_yoxen": { vid: "UjW_TTNtXEM", title: "J: UI", count: 15 },
+    "PLgKCjZ2WsVLSxoK7u0sYczpOCsKly1fLQ": { vid: "XMzR5mJHPDg", title: "K: Programming & Tech", count: 9 },
+    "PLgKCjZ2WsVLTwxbJjYoPyXUOik_ZiTxIE": { vid: "iwOgFiJNCoU", title: "L: Marketing", count: 9 },
+    "PLgKCjZ2WsVLS1xisCnw_DpTg52sy7upu_": { vid: "gjoKKyskco4", title: "M: Grab Bag", count: 31 },
+    "PLgKCjZ2WsVLTbEJdN9Rs6FWnOjlIj4Tdt": { vid: "PBRt2D2YN44", title: "N: Game Concepts", count: 13 },
+    "PLgKCjZ2WsVLRTyQdpuEsCm0Lde5bO2WUv": { vid: "ZTK6RJWQd6k", title: "Category Compilations", count: 39 },
+    "PLC8B88958B81AB3E1": { vid: "eVTXPUF4Oz4", title: "Linkin Park · LPTV Episodes", count: 130 }
+  };
+
+  let pop = null, hideTimer = null, activeAnchor = null;
+
+  function fmtSec(sec){
+    const s = Number(sec || 0);
+    const m = Math.floor(s / 60), r = s % 60;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function ensurePop(){
+    if (pop) return pop;
+    pop = document.createElement("div");
+    pop.id = "yt-hover-pop";
+    pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", () => { if (hideTimer){ clearTimeout(hideTimer); hideTimer = null; } });
+    pop.addEventListener("mouseleave", scheduleHide);
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  function scheduleHide(){
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      if (pop) pop.classList.remove("open");
+      activeAnchor = null;
+    }, 180);
+  }
+
+  function positionPop(anchor){
+    const p = ensurePop();
+    const rect = anchor.getBoundingClientRect();
+    const popW = p.offsetWidth || 276;
+    const popH = p.offsetHeight || 225;
+    let left = rect.left;
+    if (left + popW > window.innerWidth - 12) left = Math.max(12, window.innerWidth - popW - 12);
+    let top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 12 && rect.top - popH - 8 > 12){
+      top = rect.top - popH - 8;
+    }
+    p.style.left = `${Math.round(left)}px`;
+    p.style.top = `${Math.round(top)}px`;
+  }
+
+  function showFor(anchor){
+    if (hideTimer){ clearTimeout(hideTimer); hideTimer = null; }
+    if (activeAnchor === anchor && pop && pop.classList.contains("open")) return;
+    activeAnchor = anchor;
+    const p = ensurePop();
+    const href = anchor.getAttribute("href") || "#";
+    const label = (anchor.textContent || "").trim();
+    const vid = anchor.dataset.ytVid;
+    const pl = anchor.dataset.ytPl;
+    const ts = anchor.dataset.ytTs;
+
+    if (vid){
+      const thumb = `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`;
+      const tag = ts ? `⏱ ${fmtSec(ts)}` : "YOUTUBE VIDEO";
+      p.innerHTML = `<div class="track-pop-card">
+        <div class="track-pop-head"><span class="yt-pop-title">${esc(label || "YouTube Video")}</span><span class="yt-pop-kind">VIDEO</span></div>
+        <a class="track-thumb" href="${esc(href)}" target="_blank" rel="noopener" title="Mở trên YouTube">
+          <img src="${esc(thumb)}" alt="${esc(label)}" loading="lazy">
+          <span class="track-thumb-tag">${esc(tag)}</span>
+        </a>
+        <div class="track-btns">
+          <a class="yt-main" href="${esc(href)}" target="_blank" rel="noopener">▶ Xem trên YouTube ↗</a>
+        </div>
+      </div>`;
+    } else if (pl){
+      const meta = PLAYLIST_META[pl];
+      const title = (meta && meta.title) ? meta.title : (label || "YouTube Playlist");
+      const thumbHtml = meta && meta.vid
+        ? `<a class="track-thumb" href="${esc(href)}" target="_blank" rel="noopener" title="Mở playlist trên YouTube">
+             <img src="https://i.ytimg.com/vi/${meta.vid}/mqdefault.jpg" alt="${esc(title)}" loading="lazy">
+             <div class="yt-pl-rail"><strong>${meta.count}</strong><span>VIDEOS</span><span>☰</span></div>
+             <span class="track-thumb-tag">PLAYLIST</span>
+           </a>`
+        : `<a class="yt-pl-fallback" href="${esc(href)}" target="_blank" rel="noopener">
+             <strong>☰ PLAYLIST</strong>
+             <span>YouTube · ${esc(pl.slice(0, 14))}…</span>
+           </a>`;
+      p.innerHTML = `<div class="track-pop-card">
+        <div class="track-pop-head"><span class="yt-pop-title">${esc(title)}</span><span class="yt-pop-kind">PLAYLIST</span></div>
+        ${thumbHtml}
+        <div class="track-btns">
+          <a class="yt-main" href="${esc(href)}" target="_blank" rel="noopener">▶ Mở Playlist ↗</a>
+        </div>
+      </div>`;
+    }
+    p.classList.add("open");
+    positionPop(anchor);
+  }
+
+  function init(){
+    document.addEventListener("mouseover", e => {
+      const a = e.target && e.target.closest && e.target.closest("a.yt-hover-link");
+      if (a && !a.closest(".track-wrap, .track-lyric-wrap, #yt-hover-pop")) showFor(a);
+    });
+    document.addEventListener("mouseout", e => {
+      const a = e.target && e.target.closest && e.target.closest("a.yt-hover-link");
+      if (a && a === activeAnchor) scheduleHide();
+    });
+    document.addEventListener("focusin", e => {
+      const a = e.target && e.target.closest && e.target.closest("a.yt-hover-link");
+      if (a && !a.closest(".track-wrap, .track-lyric-wrap, #yt-hover-pop")) showFor(a);
+    });
+    document.addEventListener("focusout", e => {
+      const a = e.target && e.target.closest && e.target.closest("a.yt-hover-link");
+      if (a && a === activeAnchor) scheduleHide();
+    });
+    window.addEventListener("scroll", () => {
+      if (activeAnchor && pop && pop.classList.contains("open")) positionPop(activeAnchor);
+    }, { passive: true });
+  }
+
+  return { init };
+})();
+
 Graph.init();
 InputNav.init();
+YtHover.init();
 boot();
 </script>
 </body>
