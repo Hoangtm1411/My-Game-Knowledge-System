@@ -57,7 +57,7 @@ Hãy bật chế độ **Bắt đầu tập** bên dưới, dùng **Bàn phím**
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về ảo giác trọng lượng nút bấm (`D-2`), cơ chế *Flick Input* trên cần analog N64 (`D-11`), ví dụ *Shoryuken* giữa *Street Fighter* 1 và 2 (`B-18`), chiều sâu 1 nút bấm (`C-6`) và tránh nút "chết" (`C-12`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Design Specifics — Game Feel, Vật lý Chuyển động & Handicap|Masahiro Sakurai on Creating Games (B-18, C-6, C-12, D-2, D-11)]].
+- **Masahiro Sakurai:** Bàn về ảo giác trọng lượng nút bấm ([D-2](https://www.youtube.com/watch?v=9qzUwoKT9T8)), cơ chế *Flick Input* trên cần analog N64 ([D-11](https://www.youtube.com/watch?v=ChNceKFm2kI)), ví dụ *Shoryuken* giữa *Street Fighter* 1 và 2 ([B-18](https://www.youtube.com/watch?v=zswiCPS5CSM)), chiều sâu 1 nút bấm ([C-6](https://www.youtube.com/watch?v=tafG03n89MY)) và tránh nút "chết" ([C-12](https://www.youtube.com/watch?v=eia2IAmvtKI)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (B-18, C-6, C-12, D-2, D-11)]].
 
 ---
 

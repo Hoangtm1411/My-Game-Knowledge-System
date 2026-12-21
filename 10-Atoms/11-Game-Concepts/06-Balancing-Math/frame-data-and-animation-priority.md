@@ -40,7 +40,7 @@ Khi đòn tấn công chạm đối thủ, đối thủ rơi vào trạng thái 
 
 | Trạng thái | Ý nghĩa toán học | Hệ quả trong giao tranh |
 | :--- | :--- | :--- |
-| **Plus (`+N`)** | Người đánh hồi chiêu sớm hơn đối thủ `N` frame | Người đánh giữ lượt chủ động; có thể dùng đòn chậm hơn tới `N-1` frame mà vẫn thắng trao đổi |
+| **Plus (`+N`)** | Người đánh hồi chiêu sớm hơn đối thủ `N` frame | Người đánh giữ lượt chủ động; có thể dùng đòn chậm hơn tới [N-1](https://www.youtube.com/watch?v=PBRt2D2YN44) frame mà vẫn thắng trao đổi |
 | **Minus (`-N`)** | Người phòng thủ hồi sớm hơn người đánh `N` frame | Người phòng thủ giành lại lượt; nếu `-N` lớn hơn Startup của đòn phản công thì bị *punish* chắc chắn |
 | **Links (Nối Combo)** | `Startup(đòn kế tiếp) ≤ Frame Advantage (on hit)` | Đòn thứ hai chạm trước khi đối thủ hết hitstun → nối thành chuỗi combo không thể đỡ |
 | **Counter Hit** | Đánh trúng đối thủ ngay trong lúc họ đang ra đòn | Thường cộng thêm hitstun (ví dụ `+5 → +7`), mở ra các *counter-hit-only combos* hoặc trạng thái đặc biệt (*crumple*, *launch*) |
@@ -76,7 +76,7 @@ Cả hai đều biến phòng thủ thành công cụ cướp quyền chủ đ�
 
 | Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
 | :--- | :--- | :--- |
-| **Masahiro Sakurai** | 4 pha hoạt ảnh (`G-3`), nhảy cóc Frame 1 (`G-4`), *Attack Pose* (`G-5`), *Follow-through* (`G-6`) và mở rộng *Attack Hitboxes* (`G-16`). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm G — Animation — Hoạt ảnh Chiến đấu & Hitbox|Masahiro Sakurai on Creating Games]] |
+| **Masahiro Sakurai** | 4 pha hoạt ảnh ([G-3](https://www.youtube.com/watch?v=LewXWM7HDd8)), nhảy cóc Frame 1 ([G-4](https://www.youtube.com/watch?v=E8DKndKkHw8)), *Attack Pose* ([G-5](https://www.youtube.com/watch?v=99gdMDF7V2E)), *Follow-through* ([G-6](https://www.youtube.com/watch?v=cIB0BUe6Ihk)) và mở rộng *Attack Hitboxes* ([G-16](https://www.youtube.com/watch?v=rwwF_4blK-o)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games]] |
 | **Sea Leaf Dojo** | Nền tảng toán học 60fps: Blockstun/Hitstun, Frame Advantage (`+`/`-`), điều kiện nối combo (`Startup ≤ Hitstun Advantage`) và Counter Hit. | [[20-Sources/Video-Essays-and-Talks/sea-leaf-dojo-frame-data-basics|Sea Leaf Dojo – Frame Data Basics]] |
 | **Phê Game** | Hệ thống AABB → Hurtbox/Pushbox/Disjointed/I-frame/Crush/Gameplay Radius và phân biệt lịch sử cơ chế *Parry vs. Deflect*. | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series|Phê Game (Tập 3 & Tập 6)]] |
 

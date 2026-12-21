@@ -49,7 +49,7 @@ Thay vì nhốt người chơi vào phòng tập đánh hình nộm rồi bật 
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về tách bạch vật thể có *collision* trong *Smash Bros.* (`F-2`), vẽ ánh sáng phản xạ (`F-1`), phân bổ chi tiết theo vùng nhìn (`F-3`) và dạy thao tác tự nhiên qua màn chơi như *Donkey Kong Country 3* (`C-10`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm F — Graphics — Đồ họa & Phân cấp Thị giác|Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)]].
+- **Masahiro Sakurai:** Bàn về tách bạch vật thể có *collision* trong *Smash Bros.* ([F-2](https://www.youtube.com/watch?v=FfPN4ZGgBpo)), vẽ ánh sáng phản xạ ([F-1](https://www.youtube.com/watch?v=FuAtKjEuck8)), phân bổ chi tiết theo vùng nhìn ([F-3](https://www.youtube.com/watch?v=NBXt-Uq7dHg)) và dạy thao tác tự nhiên qua màn chơi như *Donkey Kong Country 3* ([C-10](https://www.youtube.com/watch?v=Xz53DEwuAcU)) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)]].
 
 ---
 

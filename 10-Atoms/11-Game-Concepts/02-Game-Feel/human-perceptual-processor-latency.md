@@ -53,7 +53,7 @@ Tổng độ trễ người chơi cảm nhận là tổng cộng dồn của nhi
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về frame rate và kỹ năng đếm frame (`C-1`, `C-9`), sự cố độ trễ màn hình thực tế (`M-1`) và nguyên tắc tránh làm game bị chậm (`D-6`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm C — Planning & Game Design — Hoạch định & Thiết kế|Masahiro Sakurai on Creating Games (C-1, C-9, D-6, M-1)]].
+- **Masahiro Sakurai:** Bàn về frame rate và kỹ năng đếm frame ([C-1](https://www.youtube.com/watch?v=Rjdmi7628GM), [C-9](https://www.youtube.com/watch?v=JZ1Jd0u3b6U)), sự cố độ trễ màn hình thực tế ([M-1](https://www.youtube.com/watch?v=gjoKKyskco4)) và nguyên tắc tránh làm game bị chậm ([D-6](https://www.youtube.com/watch?v=3qEKNxp_-Qs)) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (C-1, C-9, D-6, M-1)]].
 
 ---
 

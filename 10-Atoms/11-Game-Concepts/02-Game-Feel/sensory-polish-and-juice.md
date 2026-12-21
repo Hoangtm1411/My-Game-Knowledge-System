@@ -47,7 +47,7 @@ updated: 2026-12-19
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về phóng đại chuyển động (`G-2`), *Squash & Stretch* (`G-9`), vượt qua giới hạn *Additive Blending* (`H-1`), công thức vụ nổ 3 nhịp (`H-3`), *Blade Trails* (`H-08`) và phân cấp/dạng sóng âm thanh (`I-2`, `I-09`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm H — Effects — Hiệu ứng Thị giác|Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)]].
+- **Masahiro Sakurai:** Bàn về phóng đại chuyển động ([G-2](https://www.youtube.com/watch?v=zNBKzLzDKtM)), *Squash & Stretch* ([G-9](https://www.youtube.com/watch?v=Sm0LAm4sJKc)), vượt qua giới hạn *Additive Blending* ([H-1](https://www.youtube.com/watch?v=kcYDrtRvuKg)), công thức vụ nổ 3 nhịp ([H-3](https://www.youtube.com/watch?v=ZDopYzDX-Jg)), *Blade Trails* ([H-08](https://www.youtube.com/watch?v=X0GdWg2Q7z8)) và phân cấp/dạng sóng âm thanh ([I-2](https://www.youtube.com/watch?v=qKjD5qbLUeI), [I-09](https://www.youtube.com/watch?v=-nWjT49-cds)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)]].
 
 ---
 

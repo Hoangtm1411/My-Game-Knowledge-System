@@ -52,7 +52,7 @@ Tạo ảo giác chấn động không gian sau đòn đánh nặng, vụ nổ h
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Phân tích chi tiết *Hitstop & Boss Stop* (`D-1`), rung bất đối xứng trong hitstop (`D-4`), hai kỹ thuật *Screen Shake* (`H-5`) và *Hit Marks* (`H-6`) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Design Specifics — Game Feel, Vật lý Chuyển động & Handicap|Masahiro Sakurai on Creating Games (D-1, D-4, H-5, H-6)]].
+- **Masahiro Sakurai:** Phân tích chi tiết *Hitstop & Boss Stop* ([D-1](https://www.youtube.com/watch?v=OdVkEOzdCPw)), rung bất đối xứng trong hitstop ([D-4](https://www.youtube.com/watch?v=tycbMSjDDLg)), hai kỹ thuật *Screen Shake* ([H-5](https://www.youtube.com/watch?v=2JXR7IASSog)) và *Hit Marks* ([H-6](https://www.youtube.com/watch?v=B-P4ysHSjCg)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (D-1, D-4, H-5, H-6)]].
 
 ---
 

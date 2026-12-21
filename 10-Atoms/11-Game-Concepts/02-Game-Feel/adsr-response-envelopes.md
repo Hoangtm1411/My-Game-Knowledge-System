@@ -59,7 +59,7 @@ Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy,
 ## Nguồn & Đối chiếu
 
 - **Steve Swink** (*Game Feel*, 2009): Áp dụng trực tiếp mô hình ADSR từ bộ tổng hợp âm thanh (*synthesizer*) để phân tích đường cong vận tốc của nhân vật điều khiển.
-- **Masahiro Sakurai:** Mổ xẻ mô hình nhảy rời rạc theo từng frame (`D-3`) và 3 cách xử lý đà trượt ở mép vực (`D-8`) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games#Cụm D — Design Specifics — Game Feel, Vật lý Chuyển động & Handicap|Masahiro Sakurai on Creating Games (D-3, D-8)]].
+- **Masahiro Sakurai:** Mổ xẻ mô hình nhảy rời rạc theo từng frame ([D-3](https://www.youtube.com/watch?v=noKsDZ-UPq8)) và 3 cách xử lý đà trượt ở mép vực ([D-8](https://www.youtube.com/watch?v=rcuihq0j7VM)) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (D-3, D-8)]].
 
 ---
 
