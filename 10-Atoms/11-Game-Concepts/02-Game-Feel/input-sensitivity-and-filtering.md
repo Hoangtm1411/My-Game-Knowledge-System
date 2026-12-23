@@ -45,12 +45,12 @@ Một nút bấm hay cần gạt đơn giản có thể mang nhiều lớp thôn
 
 ## Minigame: Input Log — 1 Nút Tấn Công Có Bao Nhiêu Đòn?
 
-Chỉ với **duy nhất 1 nút Tấn Công (`ATK`)**, kết hợp cùng **hướng 8 chiều** (Numpad `1–9`), **thời gian giữ/nhả nút (*Negative Edge*)**, **nhịp bấm (*Delay / Mash*)** và **Khóa mục tiêu (`LOCK` kiểu *Devil May Cry*)**, hệ thống phân tích đầu vào có thể tách ra tới **16 dạng input / chiêu thức hoàn toàn khác nhau**.
+Chỉ với **duy nhất 1 nút Tấn Công (`ATK`)**, kết hợp cùng **hướng 8 chiều** (Numpad `1–9`, hỗ trợ đầy đủ hướng chéo), **thời gian giữ/nhả nút (*Negative Edge*)**, **nhịp bấm (*Delay / Mash*)** và **Khóa mục tiêu (`LOCK`)**, mỗi dòng game lại khai thác 1 nút bấm theo một triết lý khác nhau.
 
-Hãy bật chế độ **Bắt đầu tập** bên dưới, dùng **Bàn phím** (`WASD` / `Phím mũi tên` + `J` hoặc `Space` + `Shift` cho Lock-On), **Tay cầm** (`D-Pad` / `Left Stick` + `X/□` hoặc `A/✕` + `RB/R1`), hoặc **nút bấm trên màn hình** để quan sát **Input Log (tính theo frame 60fps)** và tự tìm ra đủ **16 input**!
+Minigame bên dưới chia sẵn thành **2 dòng game** (**🥊 Đối kháng — 13 dạng input** và **⚔️ Stylish Action — 11 dạng input**). Hãy bật **Bắt đầu tập**, dùng **Bàn phím** (`WASD` / `↑↓←→` + `J`/`Space` + `Shift`), **Tay cầm** (`D-Pad` / `Left Stick` + `X/□` hoặc `A/✕` + `RB/R1`) hoặc **kéo/bấm trực tiếp trên bàn phím 8 hướng** để quan sát **Input Log 60fps** và khám phá hết từng dòng game!
 
 <div class="html-viz" data-widget="one-button-input-log">
-  <p><b>🎮 One-Button Input Lab (16 Motion &amp; Timing Inputs)</b> — Mở ghi chú này trên <code>Knowledge-Dashboard.html</code> để chơi trực tiếp minigame Input Log (hỗ trợ Bàn phím, Tay cầm Xbox/PlayStation và bấm trực tiếp).</p>
+  <p><b>🎮 One-Button Input Lab (Đối kháng &amp; Stylish Action)</b> — Mở ghi chú này trên <code>Knowledge-Dashboard.html</code> để chơi trực tiếp minigame Input Log (hỗ trợ Bàn phím, Tay cầm Xbox/PlayStation và kéo/bấm trực tiếp).</p>
 </div>
 
 ---
