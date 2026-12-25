@@ -57,5 +57,5 @@ updated: 2026-12-21
 ## Liên kết Atom
 
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]
-- [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency|Human Perceptual Processor Latency]]
-- [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]

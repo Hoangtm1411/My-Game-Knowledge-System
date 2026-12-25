@@ -51,11 +51,10 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/01-Systems-Economy/system-archetypes-in-games\|System Archetypes in Games]]                    | Tragedy of the Commons, Success to the Successful, Fixes that Fail | Ma trận đối chiếu      |
 
 ## 🌉 Cầu nối đa ngành
-- [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/positive-and-negative-feedback-dynamics]]
-- [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/complex-adaptive-systems-and-emergence]]
-- [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/stocks-flows-and-buffer-thresholds]]
-- [[10-Atoms/13-Foundational-Sciences/Economics-Markets/resource-faucets-drains-and-inflation]]
-- [[10-Atoms/13-Foundational-Sciences/Economics-Markets/price-equilibrium-and-arbitrage]]
+- [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/{index}|Cybernetics & Systems Theory MOC]]
+- [[10-Atoms/13-Foundational-Sciences/Economics-Markets/{index}|Economics & Market Systems MOC]]
+- [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/stocks-flows-and-buffer-thresholds|Stocks, Flows & Buffer Thresholds]]
+- [[10-Atoms/13-Foundational-Sciences/Economics-Markets/price-equilibrium-and-arbitrage|Price Equilibrium & Arbitrage]]
 
 ## 🎯 Case study liên quan
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild]]

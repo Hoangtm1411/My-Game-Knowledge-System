@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, balancing, math]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 # ⚖️ 06 · Game Balancing & Decision Math
@@ -28,8 +28,12 @@ graph TD
     C["Triangularity & Meaningful Risk"] --> B
     D["Progression Curves"] --> B
     E["Frame Data & Priority"] --> F["Yomi & Imperfect Information"]
+    E --> H["Hitbox & Hurtbox"]
+    E --> I["Parry & Deflect"]
     F --> B
-    G["Dynamic Difficulty Adjustment"]
+    G["Dynamic Difficulty Adjustment"] --- J["Handicap & Catch-up"]
+    G --- K["Player-Chosen Difficulty"]
+    C --> K
 ```
 
 ## ❓ Câu hỏi then chốt
@@ -49,9 +53,13 @@ $$P(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk\|Triangularity & Meaningful Risk]] | Đánh đổi an toàn vs. rủi ro | Risk vs. Reward plot |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/progression-curves-and-diminishing-returns\|Progression Curves]] | Tuyến tính, mũ, sigmoid | Công thức LaTeX |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority\|Frame Data & Animation Priority]] | Startup, Active, Recovery, cancel | Frame bar |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/hitbox-and-hurtbox\|Hitbox & Hurtbox]] | Các hộp va chạm và cách dùng để cân bằng | Bảng phân loại |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/parry-and-deflect\|Parry & Deflect]] | Phòng thủ căn nhịp giành quyền chủ động | Bảng đối chiếu |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/yomi-and-imperfect-information-play\|Yomi & Imperfect Information]] | Đọc vị, mind games | Payoff matrix |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dominant-strategies-and-counterplay\|Dominant Strategies & Counterplay]] | Degenerate strategies & phản đòn | Bảng chiến thuật vs. khắc chế |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms\|Dynamic Difficulty Adjustment]] | DDA ẩn duy trì kênh Flow | Sơ đồ luồng DDA |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/handicap-and-catch-up\|Handicap & Catch-up]] | Chấp điểm và bắt kịp công khai | Bảng nguồn |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/player-chosen-difficulty\|Player-Chosen Difficulty]] | Người chơi đặt cược độ khó lấy phần thưởng | Bảng nguồn |
 
 ## 🔗 Liên kết nội ngành
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect]]

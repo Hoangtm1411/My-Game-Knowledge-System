@@ -24,7 +24,7 @@ sources:
   - "NOBL Games"
   - "2NeoU40 Gaming"
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 
 # System Engines, Economies & Ecologies
@@ -32,7 +32,7 @@ updated: 2026-12-09
 ↑ [[10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}|01 · Systems Thinking & Economy]]
 
 > [!abstract] Tóm tắt cốt lõi
-> Theo Michael Sellers, mọi hệ thống gameplay phức hợp đều được kiến tạo từ hai thuộc tính cốt lõi của vòng lặp: **tính chất phản hồi** ([[#📖 Chú thích thuật ngữ (Glossary)|🔄 *củng cố/tăng trưởng*]] hay [[#📖 Chú thích thuật ngữ (Glossary)|⚖️ *cân bằng/duy trì*]]) và **cơ chế xử lý tài nguyên** (*dùng chung một loại tài nguyên* hay *trao đổi/chuyển đổi nhiều loại tài nguyên*). Sự giao thoa này tạo nên 3 cỗ máy hệ thống nền tảng: **Engines** (đầu tư/điều tiết cùng một tài nguyên), **Economies** (tăng trưởng qua trao đổi và chuyển đổi tài nguyên), và **Ecologies** (duy trì [[#📖 Chú thích thuật ngữ (Glossary)|🌊 cân bằng động]] qua trao đổi tài nguyên). Một trò chơi hoàn chỉnh hiếm khi chỉ dùng một loại đơn lẻ mà lồng ghép cả ba theo cấu trúc phân tầng.
+> Mọi hệ thống gameplay phức hợp có thể được mô tả bằng hai thuộc tính cốt lõi của vòng lặp: **tính chất phản hồi** ([[#📖 Chú thích thuật ngữ (Glossary)|🔄 *củng cố/tăng trưởng*]] hay [[#📖 Chú thích thuật ngữ (Glossary)|⚖️ *cân bằng/duy trì*]]) và **cơ chế xử lý tài nguyên** (*dùng chung một loại tài nguyên* hay *trao đổi/chuyển đổi nhiều loại tài nguyên*). Sự giao thoa này tạo nên 3 cỗ máy hệ thống nền tảng: **Engines** (đầu tư/điều tiết cùng một tài nguyên), **Economies** (tăng trưởng qua trao đổi và chuyển đổi tài nguyên), và **Ecologies** (duy trì [[#📖 Chú thích thuật ngữ (Glossary)|🌊 cân bằng động]] qua trao đổi tài nguyên). Một trò chơi hoàn chỉnh hiếm khi chỉ dùng một loại đơn lẻ mà lồng ghép cả ba theo cấu trúc phân tầng.
 
 ---
 
@@ -50,7 +50,7 @@ updated: 2026-12-09
 
 ## Cơ chế / Nguyên lý
 
-### 1. Ma trận Phân loại 3 Loại Vòng lặp Hệ thống (Michael Sellers)
+### 1. Ma trận Phân loại 3 Loại Vòng lặp Hệ thống
 Mọi hệ thống gameplay đều vận hành dựa trên dòng chảy tài nguyên (*Resources*) qua các nguồn cấp (*Sources/Taps*), kho chứa (*Stocks*), bộ chuyển đổi (*Converters*) và ống thoát (*Sinks/Drains*). Dựa trên mục tiêu vòng lặp ("tăng trưởng" hay "duy trì") và bản chất tài nguyên ("giữ nguyên" hay "trao đổi"), ta có 3 mô hình máy hệ thống:
 
 | Loại Hệ thống | Vòng lặp Chủ đạo | Xử lý Tài nguyên | Mục tiêu Trải nghiệm |
@@ -151,6 +151,12 @@ flowchart TD
 > 1. **Kiểm soát Tăng trưởng Sức mạnh bằng [[#📖 Chú thích thuật ngữ (Glossary)|🛑 Braking Engine]] & Cost Curve:** Thay vì cho nâng cấp chỉ số theo đường thẳng giá rẻ, hãy áp dụng đường cong chi phí tăng vọt (như đường cong chi phí lên cấp trong *Elden Ring*) hoặc gắn giới hạn thể lực ([[#📖 Chú thích thuật ngữ (Glossary)|🛑 Braking Engine]]) cho các kỹ năng mạnh. Khi người chơi mạnh lên, chi phí duy trì hoặc rủi ro tiêu hao cũng phải tăng tương ứng.
 > 2. **Biến Kho đồ thành Inventory Ecology & Bổ sung Sinks:** Giới hạn sức chứa túi đồ (như *Diablo II* hay *World of Warcraft*) để tạo sự đánh đổi giữa "vật phẩm mang theo" và "chỗ trống còn lại". Đồng thời gắn độ bền vũ khí hoặc nhu cầu tiêu thụ lương thực/đạn dược để biến tiền vàng và nguyên liệu từ tài nguyên ứ đọng thành dòng chảy luân chuyển liên tục.
 > 3. **Ổn định Hệ sinh thái AI bằng [[#📖 Chú thích thuật ngữ (Glossary)|⚖️ Vòng lặp Cân bằng]] (Dynamic Equilibrium):** Áp dụng mô hình thú săn mồi – con mồi (như *Lotka-Volterra*) có ngưỡng kiểm soát: khi số lượng hươu giảm sâu, tỷ lệ sinh sản hoặc nguồn thức ăn của thú ăn thịt cũng phải giảm theo (hoặc thú ăn thịt bước vào trạng thái ngủ đông/di cư), kết hợp với các điểm tái tạo tài nguyên an toàn từ hệ thống để duy trì [[#📖 Chú thích thuật ngữ (Glossary)|🌊 tính siêu ổn định]] và ngăn chặn nguy cơ hệ sinh thái rơi vào trạng thái *brittle* (sụp đổ hoàn toàn).
+
+---
+
+## Nguồn & Đối chiếu
+
+- **Michael Sellers** · *Advanced Game Design*: cách chia engines, economies, ecologies theo loại vòng lặp và cách xử lý tài nguyên. Xem [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design|Sellers – Source Map]].
 
 ---
 

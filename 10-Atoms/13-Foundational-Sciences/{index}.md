@@ -12,7 +12,7 @@ tags:
   - foundational-sciences
   - interdisciplinary
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # 🔬 13 · Foundational Sciences — Khoa học Nền tảng
@@ -21,6 +21,9 @@ updated: 2026-12-19
 > Gom 5 ngành khoa học nền tảng (*Tâm lý nhận thức, Kinh tế học, Điều khiển học, Tự sự học, Vật lý & HCI*) vào đúng **Lớp 1 (`10-Atoms`)**, đóng vai trò là gốc rễ liên ngành giải thích *vì sao* các khái niệm trong `11-Game-Concepts` vận hành được.
 
 ↑ [[10-Atoms/{index}|10 · Atoms MOC]]
+
+> [!info] Luật một khái niệm, một nhà
+> Mỗi khái niệm chỉ có **một** bài. Nếu khái niệm có mặt trong thiết kế game, bài nằm ở `11-Game-Concepts` và phần khoa học là một mục trong bài đó. Chỉ những khái niệm chưa có bài ứng dụng riêng mới nằm ở `13`.
 
 ## 🏛️ 5 Ngành Khoa học Gốc
 

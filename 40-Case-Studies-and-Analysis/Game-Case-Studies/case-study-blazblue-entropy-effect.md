@@ -70,7 +70,7 @@ flowchart LR
 ## Phân tích theo lý thuyết
 
 - **Horizontal Meta-progression ([[30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites|Evolution of Roguelikes to Roguelites]]):** *Evotype* biến tiến trình giữa các run thành bài toán mở rộng **không gian trạng thái (State Space)** và tổ hợp kỹ năng, giữ cho người chơi luôn muốn thử nghiệm nhân vật mới để "chế" Evotype cho nhân vật khác.
-- **Game Feel & Frame Priority ([[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]], [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data]]):** Thừa hưởng trực tiếp từ game đối kháng 2D — *hitstop* sắc nét, tín hiệu chiêu thức (*telegraph*) rõ ràng và khả năng *dash-cancel* giúp người chơi kiểm soát rủi ro trong nhịp chiến đấu tốc độ cao.
+- **Game Feel & Frame Priority ([[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]], [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data]]):** Thừa hưởng trực tiếp từ game đối kháng 2D — *hitstop* sắc nét, tín hiệu chiêu thức (*telegraph*) rõ ràng và khả năng *dash-cancel* giúp người chơi kiểm soát rủi ro trong nhịp chiến đấu tốc độ cao.
 - **Duy trì Kênh Flow ([[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel]]):** Hệ thống *Entropy* trao cho người chơi quyền tự căn chỉnh độ thử thách phù hợp với trình độ thực tế, tránh rơi vào vùng nhàm chán (*boredom*) ở giai đoạn *endgame*.
 
 ---
@@ -93,6 +93,6 @@ flowchart LR
   - [[30-History-and-Lineages/Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action|Evolution of Beat 'em Ups to Stylish Action]]
 - **Cơ chế liên quan:**
   - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|State Space & Emergence]]
-  - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]]
+  - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel & Anxiety-Boredom Balance]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]

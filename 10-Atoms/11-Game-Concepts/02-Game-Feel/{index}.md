@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, game-feel, kinesthetics]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 # 🕹️ 02 · Game Feel & Kinesthetics
@@ -24,12 +24,13 @@ updated: 2026-11-29
 
 ```mermaid
 graph TD
-    A["Real-time Interactivity Loop"] --> B["Perceptual Processor Latency"]
+    A["Real-time Interactivity Loop"] --> B["Input Latency Chain"]
     A --> C["Input Sensitivity & Filtering"]
     C --> D["ADSR Response Envelopes"]
     D --> E["Tactile Metaphors & Proprioception"]
     A --> F["Sensory Polish & Juice"]
-    F --> G["Hitstop & Screen Shake"]
+    F --> G["Hitstop"]
+    F --> H["Screen Shake"]
 ```
 
 ## ❓ Câu hỏi then chốt
@@ -43,11 +44,12 @@ graph TD
 | Ghi chú | Nội dung cốt lõi | Trực quan hóa |
 | :--- | :--- | :--- |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/real-time-interactivity-loop\|Real-time Interactivity Loop]] | Dự định → Thao tác → Xử lý → Phản hồi | Mermaid vòng lặp |
-| [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency\|Human Perceptual Processor Latency]] | Chu kỳ 50–100ms, ngưỡng 240ms | Bảng ngưỡng (ms) |
+| [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain\|Input Latency Chain]] | Độ trễ cộng dồn từ nút bấm tới màn hình | Chuỗi 4 khâu |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering\|Input Sensitivity & Filtering]] | Deadzone, smoothing, ánh xạ độ nhạy | Biểu đồ input–output |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes\|ADSR Response Envelopes]] | Attack, Decay, Sustain, Release cho chuyển động | Chart.js / SVG |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice\|Sensory Polish & Juice]] | Squash & stretch, hạt, âm va đập | Checklist "Juice" |
-| [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake\|Hitstop & Screen Shake]] | Dừng hình theo frame, rung màn hình | Bảng frame data |
+| [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake\|Hitstop]] | Dừng hình theo frame khi va chạm | Bảng frame data |
+| [[10-Atoms/11-Game-Concepts/02-Game-Feel/screen-shake\|Screen Shake]] | Hai cách rung khung hình và giới hạn | Bảng so sánh |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/tactile-metaphors-and-proprioception\|Tactile Metaphors & Proprioception]] | Ảo giác khối lượng, ma sát, cảm thụ bản thể ảo | Sơ đồ đa giác quan |
 
 ## 🌉 Cầu nối đa ngành

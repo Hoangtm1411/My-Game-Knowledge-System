@@ -27,11 +27,9 @@ sources:
   - "GDC stuffs"
   - "Juniper Dev"
   - "Masahiro Sakurai on Creating Games (B-14, C-30, D-17, J-1, J-3, J-09, J-10, J-11, J-12, J-13, J-14)"
-  - "Design Doc – What's the Deal with Fast Travel? (YouTube, 2023)"
-  - "Design Doc – How Can You Make Backtracking Fun? (YouTube, 2023)"
   - "Design Doc – How Can I Stop Item Hoarding In Games? (YouTube, 2020)"
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 # Quality of Life and Friction Reduction
 
@@ -76,12 +74,8 @@ Không phải mọi sự bất tiện trong game đều xấu. Thiết kế QoL 
   * **Minh bạch nguồn rơi & độ hiếm:** Việc hiển thị rõ độ hiếm, vị trí rơi và tỷ lệ rơi ngay trong game (như cuốn *Monster Field Guide* trong *Monster Hunter World*, hay hiển thị thông tin trên giao diện ở *Terraria*, *Kingdom Hearts 3*) giúp người chơi an tâm sử dụng vật phẩm thay vì lo sợ khan hiếm rồi tích trữ đến hết game (*Item Hoarding*).
   * **Hình ảnh hóa thay cho văn bản:** Cửa sổ xem trước hiệu ứng vũ khí bằng ảnh động ngắn trong *Into the Breach* truyền đạt cơ chế đẩy ô nhanh và chính xác hơn gấp nhiều lần một đoạn mô tả dài dòng.
 
-#### C. Cân bằng Dịch chuyển Nhanh (Fast Travel & Traversal QoL)
-* Dịch chuyển nhanh là con dao hai lưỡi ("giống như một chiếc cờ lê: có thể siết chặt bu-lông hoặc làm hỏng cả động cơ"). Nó cắt giảm chi phí thời gian và không gian ở giai đoạn dọn dẹp bản đồ cuối game hoặc cứu người chơi khi kẹt địa hình, nhưng nếu lạm dụng sẽ thu nhỏ thế giới mở thành một danh sách menu và vô hiệu hóa các cơ chế như giới hạn trọng lượng.
-* **Nguyên tắc triển khai QoL cho di chuyển:**
-  1. **Gom cụm điểm dịch chuyển đúng nơi cần đến:** Đặt trạm dịch chuyển sát khu vực nhiệm vụ thường xuyên lui tới (tránh lỗi đặt trạm *Aetheryte* quá xa căn cứ *Waking Sands* khiến người chơi *Final Fantasy XIV* phải chạy bộ lặp đi lặp lại qua vùng đất trống).
-  2. **Mở khóa có điều kiện (Earned Convenience):** Bắt buộc người chơi tự khám phá đến nơi ít nhất một lần trước khi cho dịch chuyển (*Pokémon*, *Elden Ring*, *Breath of the Wild*) để đảm bảo họ nắm được bối cảnh thế giới và độ khó khu vực.
-  3. **Biến việc di chuyển thành niềm vui nội tại:** Khi chuyển động cơ bản đủ thú vị và có mật độ tương tác cao dọc đường (như đu tơ trong *Marvel's Spider-Man* hay ngựa *Torrent* linh hoạt trong *Elden Ring*), người chơi sẽ tự nguyện di chuyển tay thay vì bấm menu dịch chuyển.
+#### C. Di chuyển không gây mệt (Smart Travel)
+* Cắt quãng đường lặp lại không có gì mới, nhưng giữ lại chi phí di chuyển khi nó tạo ra ý nghĩa cho thế giới. Phần nguyên tắc và cái giá của dịch chuyển nhanh nằm ở [[10-Atoms/11-Game-Concepts/08-UI-UX/fast-travel-and-traversal|Fast Travel & Traversal]].
 
 #### D. Giảm Thời gian chết & Lưới An toàn (Checkpoints, Runbacks & Safety Nets)
 * **Bỏ qua phần lặp lại vô nghĩa:** Cung cấp nút bỏ qua cắt cảnh (*skippable cutscenes*) cho những lần chơi lại (*Star Fox 64*, *Elden Ring*), hoặc tách bạch vòng lặp thử lại để không đẩy người chơi về màn hình chính gây tốn thời gian tải (bài học chỉnh sửa của *The Stanley Parable*).
@@ -115,7 +109,6 @@ flowchart TD
 
 - **The Witcher 3 (Bản vá đại tu UI/UX):** Khi mới ra mắt, giao diện túi đồ và phân loại nhiệm vụ của game rất rối rắm; các bản cập nhật sau đó đã đơn giản hóa túi đồ, tách mục rõ ràng và làm sạch HUD, nâng cao rõ rệt chất lượng trải nghiệm tổng thể.
 - **Monster Hunter World (Monster Field Guide):** Thay vì bắt người chơi mở hàng chục tab trình duyệt để tra xem bộ phận nào của quái vật rơi ra nguyên liệu cần thiết, cuốn sổ tay trong game hiển thị trực quan điểm yếu và tỷ lệ rơi đồ, triệt tiêu sự mơ hồ khi chế tạo.
-- **Final Fantasy XIV (Khắc phục điểm Fast Travel):** Ở phiên bản 2013, người chơi phải liên tục dịch chuyển tới _Horizon_ rồi chạy bộ một đoạn dài trống trải tới _Waking Sands_; ở các bản mở rộng sau, Square Enix đã đặt các tinh thể _Aetheryte_ bám sát các cụm nhiệm vụ trọng tâm, tuân theo nguyên lý quy hoạch giao thông công cộng.
 - **Vampire Survivors & Balatro (UX cho Game Thiên về Số liệu):** _Vampire Survivors_ gắn icon phân biệt và chia bảng chỉ số thành 5 khu vực tách biệt để mắt đọc lướt ngay lập tức; _Balatro_ đặt nút hành động chính ở cực trái để khớp luồng đọc tự nhiên của người chơi.
 - **The Last of Us (Giải quyết vấn đề UI bằng Thiết kế Thế giới):** Ban đầu game cho phép nâng cấp vũ khí ngay trong menu túi đồ ở mọi lúc, khiến giao diện bị rối và người chơi hay nâng cấp vội vàng món rẻ nhất; đội ngũ đã dời tính năng này ra bàn chế tạo (_Upgrade Benches_) ngoài thế giới thực để vừa làm sạch UI vừa tạo nhịp lập kế hoạch chiến thuật.
 
@@ -167,8 +160,7 @@ flowchart TD
 - **MOC:** [[10-Atoms/11-Game-Concepts/08-UI-UX/{index}|MOC - UI/UX & Accessibility]]
 - **Cơ chế liên quan trong Game Design:**
   - [[10-Atoms/11-Game-Concepts/08-UI-UX/diegetic-ui-and-information-channels|Diegetic UI & Information Channels]]
-  - [[10-Atoms/11-Game-Concepts/08-UI-UX/onboarding-tutorials-and-cognitive-ease|Onboarding, Tutorials & Cognitive Ease]]
-  - [[10-Atoms/11-Game-Concepts/08-UI-UX/accessibility-and-assist-modes|Accessibility & Assist Modes]]
+  - [[10-Atoms/11-Game-Concepts/08-UI-UX/fast-travel-and-traversal|Fast Travel & Traversal]]
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load|Attentional Hierarchy & Cognitive Load]]
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect|Loss Aversion & Item Hoarding]]
   - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/puzzle-design-and-lock-key-logic|Shortcuts & Safety Nets in Level Design]]
@@ -183,9 +175,6 @@ flowchart TD
 
 | Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
 |---|---|---|
-| **Design Doc** · *What's the Deal with Fast Travel?* | Fast travel chỉ có nghĩa khi di chuyển tốn thời gian và không gian. Trước khi cắt chi phí đó, phải hỏi nó được đặt vào để làm gì. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:21`](https://www.youtube.com/watch?v=eDSL6fNk758&t=141s) |
-| **Design Doc** · *What's the Deal with Fast Travel?* | Phổ giải pháp: teleport, mạng lưới có phí, shortcut trong level design, làm cho việc di chuyển tự nó vui. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`8:30`](https://www.youtube.com/watch?v=eDSL6fNk758&t=510s) |
-| **Design Doc** · *How Can You Make Backtracking Fun?* | Backtracking nhàm là lỗi thiết kế nhiệm vụ (fetch quest không có gì mới), không phải lỗi địa lý. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:46`](https://www.youtube.com/watch?v=wM4WF4MnZCc&t=166s) |
 | **Design Doc** · *How Can I Stop Item Hoarding In Games?* | Minh bạch thông tin trong game (nơi rơi, tỉ lệ rơi) giảm bớt tích trữ và việc phải tra wiki. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`11:21`](https://www.youtube.com/watch?v=HT-Z03YVBPI&t=681s) |
 
 - **Điểm hội tụ:** _(chưa có nguồn thứ hai để đối chiếu)_

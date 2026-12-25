@@ -5,10 +5,70 @@ aliases:
 type: concept
 section: 10-Atoms
 pillar: "01"
-status: blueprint
+status: scaffold
 reviewed: false
 tags: [game-design, gaming-history, systems-thinking, physics]
-sources: []
+sources:
+  - "Steve Swink – Game Feel (2009)"
+  - "Michael Sellers – Advanced Game Design (2018)"
+  - "Jesse Schell – The Art of Game Design, 3rd ed. (2020)"
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-25
 ---
+
+# Physics Engines & Systemic Reactivity
+
+↑ [[10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}|Systems Thinking & Economy]]
+
+> [!abstract] Tóm tắt cốt lõi
+> **Phản ứng hệ thống** là khi thế giới game trả lời hành động bằng luật chung thay vì bằng kịch bản viết sẵn cho từng trường hợp. Mô phỏng vật lý là cách phổ biến nhất để có điều đó, nhưng mô phỏng **đúng thật** không phải mục tiêu. Mục tiêu là luật nhất quán, đọc được và tạo ra cảm giác mong muốn.
+
+---
+
+## Hai hướng xây
+
+| | **Từ trên xuống** (*top-down*) | **Từ dưới lên** (*bottom-up*) |
+| :--- | :--- | :--- |
+| **Cách làm** | Chỉ mô phỏng đúng thứ cần cho cảm giác muốn có | Dựng luật vật lý chung, rồi tìm trò chơi bên trong nó |
+| **Ví dụ** | Cú nhảy trong *Super Mario Bros.*: trọng lực lúc rơi mạnh gấp ba lúc lên | Xe và khủng long ragdoll trong *Raptor Safari* |
+| **Được** | Kiểm soát chính xác từng cảm giác | Tình huống bất ngờ mà không ai viết trước |
+| **Mất** | Ít bất ngờ, thêm tình huống là thêm công | Khó tinh chỉnh, có thể sinh kết quả vô lý |
+
+Hầu hết game trộn cả hai: *Bionic Commando* chỉ mô phỏng trọng lực, còn cú đu dây là chuyển động định sẵn mà vẫn thấy trôi chảy.
+
+## Mô phỏng để có cảm giác, không phải để đúng
+- **Gian lận có chủ đích.** Trọng tâm xe đặt ở chỗ không thật, bánh xe thực chất chỉ là các tia dò xuống đất, ma sát ngang khác ma sát dọc để xe cua "ngọt".
+- **Tách ý muốn khỏi kết quả.** Lưu riêng vận tốc người chơi muốn và vận tốc thực, khoảng chênh giữa hai số tạo ra độ trượt.
+- **Một bộ luật cho mọi thứ.** Khi nhân vật, vật thể và địa hình cùng tuân một luật, người chơi đoán được cả tình huống chưa gặp.
+
+## Từ phản ứng tới lối chơi
+- **Hành vi chung, tác động cục bộ:** mỗi vật chỉ cần biết phản ứng với tác động loại nào (lửa, nước, lực đẩy), không cần biết ai gây ra. Xem [[10-Atoms/11-Game-Concepts/01-Systems-Economy/system-dynamics-and-parts|System Dynamics & Parts]].
+- **Dùng làm nền hay dùng làm trang trí.** Cùng một công nghệ ragdoll, nhiều game bắn súng chỉ dùng để xác ngã cho đẹp. *Ico* dùng nó để dắt tay công chúa, và cả trò chơi dựa trên cú nắm tay đó.
+- **Thưởng cho phản ứng.** Khi mọi tương tác vật lý đều có tín hiệu và điểm, người chơi tự đi thử nghiệm.
+
+## Bẫy thường gặp
+- Bật engine vật lý rồi mong cảm giác tốt tự đến.
+- Cho hai vật giống hệt nhau phản ứng khác nhau. Người chơi mất niềm tin vào luật.
+- Để kết quả mô phỏng quyết định một bước bắt buộc của cốt truyện mà không có đường thoát.
+
+---
+
+## Đối chiếu trường phái & Nguồn gốc
+
+| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
+| :--- | :--- | :--- |
+| **Steve Swink** · *Game Feel* | Mổ xẻ một chiếc xe mô phỏng và so sánh hai hướng top-down, bottom-up. | [[20-Sources/Books-and-Courses/steve-swink-game-feel\|Swink]] *(tr. 211–215, 235–241, 277–296, 328–333)* |
+| **Michael Sellers** · *Advanced Game Design* | Hành vi chung, cục bộ và có tính mô-đun sinh ra hiệu ứng lớn. | [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design\|Sellers]] *(tr. 277–280)* |
+| **Jesse Schell** · *The Art of Game Design* | Công nghệ nền tảng tạo trải nghiệm mới, công nghệ trang trí chỉ làm đẹp cái cũ. | [[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design\|Schell]] *(Ch. 29, PDF tr. 797–803)* |
+
+- **Điểm hội tụ:** cả ba đo giá trị của mô phỏng bằng thứ nó mang lại cho người chơi, không bằng độ thật.
+- **Điểm va chạm (Tension):** _(chưa có)_
+- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
+
+---
+
+## 🔗 Liên kết liên quan
+- [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|State Space & Emergence]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]]
+- [[10-Atoms/11-Game-Concepts/05-Level-Spatial/immersive-sim-and-spatial-permeability|Immersive Sim & Spatial Permeability]]
+- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study: Super Mario 64]]

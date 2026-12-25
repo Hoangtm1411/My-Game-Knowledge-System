@@ -6,7 +6,7 @@ status: blueprint
 reviewed: false
 tags: [moc, psychology, cognitive-science]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 # 🧬 20 · Psychology & Cognitive Science
@@ -28,14 +28,19 @@ graph LR
     A --- D["Operant Conditioning"]
 ```
 
-## 📄 Ghi chú nguyên lý
+## 📄 Khái niệm của ngành
 
-| Ghi chú | Nội dung cốt lõi | Ứng dụng trong game |
-| :--- | :--- | :--- |
-| [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/self-determination-theory\|Self-Determination Theory]] | Deci & Ryan – động lực nội tại từ 3 nhu cầu cơ bản | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/self-determination-theory-in-games]] |
-| [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/cognitive-load-and-attentional-budget\|Cognitive Load & Attentional Budget]] | Giới hạn working memory (Miller), tải nhận thức (Sweller) | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load]] |
-| [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/flow-state-and-optimal-arousal\|Flow State & Optimal Arousal]] | Csikszentmihalyi, định luật Yerkes-Dodson | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance]] |
-| [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/operant-conditioning-and-reinforcement-schedules\|Operant Conditioning]] | B.F. Skinner – 4 chế độ củng cố hành vi | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/operant-conditioning-and-reward-schedules]] |
+> [!info] Một khái niệm, một nhà
+> Khái niệm đã có bài trong `11-Game-Concepts` thì **không viết lại ở đây**. Phần gốc khoa học nằm ngay trong bài đó, ở mục *Gốc khoa học*. Nhánh này chỉ giữ những khái niệm chưa có bài ứng dụng riêng.
+
+### Nằm trong Game Concepts
+
+| Khái niệm | Gốc khoa học |
+| :--- | :--- |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/self-determination-theory-in-games\|SDT in Games]] | Deci & Ryan: động lực nội tại từ 3 nhu cầu cơ bản |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load\|Attentional Hierarchy & Cognitive Load]] | Giới hạn working memory (Miller), tải nhận thức (Sweller) |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance\|Flow Channel]] | Csikszentmihalyi, định luật Yerkes–Dodson |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/operant-conditioning-and-reward-schedules\|Operant Conditioning & Reward Schedules]] | B. F. Skinner: 4 chế độ củng cố hành vi |
 
 ## 🔭 Hướng mở rộng
 - Thiết kế giao diện số (UX), năng suất cá nhân (Deep Work), quản trị sự chú ý xã hội.

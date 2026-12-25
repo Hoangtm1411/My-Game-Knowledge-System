@@ -14,7 +14,7 @@ tags:
   - sources
   - literature-notes
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # 📚 20 · Sources — Nguồn Sách & Tài liệu
@@ -28,7 +28,7 @@ updated: 2026-12-19
 
 | Nhánh | Nội dung | Cổng vào |
 | :--- | :--- | :--- |
-| `Books-and-Courses` | Ghi chép từ sách kinh điển & giáo trình (Ian Schreiber, H.G. Wells, Lewis Carroll…) | [[20-Sources/Books-and-Courses/{index}\|Books & Courses MOC]] |
+| `Books-and-Courses` | Ghi chép từ sách kinh điển & giáo trình (Ian Schreiber, H.G. Wells, Lewis Carroll, Jesse Schell, Michael Sellers, Steve Swink…) | [[20-Sources/Books-and-Courses/{index}\|Books & Courses MOC]] |
 | `Video-Essays-and-Talks` | Tóm tắt video essay, bài nói GDC & phân tích dài trên YouTube | [[20-Sources/Video-Essays-and-Talks/{index}\|Video Essays & Talks MOC]] |
 
 ## 🔗 Luồng tri thức

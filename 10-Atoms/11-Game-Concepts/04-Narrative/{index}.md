@@ -51,9 +51,7 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/04-Narrative/beats-scenes-and-value-charges\|Beats, Scenes & Value Charges]] | Nhịp, cảnh, điện tích giá trị | Mermaid `flowchart LR` |
 
 ## 🌉 Cầu nối đa ngành
-- [[10-Atoms/13-Foundational-Sciences/Narratology/the-narrative-gap-and-turning-points]]
-- [[10-Atoms/13-Foundational-Sciences/Narratology/dramatic-value-charges-and-scene-beats]]
-- [[10-Atoms/13-Foundational-Sciences/Narratology/character-dilemma-under-pressure]]
+- [[10-Atoms/13-Foundational-Sciences/Narratology/{index}|Narratology & Dramaturgy MOC]]
 
 ## 🎯 Case study liên quan
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]

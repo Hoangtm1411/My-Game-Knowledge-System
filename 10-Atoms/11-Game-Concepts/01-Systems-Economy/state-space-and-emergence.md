@@ -1,6 +1,7 @@
 ---
 title: "State Space & Emergence"
 aliases:
+  - Complex Adaptive Systems & Emergence
   - State Space and Emergence
   - Không gian Trạng thái và Tính Sinh xuất
   - Emergent Gameplay
@@ -30,7 +31,7 @@ sources:
   - "Design Doc – What Makes A Game Replayable? (YouTube, 2020)"
   - "Design Doc – What's The Point of a Day-Night Cycle in Games? (YouTube, 2022)"
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 # State Space & Emergence
 
@@ -154,6 +155,10 @@ flowchart TD
 > 2. **Tạo công cụ thay đổi/tương tác môi trường thay vì chỉ tiêu diệt:** Theo GMTK, giết kẻ địch làm giảm số thực thể trong không gian, từ đó giảm cơ hội sinh xuất. Hãy cho người chơi các động từ tương tác gián tiếp: *cắt cầu dao điện (tạo bóng tối và kéo lính đi kiểm tra), mở chuồng chó canh (gây hỗn loạn cho cả phe địch), hoặc đặt mồi nhử*.
 > 3. **Kiểm soát [[#📖 Chú thích thuật ngữ (Glossary)|👑 Chiến thuật Thống trị]] & Mở rộng [[#📖 Chú thích thuật ngữ (Glossary)|🌌 Không gian Trạng thái]]:** Đảm bảo không có món vũ khí "làm được tất cả" (như súng giảm thanh đạn vô hạn). Thiết lập các mặt đánh đổi (ví dụ: súng gây mê có số lượng đạn cực ít hoặc lính bị bắn ngã sẽ tạo tiếng động nếu rơi gần đồng đội) để buộc người chơi phải kết hợp các hệ thống môi trường và tạo nên câu chuyện đột nhập độc bản cho riêng mình.
 
+## 🧬 Gốc khoa học
+
+- **Cybernetics & Systems Theory:** Hệ thích ứng phức hợp: luật cục bộ đơn giản sinh ra hành vi toàn cục khó đoán trước. Xem cả ngành tại [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/{index}|Cybernetics & Systems Theory MOC]].
+
 ---
 
 ## 🔗 Liên kết liên quan
@@ -165,7 +170,6 @@ flowchart TD
   - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/immersive-sim-and-spatial-permeability|Immersive Sim & Spatial Permeability]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dominant-strategies-and-counterplay|Dominant Strategies & Counterplay]]
 - **Cầu nối Đa ngành:**
-  - [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/complex-adaptive-systems-and-emergence|Complex Adaptive Systems & Emergence]]
   - `[[Complexity Science - Upward and Downward Causality]]`
 - **Case study phân tích:**
   - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study: Zelda – Breath of the Wild (Chemistry Engine)]]

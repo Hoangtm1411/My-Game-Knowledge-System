@@ -6,7 +6,7 @@ status: blueprint
 reviewed: false
 tags: [moc, hci, ergonomics]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 # 🖐️ 60 · Physics, Ergonomics & HCI
@@ -31,7 +31,7 @@ graph LR
 
 | Ghi chú | Nội dung cốt lõi | Ứng dụng trong game |
 | :--- | :--- | :--- |
-| [[10-Atoms/13-Foundational-Sciences/Physics-HCI/human-information-processing-thresholds\|Human Information Processing Thresholds]] | Model Human Processor (Card, Moran, Newell) | [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency]] |
+| [[10-Atoms/13-Foundational-Sciences/Physics-HCI/human-information-processing-thresholds\|Human Information Processing Thresholds]] | Model Human Processor (Card, Moran, Newell) | [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain\|Input Latency Chain]] |
 | [[10-Atoms/13-Foundational-Sciences/Physics-HCI/input-transposition-and-control-mapping\|Input Transposition & Control Mapping]] | Lực cơ học → biến số điều khiển số | [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering]] |
 | [[10-Atoms/13-Foundational-Sciences/Physics-HCI/cross-modal-sensory-illusions\|Cross-modal Sensory Illusions]] | Thị giác + thính giác kiến tạo xúc giác ảo | [[10-Atoms/11-Game-Concepts/02-Game-Feel/tactile-metaphors-and-proprioception]] |
 

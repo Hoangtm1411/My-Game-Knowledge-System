@@ -12,7 +12,7 @@ tags:
   - case-study
   - analysis
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # 🎮 Game Case Studies
@@ -35,4 +35,4 @@ updated: 2026-12-19
 | [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect\|BlazBlue Entropy Effect]] | Evotype Inheritance, Potential vs. Tactics, hệ thống Entropy | [[30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites\|Roguelikes → Roguelites]], [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority\|Frame Data]] |
 
 ## 💡 Đề xuất bổ sung
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-resident-evil-4|Resident Evil 4]] — được tham chiếu trong ghi chú DDA.
+- Resident Evil 4 _(sẽ viết)_ — được tham chiếu trong ghi chú DDA.

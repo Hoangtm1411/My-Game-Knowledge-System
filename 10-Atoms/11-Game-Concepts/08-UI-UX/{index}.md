@@ -22,7 +22,7 @@ sources:
   - "Design Doc"
   - "Juniper Dev"
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 # 🎛️ 08 · UI/UX & Accessibility
@@ -40,13 +40,11 @@ updated: 2026-12-12
 graph TD
     Root["08-UI-UX-and-Accessibility"]
 
-    Root --> QoL["[[quality-of-life-and-friction-reduction|1. Quality of Life & Friction Reduction]]<br/>Menu flow, Fast Travel, In-game Wiki, Checkpoints"]
-    Root --> Diegetic["[[diegetic-ui-and-information-channels|2. Diegetic UI & Information Channels]]<br/>HUD tối giản, Chunking, Định luật Fitts"]
-    Root --> Onboarding["[[onboarding-tutorials-and-cognitive-ease|3. Onboarding & Tutorials]]<br/>Chia nhỏ bài học, Kinesthetic Learning, Affordances"]
-    Root --> Access["[[accessibility-and-assist-modes|4. Accessibility & Assist Modes]]<br/>Tách độ khó thao tác khỏi thử thách cốt lõi"]
+    Root --> QoL["1. Quality of Life & Friction Reduction<br/>Menu flow, In-game Wiki, Checkpoints"]
+    Root --> Diegetic["2. Diegetic UI & Information Channels<br/>Vị trí của thông tin, kênh nghe – nhìn – rung"]
+    Root --> Travel["3. Fast Travel & Traversal<br/>Chi phí di chuyển, mạng lưới, đường tắt"]
 
     QoL -. "Giảm tải nhận thức" .-> Psy["03: Attentional Hierarchy & Cognitive Load"]
-    Access -. "Phối hợp 4 lớp Độ khó" .-> Diff["01: Systems / 03: Psychology / 06: Balancing"]
     Diegetic -. "Phản hồi Đa giác quan" .-> Feel["02: Game Feel & Juice"]
 ```
 
@@ -54,16 +52,19 @@ graph TD
 
 ## 📚 Danh mục Ghi chú Trọng tâm
 
-1. **[[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]]:** Phân biệt ma sát có chủ đích (thử thách) với ma sát thừa (lỗi giao diện, thời gian chết); tối ưu luồng menu, công cụ tra cứu tại chỗ (nested tooltips, monster guide) và thiết kế Fast Travel.
-2. **[[10-Atoms/11-Game-Concepts/08-UI-UX/diegetic-ui-and-information-channels|Diegetic UI & Information Channels]]:** Sắp xếp thứ tự ưu tiên thông tin, ánh xạ kênh hiển thị (_The Legend of Zelda_), tích hợp giao diện vào thế giới (_Dead Space_, _Kingdom Come_, _Ghost of Tsushima_) và kỹ thuật nhóm thông tin (_Chunking_ trong _Vampire Survivors_, _Balatro_).
-3. **[[10-Atoms/11-Game-Concepts/08-UI-UX/onboarding-tutorials-and-cognitive-ease|Onboarding, Tutorials & Cognitive Ease]]:** Tách nhỏ hướng dẫn theo tiến độ đầu tư cảm xúc của người chơi, dạy thông qua hành động thay vì chữ (_Portal_, _Threes_, _Into the Breach_) và dùng _UI tiến hóa_ (_Mini Metro_).
-4. **[[10-Atoms/11-Game-Concepts/08-UI-UX/accessibility-and-assist-modes|Accessibility & Assist Modes]]:** Tùy chỉnh vi mô tách rời khỏi nhãn Easy/Normal/Hard (_Celeste Assist Mode_, _Forza Horizon 4_ driving assists, _Tunic_), phụ đề và tín hiệu đa kênh cho người khuyết tật.
+1. **[[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]]:** Phân biệt ma sát có chủ đích (thử thách) với ma sát thừa (lỗi giao diện, thời gian chết); tối ưu luồng menu, công cụ tra cứu tại chỗ (nested tooltips, monster guide) và lưới an toàn.
+2. **[[10-Atoms/11-Game-Concepts/08-UI-UX/diegetic-ui-and-information-channels|Diegetic UI & Information Channels]]:** Vật mang tin có thuộc hư cấu và có nằm trong không gian 3D không; khi nào dùng HUD, vật trong thế giới (_Dead Space_), âm thanh hay rung.
+3. **[[10-Atoms/11-Game-Concepts/08-UI-UX/fast-travel-and-traversal|Fast Travel & Traversal]]:** Chi phí di chuyển để làm gì, và các cách cắt giảm mà không thu nhỏ thế giới.
+
+### 📝 Sẽ viết (chưa có bài)
+- **Onboarding, Tutorials & Cognitive Ease:** Tách nhỏ hướng dẫn theo tiến độ đầu tư cảm xúc của người chơi, dạy thông qua hành động thay vì chữ (_Portal_, _Threes_, _Into the Breach_) và dùng _UI tiến hóa_ (_Mini Metro_).
+- **Accessibility & Assist Modes:** Tùy chỉnh vi mô tách rời khỏi nhãn Easy/Normal/Hard (_Celeste Assist Mode_, _Forza Horizon 4_ driving assists, _Tunic_), phụ đề và tín hiệu đa kênh cho người khuyết tật.
 
 ---
 
 ## 🔗 Liên kết Hệ sinh thái Độ khó (4 Lớp)
 
-- **Lớp Giao diện & Tùy biến (`08`):** [[10-Atoms/11-Game-Concepts/08-UI-UX/accessibility-and-assist-modes|Accessibility & Assist Modes]] — _Cung cấp công cụ tự điều chỉnh trải nghiệm._
+- **Lớp Giao diện & Tùy biến (`08`):** Accessibility & Assist Modes _(sẽ viết)_ — _Cung cấp công cụ tự điều chỉnh trải nghiệm._
 - **Lớp Tâm lý (`03`):** [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel & Ego Stigma]] — _Xử lý lo âu, chán nản và rào cản cái tôi._
 - **Lớp Kiến trúc Hệ thống (`01`):** [[10-Atoms/11-Game-Concepts/01-Systems-Economy/positive-and-negative-feedback-loops|Dynamic Difficulty & Balancing Loops]] — _Cân bằng động và độ khó nội tại từ build/tài nguyên._
 - **Lớp Toán học & Không gian (`05`, `06`):** [[10-Atoms/11-Game-Concepts/06-Balancing-Math/progression-curves-and-diminishing-returns|Difficulty Curves & Budgets]] — _Đường cong độ khó và điểm hồi sinh (Safety Nets)._

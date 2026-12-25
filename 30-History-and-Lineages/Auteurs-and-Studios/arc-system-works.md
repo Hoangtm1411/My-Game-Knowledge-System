@@ -149,9 +149,9 @@ Bên cạnh việc tự làm game, ASW là một nhà phát hành mát tay cho c
 - **Lịch sử & Phả hệ Thể loại:**
   - [[30-History-and-Lineages/{index}|07 · Gaming Evolution & History]]
   - [[30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games|Evolution of Fighting Games]]
-  - [[10-Atoms/11-Game-Concepts/02-Game-Feel/transition-from-sprites-to-polygons|Transition from Sprites to Polygons]]
+  - [[30-History-and-Lineages/Eras-and-Turning-Points/transition-from-sprites-to-polygons|Transition from Sprites to Polygons]]
 - **Cơ chế Game Design liên quan:**
-  - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]]
+  - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]
 - **Case Studies:**
   - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect]]

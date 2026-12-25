@@ -1,5 +1,9 @@
 ---
-title: "Human Perceptual Processor Latency"
+title: "Input Latency Chain"
+aliases:
+  - Human Perceptual Processor Latency
+  - Chuỗi độ trễ đầu vào
+  - Input Lag
 type: concept
 section: 10-Atoms
 pillar: "02"
@@ -9,10 +13,10 @@ tags: [game-design, game-feel, kinesthetics]
 sources:
   - "Masahiro Sakurai on Creating Games (C-1, C-9, D-6, M-1)"
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
-# Human Perceptual Processor Latency
+# Input Latency Chain
 
 ↑ [[10-Atoms/11-Game-Concepts/02-Game-Feel/{index}|02 · Game Feel & Kinesthetics]]
 

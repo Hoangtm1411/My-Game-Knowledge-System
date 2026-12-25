@@ -1,6 +1,7 @@
 ---
 title: "Virtual Faucets, Drains & Inflation"
 aliases:
+  - Resource Faucets, Drains & Inflation
   - Virtual Faucets, Drains and Inflation
   - Vòi cấp, Ống thoát và Lạm phát ảo
   - Faucet and Drain Economy
@@ -26,7 +27,7 @@ sources:
   - "Design Doc"
   - "Làm game Hiện đại"
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 # Virtual Faucets, Drains & Inflation
 ↑ [[10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}|01 · Systems Thinking & Economy]]
@@ -142,6 +143,11 @@ flowchart LR
 > 4. **Khôi phục Tốc độ Lưu thông (Economic Velocity):** Mở lại các [[#📖 Chú thích thuật ngữ (Glossary)|🚰 *faucets*]] ở mức vừa phải cho người chơi mới để đảm bảo họ luôn cảm thấy có tiến triển, tránh việc thắt chặt quá tay làm thị trường chết đứng.
 
 ---
+
+## 🧬 Gốc khoa học
+
+- **Economics & Market Systems:** Lý thuyết lưu thông tiền tệ: khi tiền bơm vào nhanh hơn hàng hóa, giá tăng (phương trình trao đổi Fisher, $M \cdot V = P \cdot Q$). Xem cả ngành tại [[10-Atoms/13-Foundational-Sciences/Economics-Markets/{index}|Economics & Market Systems MOC]].
+
 ## 🔗 Liên kết liên quan
 
 - **MOC:** [[10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}|01 · Systems Thinking & Economy]]
@@ -151,7 +157,6 @@ flowchart LR
   - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/interconnected-production-chains|Interconnected Production Chains]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/progression-curves-and-diminishing-returns|Progression Curves & Diminishing Returns]]
 - **Cầu nối Đa ngành:**
-  - [[10-Atoms/13-Foundational-Sciences/Economics-Markets/resource-faucets-drains-and-inflation|Resource Faucets, Drains & Inflation (Macroeconomics)]]
   - [[10-Atoms/13-Foundational-Sciences/Economics-Markets/price-equilibrium-and-arbitrage|Price Equilibrium & Arbitrage]]
   - [[10-Atoms/13-Foundational-Sciences/Economics-Markets/economic-stagnation-and-hoarding|Economic Stagnation & Hoarding]]
   - [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/stocks-flows-and-buffer-thresholds|Stocks, Flows & Buffer Thresholds]]

@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, psychology, motivation]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 # 🧠 03 · Player Psychology & Behavior
@@ -25,7 +25,8 @@ updated: 2026-11-29
 ```mermaid
 graph TD
     A["Self-Determination Theory"] --> B["Player Agency & Autotelic Goals"]
-    B --> C["Magic Circle & Endogenous Value"]
+    B --> C["Magic Circle"]
+    C --> H["Endogenous Value"]
     D["Attentional Hierarchy"] --> E["Flow Channel"]
     F["Operant Conditioning"] --> G["Loss Aversion & Endowment"]
     E --> A
@@ -45,15 +46,13 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load\|Attentional Hierarchy & Cognitive Load]] | Chú ý phản xạ, điều hành, phản tư | Ma trận ngân sách chú ý |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance\|Flow Channel]] | Cân bằng thử thách/kỹ năng | Biểu đồ Flow Channel |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/operant-conditioning-and-reward-schedules\|Operant Conditioning & Reward Schedules]] | Variable ratio, vòng lặp Dopamine | Bảng lịch thưởng |
-| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/magic-circle-and-endogenous-value\|Magic Circle & Endogenous Value]] | Huizinga, giá trị nội sinh | Sơ đồ ranh giới |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/magic-circle-and-endogenous-value\|Magic Circle]] | Huizinga, ranh giới giữa game và đời thực | Sơ đồ ranh giới |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/endogenous-value\|Endogenous Value]] | Giá trị sinh ra từ mối nối với mục tiêu trong game | Sơ đồ luồng giá trị |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals\|Player Agency & Autotelic Goals]] | Mục tiêu ngoại tại → tự sinh | Mermaid `flowchart LR` |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect\|Loss Aversion & Endowment Effect]] | Kahneman/Tversky, hiệu ứng sở hữu | Công thức giá trị kỳ vọng |
 
 ## 🌉 Cầu nối đa ngành
-- [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/self-determination-theory]]
-- [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/cognitive-load-and-attentional-budget]]
-- [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/flow-state-and-optimal-arousal]]
-- [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/operant-conditioning-and-reinforcement-schedules]]
+- [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/{index}|Psychology & Cognitive Science MOC]]
 
 ## 🎯 Case study liên quan
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]

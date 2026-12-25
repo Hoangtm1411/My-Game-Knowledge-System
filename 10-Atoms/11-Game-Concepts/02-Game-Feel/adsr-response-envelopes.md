@@ -12,7 +12,7 @@ sources:
   - "Steve Swink – Game Feel (2009)"
   - "Masahiro Sakurai on Creating Games (D-3, D-8)"
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # ADSR Response Envelopes
@@ -58,7 +58,7 @@ Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy,
 
 ## Nguồn & Đối chiếu
 
-- **Steve Swink** (*Game Feel*, 2009): Áp dụng trực tiếp mô hình ADSR từ bộ tổng hợp âm thanh (*synthesizer*) để phân tích đường cong vận tốc của nhân vật điều khiển.
+- **Steve Swink** (*Game Feel*, 2009): Áp dụng trực tiếp mô hình ADSR từ bộ tổng hợp âm thanh (*synthesizer*) để phân tích đường cong vận tốc của nhân vật điều khiển — xem [[20-Sources/Books-and-Courses/steve-swink-game-feel|Swink – Game Feel (Ch. 7, tr. 119)]].
 - **Masahiro Sakurai:** Mổ xẻ mô hình nhảy rời rạc theo từng frame ([D-3](https://www.youtube.com/watch?v=noKsDZ-UPq8)) và 3 cách xử lý đà trượt ở mép vực ([D-8](https://www.youtube.com/watch?v=rcuihq0j7VM)) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (D-3, D-8)]].
 
 ---

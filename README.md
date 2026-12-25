@@ -6,7 +6,7 @@ status: scaffold
 reviewed: false
 tags: [meta, readme, zettelkasten]
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # 🏙️ Knowledge System – Đô thị Tri thức (Zettelkasten 5 Lớp)
@@ -35,7 +35,8 @@ Knowledge System/
 │
 ├── 30-History-and-Lineages/          # ★ LỚP 3: LỊCH SỬ & PHẢ HỆ GAME
 │   ├── Genre-Lineages/
-│   └── Auteurs-and-Studios/
+│   ├── Auteurs-and-Studios/
+│   └── Eras-and-Turning-Points/
 │
 ├── 40-Case-Studies-and-Analysis/     # ★ LỚP 4: PHÂN TÍCH THỰC ĐỊA & CASE STUDY
 │   ├── Game-Case-Studies/

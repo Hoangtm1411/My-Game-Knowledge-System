@@ -51,7 +51,7 @@ updated: 2026-12-19
   - Khi cân bằng dàn nhân vật (*Smash Bros.*), tránh bẫy "gọt bớt điểm mạnh, vá điểm yếu" khiến mọi nhân vật giống hệt nhau. Nên giữ và đẩy rõ cả sở trường lẫn sở đoản để mỗi nhân vật duy trì bài toán rủi ro – phần thưởng riêng.
 - **[B-29 · Give Yourself a Handicap When Balancing](https://www.youtube.com/watch?v=2T86JqRAKjc):**
   - Dev chơi sản phẩm mỗi ngày nên trình độ vượt xa người mới. Khi test cân bằng, designer cần tự tạo bất lợi (*handicap*) cho bản thân để cảm nhận đúng góc nhìn người chơi phổ thông.
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]] · [[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]] · [[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/player-chosen-difficulty|Player-Chosen Difficulty]] · [[10-Atoms/11-Game-Concepts/05-Level-Spatial/interest-curves-and-scene-pacing|Interest Curves & Scene Pacing]]
 
 ---
 
@@ -70,7 +70,7 @@ updated: 2026-12-19
   - Giai thoại *The King of Fighters '95*: Sakurai từng thắng liên tiếp hàng chục trận ngoài tiệm arcade Nhật; có lần ông tung chuỗi combo 3 tuyệt chiêu hạ gục đối thủ bên kia máy mà không thấy đánh trả — rồi mới phát hiện đó là một cặp đôi mới tập chơi. Sự áy náy đó là một động lực khiến ông luôn làm *Kirby* và *Smash Bros.* dễ tiếp cận cho người mới.
 - **[C-30 · Respecting Players' Time](https://www.youtube.com/watch?v=-49L25Q0YAU):**
   - Mọi khoảng chờ trước khi vào cuộc chơi đều bị người chơi cảm nhận như một *chi phí*.
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency|Human Perceptual Processor Latency]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]] · [[10-Atoms/11-Game-Concepts/05-Level-Spatial/visual-landmarks-and-weaning-guidance|Visual Landmarks & Weaning Guidance]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]] · [[10-Atoms/11-Game-Concepts/05-Level-Spatial/visual-landmarks-and-weaning-guidance|Visual Landmarks & Weaning Guidance]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
 
 ---
 
@@ -95,7 +95,7 @@ updated: 2026-12-19
   - Game giải trí nhiều người chỉ vui khi ai cũng có cơ hội thắng. Trong *Mario Kart*, người chạy sau được *rubber-banding* và vật phẩm mạnh hơn — không "công bằng tuyệt đối" kiểu eSports nhưng sống còn cho game đại chúng.
 - **[D-17 · Screen Transitions](https://www.youtube.com/watch?v=9ic7LEHtekM):**
   - Chuyển cảnh phải thật nhanh (*"gần như không thể làm quá nhanh"*) để không cắt đứt dòng trải nghiệm.
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes|ADSR Response Envelopes]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency|Human Perceptual Processor Latency]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes|ADSR Response Envelopes]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/handicap-and-catch-up|Handicap & Catch-up]]
 
 ---
 
@@ -127,7 +127,7 @@ updated: 2026-12-19
   - Trong 3 phép biến đổi đồ họa (*translation*, *rotation*, *scaling*), *scaling* hay bị quên nhất. Chỉ cần thêm co giãn (*squash & stretch*) cho quả bóng nảy, cảm giác vật lý bật lên rõ rệt.
 - **[G-16 · Attack Hitboxes](https://www.youtube.com/watch?v=rwwF_4blK-o):**
   - Trong game tốc độ cao, hitbox tấn công không bó sát 1:1 theo mô hình vũ khí mà mở rộng hơn và đi qua trục giữa để tránh ức chế vì đánh sượt vô lý.
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/hitbox-and-hurtbox|Hitbox & Hurtbox]]
 
 ---
 
@@ -143,7 +143,7 @@ updated: 2026-12-19
   - Hiệu ứng điểm chạm (tia sáng hoạt hình hay vệt máu tùy phong cách) phải có độ hoành tráng tỷ lệ thuận với uy lực đòn đánh.
 - **[H-08 · Blade Trails](https://www.youtube.com/watch?v=X0GdWg2Q7z8):**
   - Dùng dải polygon (như nan quạt xòe theo đường kiếm) hoặc vệt mờ mở rộng cho cả đấm/đá để mắt kịp đọc quỹ đạo tốc độ cao.
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]] · [[10-Atoms/11-Game-Concepts/02-Game-Feel/screen-shake|Screen Shake]]
 
 ---
 
@@ -179,7 +179,7 @@ updated: 2026-12-19
 
 - **[M-1 · Down with Lag!](https://www.youtube.com/watch?v=gjoKKyskco4):**
   - Độ trễ đầu vào từ màn hình LCD/thiết lập hiển thị có thể phá nát cảm giác điều khiển dù game chạy mượt. Giai thoại *E3 2018 Treehouse: Live*: khi chơi thử *Super Smash Bros. Ultimate* trực tiếp trên sân khấu, Sakurai lập tức nhận ra lag màn hình quá cao và yêu cầu đội kỹ thuật xử lý trước khi tiếp tục.
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency|Human Perceptual Processor Latency]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]]
 
 ---
 

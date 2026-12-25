@@ -1,6 +1,7 @@
 ---
 title: "Attentional Hierarchy & Cognitive Load"
 aliases:
+  - Cognitive Load & Attentional Budget
   - Phân tầng chú ý và Tải nhận thức
   - Ngân sách tương tác
   - Interactivity Budget
@@ -25,7 +26,7 @@ sources:
   - "Extra Credits"
   - "GDC"
 created: 2026-11-29
-updated: 2026-12-02
+updated: 2026-12-25
 ---
 
 # Attentional Hierarchy & Cognitive Load
@@ -261,6 +262,10 @@ flowchart TD
 >    - Nhóm các tùy chọn nâng cấp thành các khối 3 đơn vị (*Chunks of 3*) theo mô hình của Herbert Simon thay vì trải dài hàng chục lựa chọn cùng lúc.
 > 3. **Tự động hóa hành vi cấp thấp (Delegation / Automation):** Cung cấp cơ chế AI ủy thác (ví dụ: bổ nhiệm thống đốc tự quản lý hậu cần kinh tế), cho phép người chơi tập trung toàn bộ [[#📖 Chú thích thuật ngữ (Glossary)|⚡ Chú ý Phản xạ]] vào việc lái tàu nếu họ thích phong cách hành động.
 
+## 🧬 Gốc khoa học
+
+- **Psychology & Cognitive Science:** Giới hạn trí nhớ làm việc (Miller) và lý thuyết tải nhận thức (Sweller). Xem cả ngành tại [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/{index}|Psychology & Cognitive Science MOC]].
+
 ---
 
 ## 🔗 Liên kết liên quan
@@ -273,7 +278,6 @@ flowchart TD
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel & Anxiety-Boredom Balance]]
   - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/interest-curves-and-scene-pacing|Interest Curves & Scene Pacing]]
 - **Cầu nối Đa ngành:**
-  - [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/cognitive-load-and-attentional-budget|Cognitive Load & Attentional Budget]]
   - [[10-Atoms/13-Foundational-Sciences/Physics-HCI/human-information-processing-thresholds|Human Information Processing Thresholds]]
   - `[[HCI - Norman's Gulf of Execution and Evaluation]]`
 - **Case study phân tích:**

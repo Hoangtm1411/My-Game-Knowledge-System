@@ -63,5 +63,5 @@ Minigame bên dưới chia sẵn thành **2 dòng game** (**🥊 Đối kháng �
 
 ## 🔗 Liên kết liên quan
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes|ADSR Response Envelopes]]
-- [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency|Human Perceptual Processor Latency]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]]
 - [[10-Atoms/13-Foundational-Sciences/Physics-HCI/input-transposition-and-control-mapping|Input Transposition & Control Mapping]]

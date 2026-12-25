@@ -70,7 +70,7 @@ updated: 2026-12-19
   - Cách làm mới 2, **đổi bộ kỹ năng**: Metroidvania như một dungeon liên hoàn đầy lock–key. Khu vực cũ còn có thể bị biến đổi để kể chuyện môi trường. [`15:36`](https://www.youtube.com/watch?v=wM4WF4MnZCc&t=936s)
   - Cách làm mới 3, **đổi áp lực**: chạy ngược về đầu màn trong giới hạn giờ (*Wario Land 4*, *Pizza Tower*), khiến việc đi lại giống "thoát thân" hơn là "đi lại". [`19:10`](https://www.youtube.com/watch?v=wM4WF4MnZCc&t=1150s)
   - Cách làm mới 4, **đổi hiểu biết của người chơi**: game bí ẩn khiến người chơi tự quay lại vì vừa nghĩ ra điều gì đó (*Tunic*, *Outer Wilds*). [`20:16`](https://www.youtube.com/watch?v=wM4WF4MnZCc&t=1216s)
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/05-Level-Spatial/puzzle-design-and-lock-key-logic|Puzzle Design & Lock–Key Logic]] · [[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]] · [[10-Atoms/11-Game-Concepts/04-Narrative/indirect-control-and-environmental-storytelling|Environmental Storytelling]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/05-Level-Spatial/puzzle-design-and-lock-key-logic|Puzzle Design & Lock–Key Logic]] · [[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]] · [[10-Atoms/11-Game-Concepts/04-Narrative/indirect-control-and-environmental-storytelling|Environmental Storytelling]] · [[10-Atoms/11-Game-Concepts/08-UI-UX/fast-travel-and-traversal|Fast Travel & Traversal]]
 
 **Tập 2 · [Fast Travel](https://www.youtube.com/watch?v=eDSL6fNk758)**
 - **Dụng ý tác giả:**
@@ -82,7 +82,7 @@ updated: 2026-12-19
   - Làm cho việc **di chuyển tự nó vui** (đu tơ *Spider-Man*) đến mức người chơi quên luôn teleport. [`12:30`](https://www.youtube.com/watch?v=eDSL6fNk758&t=750s)
   - Phương tiện cưỡi bất tiện sẽ bị người chơi bỏ rơi (ngựa *BotW*). [`14:43`](https://www.youtube.com/watch?v=eDSL6fNk758&t=883s)
   - Mở khóa fast travel có thể gắn với tài nguyên hoặc cốt truyện, ví dụ airship ở nửa sau *Final Fantasy*. [`16:22`](https://www.youtube.com/watch?v=eDSL6fNk758&t=982s)
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]] · [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals|Player Agency & Autotelic Goals]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/08-UI-UX/quality-of-life-and-friction-reduction|Quality of Life & Friction Reduction]] · [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals|Player Agency & Autotelic Goals]] · [[10-Atoms/11-Game-Concepts/08-UI-UX/fast-travel-and-traversal|Fast Travel & Traversal]]
 
 **Tập 3 · [Day–Night Cycle](https://www.youtube.com/watch?v=9LgVqx-pV2k)**
 - **Dụng ý tác giả:**

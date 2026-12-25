@@ -1,5 +1,7 @@
 ---
 title: "Operant Conditioning & Reward Schedules"
+aliases:
+  - Operant Conditioning
 type: concept
 section: 10-Atoms
 pillar: "03"
@@ -10,7 +12,7 @@ sources:
   - "Design Doc – How Do You Make Fun Unlockables? (YouTube, 2021)"
   - "Design Doc – What Makes A Good Luck Mechanic? (YouTube, 2024)"
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # Operant Conditioning & Reward Schedules
@@ -25,3 +27,7 @@ updated: 2026-12-19
 - **Điểm hội tụ:** _(chưa có nguồn thứ hai để đối chiếu)_
 - **Điểm va chạm (Tension):** _(chưa có)_
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
+
+## 🧬 Gốc khoa học
+
+- **Psychology & Cognitive Science:** Điều kiện hóa thao tác của B. F. Skinner và bốn lịch củng cố hành vi. Xem cả ngành tại [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/{index}|Psychology & Cognitive Science MOC]].

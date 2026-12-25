@@ -5,13 +5,12 @@ section: 10-Atoms
 pillar: "06"
 status: scaffold
 reviewed: false
-tags: [game-design, balancing, frame-data, animation, hitbox]
+tags: [game-design, balancing, frame-data, animation]
 sources:
-  - "Masahiro Sakurai on Creating Games (G-3, G-4, G-5, G-6, G-16)"
+  - "Masahiro Sakurai on Creating Games (G-3, G-4, G-5, G-6)"
   - "Sea Leaf Dojo – Frame Data Basics (YouTube, 2019)"
-  - "Phê Game – Vì Sao HITBOX Trong Game Lại KỲ LẠ Thế? & PARRY Vs. DEFLECT (YouTube, 2026)"
 created: 2026-11-29
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # Frame Data & Animation Priority
@@ -19,7 +18,7 @@ updated: 2026-12-21
 ↑ [[10-Atoms/11-Game-Concepts/06-Balancing-Math/{index}|06 · Game Balancing & Decision Math]]
 
 > [!abstract] Tóm tắt cốt lõi
-> **Frame Data** chia cấu trúc vi mô của mỗi hành động chiến đấu theo từng khung hình (ở chuẩn 60fps: `1 frame ≈ 16.67ms`). Kết hợp với hệ thống vùng va chạm (**Hitbox / Hurtbox**), đây là nền tảng toán học cho độ nhạy điều khiển, khả năng đọc đòn (*telegraphing*), quyền chủ động sau va chạm (*Frame Advantage*) và các cơ chế phòng thủ căn nhịp (*Parry / Deflect*).
+> **Frame Data** chia cấu trúc vi mô của mỗi hành động chiến đấu theo từng khung hình (ở chuẩn 60fps: `1 frame ≈ 16.67ms`). Đây là nền tảng toán học cho độ nhạy điều khiển, khả năng đọc đòn (*telegraphing*) và quyền chủ động sau va chạm (*Frame Advantage*).
 
 ---
 
@@ -47,23 +46,6 @@ Khi đòn tấn công chạm đối thủ, đối thủ rơi vào trạng thái 
 
 ---
 
-## Hệ thống Vùng va chạm (Hitbox / Hurtbox) & Phòng thủ căn nhịp
-
-### 1. Phân loại các hộp va chạm cơ bản
-Thay vì kiểm tra va chạm trên từng đa giác (*polygon*) gây nặng phần cứng, game bọc nhân vật bằng các hình khối đơn giản (AABB 2D hoặc khối cầu/viên nang gắn xương 3D):
-- **Hitbox:** Vùng gây sát thương, chỉ bật trong pha Active. Trong game tốc độ cao, hitbox thường được mở rộng nhỉnh hơn mô hình vũ khí và đi qua trục giữa để tránh cảm giác đánh "sượt" ức chế.
-- **Hurtbox:** Vùng nhận sát thương trên cơ thể nhân vật. Trong MOBA góc nhìn trên xuống, vai trò này thường tách thành **Gameplay Radius** độc lập với kích thước mô hình.
-- **Pushbox:** Vùng va chạm vật lý ngăn hai nhân vật đứng đè lên nhau.
-- **Disjointed Hitbox:** Hitbox nằm tách khỏi hurtbox (ví dụ lưỡi kiếm dài không có hurtbox) → cho phép đánh từ xa mà không bị đánh trúng vũ khí.
-- **Invincibility Frames (I-frames) & Crush:** Tắt toàn bộ hurtbox trong vài frame (né lăn, bất tử sau khi trúng đòn), hoặc chỉ tắt **một phần hurtbox** (nhảy tránh đòn thấp = *Low Crush*; cúi tránh đòn cao = *High Crush*).
-
-### 2. Parry vs. Deflect (Phòng thủ căn theo cửa sổ Frame)
-Cả hai đều biến phòng thủ thành công cụ cướp quyền chủ động bằng cách bấm trong cửa sổ frame cực ngắn trước khi đòn chạm tới, nhưng khác nhau ở tác động lên nhịp đánh của đối thủ:
-- **Parry:** Triệt tiêu đòn đánh, ngắt thẳng chuỗi combo của địch và mở cửa sổ phản công chí mạng (*riposte* / lợi thế frame lớn — ví dụ *Street Fighter III*, *Dark Souls*).
-- **Deflect:** Gạt hoặc bẻ hướng đòn đánh/đạn bay mà **không nhất thiết ngắt chuỗi combo** của địch; người chơi phải đọc và đỡ liên hoàn cả chuỗi để tích thanh phá thế (*Posture* trong *Sekiro*, *Spirit Gauge* trong *Wo Long*).
-
----
-
 ## Nguyên tắc thiết kế Animation Priority
 
 - **Nhảy cóc ngay Frame 1:** Thay vì nội suy mượt (*interpolate*) từ tư thế đứng sang lấy đà gây trễ phản hồi, game hành động tốc độ cao chuyển thẳng sang tư thế lấy đà phóng đại ngay Frame 1 — người chơi thấy lệnh đã ăn và đối thủ có tín hiệu né tức thì.
@@ -76,13 +58,14 @@ Cả hai đều biến phòng thủ thành công cụ cướp quyền chủ đ�
 
 | Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
 | :--- | :--- | :--- |
-| **Masahiro Sakurai** | 4 pha hoạt ảnh ([G-3](https://www.youtube.com/watch?v=LewXWM7HDd8)), nhảy cóc Frame 1 ([G-4](https://www.youtube.com/watch?v=E8DKndKkHw8)), *Attack Pose* ([G-5](https://www.youtube.com/watch?v=99gdMDF7V2E)), *Follow-through* ([G-6](https://www.youtube.com/watch?v=cIB0BUe6Ihk)) và mở rộng *Attack Hitboxes* ([G-16](https://www.youtube.com/watch?v=rwwF_4blK-o)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games]] |
-| **Sea Leaf Dojo** | Nền tảng toán học 60fps: Blockstun/Hitstun, Frame Advantage (`+`/`-`), điều kiện nối combo (`Startup ≤ Hitstun Advantage`) và Counter Hit. | [[20-Sources/Video-Essays-and-Talks/sea-leaf-dojo-frame-data-basics|Sea Leaf Dojo – Frame Data Basics]] |
-| **Phê Game** | Hệ thống AABB → Hurtbox/Pushbox/Disjointed/I-frame/Crush/Gameplay Radius và phân biệt lịch sử cơ chế *Parry vs. Deflect*. | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series|Phê Game (Tập 3 & Tập 6)]] |
+| **Masahiro Sakurai** | 4 pha hoạt ảnh ([G-3](https://www.youtube.com/watch?v=LewXWM7HDd8)), nhảy cóc Frame 1 ([G-4](https://www.youtube.com/watch?v=E8DKndKkHw8)), *Attack Pose* ([G-5](https://www.youtube.com/watch?v=99gdMDF7V2E)) và *Follow-through* ([G-6](https://www.youtube.com/watch?v=cIB0BUe6Ihk)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games\|Masahiro Sakurai on Creating Games]] |
+| **Sea Leaf Dojo** | Nền tảng toán học 60fps: Blockstun/Hitstun, Frame Advantage (`+`/`-`), điều kiện nối combo (`Startup ≤ Hitstun Advantage`) và Counter Hit. | [[20-Sources/Video-Essays-and-Talks/sea-leaf-dojo-frame-data-basics\|Sea Leaf Dojo – Frame Data Basics]] |
 
 ---
 
 ## 🔗 Liên kết liên quan
-- [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]]
-- [[10-Atoms/11-Game-Concepts/02-Game-Feel/human-perceptual-processor-latency|Human Perceptual Processor Latency]]
+- [[10-Atoms/11-Game-Concepts/06-Balancing-Math/hitbox-and-hurtbox|Hitbox & Hurtbox]]
+- [[10-Atoms/11-Game-Concepts/06-Balancing-Math/parry-and-deflect|Parry & Deflect]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]]
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii|Case Study – Street Fighter II]]

@@ -7,9 +7,9 @@ status: scaffold
 reviewed: false
 tags: [game-design, game-feel, kinesthetics]
 sources:
-  - "Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)"
+  - "Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-6, H-08, I-2, I-09)"
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # Sensory Polish & Juice
@@ -31,6 +31,7 @@ updated: 2026-12-19
 - **Tương phản thay vì chỉ cộng sáng (*Additive Blending*):** Hòa trộn cộng làm hiệu ứng sáng lên về phía màu trắng nên dễ chìm nghỉm trên nền sáng. Hiệu ứng rõ nét cần có tương phản màu/sắc độ để "bật" (*pop*) khỏi hậu cảnh.
 - **Cấu trúc vụ nổ 3 nhịp (*Flash → Blast → Smoke*):** Thay vì chỉ phun một đám lửa đơn điệu, tách biến cố mạnh thành 3 pha nối tiếp: **lóe sáng tức thì (Flash)** báo hiệu va chạm → **khối nổ mở rộng (Blast)** truyền tải quy mô → **tan thành khói (Smoke)** xả nhịp và tạo dư âm.
 - **Vệt chuyển động (*Motion / Blade Trails*):** Dùng dải polygon quét theo quỹ đạo vũ khí hoặc vệt mờ mở rộng cho đấm/đá giúp mắt người nối được quỹ đạo của các đòn tốc độ cao giữa các frame.
+- **Dấu điểm chạm (*Hit Marks*):** Tia lửa, vòng sóng hoặc vệt máu bật ra tại đúng tọa độ va chạm đóng vai trò xác nhận cú đánh đã trúng và truyền tải mức độ sát thương. Kích thước và độ hoành tráng của hit mark phải tỷ lệ thuận với lực đánh, đồng thời khớp với ngôn ngữ mỹ thuật chung của game.
 
 ### 3. Âm thanh phản hồi (Audio Feedback)
 - **Phân cấp âm lượng theo mức độ liên quan:** Trong khung cảnh hỗn loạn, âm thanh càng ảnh hưởng trực tiếp tới người chơi (trúng đòn, hạ gục, cảnh báo nguy hiểm) càng phải nổi trội hơn âm thanh nền.
@@ -47,11 +48,12 @@ updated: 2026-12-19
 
 ## Nguồn & Đối chiếu
 
-- **Masahiro Sakurai:** Bàn về phóng đại chuyển động ([G-2](https://www.youtube.com/watch?v=zNBKzLzDKtM)), *Squash & Stretch* ([G-9](https://www.youtube.com/watch?v=Sm0LAm4sJKc)), vượt qua giới hạn *Additive Blending* ([H-1](https://www.youtube.com/watch?v=kcYDrtRvuKg)), công thức vụ nổ 3 nhịp ([H-3](https://www.youtube.com/watch?v=ZDopYzDX-Jg)), *Blade Trails* ([H-08](https://www.youtube.com/watch?v=X0GdWg2Q7z8)) và phân cấp/dạng sóng âm thanh ([I-2](https://www.youtube.com/watch?v=qKjD5qbLUeI), [I-09](https://www.youtube.com/watch?v=-nWjT49-cds)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-08, I-2, I-09)]].
+- **Masahiro Sakurai:** Bàn về phóng đại chuyển động ([G-2](https://www.youtube.com/watch?v=zNBKzLzDKtM)), *Squash & Stretch* ([G-9](https://www.youtube.com/watch?v=Sm0LAm4sJKc)), vượt qua giới hạn *Additive Blending* ([H-1](https://www.youtube.com/watch?v=kcYDrtRvuKg)), công thức vụ nổ 3 nhịp ([H-3](https://www.youtube.com/watch?v=ZDopYzDX-Jg)), *Hit Marks* ([H-6](https://www.youtube.com/watch?v=B-P4ysHSjCg)), *Blade Trails* ([H-08](https://www.youtube.com/watch?v=X0GdWg2Q7z8)) và phân cấp/dạng sóng âm thanh ([I-2](https://www.youtube.com/watch?v=qKjD5qbLUeI), [I-09](https://www.youtube.com/watch?v=-nWjT49-cds)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-6, H-08, I-2, I-09)]].
 
 ---
 
 ## 🔗 Liên kết liên quan
-- [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop & Screen Shake]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
+- [[10-Atoms/11-Game-Concepts/02-Game-Feel/screen-shake|Screen Shake]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/tactile-metaphors-and-proprioception|Tactile Metaphors & Proprioception]]
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste|Case Study – Celeste]]

@@ -157,9 +157,9 @@ graph TD
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect|Loss Aversion & Endowment Effect]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]]
 - **Cầu nối Đa ngành:**
-  - [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/complex-adaptive-systems-and-emergence|Complex Adaptive Systems & Emergence]]
+  - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|Complex Adaptive Systems & Emergence]]
   - `[[Mathematics - Stochastic Systems & Markov Chains]]`
-  - [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/operant-conditioning-and-reinforcement-schedules|Operant Conditioning]]
+  - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/operant-conditioning-and-reward-schedules|Operant Conditioning]]
 - **Case study phân tích:**
   - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect (Evotype Inheritance & Fighting-Game Roguelite)]]
   - `[[Case Study - Spelunky (The Geometry of Pure Mastery)]]`
