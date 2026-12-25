@@ -21,7 +21,7 @@ sources:
   - "SteamDB Regional Availability & Publisher Policies (Konami, SIE)"
   - "Game Preservation & Emulation Community Reports (2024–2026)"
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-25
 ---
 
 # Bản đồ những tựa game "Không thể chơi được" trên PC
@@ -107,6 +107,7 @@ Khác với Sony hay Microsoft, **Nintendo kiên định 100% không phát hành
 | **Super Mario Odyssey / Wonder** | 2017 / 2023 | Switch | Chuẩn mực platformer 3D/2D của Nintendo (nối tiếp di sản [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64\|Super Mario 64]]). |
 | **Xenoblade Chronicles (1, 2, 3, X)** | 2017–25 | Switch | Toàn bộ đại sử thi JRPG của Monolith Soft đều bị khóa trong hệ sinh thái Nintendo. |
 | **Bayonetta 2 & Bayonetta 3** | 2014 / 2022 | Wii U / Switch | *Bayonetta 1* có trên PC, nhưng từ phần 2 trở đi do Nintendo tài trợ nên không bao giờ lên PC. |
+| **Marvel Ultimate Alliance 3: The Black Order** | 2019 | Switch | Do Nintendo phát hành (Team Ninja / Koei Tecmo phát triển) nên độc quyền Switch, không có bản PC chính thức (cộng đồng mới có dự án biên dịch tĩnh *static recompilation* `FUA3`). |
 | **Super Smash Bros. Ultimate / Fire Emblem / Metroid Dread / Astral Chain** | 2018–22 | Switch | Các trụ cột thể loại riêng biệt, hoàn toàn vắng mặt trên PC. |
 
 ### 1.3 Độc quyền có thời hạn (Timed Console Exclusives — "Chưa thể chơi lúc này")
@@ -213,7 +214,8 @@ Nhóm cuối cùng mang tính cảnh báo về **bảo tồn trò chơi điện 
 | **Spec Ops: The Line** | 2012 | Hết hạn bản quyền âm nhạc (01/2024), bị gỡ khỏi Steam/GOG. | Người đã mua vẫn tải được, người mới không thể mua chính thống. |
 | **Forza Horizon 1 – 4** | 2012–18 | Hết hạn bản quyền xe hơi & âm nhạc theo chu kỳ (~4–6 năm). | Chỉ còn *Forza Horizon 5* (và các bản mới hơn) được bán hợp pháp. |
 | **No One Lives Forever 1 & 2** | 2000–02 | Kẹt trong **mê cung tranh chấp bản quyền** (Activision / Fox / WB). | Không công ty nào chắc chắn mình sở hữu quyền phát hành nên không thể bán lại trên Steam/GOG (abandonware kinh điển). |
-| **Deadpool / Transformers: Cybertron / Marvel Ultimate Alliance / Driver: San Francisco** | 2010–13 | Hết hạn hợp đồng bản quyền IP (Marvel, Hasbro, hãng xe). | Bị gỡ đồng loạt khỏi mọi cửa hàng số; key tồn kho bị đẩy giá lên hàng trăm USD. |
+| **Marvel: Ultimate Alliance 1 & 2** | 2006 / 2009 *(Steam 2016)* | Hết hạn bản quyền Marvel – Activision (07/2018), bị gỡ khỏi Steam sau đúng 2 năm phát hành lại. | Người đã mua trước 07/2018 vẫn tải chơi được; người mới không thể mua chính thống trên PC. |
+| **Deadpool / Transformers: Cybertron / Driver: San Francisco** | 2010–13 | Hết hạn hợp đồng bản quyền IP (Marvel, Hasbro, hãng xe). | Bị gỡ đồng loạt khỏi mọi cửa hàng số; key tồn kho bị đẩy giá lên hàng trăm USD. |
 
 ---
 
