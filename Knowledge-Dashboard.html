@@ -616,6 +616,9 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   font-size: 11px !important; cursor: pointer; line-height: 1.4;
 }
 .wiki-mini-btn:hover { border-color: var(--accent); color: var(--text); }
+.md-h2-row { position: relative; }
+.md .md-h2-row h2 { padding-right: 150px; }
+.md-h2-row .catalog-dl-btn { position: absolute; right: 0; bottom: 7px; white-space: nowrap; }
 
 .wiki-menu-sec {
   margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
@@ -3575,6 +3578,32 @@ function splitChapters(body, noteTitle){
   return raw;
 }
 
+/* Khối ```json mechanics-catalog là dữ liệu cho tab Lắp ghép Cơ chế: không hiển thị khi đọc, chỉ cho tải về */
+const CATALOG_DATA_RE = /(?:^##[ \t]+[^\n]*\n\s*)?^```json[ \t]+mechanics-catalog[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/im;
+function stripCatalogData(md){ return String(md || "").replace(CATALOG_DATA_RE, ""); }
+function mountCatalogDownload(body, note){
+  const m = String(note.body || "").match(CATALOG_DATA_RE);
+  if (!m) return;
+  const h = [...body.querySelectorAll("h2")].find(el => /bảng tra cứu/i.test(el.textContent));
+  if (!h) return;
+  const row = document.createElement("div");
+  row.className = "md-h2-row";
+  h.replaceWith(row);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "wiki-mini-btn catalog-dl-btn";
+  btn.textContent = "Download JSON";
+  btn.title = "Tải dữ liệu bảng này dưới dạng file JSON";
+  btn.onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([m[1]], { type: "application/json" }));
+    a.download = "mechanics-catalog.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  row.append(h, btn);
+}
+
 const Drawer = {
   current: null,
   prevView: "notes",
@@ -3600,7 +3629,7 @@ const Drawer = {
     const isSameNote = this.current === n.id;
     if (state.view !== "reader") this.prevView = state.view || "notes";
     this.current = n.id;
-    this.chapters = n.isEmpty ? [] : splitChapters(n.body, n.title);
+    this.chapters = n.isEmpty ? [] : splitChapters(stripCatalogData(n.body), n.title);
     if (!keep || !isSameNote) this.chapIdx = 0; // luôn load vào trang trái cùng (Chap 1)
     if (this.chapIdx >= this.chapters.length) this.chapIdx = 0;
 
@@ -3712,7 +3741,7 @@ function extractChapterArt(md){
       $("#rPos").textContent = `Trang ${this.chapIdx + 1} / ${total}`;
       Tours.renderFinishBar(true, onLastChap);
     } else {
-      const { clean, arts } = extractChapterArt(note.body);
+      const { clean, arts } = extractChapterArt(stripCatalogData(note.body));
       body.innerHTML = renderMd(clean, note);
       if (arts.length){
         $("#rStage").classList.add("has-art");
@@ -3726,6 +3755,7 @@ function extractChapterArt(md){
 
     renderMermaid(body);
     NoteWidgets.mount(body);
+    mountCatalogDownload(body, note);
     renderReaderToc();
     wireGlossaryPopups(body);
     if (scrollTop) {
