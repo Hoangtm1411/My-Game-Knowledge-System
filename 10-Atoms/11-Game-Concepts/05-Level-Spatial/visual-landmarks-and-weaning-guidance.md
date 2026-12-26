@@ -8,8 +8,9 @@ reviewed: false
 tags: [game-design, level-design, visual-clarity, tutorials]
 sources:
   - "Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)"
+  - "Peter Field – Spatial Communication in Level Design (Develop Digital, YouTube, 2020)"
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-27
 ---
 
 # Visual Landmarks & Weaning Guidance
@@ -50,6 +51,8 @@ Thay vì nhốt người chơi vào phòng tập đánh hình nộm rồi bật 
 ## Nguồn & Đối chiếu
 
 - **Masahiro Sakurai:** Bàn về tách bạch vật thể có *collision* trong *Smash Bros.* ([F-2](https://www.youtube.com/watch?v=FfPN4ZGgBpo)), vẽ ánh sáng phản xạ ([F-1](https://www.youtube.com/watch?v=FuAtKjEuck8)), phân bổ chi tiết theo vùng nhìn ([F-3](https://www.youtube.com/watch?v=NBXt-Uq7dHg)) và dạy thao tác tự nhiên qua màn chơi như *Donkey Kong Country 3* ([C-10](https://www.youtube.com/watch?v=Xz53DEwuAcU)) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (C-10, F-1, F-2, F-3)]].
+- **Peter Field (Media Molecule):** đặt người chơi và mục tiêu trước rồi mới dàn đường nhìn [`2:16`](https://www.youtube.com/watch?v=AKeUZVikPV8&t=136s); hút mắt bằng chuyển động, tương phản sáng và âm thanh [`12:51`](https://www.youtube.com/watch?v=AKeUZVikPV8&t=771s); hình khối quen thuộc như cửa, bậc thang, cửa sổ tự nói cách dùng [`15:48`](https://www.youtube.com/watch?v=AKeUZVikPV8&t=948s); và chủ động để người chơi lạc một chút [`31:50`](https://www.youtube.com/watch?v=AKeUZVikPV8&t=1910s). Xem [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn]].
+- **Điểm va chạm (Tension):** Sakurai muốn người chơi **không bao giờ phải đoán** mặt sàn ở đâu, còn Field coi lạc đường có chừng mực là một phần của khám phá. Hai ý hợp nhau khi tách lớp: thao tác phải rõ, lộ trình có thể mơ hồ.
 
 ---
 

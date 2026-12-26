@@ -11,8 +11,10 @@ reviewed: false
 tags: [game-design, balancing, combat, defense]
 sources:
   - "Phê Game – PARRY Vs. DEFLECT: Bạn Đã Thực Sự Hiểu? (YouTube, 2026)"
+  - "Bind – So this is why everyone loves Sekiro (YouTube, 2026)"
+  - "crt_craig – An Ode to Hack & Slash (YouTube, 2026)"
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Parry & Deflect
@@ -43,7 +45,12 @@ Cả hai đều biến phòng thủ thành công cụ cướp quyền chủ đ�
 
 | Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
 | :--- | :--- | :--- |
-| **Phê Game** | Phân biệt gốc từ đấu kiếm, các cột mốc lịch sử và biến thể hiện đại của *Parry vs. Deflect*. | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series\|Phê Game (Tập 6)]] |
+| **Phê Game** | Phân biệt gốc từ đấu kiếm, các cột mốc lịch sử và biến thể hiện đại của *Parry vs. Deflect*. | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series|Phê Game (Tập 6)]] |
+| **Bind** · *Sekiro* | Trải nghiệm người mới: thói quen lùi và né từ *Dark Souls* cản việc học đỡ đòn. Đỡ tại chỗ khiến trận đấu mang tính đối đầu hơn né. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`2:14`](https://www.youtube.com/watch?v=rZCOp52gj-Y&t=134s) [`25:38`](https://www.youtube.com/watch?v=rZCOp52gj-Y&t=1538s) |
+| **crt_craig** · *Ode to Hack & Slash* | *Metal Gear Rising* bỏ nút đỡ riêng: gạt cần về phía đòn đánh cùng lúc bấm tấn công, nên phòng thủ vẫn là tiến lên. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`53:58`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=3238s) [`54:10`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=3250s) |
+
+- **Điểm hội tụ:** phòng thủ căn nhịp giữ người chơi ở gần địch thay vì chạy ra xa.
+- **Điểm va chạm (Tension):** game có thể dạy đỡ đòn bằng một nút riêng (*Sekiro*) hoặc giấu nó trong động tác tấn công (*Metal Gear Rising*). Cách sau nhịp hơn nhưng khó khám phá hơn.
 
 ---
 

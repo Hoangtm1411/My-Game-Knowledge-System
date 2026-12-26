@@ -16,7 +16,7 @@ sources:
   - "Ludo School Library (https://lab.ludo.school)"
   - "Ian Schreiber – Các khái niệm thiết kế game (bản dịch tiếng Việt, Ludo School, CC BY 3.0, PDF 320 tr.)"
 created: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 # MOC – Classics & Foundations (Kinh điển & Giáo trình Nền tảng)
 ↑ [[10-Atoms/11-Game-Concepts/{index}|10 · Game Design]]
@@ -36,12 +36,13 @@ updated: 2026-12-25
 ## 📕 Sách & Luận văn còn bản quyền (bản tóm tắt)
 
 > [!info] Chỉ tóm tắt, không chép
-> Bốn tài liệu này đều còn bản quyền. Mỗi file là một Source Map Mức 1 diễn đạt lại ý chính, kèm tọa độ trang để mở sách gốc.
+> Năm tài liệu này đều còn bản quyền. Mỗi file là một Source Map Mức 1 diễn đạt lại ý chính, kèm tọa độ trang để mở sách gốc.
 
 - **[[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design|Jesse Schell – The Art of Game Design (3rd ed, 2020)]]** — Trải nghiệm, tứ diện nguyên tố, cân bằng, đường cong hứng thú và điều khiển gián tiếp.
 - **[[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design|Michael Sellers – Advanced Game Design (2018)]]** — Game như hệ thống: bộ phận, vòng lặp, kinh tế và toán cân bằng.
 - **[[20-Sources/Books-and-Courses/steve-swink-game-feel|Steve Swink – Game Feel (2009)]]** — Vòng tương tác thời gian thực, ngưỡng trễ và sáu thước đo cảm giác điều khiển.
 - **[[20-Sources/Books-and-Courses/fagerholt-lorentzon-beyond-the-hud|Fagerholt & Lorentzon – Beyond the HUD (2009)]]** — Hệ tọa độ diegetic / non-diegetic cho UI và cách nó ảnh hưởng tới nhập vai.
+- **[[20-Sources/Books-and-Courses/robert-mckee-story|Robert McKee – Story (1997)]]** — Giá trị, khoảng cách kỳ vọng, cấu trúc năm phần và nhân vật dưới áp lực. Viết cho phim, dùng được cho game.
 
 ---
 

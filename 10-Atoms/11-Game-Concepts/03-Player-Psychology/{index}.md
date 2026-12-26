@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, psychology, motivation]
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # 🧠 03 · Player Psychology & Behavior
@@ -26,6 +26,7 @@ updated: 2026-12-25
 graph TD
     A["Self-Determination Theory"] --> B["Player Agency & Autotelic Goals"]
     B --> C["Magic Circle"]
+    B --> I["Replayability"]
     C --> H["Endogenous Value"]
     D["Attentional Hierarchy"] --> E["Flow Channel"]
     F["Operant Conditioning"] --> G["Loss Aversion & Endowment"]
@@ -48,7 +49,8 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/operant-conditioning-and-reward-schedules\|Operant Conditioning & Reward Schedules]] | Variable ratio, vòng lặp Dopamine | Bảng lịch thưởng |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/magic-circle-and-endogenous-value\|Magic Circle]] | Huizinga, ranh giới giữa game và đời thực | Sơ đồ ranh giới |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/endogenous-value\|Endogenous Value]] | Giá trị sinh ra từ mối nối với mục tiêu trong game | Sơ đồ luồng giá trị |
-| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals\|Player Agency & Autotelic Goals]] | Mục tiêu ngoại tại → tự sinh | Mermaid `flowchart LR` |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals\|Player Agency & Autotelic Goals]] | Mục tiêu ngoại tại → tự sinh | Bảng nguồn |
+| [[10-Atoms/11-Game-Concepts/03-Player-Psychology/replayability\|Replayability]] | Nội dung, kỹ năng, sáng tạo, người khác | Bảng bốn nguồn |
 | [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect\|Loss Aversion & Endowment Effect]] | Kahneman/Tversky, hiệu ứng sở hữu | Công thức giá trị kỳ vọng |
 
 ## 🌉 Cầu nối đa ngành

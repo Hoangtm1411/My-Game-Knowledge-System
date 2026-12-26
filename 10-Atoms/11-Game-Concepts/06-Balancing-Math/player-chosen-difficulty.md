@@ -11,8 +11,10 @@ reviewed: false
 tags: [game-design, balancing, difficulty, risk-reward]
 sources:
   - "Masahiro Sakurai on Creating Games (B-5)"
+  - "MightyNifty – The Difficulties of Difficulty in Video Games (YouTube, 2022)"
+  - "TheChiptide – Why You Do (Or Don't) Hate Hard Games (YouTube, 2025)"
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Player-Chosen Difficulty
@@ -41,7 +43,12 @@ updated: 2026-12-25
 
 | Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
 | :--- | :--- | :--- |
-| **Masahiro Sakurai** | Hệ thống cược *Hearts* ở *Fiend's Cauldron* ([B-5](https://www.youtube.com/watch?v=ai7pBxHAcvU)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games\|Masahiro Sakurai on Creating Games]] |
+| **Masahiro Sakurai** | Hệ thống cược *Hearts* ở *Fiend's Cauldron* ([B-5](https://www.youtube.com/watch?v=ai7pBxHAcvU)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games]] |
+| **MightyNifty** · *The Difficulties of Difficulty* | Game không có bảng chọn vẫn cho chọn **bên trong** lối chơi: đi đường tắt, cày thêm, bỏ qua câu đố khó. Có bảng chọn thì mô tả theo trải nghiệm mong muốn. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`3:35`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=215s) [`5:27`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=327s) |
+| **TheChiptide** · *Hate Hard Games* | Người chơi hay tự đánh giá sai trình độ, nên hỏi một lần ở đầu game là hỏi quá sớm. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`4:44`](https://www.youtube.com/watch?v=k9V0y1tPNDA&t=284s) |
+
+- **Điểm hội tụ:** cả ba muốn việc chọn độ khó diễn ra **trong lúc chơi**, khi người chơi đã có thông tin.
+- **Điểm va chạm (Tension):** Sakurai gắn độ khó với phần thưởng. MightyNifty bảo vệ cả lựa chọn dễ hơn mà không phải trả giá, vì nó không lấy đi gì của người khác. [`22:53`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=1373s)
 
 ---
 

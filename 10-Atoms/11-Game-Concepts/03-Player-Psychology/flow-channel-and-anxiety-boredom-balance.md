@@ -12,8 +12,9 @@ sources:
   - "Jesse Schell – The Art of Game Design, 3rd ed. (2020)"
   - "Michael Sellers – Advanced Game Design (2018)"
   - "Steve Swink – Game Feel (2009)"
+  - "TheChiptide – Why You Do (Or Don't) Hate Hard Games (YouTube, 2025)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Flow Channel
@@ -69,9 +70,10 @@ flowchart LR
 | **Jesse Schell** · *The Art of Game Design* | Kênh dòng chảy hình sóng; dấu hiệu nhận biết và cách kiểm tra khi playtest. | [[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design\|Schell]] *(Ch. 10, PDF tr. 247–256; Ch. 13, tr. 361–365)* |
 | **Michael Sellers** · *Advanced Game Design* | Dòng chảy là mức kích thích vừa phải duy trì được; quen dần kéo người chơi tới thử thách cao hơn. | [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design\|Sellers]] *(tr. 132–136, 153–158)* |
 | **Steve Swink** · *Game Feel* | Dòng chảy vỡ khi điều khiển gây nhiễu, dù độ khó đã đúng. | [[20-Sources/Books-and-Courses/steve-swink-game-feel\|Swink]] *(tr. 23–24)* |
+| **TheChiptide** · *Why You Do (Or Don't) Hate Hard Games* | Bề rộng của kênh khác nhau ở mỗi người, và mỗi người hợp một **loại** khó riêng. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`6:36`](https://www.youtube.com/watch?v=k9V0y1tPNDA&t=396s) [`10:59`](https://www.youtube.com/watch?v=k9V0y1tPNDA&t=659s) [`15:29`](https://www.youtube.com/watch?v=k9V0y1tPNDA&t=929s) |
 
-- **Điểm hội tụ:** cả ba yêu cầu mục tiêu rõ và phản hồi nhanh. Schell và Sellers cùng tả nhịp căng rồi nghỉ như sóng.
-- **Điểm va chạm (Tension):** Schell chữa bằng độ khó, Swink nhắc rằng thứ phá dòng chảy có thể là tay cầm chứ không phải kẻ địch.
+- **Điểm hội tụ:** ba cuốn sách đều yêu cầu mục tiêu rõ và phản hồi nhanh. Schell và Sellers cùng tả nhịp căng rồi nghỉ như sóng.
+- **Điểm va chạm (Tension):** Schell chữa bằng độ khó, Swink nhắc rằng thứ phá dòng chảy có thể là tay cầm chứ không phải kẻ địch. TheChiptide thêm một hướng: có khi mức khó đã đúng, chỉ là sai loại khó với người đó.
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
 ---

@@ -17,7 +17,7 @@ edition_or_year: "YouTube, 2020–2024 (15 tập, xem bảng bên dưới)"
 sources:
   - "Design Doc – YouTube channel (https://www.youtube.com/@DesignDoc)"
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-27
 ---
 
 # Design Doc — Chuỗi Video Phân tích Thiết kế Game
@@ -143,7 +143,7 @@ updated: 2026-12-19
   - **Evolution:** chiều sâu lộ dần khi người chơi giỏi lên (multiplayer cạnh tranh, meta). Mặt trái là **Stagnation**, khi meta bị đóng băng. [`12:13`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=733s)
   - Phép thử: *người chơi lại KHÔNG muốn chơi lại phần nào?* (RNG nặng, cutscene không bỏ qua được). [`17:58`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=1078s)
   - Ẩn dụ khu vườn: ba nguồn nuôi dưỡng và ba loại cỏ dại. [`19:23`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=1163s)
-- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|State Space & Emergence]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dominant-strategies-and-counterplay|Dominant Strategies & Counterplay]] · [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals|Player Agency]]
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/03-Player-Psychology/replayability|Replayability]] · [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|State Space & Emergence]] · [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dominant-strategies-and-counterplay|Dominant Strategies & Counterplay]] · [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals|Player Agency]]
 
 ---
 
@@ -262,4 +262,4 @@ updated: 2026-12-19
   - *Level up nội tại vs ngoại tại* ↔ lý thuyết động lực nội sinh trong [[10-Atoms/11-Game-Concepts/03-Player-Psychology/self-determination-theory-in-games|Self-Determination Theory]]: kênh nhìn tiến trình ngoại tại khá tích cực, như vụn bánh mì ([`6:11`](https://www.youtube.com/watch?v=Ae_zvm0-CQU&t=371s)), còn trường phái SDT cảnh báo phần thưởng ngoại sinh có thể làm xói mòn động lực nội sinh.
   - *Hoarding* ↔ góc nhìn kinh tế học vĩ mô (tích trữ là phản ứng hợp lý trước rủi ro bất định): kênh coi đây là lỗi thiết kế cần chữa ([`3:46`](https://www.youtube.com/watch?v=HT-Z03YVBPI&t=226s)), chưa bàn đến trường hợp hoarding là *một phần trải nghiệm có chủ đích* (survival horror).
   - *Super move* ↔ Sakurai (*[B-1 Risk & Reward](https://www.youtube.com/watch?v=FXqEykD5Ub4)*, xem [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]]): hội tụ ở điểm sức mạnh phải đi kèm rủi ro. Design Doc mở rộng thêm thành bộ đòn bẩy: cooldown, chi phí, tần suất, catch-up ([`2:55`](https://www.youtube.com/watch?v=ejXt7PwSvvo&t=175s)).
-- **Chủ đề chưa có Atom riêng (ứng viên tương lai):** *Backtracking & tái sử dụng không gian* · *May rủi & tâm lý xác suất (Luck/Randomness)* · *Khả năng chơi lại (Replayability)*. Hiện chỉ ghi chú ở file nguồn này, khi nào có nguồn thứ hai thì cân nhắc tách thành Atom.
+- **Chủ đề chưa có Atom riêng (ứng viên tương lai):** *Backtracking & tái sử dụng không gian* · *May rủi & tâm lý xác suất (Luck/Randomness)*. *Khả năng chơi lại* đã có nguồn thứ hai nên đã tách thành [[10-Atoms/11-Game-Concepts/03-Player-Psychology/replayability|Replayability]]. Hai chủ đề còn lại hiện chỉ ghi chú ở file nguồn này, khi nào có nguồn thứ hai thì cân nhắc tách thành Atom.

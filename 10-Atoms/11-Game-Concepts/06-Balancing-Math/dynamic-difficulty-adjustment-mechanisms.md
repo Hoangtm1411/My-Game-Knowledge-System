@@ -11,8 +11,10 @@ reviewed: false
 tags: [game-design, balancing, difficulty, accessibility]
 sources:
   - "Masahiro Sakurai on Creating Games (B-29, C-29)"
+  - "MightyNifty – The Difficulties of Difficulty in Video Games (YouTube, 2022)"
+  - "Jet_Amrmans2 – 1000 Hours Later, Devil May Cry 5 Is Still Insane (YouTube, 2026)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Dynamic Difficulty Adjustment Mechanisms
@@ -44,6 +46,7 @@ updated: 2026-12-25
 ## Nguyên tắc thiết kế & Bẫy cân bằng
 
 - **Chống "lời nguyền kiến thức" của đội ngũ làm game:** Dev chơi sản phẩm của mình mỗi ngày nên phản xạ và hiểu biết vượt xa người mua mới. Nếu cân bằng độ khó lấy chuẩn từ thành viên giỏi nhất (hoặc mức trung bình của team), phần lớn người chơi phổ thông sẽ mắc kẹt. Designer cần chủ động **tự chấp điểm / tự tạo bất lợi** khi playtest để mô phỏng đúng trải nghiệm người mới.
+- **Chỉnh hành vi, đừng chỉ chỉnh con số.** Nhân đôi máu địch chỉ làm trận dài gấp đôi. Đổi cách địch hành động, giảm tài nguyên hoặc tắt trợ giúp mới đổi được bài toán.
 - **Thân thiện với người mới ngay từ vòng lặp đầu:** Thiết kế rào cản tiếp cận hợp lý giúp người mới có đất phản kháng và học luật, thay vì bị áp đảo một chiều ngay lần đầu chạm tay vào máy.
 
 ---
@@ -51,6 +54,8 @@ updated: 2026-12-25
 ## Nguồn & Đối chiếu
 
 - **Masahiro Sakurai:** Nguyên tắc tự chấp điểm khi cân bằng ([B-29](https://www.youtube.com/watch?v=2T86JqRAKjc)) và bài học tôn trọng người mới từ *The King of Fighters '95* ([C-29](https://www.youtube.com/watch?v=R7rd4-ua2AI)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (B-29, C-29)]].
+- **MightyNifty:** phê phán kiểu tăng độ khó bằng máu và sát thương, gợi ý các cách thay thế [`4:51`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=291s) [`6:42`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=402s), xem [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn]].
+- **Jet_Amrmans2:** cùng ý đó ở mức khó cao nhất của *Devil May Cry 5* [`15:20`](https://www.youtube.com/watch?v=M6vI3u-GYIQ&t=920s), xem [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn]].
 
 ---
 

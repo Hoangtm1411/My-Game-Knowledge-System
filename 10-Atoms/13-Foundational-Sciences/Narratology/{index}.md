@@ -6,13 +6,13 @@ status: blueprint
 reviewed: false
 tags: [moc, narratology, dramaturgy]
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # 🎭 50 · Narratology & Dramaturgy
 
 > [!abstract] Phạm vi
-> Mục lục các nguyên lý tự sự học, cấu trúc kịch bản và nghệ thuật kịch đại cương từ **Robert McKee** — "cầu nối tự sự" dùng chung cho Game Design và Creative Writing.
+> Mục lục các nguyên lý tự sự học, cấu trúc kịch bản và nghệ thuật kịch đại cương từ [[20-Sources/Books-and-Courses/robert-mckee-story|Robert McKee – Story]] — "cầu nối tự sự" dùng chung cho Game Design và Creative Writing.
 
 ↑ [[00-Meta/{index}|Cổng chào]] · ↔ [[10-Atoms/11-Game-Concepts/04-Narrative/{index}|Narrative Architecture (Game Design)]]
 

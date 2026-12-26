@@ -12,7 +12,7 @@ tags:
   - sources
   - video-essay
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-27
 ---
 
 # 🎬 Video Essays & Talks
@@ -30,4 +30,5 @@ updated: 2026-12-19
 | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc – Chuỗi video phân tích thiết kế game]] | Design Doc | 15 tập về các trope thiết kế (backtracking, fast travel, level up, NG+, hoarding, luck, super move…), chia 5 cụm, mỗi ý có link timestamp |
 | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games\|Masahiro Sakurai on Creating Games]] | Masahiro Sakurai | Hệ thống bài học thực chiến về Push & Pull, frame data, game feel, đồ họa, hiệu ứng, âm thanh và UI — mỗi tập gắn link video lẻ theo playlist A–M |
 | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series\|Phê Game – Chuỗi Video Phân tích Thiết kế & Lịch sử Game]] | Phê Game | 6 tập về Off-Meta, Game Sense, Hitbox/Hurtbox, Endless Runner, lịch sử Microtransaction và Parry vs. Deflect (kèm timestamp) |
+| [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn về Thiết kế Game – 17 video của các kênh nhỏ]] | 15 kênh & diễn giả | 17 video về độ khó, công bằng, oẳn tù tì, trùm, chơi lại, thiết kế màn và kể chuyện phi tuyến, chia 6 cụm (kèm timestamp) |
 | [[20-Sources/Video-Essays-and-Talks/sea-leaf-dojo-frame-data-basics\|Sea Leaf Dojo – Frame Data Basics]] | Sea Leaf Dojo | Giải phẫu toán học của Frame Data: Startup/Active/Recovery, Blockstun/Hitstun, Frame Advantage (`+`/`-`), Links và Counter Hit |

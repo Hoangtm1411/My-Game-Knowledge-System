@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, narrative]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-27
 ---
 
 # 📖 04 · Narrative Architecture
@@ -28,6 +28,8 @@ graph TD
     B --> C["Progressive Complications"]
     C --> D["Five-Part Dramatic Structure"]
     B --> E["Character under Pressure"]
+    D --> H["Nonlinear Narrative Structures"]
+    H --> G
     F["Indirect Control & Env. Storytelling"] --> G["Ludonarrative Harmony"]
     D --> G
 ```
@@ -49,9 +51,13 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/04-Narrative/indirect-control-and-environmental-storytelling\|Indirect Control & Env. Storytelling]] | Collusion, visual breadcrumbs | Sơ đồ kỹ thuật |
 | [[10-Atoms/11-Game-Concepts/04-Narrative/ludonarrative-dissonance-and-harmony\|Ludonarrative Dissonance & Harmony]] | Xung đột gameplay – cốt truyện | Bảng so sánh |
 | [[10-Atoms/11-Game-Concepts/04-Narrative/beats-scenes-and-value-charges\|Beats, Scenes & Value Charges]] | Nhịp, cảnh, điện tích giá trị | Mermaid `flowchart LR` |
+| [[10-Atoms/11-Game-Concepts/04-Narrative/nonlinear-narrative-structures\|Nonlinear Narrative Structures]] | Rẽ nhánh, gộp, lặp vòng, mảnh ghép, tổ hợp, tự sinh | Bảng cấu trúc |
 
 ## 🌉 Cầu nối đa ngành
 - [[10-Atoms/13-Foundational-Sciences/Narratology/{index}|Narratology & Dramaturgy MOC]]
+
+## 📚 Nguồn chính
+- [[20-Sources/Books-and-Courses/robert-mckee-story|Robert McKee – Story]] · [[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design|Schell]] · [[20-Sources/Books-and-Courses/module-4-narrative-and-nonlinear-storytelling|Schreiber – Module 4]] · [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn về Thiết kế Game]]
 
 ## 🎯 Case study liên quan
 - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]

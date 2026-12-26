@@ -18,8 +18,9 @@ tags:
 sources:
   - "The Art of Game Design (Schell, 3rd ed)"
   - "Advanced Game Design (Sellers)"
+  - "Ian Bogost – WIRED by Design (YouTube, 2014)"
 created: 2026-11-30
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Magic Circle
@@ -36,6 +37,7 @@ updated: 2026-12-25
 ### Bản chất của [[#📖 Chú thích thuật ngữ (Glossary)|⭕ Vòng tròn Ma thuật (The Magic Circle)]]
 * **Nguồn gốc khái niệm:** Bắt nguồn từ nhà sử học Hà Lan Johan Huizinga (*Homo Ludens*, 1938) và được các nhà lý thuyết Katie Salen & Eric Zimmerman (*Rules of Play*, 2003) đưa vào game design hiện đại. Huizinga chỉ ra rằng trò chơi diễn ra trong một không gian tách biệt: đấu trường, sới bạc, sân khấu, màn hình hay một chiếc bàn cờ.
 * [[#📖 Chú thích thuật ngữ (Glossary)|🛡️ **Đặc tính phi hệ quả (Nonconsequential Context):**]] Bên trong [[#📖 Chú thích thuật ngữ (Glossary)|⭕ Magic Circle]], hành động của người chơi không để lại hậu quả vật chất thực tế lên đời sống hàng ngày (bạn có thể "phá sản" trong Monopoly mà không mất nhà cửa ngoài đời; nhân vật có thể chết hàng trăm lần mà người chơi vẫn an toàn).
+* **Tự nguyện nhận trở ngại:** Bernard Suits định nghĩa chơi game là tự nguyện vượt những trở ngại không cần thiết. Ian Bogost dẫn lại ý này để nói rằng luật và giới hạn chính là thứ làm nên cuộc chơi [`4:10`](https://www.youtube.com/watch?v=78rPt0RsosQ&t=250s), xem [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn]].
 * **Tái định nghĩa chuẩn mực hành vi:** [[#📖 Chú thích thuật ngữ (Glossary)|⭕ Magic Circle]] cho phép các hành vi vốn bị cấm đoán ngoài đời thực trở nên hợp lệ và đáng tôn vinh:
 	* Lừa dối và ngụy tạo danh tính trong *The Resistance* hay *Among Us*.
 	* Cướp bóc và phản bội chính trị quy mô lớn trong *EVE Online*. 
