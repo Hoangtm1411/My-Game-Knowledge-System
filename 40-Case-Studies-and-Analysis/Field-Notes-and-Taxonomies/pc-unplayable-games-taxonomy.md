@@ -21,7 +21,7 @@ sources:
   - "SteamDB Regional Availability & Publisher Policies (Konami, SIE)"
   - "Game Preservation & Emulation Community Reports (2024–2026)"
 created: 2026-12-10
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Bản đồ những tựa game "Không thể chơi được" trên PC
@@ -137,6 +137,7 @@ Khác với Sony hay Microsoft, **Nintendo kiên định 100% không phát hành
 | **Tokyo Jungle / Puppeteer / 3D Dot Game Heroes / MotorStorm** | 2006–13 | PS3 | Sony / FromSoftware | Nhóm "cult classic" cực kỳ dị biệt của kỷ nguyên PS3, gần như bị lãng quên. |
 | **God Hand** | 2006 | PS2 | Clover Studio / Capcom | Kiệt tác beat-'em-up 3D của Shinji Mikami; chưa từng có remaster hay bản PC chính thức (cộng đồng mới có dự án biên dịch tĩnh *static recompilation* lên PC). |
 | **Bujingai: The Forsaken City** | 2003 | PS2 | Red Entertainment / Taito | Hack-and-slash kiếm hiệp viễn tưởng mang tạo hình ca sĩ Gackt; kẹt hoàn toàn trên PS2 (càng khó tái phát hành do vướng bản quyền hình ảnh nghệ sĩ). |
+| **Tenchu: Wrath of Heaven** | 2003 | PS2 *(sau có bản Xbox/PSP)* | K2 LLC / FromSoftware / Activision | Huyền thoại hành động lén lút ninja; chưa từng có bản PC hay remaster chính thức (vướng bản quyền phức tạp giữa FromSoftware, Kadokawa/Acquire & Activision). Cộng đồng chỉ chơi được qua giả lập `PCSX2` kèm texture pack HD. |
 | **Castlevania: Symphony of the Night** | 1997 | PS1 *(sau có bản PS4/Mobile)* | Konami | Tượng đài Metroidvania nhưng **chưa từng được Konami phát hành chính thức trên Steam/PC** (khác với *Advance/Dominus Collection*); cộng đồng tự dựng bản native `SymphonyRecomp`. *(Và ngay cả nếu lên Steam, game thủ VN khả năng cao vẫn bị dính khóa vùng Nhóm 3.)* |
 | **Tekken 3** *(cùng Tekken 1–6 & Tag 1–2)* | 1997–98 | Arcade / PS1 | Namco | Cả kỷ nguyên *Tekken* cổ (trước *Tekken 7*) chưa từng có bản PC chính thức; riêng *Tekken 3* còn vướng bản quyền nhân vật khách mời **Gon** nên cực khó tái phát hành (cộng đồng mới có dự án biên dịch tĩnh `Tekken3Recomp`). |
 | **Super Smash Bros. Melee & Brawl** | 2001 / 2008 | GameCube / Wii | HAL Laboratory / Sora Ltd. / Nintendo | Độc quyền Nintendo bị kẹt ở thế hệ máy cũ (không có bản port chính thức lên PC lẫn Switch); cộng đồng *Melee* tự duy trì giải đấu trên PC bằng giả lập `Dolphin` + rollback netcode `Slippi`. |
