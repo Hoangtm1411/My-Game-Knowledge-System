@@ -1161,6 +1161,19 @@ body.ks-input-gamepad .ks-prompt-bar {
   border-radius: 999px;
   padding: 0 7px;
 }
+.ks-keycap.gp-face {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+}
+.ks-keycap.gp-face svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
 .ks-keycap.gp-a { color: #52e07a; border-color: #52e07a; }
 .ks-keycap.gp-b { color: #ff5c72; border-color: #ff5c72; }
 .ks-keycap.gp-x { color: #4db8ff; border-color: #4db8ff; }
@@ -5763,31 +5776,38 @@ const InputNav = (() => {
     if (b2) b2.textContent = "Tay cầm: " + lbl;
   }
 
+  const PS_FACE_SVG = {
+    a: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="Cross"><line x1="3.6" y1="3.6" x2="12.4" y2="12.4"/><line x1="12.4" y1="3.6" x2="3.6" y2="12.4"/></svg>`,
+    b: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" aria-label="Circle"><circle cx="8" cy="8" r="4.7"/></svg>`,
+    x: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-label="Square"><rect x="3.5" y="3.5" width="9" height="9" rx="0.7"/></svg>`,
+    y: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-label="Triangle"><polygon points="8,2.9 13.1,12.2 2.9,12.2"/></svg>`
+  };
+
   function gpIconFor(style, id){
     const ps = style === "ps";
     const map = {
-      a: ps ? ["✕", "gp-btn gp-x"] : ["A", "gp-btn gp-a"],
-      b: ps ? ["○", "gp-btn gp-b"] : ["B", "gp-btn gp-b"],
-      x: ps ? ["□", "gp-btn gp-x"] : ["X", "gp-btn gp-x"],
-      y: ps ? ["△", "gp-btn gp-y"] : ["Y", "gp-btn gp-y"],
-      lb: ps ? ["L1", "gp-btn"] : ["LB", "gp-btn"],
-      rb: ps ? ["R1", "gp-btn"] : ["RB", "gp-btn"],
-      lt: ps ? ["L2", "gp-btn"] : ["LT", "gp-btn"],
-      rt: ps ? ["R2", "gp-btn"] : ["RT", "gp-btn"],
-      lbrb: ps ? ["L1/R1", "gp-btn"] : ["LB/RB", "gp-btn"],
-      ltrt: ps ? ["L2/R2", "gp-btn"] : ["LT/RT", "gp-btn"],
-      dpad: ["D-Pad / LS", "gp-btn"],
-      rs: ["RS", "gp-btn"],
-      l3r3: ["L3 / R3", "gp-btn"],
-      start: ps ? ["Options", "gp-btn"] : ["Start", "gp-btn"],
-      select: ps ? ["Share", "gp-btn"] : ["View", "gp-btn"]
+      a: ps ? [PS_FACE_SVG.a, "gp-btn gp-face gp-x", true] : ["A", "gp-btn gp-face gp-a", false],
+      b: ps ? [PS_FACE_SVG.b, "gp-btn gp-face gp-b", true] : ["B", "gp-btn gp-face gp-b", false],
+      x: ps ? [PS_FACE_SVG.x, "gp-btn gp-face gp-x", true] : ["X", "gp-btn gp-face gp-x", false],
+      y: ps ? [PS_FACE_SVG.y, "gp-btn gp-face gp-y", true] : ["Y", "gp-btn gp-face gp-y", false],
+      lb: ps ? ["L1", "gp-btn", false] : ["LB", "gp-btn", false],
+      rb: ps ? ["R1", "gp-btn", false] : ["RB", "gp-btn", false],
+      lt: ps ? ["L2", "gp-btn", false] : ["LT", "gp-btn", false],
+      rt: ps ? ["R2", "gp-btn", false] : ["RT", "gp-btn", false],
+      lbrb: ps ? ["L1/R1", "gp-btn", false] : ["LB/RB", "gp-btn", false],
+      ltrt: ps ? ["L2/R2", "gp-btn", false] : ["LT/RT", "gp-btn", false],
+      dpad: ["D-Pad / LS", "gp-btn", false],
+      rs: ["RS", "gp-btn", false],
+      l3r3: ["L3 / R3", "gp-btn", false],
+      start: ps ? ["Options", "gp-btn", false] : ["Start", "gp-btn", false],
+      select: ps ? ["Share", "gp-btn", false] : ["View", "gp-btn", false]
     };
-    return map[id] || [id, "gp-btn"];
+    return map[id] || [id, "gp-btn", false];
   }
   function gpIcon(id){ return gpIconFor(stateNav.padStyle, id); }
 
-  function keyHtml(label, cls = ""){
-    return `<span class="ks-keycap ${cls}">${esc(label)}</span>`;
+  function keyHtml(label, cls = "", isRawHtml = false){
+    return `<span class="ks-keycap ${cls}">${isRawHtml ? label : esc(label)}</span>`;
   }
 
   function renderPromptBar(){
@@ -5799,8 +5819,8 @@ const InputNav = (() => {
     const isGP = stateNav.mode === "gamepad";
     const k = (kb, gpKey) => {
       if (!isGP) return keyHtml(kb);
-      const [lbl, cls] = gpIcon(gpKey);
-      return keyHtml(lbl, cls);
+      const [lbl, cls, raw] = gpIcon(gpKey);
+      return keyHtml(lbl, cls, raw);
     };
 
     const items = [];
@@ -5909,7 +5929,7 @@ const InputNav = (() => {
       return;
     }
 
-    const g = (id) => { const [l, c] = gpIconFor(tab, id); return keyHtml(l, c); };
+    const g = (id) => { const [l, c, raw] = gpIconFor(tab, id); return keyHtml(l, c, raw); };
     body.innerHTML = `
       <div class="ks-help-sec">
         <h4>Điều hướng cốt lõi</h4>
