@@ -2804,50 +2804,61 @@ function buildLensHeroHtml(){
         <defs>
           <radialGradient id="ovCoreGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="rgba(247,217,23,0.34)"/>
-            <stop offset="100%" stop-color="rgba(247,217,23,0.10)"/>
+            <stop offset="75%" stop-color="rgba(247,217,23,0.14)"/>
+            <stop offset="100%" stop-color="rgba(247,217,23,0.06)"/>
           </radialGradient>
           <radialGradient id="ovYellowGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="68%" stop-color="rgba(247,217,23,0.04)"/>
-            <stop offset="100%" stop-color="rgba(247,217,23,0.18)"/>
+            <stop offset="86%" stop-color="rgba(247,217,23,0)"/>
+            <stop offset="100%" stop-color="rgba(247,217,23,0.30)"/>
           </radialGradient>
         </defs>
-        <!-- Top-Left: Cơ chế -->
+        <!-- Top-Left: Cơ chế (25% area, r=96..192, 150°→270°) -->
         <path class="lens-zone ${isAct("mechanics")}" data-zone="mechanics"
-              d="M 320 218 L 153.7 314 A 192 192 0 0 1 320 26 Z"
-              fill="rgba(92,225,230,0.09)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
-        <!-- Top-Right: Thẩm mỹ (Không cover) -->
+              d="M 236.86 266 L 153.72 314 A 192 192 0 0 1 320 26 L 320 122 A 96 96 0 0 0 236.86 266 Z"
+              fill="rgba(92,225,230,0.11)" stroke="#5ce1e6" stroke-width="1.8"/>
+        <!-- Top-Right: Thẩm mỹ (25% area, Không cover, 270°→30°) -->
         <path class="lens-zone ${isAct("aesthetics")}" data-zone="aesthetics"
-              d="M 320 218 L 320 26 A 192 192 0 0 1 486.3 314 Z"
-              fill="rgba(185,104,255,0.05)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <!-- Bottom: Cốt truyện -->
+              d="M 320 122 L 320 26 A 192 192 0 0 1 486.28 314 L 403.14 266 A 96 96 0 0 0 320 122 Z"
+              fill="rgba(185,104,255,0.05)" stroke="rgba(208,155,255,0.42)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <!-- Bottom: Cốt truyện (25% area, 30°→150°) -->
         <path class="lens-zone ${isAct("narrative")}" data-zone="narrative"
-              d="M 320 218 L 486.3 314 A 192 192 0 0 1 153.7 314 Z"
-              fill="rgba(57,229,140,0.09)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+              d="M 403.14 266 L 486.28 314 A 192 192 0 0 1 153.72 314 L 236.86 266 A 96 96 0 0 0 403.14 266 Z"
+              fill="rgba(57,229,140,0.10)" stroke="#39e58c" stroke-width="1.8"/>
         <!-- Outer border -->
-        <circle cx="320" cy="218" r="192" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="1.8" pointer-events="none"/>
-        <!-- Middle Yellow Ring (WIP) -->
-        <circle class="lens-zone ${isAct("yellow")}" data-zone="yellow"
-                cx="320" cy="218" r="96" fill="var(--panel,#0d0f14)" stroke="#f7d917" stroke-width="3"/>
-        <circle cx="320" cy="218" r="96" fill="url(#ovYellowGlow)" pointer-events="none"/>
-        <text x="320" y="142" text-anchor="middle" fill="#f7d917" font-size="9.2" font-weight="700" letter-spacing="0.06em" pointer-events="none">VÒNG VÀNG (WIP)</text>
-        <!-- Inner Core Circle -->
+        <circle cx="320" cy="218" r="192" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" pointer-events="none"/>
+        <!-- Inner Core Circle (25% area, r=96 = R/2) with glowing yellow ring -->
         <circle class="lens-zone ${isAct("core")}" data-zone="core"
-                cx="320" cy="218" r="64" fill="var(--panel-2,#151820)" stroke="#f7d917" stroke-width="2.8"/>
-        <circle cx="320" cy="218" r="64" fill="url(#ovCoreGlow)" pointer-events="none"/>
-        <text x="320" y="210" text-anchor="middle" fill="#ffe84d" font-size="13.5" font-weight="800" letter-spacing="0.04em" pointer-events="none">CÁI "CHẤT"</text>
-        <text x="320" y="227" text-anchor="middle" fill="#f7d917" font-size="10.8" font-weight="600" pointer-events="none">của Game</text>
-        <text x="320" y="242" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="9.2" pointer-events="none">(Không thể sao chép)</text>
+                cx="320" cy="218" r="96" fill="var(--panel-2,#18120c)" stroke="#f7d917" stroke-width="4"/>
+        <circle cx="320" cy="218" r="96" fill="url(#ovCoreGlow)" pointer-events="none"/>
+        <circle cx="320" cy="218" r="102" fill="url(#ovYellowGlow)" pointer-events="none"/>
+        <circle cx="320" cy="218" r="90" fill="none" stroke="rgba(247,217,23,0.42)" stroke-width="1" stroke-dasharray="4 3" pointer-events="none"/>
+        <!-- Core Labels -->
+        <g pointer-events="none" text-anchor="middle">
+          <text x="320" y="206" fill="#ffe84d" font-size="18" font-weight="800" letter-spacing="0.04em">CÁI "CHẤT"</text>
+          <text x="320" y="226" fill="#f7d917" font-size="12.5" font-weight="600">của Game</text>
+          <text x="320" y="244" fill="var(--muted,#c4b393)" font-size="10.2">(Không thể sao chép)</text>
+          <rect x="296" y="255" width="48" height="19" rx="3" fill="rgba(247,217,23,0.16)" stroke="#f7d917" stroke-width="1"/>
+          <text x="320" y="268" fill="#ffe84d" font-family="var(--font-mono,monospace)" font-size="10.5" font-weight="700">25%</text>
+        </g>
         <!-- Sector Labels -->
         <g pointer-events="none" text-anchor="middle">
-          <text x="220" y="106" fill="#5ce1e6" font-size="15" font-weight="700">CƠ CHẾ</text>
-          <text x="218" y="123" fill="var(--muted,#9ca3af)" font-size="10.5">Mechanics</text>
-          <text x="208" y="138" fill="var(--muted,#9ca3af)" font-size="9.5">→ Mechanics</text>
-          <text x="420" y="106" fill="#d09bff" font-size="15" font-weight="700" opacity="0.72">THẨM MỸ</text>
-          <text x="422" y="123" fill="var(--muted,#9ca3af)" font-size="10.5" opacity="0.72">Aesthetics</text>
-          <text x="432" y="138" fill="var(--muted,#9ca3af)" font-size="9.5" opacity="0.65">(Không cover)</text>
-          <text x="320" y="348" fill="#39e58c" font-size="15.5" font-weight="700">CỐT TRUYỆN</text>
-          <text x="320" y="366" fill="var(--muted,#9ca3af)" font-size="10.8">Story &amp; Narrative</text>
-          <text x="320" y="382" fill="var(--muted,#9ca3af)" font-size="9.8">→ Narrative đang viết</text>
+          <text x="194" y="138" fill="#5ce1e6" font-size="15.5" font-weight="700">CƠ CHẾ</text>
+          <text x="194" y="156" fill="var(--muted,#b8d8da)" font-size="10.8">Mechanics</text>
+          <text x="194" y="172" fill="var(--muted,#89a8ab)" font-size="9.8">→ Mechanics</text>
+          <rect x="170" y="182" width="48" height="18" rx="3" fill="rgba(92,225,230,0.14)" stroke="#5ce1e6" stroke-width="0.9"/>
+          <text x="194" y="195" fill="#5ce1e6" font-family="var(--font-mono,monospace)" font-size="10" font-weight="700">25%</text>
+
+          <text x="446" y="138" fill="#d09bff" font-size="15.5" font-weight="700" opacity="0.78">THẨM MỸ</text>
+          <text x="446" y="156" fill="var(--muted,#c7b2dc)" font-size="10.8" opacity="0.74">Aesthetics</text>
+          <text x="446" y="172" fill="var(--muted,#9a87ad)" font-size="9.8" opacity="0.72">(Không cover)</text>
+          <rect x="422" y="182" width="48" height="18" rx="3" fill="rgba(185,104,255,0.10)" stroke="rgba(208,155,255,0.6)" stroke-width="0.9" stroke-dasharray="3 2"/>
+          <text x="446" y="195" fill="#d09bff" font-family="var(--font-mono,monospace)" font-size="10" font-weight="700" opacity="0.82">25%</text>
+
+          <text x="320" y="340" fill="#39e58c" font-size="15.5" font-weight="700">CỐT TRUYỆN</text>
+          <text x="320" y="357" fill="var(--muted,#a8dec0)" font-size="10.8">Story &amp; Narrative</text>
+          <text x="320" y="372" fill="var(--muted,#7eb598)" font-size="9.6">→ Narrative đang viết</text>
+          <rect x="296" y="381" width="48" height="18" rx="3" fill="rgba(57,229,140,0.14)" stroke="#39e58c" stroke-width="0.9"/>
+          <text x="320" y="394" fill="#39e58c" font-family="var(--font-mono,monospace)" font-size="10" font-weight="700">25%</text>
         </g>
       </svg>
       <div class="lens-info" id="lensInfoPanel" style="border-left-color:${(LENS_ZONES[cur] || LENS_ZONES.mechanics).color}">
@@ -2855,11 +2866,10 @@ function buildLensHeroHtml(){
       </div>
     </div>
     <div class="lens-legend">
-      <button type="button" class="lens-leg-item ${isAct("mechanics")}" data-zone="mechanics"><i style="background:#5ce1e6"></i>Cơ chế</button>
-      <button type="button" class="lens-leg-item is-off ${isAct("aesthetics")}" data-zone="aesthetics"><i style="background:#d09bff"></i>Thẩm mỹ (không cover)</button>
-      <button type="button" class="lens-leg-item ${isAct("narrative")}" data-zone="narrative"><i style="background:#39e58c"></i>Cốt truyện</button>
-      <button type="button" class="lens-leg-item ${isAct("yellow")}" data-zone="yellow"><i style="background:#f7d917"></i>Vòng vàng (WIP)</button>
-      <button type="button" class="lens-leg-item ${isAct("core")}" data-zone="core"><i style="background:#f7d917"></i>Lõi: Cái "Chất"</button>
+      <button type="button" class="lens-leg-item ${isAct("mechanics")}" data-zone="mechanics"><i style="background:#5ce1e6"></i>Cơ chế (25%)</button>
+      <button type="button" class="lens-leg-item is-off ${isAct("aesthetics")}" data-zone="aesthetics"><i style="background:#d09bff"></i>Thẩm mỹ · không cover (25%)</button>
+      <button type="button" class="lens-leg-item ${isAct("narrative")}" data-zone="narrative"><i style="background:#39e58c"></i>Cốt truyện (25%)</button>
+      <button type="button" class="lens-leg-item ${isAct("core")}" data-zone="core"><i style="background:#f7d917"></i>Lõi: Cái "Chất" (25%)</button>
     </div>
   </section>`;
 }
