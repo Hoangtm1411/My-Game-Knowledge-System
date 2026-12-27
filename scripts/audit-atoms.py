@@ -5,7 +5,7 @@ Chạy từ thư mục gốc của vault:  python scripts/audit-atoms.py
 Chỉ đọc, không sửa file nào. Thoát với mã 1 nếu có lỗi (link hỏng, bài trùng, tên tác giả).
 
 Lỗi:      link hỏng · hai bài trùng tên hoặc trùng tiêu đề · atom đặt theo tên tác giả
-Cảnh báo: atom chưa có nội dung · atom dài hơn 1.500 từ (có thể đang gộp nhiều ý)
+Cảnh báo: atom chưa có nội dung · atom chỉ có bảng đối chiếu, thiếu phần thân · atom dài hơn 1.500 từ (có thể đang gộp nhiều ý)
 """
 import re
 import sys
@@ -24,6 +24,7 @@ LAYERS = [
 AUTHORS = ["schell", "swink", "sellers", "sakurai", "design-doc", "phe-game", "gmtk", "mckee"]
 LONG_WORDS = 1500
 STUB_WORDS = 60
+MIN_MAIN_WORDS = 60
 
 
 def frontmatter_and_body(text):
@@ -41,6 +42,11 @@ def content_words(body):
     body = re.sub(r"^## (🧬|🔗).*?(?=^## |\Z)", "", body, flags=re.S | re.M)
     body = re.sub(r"^(#|↑).*$", "", body, flags=re.M)
     return len(body.split())
+
+
+def main_words(body):
+    """Như content_words nhưng bỏ thêm mục Đối chiếu, để biết atom đã có phần thân chưa."""
+    return content_words(re.sub(r"^## (Nguồn & )?Đối chiếu.*?(?=^## |\Z)", "", body, flags=re.S | re.M))
 
 
 def load_notes():
@@ -116,6 +122,10 @@ def main():
     report("LỖI · Bài trùng", dupes)
     report("LỖI · Atom đặt theo tên tác giả", authored)
     report("Cảnh báo · Atom chưa có nội dung", [k for k, n in words.items() if n < STUB_WORDS])
+    report(
+        "Cảnh báo · Atom thiếu phần thân (mới có bảng đối chiếu)",
+        [k for k, v in atoms.items() if words[k] >= STUB_WORDS and main_words(frontmatter_and_body(v)[1]) < MIN_MAIN_WORDS],
+    )
     report(
         f"Cảnh báo · Atom dài hơn {LONG_WORDS} từ",
         [f"{k} ({n} từ)" for k, n in sorted(words.items(), key=lambda kv: -kv[1]) if n > LONG_WORDS],
