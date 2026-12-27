@@ -898,9 +898,9 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 }
 .lens-zone[data-zone="core"]:hover,
 .lens-zone[data-zone="core"].is-active {
-  stroke: #ff7e7b;
-  stroke-width: 3.4;
-  filter: drop-shadow(0 0 12px rgba(255, 88, 85, 0.48));
+  stroke: #ffe94d;
+  stroke-width: 3.8;
+  filter: drop-shadow(0 0 14px rgba(247, 217, 23, 0.55));
 }
 .lens-info {
   background: var(--panel-2);
@@ -2758,7 +2758,7 @@ const LENS_ZONES = {
   },
   core: {
     key: "core",
-    color: "#ff5855",
+    color: "#f7d917",
     badge: "🔥 LÕI · KHÔNG THỂ SAO CHÉP",
     title: "Cái \"Chất\" của Game",
     desc: "Linh hồn và bản sắc độc bản kết tinh từ tỷ lệ pha trộn riêng giữa Cơ chế, Thẩm mỹ và Cốt truyện. Người khác có thể chép lớp ngoài nhưng không thể chép được lõi này.",
@@ -2803,8 +2803,8 @@ function buildLensHeroHtml(){
       <svg class="lens-svg" viewBox="0 0 640 436" role="img" aria-label="Sơ đồ đồng tâm Cơ chế, Thẩm mỹ, Cốt truyện, Vòng vàng và Cái Chất">
         <defs>
           <radialGradient id="ovCoreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(255,88,85,0.34)"/>
-            <stop offset="100%" stop-color="rgba(255,88,85,0.08)"/>
+            <stop offset="0%" stop-color="rgba(247,217,23,0.34)"/>
+            <stop offset="100%" stop-color="rgba(247,217,23,0.10)"/>
           </radialGradient>
           <radialGradient id="ovYellowGlow" cx="50%" cy="50%" r="50%">
             <stop offset="68%" stop-color="rgba(247,217,23,0.04)"/>
@@ -2832,10 +2832,10 @@ function buildLensHeroHtml(){
         <text x="320" y="142" text-anchor="middle" fill="#f7d917" font-size="9.2" font-weight="700" letter-spacing="0.06em" pointer-events="none">VÒNG VÀNG (WIP)</text>
         <!-- Inner Core Circle -->
         <circle class="lens-zone ${isAct("core")}" data-zone="core"
-                cx="320" cy="218" r="64" fill="var(--panel-2,#151820)" stroke="rgba(255,255,255,0.82)" stroke-width="2.2"/>
+                cx="320" cy="218" r="64" fill="var(--panel-2,#151820)" stroke="#f7d917" stroke-width="2.8"/>
         <circle cx="320" cy="218" r="64" fill="url(#ovCoreGlow)" pointer-events="none"/>
-        <text x="320" y="210" text-anchor="middle" fill="var(--text,#f3f4f6)" font-size="13.5" font-weight="800" letter-spacing="0.04em" pointer-events="none">CÁI "CHẤT"</text>
-        <text x="320" y="227" text-anchor="middle" fill="#ff8f8c" font-size="10.8" font-weight="600" pointer-events="none">của Game</text>
+        <text x="320" y="210" text-anchor="middle" fill="#ffe84d" font-size="13.5" font-weight="800" letter-spacing="0.04em" pointer-events="none">CÁI "CHẤT"</text>
+        <text x="320" y="227" text-anchor="middle" fill="#f7d917" font-size="10.8" font-weight="600" pointer-events="none">của Game</text>
         <text x="320" y="242" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="9.2" pointer-events="none">(Không thể sao chép)</text>
         <!-- Sector Labels -->
         <g pointer-events="none" text-anchor="middle">
@@ -2859,7 +2859,7 @@ function buildLensHeroHtml(){
       <button type="button" class="lens-leg-item is-off ${isAct("aesthetics")}" data-zone="aesthetics"><i style="background:#d09bff"></i>Thẩm mỹ (không cover)</button>
       <button type="button" class="lens-leg-item ${isAct("narrative")}" data-zone="narrative"><i style="background:#39e58c"></i>Cốt truyện</button>
       <button type="button" class="lens-leg-item ${isAct("yellow")}" data-zone="yellow"><i style="background:#f7d917"></i>Vòng vàng (WIP)</button>
-      <button type="button" class="lens-leg-item ${isAct("core")}" data-zone="core"><i style="background:#ff5855"></i>Lõi: Cái "Chất"</button>
+      <button type="button" class="lens-leg-item ${isAct("core")}" data-zone="core"><i style="background:#f7d917"></i>Lõi: Cái "Chất"</button>
     </div>
   </section>`;
 }
