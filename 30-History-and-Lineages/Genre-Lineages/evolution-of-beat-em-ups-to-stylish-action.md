@@ -14,6 +14,7 @@ sources:
   - "Jet_Amrmans2 – 1000 Hours Later, Devil May Cry 5 Is Still Insane (YouTube, 2026)"
   - "Siliconera – Devil May Cry stylish combat was the result of an Onimusha bug"
   - "Wikipedia – Devil May Cry (video game)"
+  - "Game Maker's Toolkit – The History of Every Video Game Genre (YouTube, 2026)"
 created: 2026-12-03
 updated: 2026-12-27
 ---
@@ -37,6 +38,12 @@ updated: 2026-12-27
 | Từ 2001 | Hành động 3D góc nhìn thứ ba, nặng về combo |
 
 Vì vậy khi ai đó nói "hack and slash", nên hỏi lại họ đang nói nghĩa nào.
+
+## Thời máy thùng
+- **Khung sườn (1984–1987).** *Kung-Fu Master* cho đánh từng đám trên một hàng ngang. *Renegade* cho đi lại theo chiều sâu. *Double Dragon* ghép cả hai với màn cuộn, và khuôn mẫu được chốt. [`35:00`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2100s)
+- **Đỉnh 1991** với khoảng 23 game trong bộ dữ liệu của GMTK, thời của *Final Fight*, *Streets of Rage* và các game theo phim hoạt hình. [`36:43`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2203s)
+- **Bị chính con mình lấn át.** Trận trùm của *Kung-Fu Master* gợi ra *Street Fighter*, và sau 1991 game đối kháng hút hết người chơi. Xem [[30-History-and-Lineages/Genre-Lineages/evolution-of-fighting-games|Evolution of Fighting Games]]. [`38:25`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2305s) [`39:30`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2370s)
+- **Hai lối tái sinh trên PS2:** đánh với cả một đạo quân (*Dynasty Warriors 2*) và đánh sao cho đẹp (*Devil May Cry*). Nhờ vậy ngày nay có nhiều game *hack and slash* hơn cả thời máy thùng. [`42:00`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2520s)
 
 ## Các bước chuyển
 
@@ -68,11 +75,12 @@ flowchart LR
 | :--- | :--- | :--- |
 | **crt_craig** · *An Ode to Hack & Slash* | Lịch sử tên gọi, ba hướng thế hệ PS2, thập niên 2010 | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`1:20`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=80s) [`6:23`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=383s) [`7:56`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=476s) [`27:14`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=1634s) [`1:08:22`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=4102s) |
 | **Jet_Amrmans2** · *1000 giờ Devil May Cry 5* | Kẻ địch như bạn diễn, nhân vật V | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`8:39`](https://www.youtube.com/watch?v=M6vI3u-GYIQ&t=519s) [`10:03`](https://www.youtube.com/watch?v=M6vI3u-GYIQ&t=603s) |
+| **GMTK** · *The History of Every Video Game Genre* | Thời máy thùng, số liệu, hai lối tái sinh | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`35:00`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2100s) [`36:43`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2203s) [`42:00`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2520s) |
 | **Siliconera** | Lời kể của Kamiya về lỗi trong *Onimusha* | [Bài viết](https://www.siliconera.com/devil-may-cry-stylish-combat-was-the-result-of-an-onimusha-bug/) |
 | **Wikipedia** | *Devil May Cry* bản đầu: đạo diễn Hideki Kamiya, năm 2001, gốc *Resident Evil 4* | [Bài viết](https://en.wikipedia.org/wiki/Devil_May_Cry_(video_game)) |
 
-> [!warning] Còn thiếu
-> Giai đoạn trước 1987 (*Kung-Fu Master*, *Double Dragon*) và *Streets of Rage* chưa có nguồn trong vault nên chưa viết.
+> [!warning] Đọc số liệu cho đúng
+> Số game của GMTK lấy từ 200 tựa phổ biến nhất mỗi năm trên Backloggd, không phải tổng số phát hành.
 
 ---
 

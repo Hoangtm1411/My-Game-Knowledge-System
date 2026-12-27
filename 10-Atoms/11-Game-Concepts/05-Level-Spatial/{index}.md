@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, level-design, spatial]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-27
 ---
 
 # 🏰 05 · Level Design & Spatial Aesthetics
@@ -28,6 +28,7 @@ graph TD
     A --> C["Spatial Metrics & Avatar Kinetics"]
     C --> D["Visual Landmarks & Weaning"]
     B --> E["Puzzle Design & Lock–Key"]
+    E --> H["Deduction & Investigation"]
     D --> F["Immersive Sim & Permeability"]
     B --> G["Interest Curves & Pacing"]
 ```
@@ -46,6 +47,7 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/05-Level-Spatial/spatial-metrics-and-avatar-kinetics\|Spatial Metrics & Avatar Kinetics]] | Chiều cao, cự ly nhảy, camera, kiến trúc | Metrics table |
 | [[10-Atoms/11-Game-Concepts/05-Level-Spatial/visual-landmarks-and-weaning-guidance\|Visual Landmarks & Weaning]] | Quy tắc đỉnh tam giác, ánh sáng tương phản | Perspective diagram |
 | [[10-Atoms/11-Game-Concepts/05-Level-Spatial/puzzle-design-and-lock-key-logic\|Puzzle Design & Lock–Key Logic]] | Khóa – chìa, affordance | Mermaid đồ thị trạng thái |
+| [[10-Atoms/11-Game-Concepts/05-Level-Spatial/deduction-and-investigation-design\|Deduction & Investigation Design]] | Kiểm tra suy luận mà không mách nước | Bảng ba kiểu trinh thám |
 | [[10-Atoms/11-Game-Concepts/05-Level-Spatial/immersive-sim-and-spatial-permeability\|Immersive Sim & Spatial Permeability]] | Không gian đa giải pháp | Sơ đồ phân nhánh |
 | [[10-Atoms/11-Game-Concepts/05-Level-Spatial/interest-curves-and-scene-pacing\|Interest Curves & Scene Pacing]] | Hooks, climaxes, thung lũng nghỉ | Biểu đồ hứng thú – thời gian |
 

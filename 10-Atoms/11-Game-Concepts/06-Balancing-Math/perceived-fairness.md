@@ -14,6 +14,7 @@ sources:
   - "MightyNifty – The Difficulties of Difficulty in Video Games (YouTube, 2022)"
   - "Jet_Amrmans2 & Zominical – The 3 Concepts Behind GREAT Boss Design (YouTube, 2026)"
   - "Bind – So this is why everyone loves Sekiro (YouTube, 2026)"
+  - "Game Maker's Toolkit – The Two Types of Random in Game Design (YouTube, 2020)"
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -64,8 +65,9 @@ updated: 2026-12-27
 | **Jet_Amrmans2 & Zominical** · *Boss Design* | Đòn kiểm tra vị trí công bằng vì tránh được từ đầu; đòn kiểm tra phản xạ tệ khi tới tức thì; đòn không báo trước là lỗi. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`5:48`](https://www.youtube.com/watch?v=7g-7l0z0c8U&t=348s) [`7:28`](https://www.youtube.com/watch?v=7g-7l0z0c8U&t=448s) [`25:31`](https://www.youtube.com/watch?v=7g-7l0z0c8U&t=1531s) |
 | **MightyNifty** · *The Difficulties of Difficulty* | Nên đánh giá cái khó có công bằng không, đừng đánh giá nó khó bao nhiêu; phân biệt khó với phiền. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`15:41`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=941s) [`16:09`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=969s) |
 | **Bind** · *Sekiro* | Trải nghiệm một người chơi: thua trùm cuối mà không thấy oan, vì lỗi luôn chỉ về mình. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`1:05:55`](https://www.youtube.com/watch?v=rZCOp52gj-Y&t=3955s) |
+| **GMTK** · *The Two Types of Random in Game Design* | Xui **sau** khi đã quyết định khó chấp nhận hơn xui trước đó. Người chơi còn đánh giá sai xác suất, nên nhiều game âm thầm bù. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`7:40`](https://www.youtube.com/watch?v=dwI5b-wRLic&t=460s) [`15:05`](https://www.youtube.com/watch?v=dwI5b-wRLic&t=905s) |
 
-- **Điểm hội tụ:** cả bốn tách **khó** khỏi **bất công**. Game rất khó vẫn có thể rất công bằng.
+- **Điểm hội tụ:** mọi nguồn tách **khó** khỏi **bất công**. Game rất khó vẫn có thể rất công bằng.
 - **Điểm va chạm (Tension):** GenIsTalking chấp nhận đòn không né được nếu nó là luật rõ ràng. Jet_Amrmans2 khắt khe hơn và coi một đòn như *Waterfowl Dance* là đòi hỏi tồi. [`15:23`](https://www.youtube.com/watch?v=7g-7l0z0c8U&t=923s)
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
@@ -74,5 +76,6 @@ updated: 2026-12-27
 ## 🔗 Liên kết liên quan
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/boss-complexity-demand-and-depth|Boss Complexity, Demand & Depth]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/player-chosen-difficulty|Player-Chosen Difficulty]]
+- [[10-Atoms/11-Game-Concepts/06-Balancing-Math/input-vs-output-randomness|Input vs. Output Randomness]]
 - [[10-Atoms/11-Game-Concepts/04-Narrative/the-expectation-reality-gap|The Expectation–Reality Gap]]
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel]]

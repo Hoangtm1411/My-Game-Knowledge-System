@@ -7,7 +7,7 @@ status: blueprint
 reviewed: false
 tags: [moc, game-design, game-feel, kinesthetics]
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # 🕹️ 02 · Game Feel & Kinesthetics
@@ -51,6 +51,7 @@ graph TD
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake\|Hitstop]] | Dừng hình theo frame khi va chạm | Bảng frame data |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/screen-shake\|Screen Shake]] | Hai cách rung khung hình và giới hạn | Bảng so sánh |
 | [[10-Atoms/11-Game-Concepts/02-Game-Feel/tactile-metaphors-and-proprioception\|Tactile Metaphors & Proprioception]] | Ảo giác khối lượng, ma sát, cảm thụ bản thể ảo | Sơ đồ đa giác quan |
+| [[10-Atoms/11-Game-Concepts/02-Game-Feel/camera-design\|Camera Design]] | Góc máy cho gì, lấy đi gì, và phải bù ra sao | Bảng đánh đổi |
 
 ## 🌉 Cầu nối đa ngành
 - [[10-Atoms/13-Foundational-Sciences/Physics-HCI/human-information-processing-thresholds]]

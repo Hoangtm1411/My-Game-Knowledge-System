@@ -13,6 +13,7 @@ sources:
   - "Phê Game – PARRY Vs. DEFLECT: Bạn Đã Thực Sự Hiểu? (YouTube, 2026)"
   - "Bind – So this is why everyone loves Sekiro (YouTube, 2026)"
   - "crt_craig – An Ode to Hack & Slash (YouTube, 2026)"
+  - "Game Maker's Toolkit – What Makes a Good Combat System? (YouTube, 2018)"
 created: 2026-12-25
 updated: 2026-12-27
 ---
@@ -48,6 +49,7 @@ Cả hai đều biến phòng thủ thành công cụ cướp quyền chủ đ�
 | **Phê Game** | Phân biệt gốc từ đấu kiếm, các cột mốc lịch sử và biến thể hiện đại của *Parry vs. Deflect*. | [[20-Sources/Video-Essays-and-Talks/phe-game-video-series|Phê Game (Tập 6)]] |
 | **Bind** · *Sekiro* | Trải nghiệm người mới: thói quen lùi và né từ *Dark Souls* cản việc học đỡ đòn. Đỡ tại chỗ khiến trận đấu mang tính đối đầu hơn né. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`2:14`](https://www.youtube.com/watch?v=rZCOp52gj-Y&t=134s) [`25:38`](https://www.youtube.com/watch?v=rZCOp52gj-Y&t=1538s) |
 | **crt_craig** · *Ode to Hack & Slash* | *Metal Gear Rising* bỏ nút đỡ riêng: gạt cần về phía đòn đánh cùng lúc bấm tấn công, nên phòng thủ vẫn là tiến lên. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`53:58`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=3238s) [`54:10`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=3250s) |
+| **GMTK** · *What Makes a Good Combat System?* | Đỡ chuẩn dễ **lấn át** mọi cách phòng thủ khác. Bốn cách hãm: cửa sổ hẹp, phạt khi hụt, giới hạn số lần, và không cho giết địch chỉ bằng một cú đỡ. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`8:29`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=509s) [`9:05`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=545s) |
 
 - **Điểm hội tụ:** phòng thủ căn nhịp giữ người chơi ở gần địch thay vì chạy ra xa.
 - **Điểm va chạm (Tension):** game có thể dạy đỡ đòn bằng một nút riêng (*Sekiro*) hoặc giấu nó trong động tác tấn công (*Metal Gear Rising*). Cách sau nhịp hơn nhưng khó khám phá hơn.

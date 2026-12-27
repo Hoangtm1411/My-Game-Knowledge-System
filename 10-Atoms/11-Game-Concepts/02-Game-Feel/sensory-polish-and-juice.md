@@ -8,8 +8,10 @@ reviewed: false
 tags: [game-design, game-feel, kinesthetics]
 sources:
   - "Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-6, H-08, I-2, I-09)"
+  - "Game Maker's Toolkit – Secrets of Game Feel and Juice (YouTube, 2015)"
+  - "Game Maker's Toolkit – What Makes a Good Combat System? (YouTube, 2018)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Sensory Polish & Juice
@@ -49,6 +51,9 @@ updated: 2026-12-25
 ## Nguồn & Đối chiếu
 
 - **Masahiro Sakurai:** Bàn về phóng đại chuyển động ([G-2](https://www.youtube.com/watch?v=zNBKzLzDKtM)), *Squash & Stretch* ([G-9](https://www.youtube.com/watch?v=Sm0LAm4sJKc)), vượt qua giới hạn *Additive Blending* ([H-1](https://www.youtube.com/watch?v=kcYDrtRvuKg)), công thức vụ nổ 3 nhịp ([H-3](https://www.youtube.com/watch?v=ZDopYzDX-Jg)), *Hit Marks* ([H-6](https://www.youtube.com/watch?v=B-P4ysHSjCg)), *Blade Trails* ([H-08](https://www.youtube.com/watch?v=X0GdWg2Q7z8)) và phân cấp/dạng sóng âm thanh ([I-2](https://www.youtube.com/watch?v=qKjD5qbLUeI), [I-09](https://www.youtube.com/watch?v=-nWjT49-cds)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (G-2, G-9, H-1, H-3, H-6, H-08, I-2, I-09)]].
+- **GMTK, *Secrets of Game Feel and Juice*:** làm đúng chuyển động trước, trang trí sau. Đội *Super Mario 64* tinh chỉnh cách Mario di chuyển trước khi dựng màn. Danh sách phụ gia: rung màn hình, dừng khung, giật lùi, vỏ đạn và xác địch ở lại. [`0:00`](https://www.youtube.com/watch?v=216_5nu4aVQ&t=0s) [`2:10`](https://www.youtube.com/watch?v=216_5nu4aVQ&t=130s) Xem [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series|GMTK]].
+- **GMTK, *What Makes a Good Combat System?*:** cú đánh có lực nhờ nhiều lớp cùng lúc: hoạt ảnh địch giật, âm thanh, dừng khung, camera. [`13:56`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=836s)
+- **Điểm hội tụ:** Sakurai và GMTK đều coi các lớp này là **khuếch đại**. Bỏ hết đi mà game không vui thì vấn đề nằm ở chỗ khác.
 
 ---
 

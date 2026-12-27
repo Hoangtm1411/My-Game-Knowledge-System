@@ -30,8 +30,10 @@ sources:
   - "Design Doc – What Makes A Good Luck Mechanic? (YouTube, 2024)"
   - "Design Doc – What Makes A Game Replayable? (YouTube, 2020)"
   - "Design Doc – What's The Point of a Day-Night Cycle in Games? (YouTube, 2022)"
+  - "Game Maker's Toolkit – The Rise of the Systemic Game (YouTube, 2018)"
+  - "Game Maker's Toolkit – The Games That Designed Themselves (YouTube, 2020)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 # State Space & Emergence
 
@@ -181,7 +183,9 @@ flowchart TD
 | **Design Doc** · *What Makes A Good Luck Mechanic?* | Các hiệu ứng ngẫu nhiên cộng dồn có thể khuếch đại hành vi người chơi thành lối chơi emergent. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:41`](https://www.youtube.com/watch?v=4cmGSMDOrfc&t=161s) |
 | **Design Doc** · *What Makes A Game Replayable?* | Novelty từ nhánh rẽ / procedural và Evolution từ chiều sâu hệ thống là các nguồn chơi lại. | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:22`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=142s) |
 | **Design Doc** · *What's The Point of a Day-Night Cycle in Games?* | Chu kỳ ngày–đêm nhân đôi trạng thái của cùng một không gian (NPC, quái, sự kiện). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`6:46`](https://www.youtube.com/watch?v=9LgVqx-pV2k&t=406s) |
+| **GMTK** · *The Rise of the Systemic Game* | Emergence cần **nhận biết lẫn nhau**: càng nhiều thực thể biết tới nhau càng tốt. Luật phải phổ quát, hệ nên hơi bất ổn, và người chơi phải có kế hoạch để nó bị phá. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`0:48`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=48s) [`1:58`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=118s) [`2:49`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=169s) [`3:51`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=231s) [`5:04`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=304s) [`5:36`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=336s) |
+| **GMTK** · *The Games That Designed Themselves* | Lối chơi hay nhất đôi khi tự lộ ra lúc làm thử. Việc của nhà thiết kế là **chọn lọc** thứ hệ thống sinh ra. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`0:03`](https://www.youtube.com/watch?v=kMDe7_YwVKI&t=3s) [`5:33`](https://www.youtube.com/watch?v=kMDe7_YwVKI&t=333s) |
 
-- **Điểm hội tụ:** _(chưa có nguồn thứ hai để đối chiếu)_
-- **Điểm va chạm (Tension):** _(chưa có)_
+- **Điểm hội tụ:** cả hai kênh coi emergence là sản phẩm của **quan hệ** giữa các phần, không phải của số lượng nội dung.
+- **Điểm va chạm (Tension):** Design Doc thêm biến động từ bên ngoài bằng ngẫu nhiên và chu kỳ. GMTK đòi luật ổn định tới mức đoán được, vì không đoán được thì không lập được kế hoạch.
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_

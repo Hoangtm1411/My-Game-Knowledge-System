@@ -21,7 +21,7 @@ sources:
   - "Mild Conviction"
   - "Game Feel (Swink)"
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 ---
 
 # Evolution of Metroidvania
@@ -116,12 +116,22 @@ flowchart TD
 
 ---
 
+## Nguồn & Tọa độ GMTK
+
+| Video | Dùng cho | Tọa độ |
+| :--- | :--- | :--- |
+| *What Makes a Game Feel Mysterious?* | Khóa bằng kiến thức, tường phá một chiều và bí mật cộng đồng trong *Animal Well* | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`3:59`](https://www.youtube.com/watch?v=ilnq1ZNmhoM&t=239s) [`15:20`](https://www.youtube.com/watch?v=ilnq1ZNmhoM&t=920s) [`19:45`](https://www.youtube.com/watch?v=ilnq1ZNmhoM&t=1185s) |
+| *The History of Every Video Game Genre* | *Metroid* tách khỏi game đi cảnh; tên *Metroidvania* ban đầu chỉ để phân biệt các bản *Castlevania* kiểu mới với bản cũ | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`32:23`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=1943s) [`34:08`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=2048s) |
+
+---
+
 ## 🔗 Liên kết liên quan
 
 - **MOC:** [[30-History-and-Lineages/Genre-Lineages/{index}|02 · Genre Lineages]]
 - **Cơ chế liên quan trong Game Design:**
   - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/spatial-metrics-and-avatar-kinetics|Spatial Metrics & Avatar Kinetics]]
   - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/puzzle-design-and-lock-key-logic|Puzzle Design & Lock-Key Logic]]
+  - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/mystery-and-curiosity-gaps|Mystery & Curiosity Gaps]]
   - [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes|ADSR Response Envelopes]]
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel Dynamics]]
 - **Cầu nối Đa ngành:**

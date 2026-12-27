@@ -26,8 +26,9 @@ sources:
   - "GDC"
   - "Design Doc"
   - "Làm game Hiện đại"
+  - "Game Maker's Toolkit – How Video Game Economies are Designed (YouTube, 2022)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 # Virtual Faucets, Drains & Inflation
 ↑ [[10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}|01 · Systems Thinking & Economy]]
@@ -147,6 +148,18 @@ flowchart LR
 ## 🧬 Gốc khoa học
 
 - **Economics & Market Systems:** Lý thuyết lưu thông tiền tệ: khi tiền bơm vào nhanh hơn hàng hóa, giá tăng (phương trình trao đổi Fisher, $M \cdot V = P \cdot Q$). Xem cả ngành tại [[10-Atoms/13-Foundational-Sciences/Economics-Markets/{index}|Economics & Market Systems MOC]].
+
+## Đối chiếu trường phái & Nguồn gốc
+
+| Tác giả / Nguồn | Trọng tâm / Định nghĩa riêng | Tọa độ |
+| :--- | :--- | :--- |
+| **GMTK** · *How Video Game Economies are Designed* | Năm bộ phận: **vòi**, **kho**, **bộ chuyển đổi**, **ống thoát**, **người buôn**. Vòi đặt ở đâu thì người chơi làm việc ở đó. Kho hẹp thì phải chọn. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`1:18`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=78s) [`1:54`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=114s) [`3:04`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=184s) [`3:46`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=226s) [`9:18`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=558s) [`12:09`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=729s) |
+| **GMTK** · *How Video Game Economies are Designed* | Ít loại tiền mà nhiều công dụng thì sinh **quyết định** (*Metro*), nhiều loại tiền thì thúc **khám phá** (*Ghost of Tsushima*). | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`4:44`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=284s) |
+| **Michael Sellers** · *Advanced Game Design* | Nhìn nền kinh tế như dòng chảy giữa nguồn, kho và chỗ thoát trong một hệ có phản hồi. | [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design\|Sellers]] |
+
+- **Điểm hội tụ:** cả hai vẽ kinh tế game thành **dòng chảy**, rồi mới bàn tới giá.
+- **Điểm va chạm (Tension):** ống thoát hay được coi là thuốc chữa lạm phát. GMTK nhắc rằng nó cũng đẩy người nghèo vào vòng xuống dốc, như tiền thuê trong *Monopoly*. [`10:36`](https://www.youtube.com/watch?v=Zrf1cou_yVo&t=636s)
+- **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
 ## 🔗 Liên kết liên quan
 

@@ -12,6 +12,8 @@ sources:
   - "Steve Swink – Game Feel (2009)"
   - "Michael Sellers – Advanced Game Design (2018)"
   - "Jesse Schell – The Art of Game Design, 3rd ed. (2020)"
+  - "Game Maker's Toolkit – How Games Do Destruction (YouTube, 2025)"
+  - "Game Maker's Toolkit – The Rise of the Systemic Game (YouTube, 2018)"
 created: 2026-12-03
 updated: 2026-12-27
 ---
@@ -61,9 +63,11 @@ Hầu hết game trộn cả hai: *Bionic Commando* chỉ mô phỏng trọng l�
 | **Steve Swink** · *Game Feel* | Mổ xẻ một chiếc xe mô phỏng và so sánh hai hướng top-down, bottom-up. | [[20-Sources/Books-and-Courses/steve-swink-game-feel\|Swink]] *(tr. 211–215, 235–241, 277–296, 328–333)* |
 | **Michael Sellers** · *Advanced Game Design* | Hành vi chung, cục bộ và có tính mô-đun sinh ra hiệu ứng lớn. | [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design\|Sellers]] *(tr. 277–280)* |
 | **Jesse Schell** · *The Art of Game Design* | Công nghệ nền tảng tạo trải nghiệm mới, công nghệ trang trí chỉ làm đẹp cái cũ. | [[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design\|Schell]] *(Ch. 29, PDF tr. 797–803)* |
+| **GMTK** · *How Games Do Destruction* | Phá hủy có một thang kỹ thuật: tráo mô hình nguyên bằng mô hình vỡ, cắt lưới thật, thân mềm, lưới ô có máu riêng, voxel, và tính lực chịu tải. Làm được không có nghĩa nên làm: tường phá được thì ánh sáng, AI, đường đi và câu đố đều phải làm lại. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`1:30`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=90s) [`3:29`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=209s) [`4:55`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=295s) [`6:39`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=399s) [`8:10`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=490s) [`10:25`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=625s) [`16:01`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=961s) [`17:40`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=1060s) |
+| **GMTK** · *The Rise of the Systemic Game* | Cho vật phát ra **kích thích chung** như lửa hay lực đâm, thay vì nhận diện từng vật cụ thể. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`6:10`](https://www.youtube.com/watch?v=SnpAAX9CkIc&t=370s) |
 
-- **Điểm hội tụ:** cả ba đo giá trị của mô phỏng bằng thứ nó mang lại cho người chơi, không bằng độ thật.
-- **Điểm va chạm (Tension):** _(chưa có)_
+- **Điểm hội tụ:** cả bốn đo giá trị của mô phỏng bằng thứ nó mang lại cho người chơi, không bằng độ thật.
+- **Điểm va chạm (Tension):** Swink và Sellers bàn cách dựng luật cho đúng cảm giác. GMTK nhấn vào **chi phí lan truyền**: *Teardown* và *Noita* làm được vì cả trò chơi được thiết kế quanh sự phá hủy. [`16:40`](https://www.youtube.com/watch?v=JZ9GRFD-mSc&t=1000s)
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
 ---

@@ -13,6 +13,7 @@ sources:
   - "Design Doc – What Makes A Game Replayable? (YouTube, 2020)"
   - "Blargis – The Formula for Replayable Games (YouTube, 2024)"
   - "Tihshoo – Replayable vs. Unreplayable Games (YouTube, 2023)"
+  - "Game Maker's Toolkit – Hitman, and the Art of Repetition (YouTube, 2016)"
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -66,9 +67,10 @@ Trong *Outer Wilds* hay *Return of the Obra Dinn*, thứ mở khóa là điều 
 | **Design Doc** · *What Makes A Game Replayable?* | Ba nguồn nuôi (mới lạ, sáng tạo, tiến hóa) và ba thứ giết chết (cũ mòn, kìm hãm, đình trệ). | [[20-Sources/Video-Essays-and-Talks/design-doc-video-series\|Design Doc]] · [`2:22`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=142s) · [`12:13`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=733s) · [`17:58`](https://www.youtube.com/watch?v=AX_59mS8mr0&t=1078s) |
 | **Blargis** · *The Formula for Replayable Games* | Động lực, phần thưởng, làm chủ không đáy; rút ra khi làm game chạy đua *Bloodthief*. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`1:15`](https://www.youtube.com/watch?v=iSZ4_1ZMIJc&t=75s) [`5:33`](https://www.youtube.com/watch?v=iSZ4_1ZMIJc&t=333s) [`8:29`](https://www.youtube.com/watch?v=iSZ4_1ZMIJc&t=509s) [`10:40`](https://www.youtube.com/watch?v=iSZ4_1ZMIJc&t=640s) [`15:11`](https://www.youtube.com/watch?v=iSZ4_1ZMIJc&t=911s) |
 | **Tihshoo** · *Replayable vs. Unreplayable* | Game dựa vào kiến thức không chơi lại được, và không loại nào hơn loại nào. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`1:29`](https://www.youtube.com/watch?v=MwpPTaJ2V4A&t=89s) [`7:45`](https://www.youtube.com/watch?v=MwpPTaJ2V4A&t=465s) [`9:36`](https://www.youtube.com/watch?v=MwpPTaJ2V4A&t=576s) |
+| **GMTK** · *Hitman, and the Art of Repetition* | *Hitman* (2016) lặp lại để người chơi **trở thành** sát thủ: lượt đầu thấy những cơ hội chưa làm được, mỗi lượt mở thêm đồ và điểm xuất phát, biết trước lịch của mọi người là một dạng sức mạnh. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`0:00`](https://www.youtube.com/watch?v=5N4U46QOyeA&t=0s) [`1:53`](https://www.youtube.com/watch?v=5N4U46QOyeA&t=113s) [`3:49`](https://www.youtube.com/watch?v=5N4U46QOyeA&t=229s) |
 
-- **Điểm hội tụ:** Design Doc và Tihshoo cùng tách chơi lại khỏi chất lượng. Cả ba coi nội dung độn là vô ích.
-- **Điểm va chạm (Tension):** Blargis coi chơi lại là thứ thiết kế được bằng công thức. Tihshoo nhắc rằng có trải nghiệm quý chính vì nó không lặp lại.
+- **Điểm hội tụ:** Design Doc và Tihshoo cùng tách chơi lại khỏi chất lượng. Mọi nguồn coi nội dung độn là vô ích.
+- **Điểm va chạm (Tension):** Blargis coi chơi lại là thứ thiết kế được bằng công thức. Tihshoo nhắc rằng có trải nghiệm quý chính vì nó không lặp lại. GMTK thêm một trường hợp ở giữa: ở *Hitman*, kiến thức **không** làm hỏng lượt sau mà là lý do để chơi lượt sau.
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
 ---

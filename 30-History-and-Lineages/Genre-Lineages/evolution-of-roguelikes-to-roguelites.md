@@ -21,7 +21,7 @@ sources:
   - "Adam Millard - The Architect of Games"
   - "Mild Conviction"
 created: 2026-12-03
-updated: 2026-12-13
+updated: 2026-12-27
 ---
 # Evolution of Roguelikes to Roguelites
 ↑ [[30-History-and-Lineages/Genre-Lineages/{index}|02 · Genre Lineages]]
@@ -148,6 +148,18 @@ graph TD
 
 ---
 
+## Nguồn & Tọa độ GMTK
+
+| Video | Dùng cho | Tọa độ |
+| :--- | :--- | :--- |
+| *Roguelikes, Persistency, and Progression* | Like và lite, đường cong khó ngược, mở khóa theo chiều ngang, Charon của *Rogue Legacy* | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`0:56`](https://www.youtube.com/watch?v=G9FB5R4wVno&t=56s) [`2:16`](https://www.youtube.com/watch?v=G9FB5R4wVno&t=136s) [`3:22`](https://www.youtube.com/watch?v=G9FB5R4wVno&t=202s) [`4:23`](https://www.youtube.com/watch?v=G9FB5R4wVno&t=263s) [`7:22`](https://www.youtube.com/watch?v=G9FB5R4wVno&t=442s) [`9:12`](https://www.youtube.com/watch?v=G9FB5R4wVno&t=552s) |
+| *The History of Every Video Game Genre* | *Rogue* sinh bản đồ để chính tác giả cũng bất ngờ; *Spelunky* đưa luật roguelike sang thể loại khác; năm 2025 thể loại đồng hạng nhất trong bộ dữ liệu | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`2:01:32`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=7292s) [`2:03:02`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=7382s) [`2:05:11`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=7511s) |
+| *The Two Types of Random in Game Design* | Ngẫu nhiên đầu vào và đầu ra | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`6:06`](https://www.youtube.com/watch?v=dwI5b-wRLic&t=366s) [`8:20`](https://www.youtube.com/watch?v=dwI5b-wRLic&t=500s) |
+
+- **Điểm va chạm (Tension):** năm 2019 GMTK tách rõ like và lite. Năm 2026 chính kênh này nói không còn chắc hai chữ khác nhau ở đâu, vì cửa hàng gắn cả hai nhãn cho cùng một game. [`2:03:02`](https://www.youtube.com/watch?v=Dbgdi7BzMR0&t=7382s) Vault giữ cách tách theo **có hay không nâng cấp vĩnh viễn**, vì nó hữu ích khi thiết kế.
+
+---
+
 ## 🔗 Liên kết liên quan
 
 - **MOC:** [[30-History-and-Lineages/Genre-Lineages/{index}|02 · Genre Lineages]]
@@ -156,6 +168,8 @@ graph TD
   - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/positive-and-negative-feedback-loops|Feedback Loops]]
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect|Loss Aversion & Endowment Effect]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]]
+  - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/input-vs-output-randomness|Input vs. Output Randomness]]
+  - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/failure-spectrum-and-consequence|Failure Spectrum & Consequence]]
 - **Cầu nối Đa ngành:**
   - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|Complex Adaptive Systems & Emergence]]
   - `[[Mathematics - Stochastic Systems & Markov Chains]]`

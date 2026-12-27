@@ -11,8 +11,9 @@ tags: [game-design, psychology, motivation]
 sources:
   - "Jesse Schell – The Art of Game Design, 3rd ed. (2020)"
   - "Michael Sellers – Advanced Game Design (2018)"
+  - "Game Maker's Toolkit – This Psychological Trick Makes Rewards Backfire (YouTube, 2020)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # SDT in Games
@@ -56,9 +57,10 @@ updated: 2026-12-25
 | :--- | :--- | :--- |
 | **Jesse Schell** · *The Art of Game Design* | Ba nhu cầu đặt cạnh tháp Maslow; ma trận muốn/phải × trong/ngoài. | [[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design\|Schell]] *(Ch. 11, PDF tr. 266–279)* |
 | **Michael Sellers** · *Advanced Game Design* | Hoạt động tự thân (*autotelic*): mục tiêu do game giao mãi mãi sẽ thành cày cuốc; gamification mất tính tự thân. | [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design\|Sellers]] *(tr. 109–115)* |
+| **GMTK** · *This Psychological Trick Makes Rewards Backfire* | Hiện tượng này gọi là *overjustification*. *Don't Starve* từng thêm nhiệm vụ dạy chơi: người chơi bám theo danh sách, né rủi ro, và hết nhiệm vụ là hết muốn chơi. Phần thưởng nên **bất ngờ**, nhỏ, hoặc giấu đi. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`1:29`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=89s) [`1:48`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=108s) [`5:48`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=348s) [`8:13`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=493s) [`9:07`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=547s) [`9:49`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=589s) |
 
-- **Điểm hội tụ:** cả hai cảnh báo rằng thưởng ngoài không thay được mục tiêu người chơi tự đặt.
-- **Điểm va chạm (Tension):** Schell đi từ nhu cầu tâm lý, còn Sellers đi từ cấu trúc mục tiêu của game. Hai lối bổ sung nhau hơn là mâu thuẫn.
+- **Điểm hội tụ:** cả ba cảnh báo rằng thưởng ngoài không thay được mục tiêu người chơi tự đặt.
+- **Điểm va chạm (Tension):** Schell đi từ nhu cầu tâm lý, còn Sellers đi từ cấu trúc mục tiêu của game. GMTK nhắc rằng có người chơi **thật sự cần** được giao mục tiêu, nên bỏ hẳn cũng không đúng. [`9:07`](https://www.youtube.com/watch?v=1ypOUn6rThM&t=547s)
 - **Góc nhìn áp dụng của tôi:** _(liên kết sang `50-Synthesis-and-My-Lenses/` khi đã chốt)_
 
 ---

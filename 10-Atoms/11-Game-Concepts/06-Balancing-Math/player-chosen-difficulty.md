@@ -13,6 +13,8 @@ sources:
   - "Masahiro Sakurai on Creating Games (B-5)"
   - "MightyNifty – The Difficulties of Difficulty in Video Games (YouTube, 2022)"
   - "TheChiptide – Why You Do (Or Don't) Hate Hard Games (YouTube, 2025)"
+  - "Game Maker's Toolkit – Who Gets to be Awesome in Games? (YouTube, 2020)"
+  - "Game Maker's Toolkit – 10 Game Design Lessons from 10 Years of GMTK (YouTube, 2024)"
 created: 2026-12-25
 updated: 2026-12-27
 ---
@@ -46,8 +48,10 @@ updated: 2026-12-27
 | **Masahiro Sakurai** | Hệ thống cược *Hearts* ở *Fiend's Cauldron* ([B-5](https://www.youtube.com/watch?v=ai7pBxHAcvU)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games]] |
 | **MightyNifty** · *The Difficulties of Difficulty* | Game không có bảng chọn vẫn cho chọn **bên trong** lối chơi: đi đường tắt, cày thêm, bỏ qua câu đố khó. Có bảng chọn thì mô tả theo trải nghiệm mong muốn. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`3:35`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=215s) [`5:27`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=327s) |
 | **TheChiptide** · *Hate Hard Games* | Người chơi hay tự đánh giá sai trình độ, nên hỏi một lần ở đầu game là hỏi quá sớm. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`4:44`](https://www.youtube.com/watch?v=k9V0y1tPNDA&t=284s) |
+| **GMTK** · *Who Gets to be Awesome in Games?* | Trong *Hades*, chọn vũ khí đã là chọn độ khó: khiên cho người thận trọng, nắm đấm cho người liều. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`10:55`](https://www.youtube.com/watch?v=XSvclSkmdyY&t=655s) |
+| **GMTK** · *10 Game Design Lessons from 10 Years of GMTK* | Bài học 4: để phần khó nhất ở nội dung **tùy chọn**. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`6:18`](https://www.youtube.com/watch?v=Cm2_drGLGbc&t=378s) |
 
-- **Điểm hội tụ:** cả ba muốn việc chọn độ khó diễn ra **trong lúc chơi**, khi người chơi đã có thông tin.
+- **Điểm hội tụ:** cả bốn muốn việc chọn độ khó diễn ra **trong lúc chơi**, khi người chơi đã có thông tin.
 - **Điểm va chạm (Tension):** Sakurai gắn độ khó với phần thưởng. MightyNifty bảo vệ cả lựa chọn dễ hơn mà không phải trả giá, vì nó không lấy đi gì của người khác. [`22:53`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=1373s)
 
 ---
@@ -56,4 +60,5 @@ updated: 2026-12-27
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/triangularity-and-meaningful-risk|Triangularity & Meaningful Risk]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/handicap-and-catch-up|Handicap & Catch-up]]
+- [[10-Atoms/11-Game-Concepts/08-UI-UX/accessibility-and-assist-modes|Accessibility & Assist Modes]]
 - [[30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites|Evolution of Roguelikes to Roguelites]]

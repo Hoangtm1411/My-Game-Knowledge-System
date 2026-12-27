@@ -15,6 +15,7 @@ sources:
   - "Michael Sellers – Advanced Game Design (2018)"
   - "Runan Gaming – Narrative Là Gì? 7 Cách Game Kể Chuyện (YouTube, 2026)"
   - "Fractal Philosophy – Stories That Can't Be Told Linearly (YouTube)"
+  - "Game Maker's Toolkit – Morality in the Mechanics (YouTube, 2016)"
 created: 2026-11-29
 updated: 2026-12-27
 ---
@@ -65,6 +66,7 @@ Lệch pha có thể là công cụ: để người chơi thấy khó chịu v�
 | **Michael Sellers** · *Advanced Game Design* | Truyện là **cung** đi một lần, lối chơi là **vòng** lặp lại. Hai cấu trúc khác nhau nên ghép vào dễ lệch. | [[20-Sources/Books-and-Courses/michael-sellers-advanced-game-design\|Sellers]] *(tr. 115–116, 158–159)* |
 | **Runan Gaming** · *7 cách game kể chuyện* | Khác biệt giữa game đáng nhớ và game rời rạc nằm ở chỗ cách kể có khớp với việc người chơi đang làm. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`8:51`](https://www.youtube.com/watch?v=TQYJsiyJiO4&t=531s) [`9:49`](https://www.youtube.com/watch?v=TQYJsiyJiO4&t=589s) [`11:32`](https://www.youtube.com/watch?v=TQYJsiyJiO4&t=692s) |
 | **Fractal Philosophy** · *Stories That Can't Be Told Linearly* | Game biết người chơi thắng hay thua, nhưng không biết họ thắng **thế nào**, nên truyện khó đáp lại đúng. | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn]] · [`17:45`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=1065s) |
+| **GMTK** · *Morality in the Mechanics* | Đạo đức tự lộ ra từ cơ chế: *Darkest Dungeon* khiến người chơi giỏi thành ông chủ vắt kiệt nhân viên. Thanh điểm thiện ác thì yếu, vì làm người tốt thường **lời hơn** về lâu dài. Lựa chọn có sức nặng khi việc ác có lợi và việc thiện phải trả giá. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`0:00`](https://www.youtube.com/watch?v=6RHH7M4siPM&t=0s) [`1:58`](https://www.youtube.com/watch?v=6RHH7M4siPM&t=118s) [`4:04`](https://www.youtube.com/watch?v=6RHH7M4siPM&t=244s) [`6:27`](https://www.youtube.com/watch?v=6RHH7M4siPM&t=387s) |
 
 - **Điểm hội tụ:** không nguồn nào cho rằng truyện hay tự cứu được sự lệch pha.
 - **Điểm va chạm (Tension):** Schell bảo truyện nhường luật chơi. [[20-Sources/Books-and-Courses/robert-mckee-story|McKee]] ở phía ngược lại, đặt thiết kế câu chuyện lên trước hết. Có đội làm game cũng không coi đây là vấn đề: *Uncharted 4* biến nó thành một chiếc cúp đùa.

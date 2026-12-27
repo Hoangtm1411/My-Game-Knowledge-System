@@ -9,8 +9,9 @@ tags: [game-design, balancing, frame-data, animation]
 sources:
   - "Masahiro Sakurai on Creating Games (G-3, G-4, G-5, G-6)"
   - "Sea Leaf Dojo – Frame Data Basics (YouTube, 2019)"
+  - "Game Maker's Toolkit – What Makes a Good Combat System? (YouTube, 2018)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Frame Data & Animation Priority
@@ -60,6 +61,10 @@ Khi đòn tấn công chạm đối thủ, đối thủ rơi vào trạng thái 
 | :--- | :--- | :--- |
 | **Masahiro Sakurai** | 4 pha hoạt ảnh ([G-3](https://www.youtube.com/watch?v=LewXWM7HDd8)), nhảy cóc Frame 1 ([G-4](https://www.youtube.com/watch?v=E8DKndKkHw8)), *Attack Pose* ([G-5](https://www.youtube.com/watch?v=99gdMDF7V2E)) và *Follow-through* ([G-6](https://www.youtube.com/watch?v=cIB0BUe6Ihk)). | [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games\|Masahiro Sakurai on Creating Games]] |
 | **Sea Leaf Dojo** | Nền tảng toán học 60fps: Blockstun/Hitstun, Frame Advantage (`+`/`-`), điều kiện nối combo (`Startup ≤ Hitstun Advantage`) và Counter Hit. | [[20-Sources/Video-Essays-and-Talks/sea-leaf-dojo-frame-data-basics\|Sea Leaf Dojo – Frame Data Basics]] |
+| **GMTK** · *What Makes a Good Combat System?* | Gọi tên theo người chơi: *chuẩn bị, chạm, thu về*. Ví dụ *Transformers: Devastation*: đòn nhẹ khoảng 14 khung, đòn nặng khoảng 36. Hủy động tác không hẳn làm game dễ hơn, nó dời thử thách từ cam kết sang phản xạ. | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|GMTK]] · [`2:22`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=142s) [`2:52`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=172s) [`3:29`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=209s) [`4:21`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=261s) |
+
+- **Điểm hội tụ:** cả ba chia đòn đánh thành các pha và đọc cảm giác nặng nhẹ từ độ dài từng pha.
+- **Điểm va chạm (Tension):** Sakurai và Sea Leaf Dojo cân từng đòn theo số khung. GMTK cân **cả bộ đòn**: mỗi đòn phải có một việc riêng, nếu không người chơi chỉ dùng một đòn. [`1:10`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=70s) [`5:08`](https://www.youtube.com/watch?v=8X4fx-YncqA&t=308s)
 
 ---
 

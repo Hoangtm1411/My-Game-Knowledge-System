@@ -13,6 +13,8 @@ sources:
   - "Masahiro Sakurai on Creating Games (B-29, C-29)"
   - "MightyNifty – The Difficulties of Difficulty in Video Games (YouTube, 2022)"
   - "Jet_Amrmans2 – 1000 Hours Later, Devil May Cry 5 Is Still Insane (YouTube, 2026)"
+  - "Game Maker's Toolkit – How Games Use Feedback Loops (YouTube, 2018)"
+  - "Game Maker's Toolkit – How Game Designers Solved These 11 Problems (YouTube, 2022)"
 created: 2026-11-29
 updated: 2026-12-27
 ---
@@ -56,6 +58,7 @@ updated: 2026-12-27
 - **Masahiro Sakurai:** Nguyên tắc tự chấp điểm khi cân bằng ([B-29](https://www.youtube.com/watch?v=2T86JqRAKjc)) và bài học tôn trọng người mới từ *The King of Fighters '95* ([C-29](https://www.youtube.com/watch?v=R7rd4-ua2AI)) — xem tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (B-29, C-29)]].
 - **MightyNifty:** phê phán kiểu tăng độ khó bằng máu và sát thương, gợi ý các cách thay thế [`4:51`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=291s) [`6:42`](https://www.youtube.com/watch?v=lElEtqe6jM8&t=402s), xem [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn]].
 - **Jet_Amrmans2:** cùng ý đó ở mức khó cao nhất của *Devil May Cry 5* [`15:20`](https://www.youtube.com/watch?v=M6vI3u-GYIQ&t=920s), xem [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn]].
+- **GMTK:** *Resident Evil 4* giấu hẳn việc điều chỉnh, vì người chơi biết thì sẽ khai thác hoặc thấy bị coi thường [`8:16`](https://www.youtube.com/watch?v=H4kbJObhcHw&t=496s). *Gears of War* lại âm thầm cho vài viên đạn cuối băng mạnh hơn để giúp người mới, thay vì thưởng riêng cho người nạp đạn giỏi [`11:27`](https://www.youtube.com/watch?v=rJZyPdYIbZI&t=687s). Xem [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series|GMTK]].
 
 ---
 

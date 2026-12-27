@@ -37,6 +37,11 @@ graph TD
     G --- L["Perceived Fairness"]
     L --> M["Boss Complexity, Demand & Depth"]
     I --> M
+    D --> N["Skill Tree Design"]
+    F --- O["Input vs. Output Randomness"]
+    O --> L
+    P["Health & Regeneration"] --> Q["Failure Spectrum"]
+    L --- Q
 ```
 
 ## ❓ Câu hỏi then chốt
@@ -65,6 +70,10 @@ $$P(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/player-chosen-difficulty\|Player-Chosen Difficulty]] | Người chơi đặt cược độ khó lấy phần thưởng | Bảng nguồn |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/perceived-fairness\|Perceived Fairness]] | Luật hay tùy tiện, đường thắng ổn định | Bảng hai định nghĩa |
 | [[10-Atoms/11-Game-Concepts/06-Balancing-Math/boss-complexity-demand-and-depth\|Boss Complexity, Demand & Depth]] | Ba trục đo một trận trùm | Bảng ba trục |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/input-vs-output-randomness\|Input vs. Output Randomness]] | May rủi trước hay sau quyết định | Bảng so sánh |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/failure-spectrum-and-consequence\|Failure Spectrum & Consequence]] | Các bậc giữa thắng và chết | Bậc thang thất bại |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/health-and-regeneration-models\|Health & Regeneration Models]] | Thanh máu là ngân sách cho lỗi | Bảng ba mô hình |
+| [[10-Atoms/11-Game-Concepts/06-Balancing-Math/skill-tree-design\|Skill Tree Design]] | Chọn con đường, không chỉ chọn thứ tự | Bảng chẩn đoán |
 
 ## 🔗 Liên kết nội ngành
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect]]

@@ -22,7 +22,7 @@ sources:
   - "Design Doc"
   - "Juniper Dev"
 created: 2026-12-12
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # 🎛️ 08 · UI/UX & Accessibility
@@ -43,6 +43,8 @@ graph TD
     Root --> QoL["1. Quality of Life & Friction Reduction<br/>Menu flow, In-game Wiki, Checkpoints"]
     Root --> Diegetic["2. Diegetic UI & Information Channels<br/>Vị trí của thông tin, kênh nghe – nhìn – rung"]
     Root --> Travel["3. Fast Travel & Traversal<br/>Chi phí di chuyển, mạng lưới, đường tắt"]
+    Root --> Onb["4. Onboarding & Teaching Complexity<br/>Dạy đúng lúc, UI lớn dần"]
+    Root --> Acc["5. Accessibility & Assist Modes<br/>Tùy chọn hỗ trợ tách rời"]
 
     QoL -. "Giảm tải nhận thức" .-> Psy["03: Attentional Hierarchy & Cognitive Load"]
     Diegetic -. "Phản hồi Đa giác quan" .-> Feel["02: Game Feel & Juice"]
@@ -56,15 +58,14 @@ graph TD
 2. **[[10-Atoms/11-Game-Concepts/08-UI-UX/diegetic-ui-and-information-channels|Diegetic UI & Information Channels]]:** Vật mang tin có thuộc hư cấu và có nằm trong không gian 3D không; khi nào dùng HUD, vật trong thế giới (_Dead Space_), âm thanh hay rung.
 3. **[[10-Atoms/11-Game-Concepts/08-UI-UX/fast-travel-and-traversal|Fast Travel & Traversal]]:** Chi phí di chuyển để làm gì, và các cách cắt giảm mà không thu nhỏ thế giới.
 
-### 📝 Sẽ viết (chưa có bài)
-- **Onboarding, Tutorials & Cognitive Ease:** Tách nhỏ hướng dẫn theo tiến độ đầu tư cảm xúc của người chơi, dạy thông qua hành động thay vì chữ (_Portal_, _Threes_, _Into the Breach_) và dùng _UI tiến hóa_ (_Mini Metro_).
-- **Accessibility & Assist Modes:** Tùy chỉnh vi mô tách rời khỏi nhãn Easy/Normal/Hard (_Celeste Assist Mode_, _Forza Horizon 4_ driving assists, _Tunic_), phụ đề và tín hiệu đa kênh cho người khuyết tật.
+4. **[[10-Atoms/11-Game-Concepts/08-UI-UX/onboarding-and-teaching-complexity|Onboarding & Teaching Complexity]]:** Rải bài học theo mức đầu tư của người chơi, dạy bằng hành động thay vì chữ (_Portal_), để giao diện lớn dần (_Mini Metro_).
+5. **[[10-Atoms/11-Game-Concepts/08-UI-UX/accessibility-and-assist-modes|Accessibility & Assist Modes]]:** Tách rào cản cố ý khỏi rào cản tai nạn; tùy chọn hỗ trợ riêng lẻ thay cho nhãn Easy/Normal/Hard (_Celeste_, _Forza Horizon 4_).
 
 ---
 
 ## 🔗 Liên kết Hệ sinh thái Độ khó (4 Lớp)
 
-- **Lớp Giao diện & Tùy biến (`08`):** Accessibility & Assist Modes _(sẽ viết)_ — _Cung cấp công cụ tự điều chỉnh trải nghiệm._
+- **Lớp Giao diện & Tùy biến (`08`):** [[10-Atoms/11-Game-Concepts/08-UI-UX/accessibility-and-assist-modes|Accessibility & Assist Modes]] — _Cung cấp công cụ tự điều chỉnh trải nghiệm._
 - **Lớp Tâm lý (`03`):** [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel & Ego Stigma]] — _Xử lý lo âu, chán nản và rào cản cái tôi._
 - **Lớp Kiến trúc Hệ thống (`01`):** [[10-Atoms/11-Game-Concepts/01-Systems-Economy/positive-and-negative-feedback-loops|Dynamic Difficulty & Balancing Loops]] — _Cân bằng động và độ khó nội tại từ build/tài nguyên._
 - **Lớp Toán học & Không gian (`05`, `06`):** [[10-Atoms/11-Game-Concepts/06-Balancing-Math/progression-curves-and-diminishing-returns|Difficulty Curves & Budgets]] — _Đường cong độ khó và điểm hồi sinh (Safety Nets)._
