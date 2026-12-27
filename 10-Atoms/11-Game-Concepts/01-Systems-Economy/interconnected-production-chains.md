@@ -35,16 +35,14 @@ updated: 2026-12-14
 > *→ Xem cách giải quyết trọn vẹn ở mục **[[#🛠️ Xử lý tình huống|Xử lý tình huống]]** cuối bài sau khi nắm các nguyên lý bên dưới.*
 
 ---
-
 ## 1. Bản chất & Định nghĩa Cốt lõi
 
 Hình dung đơn giản: ngoài đời, bạn không cầm thẳng quặng sắt ra chiến đấu mà phải nung thành phôi, nhờ thợ rèn thành kiếm rồi mới giao cho lính. Trong game, chuỗi sản xuất vận hành đúng theo logic đó.
-
 - **🔗 Chuỗi sản xuất liên kết (Interconnected Production Chains)** ghép nối nhiều [[#📖 Chú thích thuật ngữ (Glossary)|⚙️ **Bộ chuyển đổi (Converters)**]], [[#📖 Chú thích thuật ngữ (Glossary)|📦 **Kho chứa (Stocks)**]] và [[#📖 Chú thích thuật ngữ (Glossary)|🌊 **Dòng chảy tài nguyên (Flows)**]] theo hàng dọc hoặc rẽ nhánh.
 - **🎯 Mục tiêu:** Biến [[#📖 Chú thích thuật ngữ (Glossary)|🪨 **Tài nguyên sơ cấp (Simple Resources)**]] thành [[#📖 Chú thích thuật ngữ (Glossary)|⚔️ **Tài nguyên phức hợp (Complex Resources)**]] có [[10-Atoms/11-Game-Concepts/03-Player-Psychology/magic-circle-and-endogenous-value|💎 giá trị nội sinh (endogenous value)]] cao hơn hẳn (giá trị chỉ có ý nghĩa trong luật chơi).
 - **🧭 Bản chất thiết kế:** Tạo ra [[#📖 Chú thích thuật ngữ (Glossary)|⚖️ **sự đánh đổi phi tuyến tính (nonlinear trade-offs)**]] giữa hai lựa chọn:
-  - *Ngắn hạn:* tiêu tài nguyên ngay để sống sót hoặc xử lý mối nguy trước mắt.
-  - *Dài hạn:* dồn tài nguyên vào hạ tầng và dây chuyền để đổi lấy sức mạnh vượt trội về sau.
+	- *Ngắn hạn:* tiêu tài nguyên ngay để sống sót hoặc xử lý mối nguy trước mắt.
+	- *Dài hạn:* dồn tài nguyên vào hạ tầng và dây chuyền để đổi lấy sức mạnh vượt trội về sau.
 
 ```mermaid
 flowchart LR
@@ -81,42 +79,34 @@ flowchart LR
     Smithy --> Steel --> Weapons
     Lumber --> Weapons
 ```
-
 ---
-
 ## 2. Kiến trúc Hệ thống & Cơ chế Biến đổi (Michael Sellers)
-
 ### A. Phân cấp Tài nguyên (Resource Hierarchy)
 
-| Cấp độ | Đặc điểm | Ví dụ |
-| :-- | :-- | :-- |
-| [[#📖 Chú thích thuật ngữ (Glossary)\|🪨 **Tài nguyên sơ cấp**]] *(Simple / Commodified)* | Đơn vị thô, đồng nhất, không bẻ nhỏ thêm — đơn vị nào cũng thay thế cho nhau được | Gỗ thô, quặng sắt, tiền vàng, mana |
-| [[#📖 Chú thích thuật ngữ (Glossary)\|⚔️ **Tài nguyên phức hợp**]] *(Complex / Assembled)* | Ghép từ nhiều tài nguyên sơ cấp và trung gian qua nhiều khâu chuyển đổi | *Gỗ + Sắt* → **Thanh kiếm**; *Thanh kiếm + Áo giáp + Dân binh* → **Đạo quân** |
-
+| Cấp độ                                                                                     | Đặc điểm                                                                          | Ví dụ                                                                         |
+| :----------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| [[#📖 Chú thích thuật ngữ (Glossary)\|🪨 **Tài nguyên sơ cấp**]] *(Simple / Commodified)*  | Đơn vị thô, đồng nhất, không bẻ nhỏ thêm — đơn vị nào cũng thay thế cho nhau được | Gỗ thô, quặng sắt, tiền vàng, mana                                            |
+| [[#📖 Chú thích thuật ngữ (Glossary)\|⚔️ **Tài nguyên phức hợp**]] *(Complex / Assembled)* | Ghép từ nhiều tài nguyên sơ cấp và trung gian qua nhiều khâu chuyển đổi           | *Gỗ + Sắt* → **Thanh kiếm**; *Thanh kiếm + Áo giáp + Dân binh* → **Đạo quân** |
 ### B. Cơ chế Chuyển đổi Đa tầng (Multi-tier Conversion Matrix)
-
 Một dây chuyền có chiều sâu hiếm khi chỉ là phép cộng trừ nguyên liệu. Michael Sellers tách nó thành 3 nhóm yếu tố đi kèm nhau:
 
 1. **Tài nguyên tiêu hao (Consumed inputs):** Nguyên liệu dùng xong là mất (quặng, than đá).
    - *Ví dụ trong Age of Empires 2:* Game chỉ xoay quanh 4 tài nguyên gốc là **Gỗ, Vàng, Đá và Thực phẩm**. Từ 4 nguồn này, người chơi phải liên tục tính cách tối ưu để dựng công trình, đẻ quân đi đánh hoặc giữ nhà trước các đợt công phá.
-   - ![Bảng tài nguyên & công trình AOE2](https://images.ego-play.com/cach-tai-ban-aoe-de-che-lay-duoc-lenh-va-tong-hop-cau-lenh-trong-game-aoe-01.jpg_1735393340324.jpg)
+![Bảng tài nguyên & công trình AOE2](https://images.ego-play.com/cach-tai-ban-aoe-de-che-lay-duoc-lenh-va-tong-hop-cau-lenh-trong-game-aoe-01.jpg_1735393340324.jpg)
 
 2. **Thành phần xúc tác / Phương tiện (Catalytic facilities & tools):** Công trình, công cụ hoặc kỹ năng bắt buộc phải có để chạy chuyển đổi, nhưng không mất đi sau mỗi lần dùng (như *Lò nung*, *Học viện rèn*).
    - *Ví dụ trong Age of Empires 2:* Muốn nhà chính phát triển và mở khóa quân mạnh theo thời gian, bạn gần như bắt buộc phải dựng các công trình nền tảng như Nhà dân, nhà quân... từ 4 tài nguyên gốc.
-   - ![Các công trình & loại quân trong AOE2](https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/172673/Originals/cac-loai-quan-trong-aoe-2.jpg)
-
-3. **Chi phí phụ / Tác động phụ (Side-effects & waste):** Thời gian chờ xử lý (*processing delay*), nguy cơ hỏng máy, khói bụi, xỉ than, hoặc kiểu giới hạn thể lực mà cộng đồng game gacha hay gọi là **"nhựa"**.
+![Các công trình & loại quân trong AOE2](https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/172673/Originals/cac-loai-quan-trong-aoe-2.jpg)
+2. **Chi phí phụ / Tác động phụ (Side-effects & waste):** Thời gian chờ xử lý (*processing delay*), nguy cơ hỏng máy, khói bụi, xỉ than, hoặc kiểu giới hạn thể lực mà cộng đồng game gacha hay gọi là **"nhựa"**.
    - *Ví dụ trong Age of Empires 2:* Ngay cả một Nhà dân cơ bản cũng tốn khoảng 10 giây để dựng, còn các công trình chủ lực đòi hỏi thời gian xây và công dân đứng xây lâu hơn nhiều. Thời gian lúc này trở thành một dạng chi phí thật sự.
 
 ---
-
 ## 3. Mở rộng Mô hình Tư duy Tăng tiến (Unfolding Complexity)
 
 > [!warning] Sai lầm phổ biến
 > Đổ toàn bộ sơ đồ sản xuất phức tạp ra trước mặt người chơi ngay phút đầu sẽ gây [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load|🤯 quá tải nhận thức (cognitive overload)]] — họ bỏ game trước khi kịp thấy hệ thống hay ở đâu.
 
 **Michael Sellers** gọi giải pháp là **Unfolding Complexity** (*mở rộng dần độ phức tạp*), chia làm 3 nấc:
-
 #### 1. Giai đoạn 1 — Vòng lặp cơ sở (Baseline Economy)
 - Người chơi chỉ tiếp xúc với 2 thứ: *Gỗ thô* và *Bánh mì*.
 - Chặt 1 khúc gỗ tốn 1 ổ bánh mì; đổi 1 khúc gỗ lấy 2 ổ bánh mì.
