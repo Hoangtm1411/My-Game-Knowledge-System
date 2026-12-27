@@ -13,7 +13,7 @@ sources:
   - "Michael Sellers – Advanced Game Design (2018)"
   - "Jesse Schell – The Art of Game Design, 3rd ed. (2020)"
 created: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Physics Engines & Systemic Reactivity
@@ -40,6 +40,7 @@ Hầu hết game trộn cả hai: *Bionic Commando* chỉ mô phỏng trọng l�
 - **Gian lận có chủ đích.** Trọng tâm xe đặt ở chỗ không thật, bánh xe thực chất chỉ là các tia dò xuống đất, ma sát ngang khác ma sát dọc để xe cua "ngọt".
 - **Tách ý muốn khỏi kết quả.** Lưu riêng vận tốc người chơi muốn và vận tốc thực, khoảng chênh giữa hai số tạo ra độ trượt.
 - **Một bộ luật cho mọi thứ.** Khi nhân vật, vật thể và địa hình cùng tuân một luật, người chơi đoán được cả tình huống chưa gặp.
+- **Ví dụ thực tế về hướng *top-down*:** [GMTK Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) (xem thêm bài giải thích mã nguồn [Behind the Code](https://gmtk.itch.io/platformer-toolkit/devlog/395523/behind-the-code)) phơi thẳng các tham số vật lý giả lập để tinh chỉnh cảm giác tay (*Acceleration*, *Deceleration*, *Turn Speed*…). Xem phần minh họa đường cong vận tốc 1D tương tác tại [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes|ADSR Response Envelopes]].
 
 ## Từ phản ứng tới lối chơi
 - **Hành vi chung, tác động cục bộ:** mỗi vật chỉ cần biết phản ứng với tác động loại nào (lửa, nước, lực đẩy), không cần biết ai gây ra. Xem [[10-Atoms/11-Game-Concepts/01-Systems-Economy/system-dynamics-and-parts|System Dynamics & Parts]].

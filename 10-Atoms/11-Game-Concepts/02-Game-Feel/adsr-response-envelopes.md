@@ -12,7 +12,7 @@ sources:
   - "Steve Swink – Game Feel (2009)"
   - "Masahiro Sakurai on Creating Games (D-3, D-8)"
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # ADSR Response Envelopes
@@ -47,6 +47,15 @@ Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy,
   - Khi nhân vật có đà trượt (*Release* dài) tiến sát mép bệ, cần quyết định rõ hành động nào được phép lao qua mép (như chạy, lăn né) và hành động nào nên bị hãm lại ở rìa (như đòn tấn công có bước tới) để tránh cảm giác trượt chân oan.
 
 ---
+## Phòng thí nghiệm đường cong vận tốc 1D (minh họa tương tác)
+
+Mở ghi chú này trên **Knowledge Dashboard** để kéo thử 3 tham số (`Attack / Tăng tốc`, `Release / Giảm tốc`, `Turn Speed`) và bật/tắt `Instant Movement`, đối chiếu trực tiếp với cách [GMTK Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) mô hình hóa chuyển động chạy:
+
+<div class="html-viz" data-widget="adsr-velocity-lab">
+<p style="font-size:12.5px;color:#9ca3af;">Interactive widget (<code>adsr-velocity-lab</code>) — hiển thị khi mở trên Knowledge Dashboard.</p>
+</div>
+
+---
 ## Đánh đổi khi thiết kế
 
 | Hướng chỉnh đường cong | Ưu điểm | Rủi ro |
@@ -60,6 +69,7 @@ Khi người chơi nhấn và thả một phím điều khiển (chạy, nhảy,
 
 - **Steve Swink** (*Game Feel*, 2009): Áp dụng trực tiếp mô hình ADSR từ bộ tổng hợp âm thanh (*synthesizer*) để phân tích đường cong vận tốc của nhân vật điều khiển — xem [[20-Sources/Books-and-Courses/steve-swink-game-feel|Swink – Game Feel (Ch. 7, tr. 119)]].
 - **Masahiro Sakurai:** Mổ xẻ mô hình nhảy rời rạc theo từng frame ([D-3](https://www.youtube.com/watch?v=noKsDZ-UPq8)) và 3 cách xử lý đà trượt ở mép vực ([D-8](https://www.youtube.com/watch?v=rcuihq0j7VM)) — xem chi tiết tại [[20-Sources/Video-Essays-and-Talks/masahiro-sakurai-on-creating-games|Masahiro Sakurai on Creating Games (D-3, D-8)]].
+- **Mark Brown (GMTK):** Minh họa trực quan cách chỉnh *Acceleration*, *Deceleration*, *Turn Speed* và *Instant Movement* qua [GMTK Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit) và bài phân tích kỹ thuật [Behind the Code](https://gmtk.itch.io/platformer-toolkit/devlog/395523/behind-the-code).
 
 ---
 

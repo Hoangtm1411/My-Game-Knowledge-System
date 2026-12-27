@@ -6690,6 +6690,187 @@ const NoteWidgets = (() => {
       const dispose = mountOneButtonInputLab(host);
       if (dispose) activeCleanups.push(dispose);
     });
+    root.querySelectorAll('[data-widget="adsr-velocity-lab"]').forEach(host => {
+      const dispose = mountAdsrVelocityLab(host);
+      if (dispose) activeCleanups.push(dispose);
+    });
+  }
+
+  function mountAdsrVelocityLab(host){
+    const s = {
+      accel: 0.18,   // seconds to reach max speed (Attack)
+      decel: 0.24,   // seconds to stop (Release)
+      turn: 2.5,     // multiplier when reversing direction
+      instant: false,
+      x: 50,         // % across 1D track
+      vx: 0,         // -1..1 normalized velocity
+      dir: 0,        // -1 left, 0 none, 1 right
+      phase: "IDLE"
+    };
+    const keys = { left: false, right: false };
+
+    host.innerHTML = `
+      <div style="background:var(--panel-2,#12141a);border:1px solid var(--line,rgba(255,255,255,0.14));padding:14px 16px;margin:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,0.12));padding-bottom:8px;">
+          <div>
+            <strong style="font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--text,#f3f4f6);">📈 Phòng thí nghiệm Đường cong Vận tốc 1D (ADSR)</strong>
+            <div style="font-size:11px;color:var(--muted,#9ca3af);">Tham chiếu: <a href="https://gmtk.itch.io/platformer-toolkit" target="_blank" rel="noopener" style="color:var(--cp-cyan,#5ce1e6);">GMTK Platformer Toolkit</a> · <a href="https://gmtk.itch.io/platformer-toolkit/devlog/395523/behind-the-code" target="_blank" rel="noopener" style="color:var(--cp-cyan,#5ce1e6);">Behind the Code</a></div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" data-p="celeste" style="font-size:11px;padding:3px 8px;">Celeste (Snappy)</button>
+            <button type="button" data-p="mario" style="font-size:11px;padding:3px 8px;">Mario (Có đà)</button>
+            <button type="button" data-p="ice" style="font-size:11px;padding:3px 8px;">Sân băng (Trượt)</button>
+          </div>
+        </div>
+
+        <svg data-el="svg" viewBox="0 0 560 155" style="width:100%;height:auto;display:block;background:var(--panel,#0b0d12);border:1px solid var(--line,rgba(255,255,255,0.1));margin-bottom:10px;">
+          <line x1="36" y1="126" x2="536" y2="126" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <line x1="36" y1="24" x2="536" y2="24" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 3"/>
+          <text x="28" y="28" text-anchor="end" fill="var(--muted,#9ca3af)" font-size="9.5">MAX</text>
+          <text x="28" y="129" text-anchor="end" fill="var(--muted,#9ca3af)" font-size="9.5">0</text>
+          <path data-el="area" fill="rgba(247,217,23,0.12)" d=""/>
+          <polyline data-el="curve" fill="none" stroke="#f7d917" stroke-width="3" stroke-linejoin="round" points=""/>
+          <g data-el="labels" font-size="9.5" fill="var(--muted,#9ca3af)" font-family="var(--font-mono,monospace)"></g>
+        </svg>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;font-size:11.8px;">
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Attack / Tăng tốc: <b data-el="vAccel">0.18s</b></span>
+            <input type="range" data-el="rAccel" min="0.02" max="0.80" step="0.02" value="0.18">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Release / Giảm tốc: <b data-el="vDecel">0.24s</b></span>
+            <input type="range" data-el="rDecel" min="0.02" max="0.90" step="0.02" value="0.24">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Turn Speed (Quay đầu): <b data-el="vTurn">2.5×</b></span>
+            <input type="range" data-el="rTurn" min="1.0" max="5.0" step="0.1" value="2.5">
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding-top:14px;">
+            <input type="checkbox" data-el="cInstant">
+            <span><b>Instant Movement</b> (0s)</span>
+          </label>
+        </div>
+
+        <div style="position:relative;height:42px;background:var(--panel,#0b0d12);border:1px solid var(--line,rgba(255,255,255,0.14));overflow:hidden;margin-bottom:8px;">
+          <div style="position:absolute;left:0;right:0;bottom:7px;height:1px;background:rgba(255,255,255,0.16);"></div>
+          <div data-el="actor" style="position:absolute;bottom:8px;left:50%;width:20px;height:20px;margin-left:-10px;background:var(--accent,#ff5855);border:2px solid #f7d917;transition:background .1s;"></div>
+          <span data-el="phase" style="position:absolute;top:4px;left:8px;font-size:10px;font-family:var(--font-mono,monospace);color:#f7d917;">IDLE · v=0.00</span>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;gap:6px;">
+            <button type="button" data-hold="left" style="padding:5px 14px;font-weight:700;user-select:none;">◀ Giữ Trái (A / ←)</button>
+            <button type="button" data-hold="right" style="padding:5px 14px;font-weight:700;user-select:none;">Giữ Phải (D / →) ▶</button>
+          </div>
+          <span style="font-size:11px;color:var(--muted,#9ca3af);">Thử bấm giữ &amp; đổi hướng đột ngột để cảm nhận độ phanh / trượt.</span>
+        </div>
+      </div>
+    `;
+
+    const q = name => host.querySelector(`[data-el="${name}"]`);
+    const rAccel = q("rAccel"), rDecel = q("rDecel"), rTurn = q("rTurn"), cInstant = q("cInstant");
+    const vAccel = q("vAccel"), vDecel = q("vDecel"), vTurn = q("vTurn");
+    const curveEl = q("curve"), areaEl = q("area"), labelsEl = q("labels");
+    const actorEl = q("actor"), phaseEl = q("phase");
+
+    function drawCurve(){
+      const a = s.instant ? 0 : s.accel;
+      const d = s.instant ? 0 : s.decel;
+      vAccel.textContent = s.instant ? "0.00s (Instant)" : `${a.toFixed(2)}s`;
+      vDecel.textContent = s.instant ? "0.00s (Instant)" : `${d.toFixed(2)}s`;
+      vTurn.textContent = `${s.turn.toFixed(1)}×`;
+      rAccel.disabled = s.instant;
+      rDecel.disabled = s.instant;
+
+      const x0 = 40, xW = 492, yBot = 126, yTop = 26;
+      const sustain = 0.70;
+      const totalT = Math.max(1.2, a + sustain + d + 0.15);
+      const tx = t => x0 + (t / totalT) * xW;
+      const p0 = `${tx(0)},${yBot}`;
+      const p1 = `${tx(a)},${yTop}`;
+      const p2 = `${tx(a + sustain)},${yTop}`;
+      const p3 = `${tx(a + sustain + d)},${yBot}`;
+      const p4 = `${tx(totalT)},${yBot}`;
+      curveEl.setAttribute("points", `${p0} ${p1} ${p2} ${p3} ${p4}`);
+      areaEl.setAttribute("d", `M ${p0} L ${p1} L ${p2} L ${p3} L ${p4} L ${p4} Z`);
+      labelsEl.innerHTML =
+        `<text x="${(tx(0)+tx(a))/2}" y="143" text-anchor="middle" fill="#5ce1e6">Attack</text>` +
+        `<text x="${(tx(a)+tx(a+sustain))/2}" y="143" text-anchor="middle" fill="#f7d917">Sustain (Max)</text>` +
+        `<text x="${(tx(a+sustain)+tx(a+sustain+d))/2}" y="143" text-anchor="middle" fill="#ff8f8c">Release</text>`;
+    }
+
+    function applyPreset(name){
+      if (name === "celeste"){ s.accel = 0.04; s.decel = 0.04; s.turn = 4.0; s.instant = true; }
+      else if (name === "mario"){ s.accel = 0.24; s.decel = 0.30; s.turn = 2.8; s.instant = false; }
+      else if (name === "ice"){ s.accel = 0.56; s.decel = 0.80; s.turn = 1.2; s.instant = false; }
+      rAccel.value = s.accel; rDecel.value = s.decel; rTurn.value = s.turn; cInstant.checked = s.instant;
+      drawCurve();
+    }
+
+    rAccel.addEventListener("input", () => { s.accel = parseFloat(rAccel.value); drawCurve(); });
+    rDecel.addEventListener("input", () => { s.decel = parseFloat(rDecel.value); drawCurve(); });
+    rTurn.addEventListener("input", () => { s.turn = parseFloat(rTurn.value); drawCurve(); });
+    cInstant.addEventListener("change", () => { s.instant = cInstant.checked; drawCurve(); });
+    host.querySelectorAll("[data-p]").forEach(btn => btn.addEventListener("click", () => applyPreset(btn.dataset.p)));
+
+    const bindHold = (btn, key) => {
+      const on = e => { e.preventDefault(); keys[key] = true; };
+      const off = () => { keys[key] = false; };
+      btn.addEventListener("pointerdown", on);
+      btn.addEventListener("pointerup", off);
+      btn.addEventListener("pointerleave", off);
+      btn.addEventListener("pointercancel", off);
+    };
+    host.querySelectorAll("[data-hold]").forEach(btn => bindHold(btn, btn.dataset.hold));
+
+    const onKeyDown = e => {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A"){ keys.left = true; }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D"){ keys.right = true; }
+    };
+    const onKeyUp = e => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A"){ keys.left = false; }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D"){ keys.right = false; }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+
+    let rafId = 0, lastT = performance.now();
+    function tick(now){
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      const input = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      if (s.instant){
+        s.vx = input;
+        s.phase = input === 0 ? "IDLE" : "SUSTAIN";
+      } else if (input !== 0){
+        const reversing = s.vx !== 0 && Math.sign(input) !== Math.sign(s.vx);
+        const rate = (1 / Math.max(0.01, s.accel)) * (reversing ? s.turn : 1);
+        s.vx += input * rate * dt;
+        if (Math.abs(s.vx) >= 1){ s.vx = Math.sign(s.vx); s.phase = "SUSTAIN"; }
+        else s.phase = reversing ? "TURN" : "ATTACK";
+      } else {
+        const rate = 1 / Math.max(0.01, s.decel);
+        if (Math.abs(s.vx) <= rate * dt){ s.vx = 0; s.phase = "IDLE"; }
+        else { s.vx -= Math.sign(s.vx) * rate * dt; s.phase = "RELEASE"; }
+      }
+      s.x += s.vx * 68 * dt;
+      if (s.x > 103) s.x = -3;
+      if (s.x < -3) s.x = 103;
+      actorEl.style.left = s.x + "%";
+      phaseEl.textContent = `${s.phase} · v=${s.vx.toFixed(2)}`;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    drawCurve();
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+    };
   }
 
   function mountOneButtonInputLab(host){
