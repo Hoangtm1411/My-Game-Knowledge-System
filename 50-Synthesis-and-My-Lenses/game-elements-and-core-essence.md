@@ -120,13 +120,10 @@ Dựa trên 4 thành phần kinh điển của **Jesse Schell** (*Cốt truyện
 - **🎨 Thẩm mỹ (Aesthetics):** Toàn bộ lớp biểu đạt giác quan — **Đồ họa** (*visual direction, animation, UI*) và **Âm nhạc** (*soundtrack, SFX, âm thanh không gian*). *(Phần này hiện **không được cover** trong hệ thống Knowledge System.)*
 - **📖 Cốt truyện (Story):** Mạch tự sự, nhân vật, bối cảnh thế giới và hành trình cảm xúc mà trò chơi kể cho người chơi → dẫn tới [[10-Atoms/11-Game-Concepts/04-Narrative/{index}|04 · Narrative Architecture]] (đang viết).
 
-### 2. Vòng Vàng — Lớp Trung gian *(Đang để mở)*
-> [!note] Ghi chú phát triển tiếp
-> Vòng tròn màu vàng nằm giữa 3 vùng ngoài và lõi trung tâm hiện được **giữ mở** để bổ sung định nghĩa và cơ chế kết nối về sau.
-
-### 3. Vòng Trong Cùng — 🔥 Cái "Chất" của Game *(The Uncopyable Core)*
+### 2. Vòng Trong Cùng — 🔥 Cái "Chất" của Game *(The Uncopyable Core)*
 - Là **linh hồn và bản sắc độc bản** của một tựa game — thứ kết tinh khi các lớp bên ngoài hòa quyện theo một tỷ lệ và tầm nhìn nghệ thuật riêng.
 - Người khác có thể sao chép gần giống **Cơ chế**, bắt chước phong cách **Đồ họa / Âm nhạc**, hoặc mượn mô-típ **Cốt truyện**, nhưng **không ai sao chép được Cái "Chất"** nằm ở lõi trong cùng.
+- Cái "Chất" của game có thể được tìm thấy qua **ngôn ngữ thiết kế xuyên suốt** của game, từ **văn hóa làm việc của công ty**, hay thậm chí là từ **những cái hạt sạn không thể tránh trong quá trình phát triển game**.
 
 ---
 
