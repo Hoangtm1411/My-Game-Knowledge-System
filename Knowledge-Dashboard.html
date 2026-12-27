@@ -831,6 +831,139 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 }
 
 /* =========================================================
+   INTERACTIVE OVERVIEW LENS HERO (Mô hình Đồng tâm 3 Vùng)
+   ========================================================= */
+.lens-hero {
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.lens-hero-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.lens-hero-head strong {
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 14px; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--text);
+}
+.lens-hero-head span { font-size: 11.5px; color: var(--muted); }
+.lens-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 500px) minmax(240px, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+@media (max-width: 980px) {
+  .lens-hero-grid { grid-template-columns: 1fr; }
+}
+.lens-svg {
+  width: 100%; max-width: 500px; height: auto;
+  display: block; margin: 0 auto;
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+.lens-zone {
+  cursor: pointer;
+  transition: fill .18s ease, stroke .18s ease, filter .18s ease, opacity .18s ease;
+}
+.lens-zone[data-zone="mechanics"]:hover,
+.lens-zone[data-zone="mechanics"].is-active {
+  fill: rgba(92, 225, 230, 0.25);
+  stroke: #5ce1e6;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 10px rgba(92, 225, 230, 0.35));
+}
+.lens-zone[data-zone="aesthetics"] { cursor: not-allowed; }
+.lens-zone[data-zone="aesthetics"]:hover,
+.lens-zone[data-zone="aesthetics"].is-active {
+  fill: rgba(185, 104, 255, 0.14);
+  stroke: rgba(208, 155, 255, 0.72);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.lens-zone[data-zone="narrative"]:hover,
+.lens-zone[data-zone="narrative"].is-active {
+  fill: rgba(57, 229, 140, 0.24);
+  stroke: #39e58c;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 10px rgba(57, 229, 140, 0.32));
+}
+.lens-zone[data-zone="yellow"]:hover,
+.lens-zone[data-zone="yellow"].is-active {
+  stroke: #ffe94d;
+  stroke-width: 4.5;
+  filter: drop-shadow(0 0 12px rgba(247, 217, 23, 0.45));
+}
+.lens-zone[data-zone="core"]:hover,
+.lens-zone[data-zone="core"].is-active {
+  stroke: #ff7e7b;
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 12px rgba(255, 88, 85, 0.48));
+}
+.lens-info {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  min-height: 210px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  transition: border-color .18s ease;
+}
+.lens-info-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.8px; font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.lens-info-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 19px; letter-spacing: .02em; color: var(--text);
+}
+.lens-info-desc {
+  margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted);
+}
+.lens-info-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lens-info-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.2px; font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--panel); color: var(--text);
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+.lens-info-btn:hover { background: var(--soft); border-color: var(--accent); color: var(--text); }
+.lens-info-btn.primary {
+  background: var(--accent); color: var(--accent-text, #000); border-color: var(--accent);
+}
+.lens-info-btn.primary:hover { opacity: .9; }
+.lens-info-muted {
+  font-size: 11.8px; color: var(--faint, var(--muted)); font-style: italic;
+}
+.lens-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);
+}
+.lens-leg-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--muted);
+  padding: 4px 10px;
+  border: 1px solid var(--line); background: var(--panel-2);
+  cursor: pointer; transition: border-color .15s, color .15s, background .15s;
+}
+.lens-leg-item:hover,
+.lens-leg-item.is-active {
+  border-color: var(--line-2); color: var(--text); background: var(--soft);
+}
+.lens-leg-item i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.lens-leg-item.is-off { opacity: .7; border-style: dashed; }
+
+/* =========================================================
    MECHANICS ASSEMBLY BOARD (tab Lắp ghép Cơ chế · .mb-*)
    ========================================================= */
 #view-mechanics {
@@ -2584,6 +2717,183 @@ const reviewPill = r => r
   ? `<span class="pill reviewed" title="Ghi chú đã duyệt">✓ Đã duyệt</span>`
   : `<span class="pill unreviewed" title="Ghi chú chưa duyệt">○ Chưa duyệt</span>`;
 
+const LENS_ZONES = {
+  mechanics: {
+    key: "mechanics",
+    color: "#5ce1e6",
+    badge: "⚙ CƠ CHẾ · TRONG PHẠM VI",
+    title: "Cơ chế (Mechanics)",
+    desc: "Luật chơi, vòng lặp tương tác, hệ thống tài nguyên và các cơ chế nguyên tử đứng độc lập được. Đây là trụ trọng tâm của hệ thống Knowledge System.",
+    targetFolder: "10-Atoms/12-Atomic-Mechanics",
+    ctaLabel: "Mở folder Atomic Mechanics →",
+    secondaryTab: "mechanics",
+    secondaryLabel: "🧩 Mở Bảng Lắp ghép"
+  },
+  aesthetics: {
+    key: "aesthetics",
+    color: "#d09bff",
+    badge: "🚫 THẨM MỸ · NGOÀI PHẠM VI",
+    title: "Thẩm mỹ (Aesthetics — Đồ họa & Âm nhạc)",
+    desc: "Phần này (định hướng hình ảnh, mỹ thuật, âm nhạc, SFX) sẽ không được cover trong hệ thống Knowledge System này.",
+    targetFolder: null,
+    mutedNote: "Không bao phủ trong Vault — giữ trên sơ đồ để thấy trọn 3 trụ của Jesse Schell."
+  },
+  narrative: {
+    key: "narrative",
+    color: "#39e58c",
+    badge: "📖 CỐT TRUYỆN · ĐANG VIẾT",
+    title: "Cốt truyện (Story & Narrative)",
+    desc: "Tự sự, thế giới quan, nhân vật dưới áp lực và nhịp cảm xúc. Dẫn trực tiếp tới nhánh Narrative / Story đang được xây dựng.",
+    targetFolder: "10-Atoms/11-Game-Concepts/04-Narrative",
+    ctaLabel: "Mở phần Narrative / Story →"
+  },
+  yellow: {
+    key: "yellow",
+    color: "#f7d917",
+    badge: "◯ VÒNG VÀNG · WIP",
+    title: "Vòng Vàng (Lớp Trung gian)",
+    desc: "Lớp liên kết nằm giữa 3 trụ ngoài và lõi trung tâm — hiện được giữ mở để bổ sung định nghĩa và cơ chế kết nối về sau.",
+    openNote: "50-Synthesis-and-My-Lenses/game-elements-and-core-essence",
+    ctaLabel: "Xem ghi chú My Lens →"
+  },
+  core: {
+    key: "core",
+    color: "#ff5855",
+    badge: "🔥 LÕI · KHÔNG THỂ SAO CHÉP",
+    title: "Cái \"Chất\" của Game",
+    desc: "Linh hồn và bản sắc độc bản kết tinh từ tỷ lệ pha trộn riêng giữa Cơ chế, Thẩm mỹ và Cốt truyện. Người khác có thể chép lớp ngoài nhưng không thể chép được lõi này.",
+    openNote: "50-Synthesis-and-My-Lenses/game-elements-and-core-essence",
+    ctaLabel: "Đọc bài phân tích đầy đủ →"
+  }
+};
+
+function renderLensInfoMarkup(zoneKey){
+  const z = LENS_ZONES[zoneKey] || LENS_ZONES.mechanics;
+  let actions = "";
+  if (z.targetFolder){
+    actions += `<button type="button" class="lens-info-btn primary" data-lens-folder="${esc(z.targetFolder)}">${esc(z.ctaLabel)}</button>`;
+  } else if (z.openNote){
+    actions += `<button type="button" class="lens-info-btn primary" data-open="${esc(z.openNote)}">${esc(z.ctaLabel)}</button>`;
+  }
+  if (z.secondaryTab){
+    actions += `<button type="button" class="lens-info-btn" data-lens-tab="${esc(z.secondaryTab)}">${esc(z.secondaryLabel)}</button>`;
+  }
+  if (z.mutedNote){
+    actions += `<span class="lens-info-muted">${esc(z.mutedNote)}</span>`;
+  }
+  return `
+    <div>
+      <span class="lens-info-badge" style="border-color:${z.color};color:${z.color}">${esc(z.badge)}</span>
+      <h3 class="lens-info-title">${esc(z.title)}</h3>
+      <p class="lens-info-desc">${esc(z.desc)}</p>
+    </div>
+    <div class="lens-info-actions">${actions}</div>`;
+}
+
+function buildLensHeroHtml(){
+  const cur = state.lensZone || "mechanics";
+  const isAct = k => (cur === k ? "is-active" : "");
+  return `
+  <section class="lens-hero" id="ksLensHero" aria-label="Sơ đồ tương tác các thành phần của Game">
+    <div class="lens-hero-head">
+      <strong>🔭 Mô hình Cấu trúc Thành phần Game (My Lens System)</strong>
+      <span>Di chuột lên từng vùng để xem chi tiết · Bấm để đi tới phân khu tương ứng</span>
+    </div>
+    <div class="lens-hero-grid">
+      <svg class="lens-svg" viewBox="0 0 640 436" role="img" aria-label="Sơ đồ đồng tâm Cơ chế, Thẩm mỹ, Cốt truyện, Vòng vàng và Cái Chất">
+        <defs>
+          <radialGradient id="ovCoreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,88,85,0.34)"/>
+            <stop offset="100%" stop-color="rgba(255,88,85,0.08)"/>
+          </radialGradient>
+          <radialGradient id="ovYellowGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="68%" stop-color="rgba(247,217,23,0.04)"/>
+            <stop offset="100%" stop-color="rgba(247,217,23,0.18)"/>
+          </radialGradient>
+        </defs>
+        <!-- Top-Left: Cơ chế -->
+        <path class="lens-zone ${isAct("mechanics")}" data-zone="mechanics"
+              d="M 320 218 L 153.7 314 A 192 192 0 0 1 320 26 Z"
+              fill="rgba(92,225,230,0.09)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+        <!-- Top-Right: Thẩm mỹ (Không cover) -->
+        <path class="lens-zone ${isAct("aesthetics")}" data-zone="aesthetics"
+              d="M 320 218 L 320 26 A 192 192 0 0 1 486.3 314 Z"
+              fill="rgba(185,104,255,0.05)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- Bottom: Cốt truyện -->
+        <path class="lens-zone ${isAct("narrative")}" data-zone="narrative"
+              d="M 320 218 L 486.3 314 A 192 192 0 0 1 153.7 314 Z"
+              fill="rgba(57,229,140,0.09)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+        <!-- Outer border -->
+        <circle cx="320" cy="218" r="192" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="1.8" pointer-events="none"/>
+        <!-- Middle Yellow Ring (WIP) -->
+        <circle class="lens-zone ${isAct("yellow")}" data-zone="yellow"
+                cx="320" cy="218" r="96" fill="var(--panel,#0d0f14)" stroke="#f7d917" stroke-width="3"/>
+        <circle cx="320" cy="218" r="96" fill="url(#ovYellowGlow)" pointer-events="none"/>
+        <text x="320" y="142" text-anchor="middle" fill="#f7d917" font-size="9.2" font-weight="700" letter-spacing="0.06em" pointer-events="none">VÒNG VÀNG (WIP)</text>
+        <!-- Inner Core Circle -->
+        <circle class="lens-zone ${isAct("core")}" data-zone="core"
+                cx="320" cy="218" r="64" fill="var(--panel-2,#151820)" stroke="rgba(255,255,255,0.82)" stroke-width="2.2"/>
+        <circle cx="320" cy="218" r="64" fill="url(#ovCoreGlow)" pointer-events="none"/>
+        <text x="320" y="210" text-anchor="middle" fill="var(--text,#f3f4f6)" font-size="13.5" font-weight="800" letter-spacing="0.04em" pointer-events="none">CÁI "CHẤT"</text>
+        <text x="320" y="227" text-anchor="middle" fill="#ff8f8c" font-size="10.8" font-weight="600" pointer-events="none">của Game</text>
+        <text x="320" y="242" text-anchor="middle" fill="var(--muted,#9ca3af)" font-size="9.2" pointer-events="none">(Không thể sao chép)</text>
+        <!-- Sector Labels -->
+        <g pointer-events="none" text-anchor="middle">
+          <text x="206" y="148" fill="#5ce1e6" font-size="15.5" font-weight="700">CƠ CHẾ</text>
+          <text x="204" y="166" fill="var(--muted,#9ca3af)" font-size="10.8">Mechanics</text>
+          <text x="196" y="182" fill="var(--muted,#9ca3af)" font-size="10">→ Folder Mechanics</text>
+          <text x="434" y="148" fill="#d09bff" font-size="15.5" font-weight="700" opacity="0.72">THẨM MỸ</text>
+          <text x="436" y="166" fill="var(--muted,#9ca3af)" font-size="10.8" opacity="0.72">Aesthetics</text>
+          <text x="444" y="182" fill="var(--muted,#9ca3af)" font-size="9.8" opacity="0.65">(Không cover)</text>
+          <text x="320" y="346" fill="#39e58c" font-size="15.5" font-weight="700">CỐT TRUYỆN</text>
+          <text x="320" y="364" fill="var(--muted,#9ca3af)" font-size="10.8">Story &amp; Narrative</text>
+          <text x="320" y="380" fill="var(--muted,#9ca3af)" font-size="10">→ Narrative đang viết</text>
+        </g>
+      </svg>
+      <div class="lens-info" id="lensInfoPanel" style="border-left-color:${(LENS_ZONES[cur] || LENS_ZONES.mechanics).color}">
+        ${renderLensInfoMarkup(cur)}
+      </div>
+    </div>
+    <div class="lens-legend">
+      <button type="button" class="lens-leg-item ${isAct("mechanics")}" data-zone="mechanics"><i style="background:#5ce1e6"></i>Cơ chế</button>
+      <button type="button" class="lens-leg-item is-off ${isAct("aesthetics")}" data-zone="aesthetics"><i style="background:#d09bff"></i>Thẩm mỹ (không cover)</button>
+      <button type="button" class="lens-leg-item ${isAct("narrative")}" data-zone="narrative"><i style="background:#39e58c"></i>Cốt truyện</button>
+      <button type="button" class="lens-leg-item ${isAct("yellow")}" data-zone="yellow"><i style="background:#f7d917"></i>Vòng vàng (WIP)</button>
+      <button type="button" class="lens-leg-item ${isAct("core")}" data-zone="core"><i style="background:#ff5855"></i>Lõi: Cái "Chất"</button>
+    </div>
+  </section>`;
+}
+
+function updateLensHeroPanel(zoneKey){
+  const z = LENS_ZONES[zoneKey];
+  if (!z) return;
+  state.lensZone = zoneKey;
+  const hero = $("#ksLensHero");
+  if (!hero) return;
+  hero.querySelectorAll("[data-zone]").forEach(el => {
+    el.classList.toggle("is-active", el.dataset.zone === zoneKey);
+  });
+  const panel = $("#lensInfoPanel");
+  if (panel){
+    panel.style.borderLeftColor = z.color;
+    panel.innerHTML = renderLensInfoMarkup(zoneKey);
+  }
+}
+
+function navigateLensZone(zoneKey){
+  const z = LENS_ZONES[zoneKey];
+  if (!z) return;
+  if (z.targetFolder){
+    state.section = z.targetFolder;
+    expandOnly(z.targetFolder);
+    switchView("overview");
+    return;
+  }
+  if (z.openNote){
+    Drawer.open(z.openNote);
+  }
+}
+
 function renderOverview(){
   const el = $("#view-overview");
   if (!state.notes.length){ el.innerHTML = onboarding(); return; }
@@ -2608,7 +2918,10 @@ function renderOverview(){
     <div class="index-more"><button data-toggle-index="1">${state.indexCollapsed?"Xem thêm toàn bộ nội dung index ▾":"Thu gọn nội dung index ▴"}</button></div>
   </div>` : "";
 
+  const heroHtml = !state.section ? buildLensHeroHtml() : "";
+
   el.innerHTML = `
+  ${heroHtml}
   <div class="grid stats">
     <div class="card stat"><div class="lbl">Tổng file .md</div><div class="num">${S.notes}</div><div class="sub">${S.written} đã viết · ${S.empty} trống · ${S.moc} MOC</div></div>
     <div class="card stat"><div class="lbl">Chờ viết</div><div class="num">${S.empty + S.planned}</div><div class="sub">${S.empty} file trống · ${S.planned} chưa tạo</div></div>
@@ -2620,7 +2933,28 @@ function renderOverview(){
   ${idxHtml}`;
   renderMermaid(el);
 }
+$("#view-overview").addEventListener("mouseover", e => {
+  const z = e.target.closest("#ksLensHero [data-zone]");
+  if (z && z.dataset.zone !== state.lensZone){
+    updateLensHeroPanel(z.dataset.zone);
+  }
+});
 $("#view-overview").addEventListener("click", e => {
+  const lf = e.target.closest("[data-lens-folder]");
+  if (lf){
+    state.section = lf.dataset.lensFolder;
+    expandOnly(lf.dataset.lensFolder);
+    switchView("overview");
+    return;
+  }
+  const lt = e.target.closest("[data-lens-tab]");
+  if (lt){ switchView(lt.dataset.lensTab); return; }
+  const z = e.target.closest("#ksLensHero [data-zone]");
+  if (z){
+    updateLensHeroPanel(z.dataset.zone);
+    navigateLensZone(z.dataset.zone);
+    return;
+  }
   const ti = e.target.closest("[data-toggle-index]"); if (ti){ state.indexCollapsed = !state.indexCollapsed; renderOverview(); return; }
   const op = e.target.closest("[data-open]"); if (op){ e.stopPropagation(); Drawer.open(op.dataset.open); return; }
 });

@@ -21,7 +21,7 @@ sources:
   - "The Art of Game Design (Schell, 3rd ed)"
   - "Personal Framework"
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-27
 ---
 
 # Các thành phần của Game & Cái "Chất" Cốt lõi
@@ -116,9 +116,9 @@ updated: 2026-12-09
 
 ### 1. Vòng Ngoài — 3 Trụ Biểu hiện (Có thể quan sát & phân tích)
 Dựa trên 4 thành phần kinh điển của **Jesse Schell** (*Cốt truyện*, *Gameplay*, *Cơ chế*, *Thẩm mỹ*):
-- **⚙️ Cơ chế (Mechanics):** Luật chơi, vòng lặp tương tác, tài nguyên, điều kiện thắng – thua và cách gameplay vận hành.
-- **🎨 Thẩm mỹ (Aesthetics):** Toàn bộ lớp biểu đạt giác quan — **Đồ họa** (*visual direction, animation, UI*) và **Âm nhạc** (*soundtrack, SFX, âm thanh không gian*).
-- **📖 Cốt truyện (Story):** Mạch tự sự, nhân vật, bối cảnh thế giới và hành trình cảm xúc mà trò chơi kể cho người chơi.
+- **⚙️ Cơ chế (Mechanics):** Luật chơi, vòng lặp tương tác, tài nguyên, điều kiện thắng – thua và cách gameplay vận hành → dẫn tới [[10-Atoms/12-Atomic-Mechanics/{index}|12 · Atomic Mechanics]].
+- **🎨 Thẩm mỹ (Aesthetics):** Toàn bộ lớp biểu đạt giác quan — **Đồ họa** (*visual direction, animation, UI*) và **Âm nhạc** (*soundtrack, SFX, âm thanh không gian*). *(Phần này hiện **không được cover** trong hệ thống Knowledge System.)*
+- **📖 Cốt truyện (Story):** Mạch tự sự, nhân vật, bối cảnh thế giới và hành trình cảm xúc mà trò chơi kể cho người chơi → dẫn tới [[10-Atoms/11-Game-Concepts/04-Narrative/{index}|04 · Narrative Architecture]] (đang viết).
 
 ### 2. Vòng Vàng — Lớp Trung gian *(Đang để mở)*
 > [!note] Ghi chú phát triển tiếp
