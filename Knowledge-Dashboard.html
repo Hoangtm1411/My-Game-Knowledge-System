@@ -12,7 +12,7 @@
     if (location.protocol === "file:") return "";
     const m = location.pathname.match(/^(.*?)\/(?:review|note)(?:\/.*)?$/i);
     if (m) return (m[1] || "") + "/";
-    return "./";
+    return location.pathname.replace(/[^/]*$/, ""); // đường dẫn tuyệt đối: đổi giao diện khi URL đã thành /note/… vẫn tìm thấy file CSS
   })();
   window.__KS_BASE__ = BASE;
   const THEMES = [
@@ -201,6 +201,13 @@
   font-family: var(--font-mono, monospace); font-size: 12.5px; color: var(--muted);
 }
 .reader-foot button:disabled { opacity: .35; cursor: not-allowed; }
+.next-note-bar { display: flex; justify-content: flex-end; margin-top: 22px; }
+.next-note-btn {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+  max-width: min(100%, 420px); padding: 10px 16px; text-align: right; white-space: normal;
+}
+.next-note-btn small { font-size: 12px; color: var(--muted); }
+.next-note-btn b { font-size: 14.5px; line-height: 1.35; }
 .chap-jump-bar {
   display: flex; align-items: center; justify-content: flex-end; gap: 10px;
   margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line);
@@ -820,6 +827,19 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 .nav-item.sub.sub2 { padding-left: 34px; font-size: 12px; color: var(--muted); }
 .nav-item.sub.sub2.active { color: var(--text); }
 .nav-item.file.sub2-file { padding-left: 52px; font-size: 12px; }
+/* Khi đọc bài: cây thư mục không chiếm cột trái, chỉ xổ xuống dưới nút "Cây thư mục" */
+.layout.reading > main { grid-column: 2; }
+.layout.reading .sidebar {
+  position: fixed; z-index: 45; left: var(--tree-x, 20px); top: var(--tree-y, 120px);
+  width: min(340px, calc(100vw - 24px)); height: auto; max-height: calc(100vh - var(--tree-y, 120px) - 14px);
+  overscroll-behavior: contain; visibility: hidden; transition: none;
+}
+.layout.reading.tree-open .sidebar {
+  visibility: visible; opacity: 1; pointer-events: auto; overflow: auto; padding: 12px 10px;
+  background: var(--panel); border: 1px solid var(--line-2); box-shadow: 0 16px 40px rgba(0, 0, 0, .6);
+}
+.layout.reading .sidebar-foot { display: none; }
+.layout.reading.tree-open .show-side { color: var(--text); background: var(--soft); }
 
 @media (max-width: 1180px) {
   .wiki-reader-grid { grid-template-columns: 200px minmax(0, 1fr); }
@@ -1852,7 +1872,7 @@ body.ks-input-gamepad .ks-prompt-bar {
       <div class="side-title">Nhánh tri thức</div>
       <div class="side-acts">
         <button id="btnExpandAll" class="icon-btn" title="Mở rộng / Thu gọn tất cả thư mục">▾</button>
-        <button id="btnHideSide" class="icon-btn" title="Ẩn nhánh tri thức">«</button>
+        <button id="btnHideSide" class="icon-btn" title="Ẩn cây thư mục (phím B)">«</button>
       </div>
     </div>
     <nav id="nav"></nav>
@@ -1862,7 +1882,7 @@ body.ks-input-gamepad .ks-prompt-bar {
   <main>
     <div id="notice"></div>
     <div class="tabs" id="tabs">
-      <button id="btnShowSide" class="icon-btn show-side" title="Hiện nhánh tri thức">» Nhánh</button>
+      <button id="btnShowSide" class="icon-btn show-side" title="Hiện cây thư mục (phím B)" aria-controls="nav" aria-expanded="false">» Cây thư mục</button>
       <button class="tab active" data-view="overview">Tổng quan</button>
       <button class="tab" data-view="notes">Ghi chú <span class="badge" id="bNotes">0</span></button>
       <button class="tab" data-view="graph">Tổng quát hệ thống</button>
@@ -1994,6 +2014,7 @@ body.ks-input-gamepad .ks-prompt-bar {
               <span class="chap-pos" id="rPos"></span>
               <button id="rNext">Chap sau →</button>
             </div>
+            <div class="next-note-bar" id="rNextNote" style="display:none"></div>
           </div>
         </div>
 
@@ -2191,6 +2212,7 @@ const state = {
   dirHandle: null, vaultName: "Knowledge System", source: null, lastScan: null,
   expanded: new Set(),
   sidebarCollapsed: localStorage.getItem("ks-side") === "1",
+  readerSideOpen: false, // khi đọc bài, cây thư mục chỉ xổ xuống khi rê chuột vào nút (hoặc bấm, phím B)
   indexCollapsed: true,
   activeTourId: null
 };
@@ -2566,8 +2588,17 @@ const obsidianUri = (action, file) => `obsidian://${action}?vault=${encodeURICom
 /* =========================================================
    RENDER
    ========================================================= */
+const isSideCollapsed = () => state.view === "reader" ? !state.readerSideOpen : state.sidebarCollapsed;
+function applySidebar(){
+  const reading = state.view === "reader", open = !isSideCollapsed();
+  const c = $("#layout").classList;
+  c.toggle("reading", reading);
+  c.toggle("collapsed", reading || !open);
+  c.toggle("tree-open", reading && open);
+  $("#btnShowSide").setAttribute("aria-expanded", String(open));
+}
 function renderAll(){
-  $("#layout").classList.toggle("collapsed", state.sidebarCollapsed);
+  applySidebar();
   renderNav(); renderScanInfo(); renderCrumb();
   $("#bNotes").textContent = filteredNotes().length;
   const emptyCount = scopedNotes().filter(n=>isContent(n) && n.isEmpty).length;
@@ -2638,6 +2669,36 @@ function renderNav(){
     }
   }
   $("#nav").innerHTML = html;
+}
+/* Các bài theo đúng thứ tự hiển thị trong cây thư mục (bỏ index và file trống, trừ bài đang mở) */
+function treeOrder(cur){
+  const files = list => list
+    .filter(n => !isIndexBase(n.base) && (!n.isEmpty || n === cur))
+    .sort((a,b) => a.base.localeCompare(b.base));
+  const out = [];
+  for (const s of sectionList()){
+    const secNotes = state.notes.filter(n => n.section === s);
+    for (const ss of subList(s)){
+      const subNotes = secNotes.filter(n => n.sub === ss);
+      for (const sss of sub2List(s, ss)) out.push(...files(subNotes.filter(n => n.sub2 === sss)));
+      out.push(...files(subNotes.filter(n => !n.sub2)));
+    }
+    out.push(...files(secNotes.filter(n => !n.sub)));
+  }
+  return out;
+}
+function nextInTree(note){
+  const list = treeOrder(note);
+  const i = list.indexOf(note);
+  return i >= 0 ? list[i + 1] || null : null;
+}
+function revealInTree(note){
+  let acc = "";
+  for (const p of [note.section, note.sub, note.sub2]){
+    if (!p) break;
+    acc = acc ? (acc + "/" + p) : p;
+    state.expanded.add(acc);
+  }
 }
 function expandOnly(key){
   state.expanded = new Set();
@@ -3862,14 +3923,16 @@ function renderMd(src, note, parentCtx){
   }
   return html;
 }
-let mermaidLib = null, mermaidTried = false;
+let mermaidLoad = null;
 async function renderMermaid(root){
-  const blocks = root.querySelectorAll("pre.mermaid"); if (!blocks.length) return;
-  if (!mermaidTried){
-    mermaidTried = true;
-    try{ mermaidLib = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }catch(e){ mermaidLib = null; }
-  }
+  if (!root.querySelector("pre.mermaid")) return;
+  // dùng chung một lần tải: nơi gọi sau phải chờ thư viện, không được bỏ qua
+  mermaidLoad = mermaidLoad || import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs").then(m => m.default, () => null);
+  const mermaidLib = await mermaidLoad;
   if (!mermaidLib) return; // offline → giữ nguyên mã nguồn
+  // sơ đồ trong tab đang ẩn có bề rộng 0 nên vẽ sẽ lỗi; tab đó tự vẽ lại khi được mở
+  const blocks = [...root.querySelectorAll("pre.mermaid")].filter(b => b.offsetWidth > 0);
+  if (!blocks.length) return;
   try{
     mermaidLib.initialize({
       startOnLoad: false,
@@ -3991,6 +4054,8 @@ const Drawer = {
     if (this.chapIdx >= this.chapters.length) this.chapIdx = 0;
 
     state.view = "reader";
+    if (!keep || !isSameNote) state.readerSideOpen = false;
+    applySidebar();
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-reader"));
 
@@ -4110,6 +4175,7 @@ function extractChapterArt(md){
       Tours.renderFinishBar(false, true);
     }
 
+    this.renderNextNote(note, !isChapterMode || this.chapIdx === total - 1);
     renderMermaid(body);
     NoteWidgets.mount(body);
     mountCatalogDownload(body, note);
@@ -4120,6 +4186,16 @@ function extractChapterArt(md){
       if (mainEl) mainEl.scrollTop = 0;
       window.scrollTo({ top: 0 });
     }
+  },
+
+  renderNextNote(note, atEnd){
+    const box = $("#rNextNote");
+    const inTour = !!Tours.active() && Tours.currentStepIndex() >= 0; // đang theo Tour thì đã có nút bài tiếp của Tour
+    const next = atEnd && !inTour ? nextInTree(note) : null;
+    box.style.display = next ? "" : "none";
+    box.innerHTML = next
+      ? `<button type="button" class="next-note-btn" data-next-note="${esc(next.id)}" title="${esc(next.path)}"><small>Bài kế tiếp →</small><b>${esc(next.title)}</b></button>`
+      : "";
   },
 
   goChap(idx){
@@ -4144,6 +4220,12 @@ function extractChapterArt(md){
   }
 };
 $("#view-reader").addEventListener("click", e => {
+  const nx = e.target.closest("[data-next-note]");
+  if (nx){
+    const n = state.byId.get(nx.dataset.nextNote.toLowerCase());
+    if (n){ revealInTree(n); Drawer.open(n.id); }
+    return;
+  }
   const ch = e.target.closest("[data-chap]");
   if (ch){ Drawer.goChap(Number(ch.dataset.chap)); return; }
   const sec = e.target.closest("[data-sec]");
@@ -5580,13 +5662,67 @@ $("#btnThemeLock").onclick = () => {
 };
 syncThemeButtons();
 function toggleSidebar(v){
-  state.sidebarCollapsed = typeof v === "boolean" ? v : !state.sidebarCollapsed;
-  localStorage.setItem("ks-side", state.sidebarCollapsed ? "1" : "0");
-  $("#layout").classList.toggle("collapsed", state.sidebarCollapsed);
+  const collapse = typeof v === "boolean" ? v : !isSideCollapsed();
+  if (state.view === "reader"){ TreePop.set(!collapse, true); return; } // không ghi đè lựa chọn ở các tab khác
+  else {
+    state.sidebarCollapsed = collapse;
+    localStorage.setItem("ks-side", collapse ? "1" : "0");
+  }
+  applySidebar();
   if (state.view === "graph") setTimeout(()=>Graph.resize(), 220);
 }
 $("#btnHideSide").onclick = () => toggleSidebar(true);
-$("#btnShowSide").onclick = () => toggleSidebar(false);
+$("#btnShowSide").onclick = () => state.view === "reader" ? TreePop.click() : toggleSidebar(false);
+/* Cây thư mục xổ xuống khi đọc bài: rê chuột để xem nhanh, bấm nút (hoặc phím B) để giữ mở */
+const TreePop = (() => {
+  const btn = $("#btnShowSide"), side = $("aside.sidebar");
+  let timer = 0, pinned = false;
+  const isOpen = () => state.view === "reader" && state.readerSideOpen;
+  function place(){
+    const b = btn.getBoundingClientRect();
+    const barBottom = document.querySelector("header.topbar").getBoundingClientRect().bottom;
+    const root = document.documentElement.style;
+    root.setProperty("--tree-x", Math.max(12, Math.round(b.left)) + "px");
+    root.setProperty("--tree-y", Math.round(Math.max(b.bottom, barBottom) + 2) + "px");
+  }
+  function set(open, pin){
+    clearTimeout(timer);
+    if (state.view !== "reader") return;
+    const wasOpen = state.readerSideOpen;
+    state.readerSideOpen = open;
+    pinned = open && !!pin;
+    if (open && !wasOpen){
+      const n = state.byId.get(String(Drawer.current).toLowerCase());
+      if (n) revealInTree(n);
+      renderNav();
+      place();
+    }
+    applySidebar();
+    if (open && !wasOpen){
+      const cur = $("#nav .nav-item.file.active");
+      if (cur) side.scrollTop += cur.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 2;
+    }
+  }
+  const later = (open, ms) => { clearTimeout(timer); timer = setTimeout(() => set(open), ms); };
+  const onEnter = e => {
+    if (e.pointerType !== "mouse" || state.view !== "reader") return;
+    if (isOpen()) clearTimeout(timer); else later(true, 80);
+  };
+  const onLeave = e => {
+    if (e.pointerType !== "mouse" || state.view !== "reader") return;
+    if (!pinned) later(false, 280);
+  };
+  for (const el of [btn, side]){
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointerleave", onLeave);
+  }
+  document.addEventListener("pointerdown", e => {
+    if (isOpen() && !btn.contains(e.target) && !side.contains(e.target)) set(false);
+  });
+  window.addEventListener("scroll", () => { if (isOpen()) place(); }, { passive: true });
+  window.addEventListener("resize", () => { if (isOpen()) place(); });
+  return { set, isOpen, click: () => isOpen() && pinned ? set(false) : set(true, true) };
+})();
 $("#btnExpandAll").onclick = () => {
   const allKeys = [];
   for (const s of sectionList()){
@@ -5708,7 +5844,7 @@ const InputNav = (() => {
       return [{ id: "modal", label: overlay.id === "ksHelpModal" ? "HƯỚNG DẪN" : (overlay.id === "mbExportModal" ? "EXPORT" : "MENU"), root: overlay }];
     }
     const zones = [];
-    if (!state.sidebarCollapsed && isVisible($("aside.sidebar") || $("#nav"))){
+    if (!isSideCollapsed() && isVisible($("aside.sidebar") || $("#nav"))){
       zones.push({ id: "sidebar", label: "SIDEBAR", root: $("#nav")?.closest("aside") || $("#nav") });
     }
     zones.push({ id: "tabs", label: "TABS", root: $("#tabs") });
@@ -5980,6 +6116,7 @@ const InputNav = (() => {
       setFocus($("#gReset") || $("#gPlanned"));
       return;
     }
+    if (TreePop.isOpen()){ TreePop.set(false); ensureFocus("main"); return; }
     if (state.view === "reader"){
       Drawer.close();
       setTimeout(() => ensureFocus("main"), 40);
@@ -6248,7 +6385,7 @@ const InputNav = (() => {
           ${row("Menu nhanh 3 mục", keyHtml("M"))}
           ${row("Đổi gợi ý (trong Menu)", keyHtml("R"))}
           ${row("Tìm kiếm nhanh", keyHtml("/") + keyHtml("Ctrl+K"))}
-          ${row("Ẩn/Hiện Sidebar", keyHtml("B") + keyHtml("["))}
+          ${row("Ẩn/Hiện Cây thư mục", keyHtml("B") + keyHtml("["))}
           ${row("Mở/Thu toàn bộ cây thư mục", keyHtml("Shift+["))}
           ${row("Đổi / Khóa Theme UI", keyHtml("T") + keyHtml("Shift+T"))}
           ${row("Mở bảng hướng dẫn này", keyHtml("?") + keyHtml("F1"))}
@@ -6455,6 +6592,8 @@ const InputNav = (() => {
         $("#rWikiGrid")?.classList.toggle("hide-toc");
       } else {
         toggleSidebar();
+        if (TreePop.isOpen()) setFocus($("#nav .nav-item.file.active") || $("#nav .nav-item"));
+        else if (state.view === "reader") ensureFocus("main");
       }
       return;
     }
