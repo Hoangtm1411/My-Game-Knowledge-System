@@ -984,7 +984,7 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 .lens-leg-item.is-off { opacity: .7; border-style: dashed; }
 
 /* =========================================================
-   MECHANICS ASSEMBLY BOARD (tab Lắp ghép Cơ chế · .mb-*)
+   MECHANICS ASSEMBLY BOARD (Mechanics Crafting · .mb-*)
    ========================================================= */
 #view-mechanics {
   --m-core: var(--accent, #ff5855);
@@ -1217,6 +1217,227 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   background: var(--panel-2); border: 1px solid var(--line); padding: 12px;
   font-family: var(--font-mono, monospace); font-size: 12px; overflow: auto;
   max-height: 55vh; white-space: pre-wrap; color: var(--text);
+}
+
+/* =========================================================
+   GDD CRAFTING · thanh dự án dùng chung + form GDD + bảng Narrative (.cr-* .gd-* .nb-*)
+   ========================================================= */
+#craftBar { display: none; }
+#craftBar.show {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px;
+  padding: 9px 12px; background: var(--panel); border: 1px solid var(--line);
+}
+.cr-nav, .cr-proj, .cr-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cr-tools { margin-left: auto; }
+.cr-nav .cr-step { font-size: 12.5px; padding: 5px 10px; }
+.cr-nav .cr-step[aria-current="page"] { background: var(--accent); color: var(--accent-text, #000); font-weight: 700; --f: var(--accent); --fill: var(--accent); }
+.cr-nav .cr-sep { color: var(--muted); }
+.cr-proj select {
+  max-width: 230px; padding: 5px 8px; font-size: 12.5px; background: var(--panel-2);
+  border: 1px solid var(--line-2); color: var(--text); text-overflow: ellipsis;
+}
+#craftBar button { font-size: 12.3px; padding: 5px 10px; }
+#craftBar .cr-save { font-size: 11.3px; color: var(--muted); }
+#craftBar .cr-save.err { color: var(--co-danger, #ff4757); font-weight: 700; }
+.cr-modal-row { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cr-modal-row .sp { flex: 1; }
+.cr-drop { border: 1px dashed var(--line-2); padding: 14px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.cr-drop.over { border-color: var(--accent); background: var(--soft); color: var(--text); }
+.cr-paste {
+  width: 100%; min-height: 130px; margin-top: 8px; padding: 9px; resize: vertical; background: var(--panel-2);
+  border: 1px solid var(--line); color: var(--text); font-family: var(--font-mono, monospace); font-size: 12px;
+}
+.cr-report { margin-top: 10px; font-size: 12.5px; line-height: 1.5; max-height: 28vh; overflow: auto; }
+.cr-report ul { margin: 4px 0 0; padding-left: 18px; }
+.cr-report .bad { color: var(--co-danger, #ff4757); }
+.cr-report .warn { color: var(--co-warning, #ff8c42); }
+#mbExportModal .mb-modal-card { max-height: calc(100vh - 40px); overflow: auto; }
+
+/* Trạng thái đang chọn phải thấy được ở mọi giao diện (theme Cyberpunk tô nút bằng --f/--fill) */
+#view-mechanics .mb-mode-btn.active, #view-mechanics .mb-preset-btn.active { --f: var(--m-tech); --fill: var(--m-tech); background: var(--m-tech); color: #000; }
+
+/* ---- GDD ---- */
+.gd-kids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.gd-kid { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--kid); }
+.gd-kid.mec { --kid: var(--accent); }
+.gd-kid.nar { --kid: var(--branch-narratology, #5ce1e6); }
+.gd-kid > div { flex: 1; min-width: 0; }
+.gd-kid h3 { margin: 0 0 3px; font-size: 15px; color: var(--text); }
+.gd-kid p { margin: 0; font-size: 12.3px; color: var(--muted); line-height: 1.45; }
+.gd-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 12px; }
+.gd-seg { display: inline-flex; gap: 4px; }
+.gd-seg button, .gd-sec-btn { font-size: 12.5px; padding: 5px 12px; }
+.gd-seg button.active { background: var(--accent); color: var(--accent-text, #000); --f: var(--accent); --fill: var(--accent); }
+.gd-prog { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 9px; font-size: 12.3px; color: var(--muted); }
+.gd-prog i { flex: 1; height: 7px; max-width: 320px; background: var(--track, rgba(255,255,255,.08)); }
+.gd-prog i b { display: block; height: 100%; background: var(--accent); }
+.gd-shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; align-items: start; }
+.gd-secs { position: sticky; top: 68px; display: flex; flex-direction: column; gap: 3px; padding: 8px; background: var(--panel); border: 1px solid var(--line); }
+#view-gdd .gd-sec {
+  display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer;
+  color: var(--muted); border: 0; border-left: 3px solid transparent; background: none; text-align: left; white-space: normal; clip-path: none;
+}
+#view-gdd .gd-sec:hover { color: var(--text); background: var(--soft); }
+#view-gdd .gd-sec.active { color: var(--text); border-left-color: var(--accent); background: var(--panel-2); font-weight: 700; }
+.gd-sec span { font-family: var(--font-mono, monospace); font-size: 11px; }
+.gd-form { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); }
+.gd-form > h2 { margin: 0 0 4px; font-size: 19px; color: var(--text); }
+.gd-field { margin-top: 16px; }
+.gd-field.na .gd-input, .gd-field.na .gd-hint, .gd-field.na .gd-live { display: none; }
+.gd-field-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.gd-field-head label { font-weight: 700; font-size: 13.8px; color: var(--text); }
+.gd-field-head small { font-size: 11.5px; color: var(--muted); }
+.gd-star { color: var(--accent); }
+#view-gdd .gd-mini { margin-left: auto; padding: 1px 6px; font-size: 11px; color: var(--muted); background: none; border: 1px solid transparent; clip-path: none; cursor: pointer; --f: transparent; --fill: transparent; }
+#view-gdd .gd-mini:hover { color: var(--text); border-color: var(--line-2); }
+.gd-hint { margin: 2px 0 6px; font-size: 12.2px; line-height: 1.45; color: var(--muted); }
+.gd-input {
+  display: block; width: 100%; padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text);
+  font-family: inherit; font-size: 13.5px; line-height: 1.5; field-sizing: content;
+}
+textarea.gd-input { min-height: 76px; max-height: 60vh; resize: vertical; }
+.gd-input:focus { outline: none; border-color: var(--accent); }
+.gd-live { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 7px; padding: 7px 9px; font-size: 12px; color: var(--muted); border: 1px dashed var(--line-2); }
+.gd-live b { color: var(--text); }
+.gd-live button { margin-left: auto; font-size: 11.5px; padding: 3px 9px; }
+.gd-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); }
+.gd-over { columns: 3 330px; column-gap: 12px; }
+.gd-card { break-inside: avoid; margin: 0 0 12px; padding: 13px 15px; background: var(--panel); border: 1px solid var(--line); }
+.gd-card h3 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--accent); }
+.gd-card h4 { margin: 10px 0 2px; font-size: 12.6px; color: var(--text); }
+.gd-card p { margin: 0; font-size: 12.8px; line-height: 1.5; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.gd-credit { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+
+/* ---- Narrative ---- */
+#view-narrative {
+  --nb-fabula: var(--branch-narratology, #5ce1e6);
+  --nb-syuzhet: var(--branch-field-notes, #ff8c42);
+  --nb-canon: var(--co-success, #39e58c);
+  --nb-non: var(--muted, #9ca3af);
+  --nb-twist: var(--branch-psychology, #b968ff);
+}
+.nb-pal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); font-size: 12.3px; color: var(--muted); }
+.nb-new {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; color: var(--text); background: var(--panel-2);
+  border: 1px solid var(--t, var(--line-2)); cursor: grab; user-select: none; -webkit-user-select: none; font-weight: 600; touch-action: pan-y;
+}
+.nb-new b { color: var(--t); }
+.nb-new:hover { background: var(--soft); }
+.nb-new[data-new="canon"], .nb-ev.canon { --t: var(--nb-canon); }
+.nb-new[data-new="noncanon"], .nb-ev.noncanon { --t: var(--nb-non); }
+.nb-new[data-new="twist"], .nb-ev.twist { --t: var(--nb-twist); }
+.nb-new[data-new="noncanon"] { border-style: dashed; }
+.nb-pal .sp { flex: 1; }
+.nb-pal button { font-size: 12px; padding: 5px 10px; }
+.nb-shell { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.nb-lanes { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.nb-lane { --l: var(--nb-fabula); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--l); min-width: 0; }
+.nb-lane[data-line="syuzhet"] { --l: var(--nb-syuzhet); }
+.nb-lane-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 10px 14px 0; }
+.nb-lane-head h3 { margin: 0; font-size: 16px; color: var(--l); }
+.nb-lane-head span { font-size: 12.2px; color: var(--muted); }
+.nb-lane-head .sp { flex: 1; }
+.nb-lane-head button { font-size: 11.6px; padding: 3px 9px; }
+.nb-scroll { overflow-x: auto; padding: 12px 14px 14px; }
+.nb-grid { position: relative; display: flex; gap: 46px; width: max-content; min-width: 100%; align-items: flex-start; }
+.nb-col { display: flex; flex-direction: column; gap: 14px; }
+.nb-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.nb-act { position: relative; width: 224px; background: var(--panel-2); border: 1px solid var(--line-2); border-top: 3px solid var(--l); }
+.nb-act.branch { border-top-color: var(--nb-twist); }
+.nb-act.sel { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+.nb-act.over { background: var(--soft); border-color: var(--l); }
+.nb-act.drop-before::before, .nb-act.drop-after::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; background: var(--l); }
+.nb-act.drop-before::before { left: -25px; }
+.nb-act.drop-after::after { right: -25px; }
+.nb-act-head { display: flex; align-items: center; gap: 6px; padding: 7px 8px; cursor: grab; user-select: none; -webkit-user-select: none; border-bottom: 1px solid var(--line); }
+.nb-act-head .nm { flex: 1; min-width: 0; font-weight: 700; font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nb-act-head .ct { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--muted); }
+#view-narrative .nb-ico { padding: 0 4px; font-size: 13px; line-height: 1.5; background: none; border: 0; color: var(--text); cursor: pointer; clip-path: none; --f: transparent; --fill: transparent; }
+.nb-act-tag { padding: 3px 9px; font-size: 11px; color: var(--nb-twist); border-bottom: 1px solid var(--line); }
+.nb-list { display: flex; flex-direction: column; gap: 6px; padding: 8px; min-height: 58px; }
+.nb-hollow { padding: 12px 6px; text-align: center; font-size: 11.6px; color: var(--muted); border: 1px dashed var(--line); }
+.nb-ev {
+  position: relative; padding: 6px 8px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--t);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; color: var(--text);
+}
+.nb-ev.noncanon { border-style: dashed; border-left-width: 3px; }
+.nb-ev:hover, .nb-ev.twin { background: var(--soft); }
+.nb-ev.twin { outline: 1px dashed var(--t); }
+.nb-ev.sel { outline: 2px solid var(--focus, var(--accent)); }
+.nb-ev.dragging, .nb-act.dragging { opacity: .4; }
+.nb-ev .tt { font-size: 12.6px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.nb-ev .tt b { color: var(--t); margin-right: 4px; }
+.nb-ev .mt { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 3px 8px; font-size: 10.6px; color: var(--muted); font-family: var(--font-mono, monospace); }
+.nb-ev .mt .fl { color: var(--nb-syuzhet); }
+.nb-br { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.3px; color: var(--nb-twist); }
+.nb-br span { flex: 1; overflow-wrap: anywhere; }
+.nb-br button { font-size: 10.6px; padding: 1px 6px; }
+.nb-mark { height: 3px; margin: -4px 0 -5px; background: var(--l); }
+.nb-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 14px 12px; padding: 7px 9px; border: 1px dashed var(--line-2); font-size: 11.8px; color: var(--muted); }
+.nb-tray.over { background: var(--soft); border-color: var(--l); }
+.nb-tray .nb-ev { max-width: 220px; }
+.nb-tray .nb-mark { width: 3px; height: 26px; margin: 0; }
+.nb-side { position: sticky; top: 68px; display: flex; flex-direction: column; gap: 12px; }
+.nb-panel { padding: 13px; background: var(--panel); border: 1px solid var(--line); font-size: 12.5px; }
+.nb-panel h3 { margin: 0 0 9px; font-size: 13px; color: var(--text); }
+.nb-panel label.f { display: block; margin-top: 9px; font-size: 11.6px; color: var(--muted); }
+.nb-panel input[type="text"], .nb-panel textarea, .nb-panel select {
+  width: 100%; margin-top: 3px; padding: 6px 8px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text); font-family: inherit; font-size: 13px;
+}
+.nb-panel textarea { min-height: 84px; resize: vertical; }
+.nb-panel button { font-size: 11.8px; padding: 4px 9px; }
+.nb-types { display: flex; gap: 4px; margin-top: 4px; }
+.nb-types button { flex: 1; padding: 5px 3px; }
+.nb-types button.active { background: var(--accent); color: var(--accent-text, #000); --f: var(--accent); --fill: var(--accent); font-weight: 700; }
+.nb-row { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+.nb-row input[type="text"], .nb-row select { flex: 1; min-width: 0; margin-top: 0; }
+.nb-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.nb-checks { margin: 0; padding: 0; list-style: none; }
+.nb-checks li { padding: 5px 0; border-top: 1px solid var(--line); line-height: 1.45; color: var(--muted); }
+.nb-checks li:first-child { border-top: 0; }
+.nb-checks li.warn::before { content: "⚠ "; color: var(--co-warning, #ff8c42); }
+.nb-checks li.ok::before { content: "✓ "; color: var(--nb-canon); }
+.nb-checks a { color: var(--text); cursor: pointer; text-decoration: underline; }
+.nb-ghost { position: fixed; z-index: 140; left: 0; top: 0; padding: 6px 11px; max-width: 220px; pointer-events: none; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.nb-menu { position: fixed; z-index: 120; min-width: 190px; padding: 4px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: 0 10px 28px rgba(0,0,0,.55); }
+#nbMenu button { display: block; width: 100%; padding: 6px 10px; font-size: 12.5px; text-align: left; background: none; border: 0; color: var(--text); clip-path: none; --f: transparent; --fill: transparent; }
+#nbMenu button:hover, #nbMenu button:focus { background: var(--soft); }
+.nb-menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--line); }
+.nb-close { display: none; }
+body.nb-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+@media (max-width: 1100px) {
+  .nb-shell { grid-template-columns: minmax(0, 1fr); }
+  .nb-side { position: static; }
+  .nb-insp.open {
+    position: fixed; z-index: 100; left: 0; right: 0; bottom: 0; max-height: 58vh; overflow: auto;
+    border-top: 3px solid var(--accent); box-shadow: 0 -12px 30px rgba(0,0,0,.55);
+  }
+  /* Bảng chi tiết che mất chỗ thả, nên ẩn trong lúc kéo */
+  body.nb-dragging .nb-insp.open { display: none; }
+  .nb-insp.open .nb-close { display: block; float: right; }
+}
+@media (max-width: 840px) {
+  /* Màn hẹp: nhường toàn bộ bề ngang cho bảng Crafting */
+  body.craft-view .layout { grid-template-columns: minmax(0, 1fr); }
+  body.craft-view .sidebar { display: none; }
+  body.craft-view main { padding-left: 12px; padding-right: 12px; }
+  body.craft-view .tabs { overflow-x: auto; margin-left: 0; margin-right: 0; }
+  body.craft-view .tab { flex: 0 0 auto; }
+  body.craft-view .topbar { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  body.craft-view .topbar .brand > div:not(.logo):not(.ks-main-menu-pop) { display: none; }
+  body.craft-view .topbar .brand { min-width: 0; flex: 0 0 auto; }
+  body.craft-view .topbar .actions { flex: 0 0 auto; }
+  body.craft-view .topbar .search input { width: 100%; min-width: 0; }
+  body.craft-view .topbar .search { flex: 1 1 60px; min-width: 0; }
+  body.craft-view #btnThemeNext { max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  body.craft-view .mb-shell > *, body.craft-view .mb-col-right { min-width: 0; }
+  body.craft-view .mb-col-right { grid-template-columns: minmax(0, 1fr); }
+  body.craft-view .mb-catalog-col { position: static; max-height: 60vh; }
+  .gd-kids, .gd-shell { grid-template-columns: minmax(0, 1fr); }
+  .gd-secs { position: static; flex-direction: row; overflow-x: auto; }
+  #view-gdd .gd-sec { flex: 0 0 auto; border-left: 0; border-bottom: 3px solid transparent; }
+  #view-gdd .gd-sec.active { border-bottom-color: var(--accent); }
+  .cr-tools { margin-left: 0; }
 }
 
 /* =========================================================
@@ -1888,7 +2109,7 @@ body.ks-input-gamepad .ks-prompt-bar {
       <button class="tab" data-view="graph">Tổng quát hệ thống</button>
       <button class="tab" data-view="plan">Kế hoạch <span class="badge" id="bPlan">0</span></button>
       <button class="tab" data-view="tours">Tour hướng dẫn <span class="badge" id="bTours">0</span></button>
-      <button class="tab" data-view="mechanics">Lắp ghép Cơ chế <span class="badge" id="bMechanics">0</span></button>
+      <button class="tab" data-view="gdd">GDD Crafting</button>
     </div>
     <div class="crumb" id="crumb"></div>
     <div class="tour-bar" id="tourBar" style="display:none"></div>
@@ -1936,19 +2157,21 @@ body.ks-input-gamepad .ks-prompt-bar {
 
     <section class="view" id="view-tours"></section>
 
+    <div id="craftBar"></div>
+
+    <section class="view" id="view-gdd"></section>
+
     <section class="view" id="view-mechanics"></section>
+
+    <section class="view" id="view-narrative"></section>
 
     <div class="mb-modal-backdrop" id="mbExportModal">
       <div class="mb-modal-card">
         <div class="mb-panel-head">
-          <h2 class="mb-panel-title">Blueprint Lắp ghép (Markdown / YAML)</h2>
+          <h2 class="mb-panel-title" id="craftModalTitle"></h2>
           <button type="button" id="mbCloseModal">Đóng</button>
         </div>
-        <p class="mb-panel-sub" style="margin-top:0">Dán trực tiếp vào ghi chú Case Study trong <code>40-Case-Studies-and-Analysis/Game-Case-Studies/</code> hoặc bài thiết kế của bạn.</p>
-        <pre id="mbExportPreview"></pre>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
-          <button type="button" id="mbCopyExport" class="primary">Sao chép vào Clipboard</button>
-        </div>
+        <div id="craftModalBody"></div>
       </div>
     </div>
 
@@ -2604,12 +2827,14 @@ function renderAll(){
   const emptyCount = scopedNotes().filter(n=>isContent(n) && n.isEmpty).length;
   $("#bPlan").textContent = scopedPlanned().length + emptyCount;
   if ($("#bTours")) $("#bTours").textContent = state.tours.length;
-  if ($("#bMechanics")) $("#bMechanics").textContent = MechanicsBoard.getCatalog().length;
+  Craft.renderBar();
   if (state.view==="overview") renderOverview();
   if (state.view==="notes") renderNotes();
   if (state.view==="plan") renderPlan();
   if (state.view==="tours") Tours.renderList();
+  if (state.view==="gdd") GddBoard.render();
   if (state.view==="mechanics") MechanicsBoard.render();
+  if (state.view==="narrative") NarrativeBoard.render();
   if (state.view==="graph") { renderGraphSummary(); Graph.rebuild(); }
   if (Drawer.current){ const n = state.byId.get(Drawer.current.toLowerCase()); n ? Drawer.open(n.id, true) : Drawer.close(); }
   else Tours.renderBar();
@@ -2788,7 +3013,7 @@ const LENS_ZONES = {
     targetFolder: "10-Atoms/12-Atomic-Mechanics",
     ctaLabel: "Mở folder Atomic Mechanics →",
     secondaryTab: "mechanics",
-    secondaryLabel: "🧩 Mở Bảng Lắp ghép"
+    secondaryLabel: "🧩 Mở Mechanics Crafting"
   },
   aesthetics: {
     key: "aesthetics",
@@ -3998,7 +4223,7 @@ function splitChapters(body, noteTitle){
   return raw;
 }
 
-/* Khối ```json mechanics-catalog là dữ liệu cho tab Lắp ghép Cơ chế: không hiển thị khi đọc, chỉ cho tải về */
+/* Khối ```json mechanics-catalog là dữ liệu cho Mechanics Crafting: không hiển thị khi đọc, chỉ cho tải về */
 const CATALOG_DATA_RE = /(?:^##[ \t]+[^\n]*\n\s*)?^```json[ \t]+mechanics-catalog[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/im;
 function stripCatalogData(md){ return String(md || "").replace(CATALOG_DATA_RE, ""); }
 function mountCatalogDownload(body, note){
@@ -4808,6 +5033,571 @@ const Graph = {
 };
 
 /* =========================================================
+   CRAFT STORE · dự án game dùng chung cho GDD, Mechanics và Narrative Crafting
+   - 1 dự án = 1 tên game + 3 phần (gdd, mechanics, narrative), lưu trong localStorage của trình duyệt
+   - Mọi thay đổi đi qua commit() nên cả 3 bảng dùng chung Hoàn tác / Làm lại
+   ========================================================= */
+const CraftStore = (() => {
+  const KEY = "ks-craft-projects-v1", OLD_KEY = "ks-mechanics-board-v1", MAX_UNDO = 60;
+  const DEFAULT_TITLE = "Ý tưởng Game mới";
+  const EVENT_TYPES = ["canon", "noncanon", "twist"], LINES = ["fabula", "syuzhet"];
+  let data = null, rev = 1, saveError = "", snap = "", undoStack = [], redoStack = [], lastKey = "", lastAt = 0;
+
+  const obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const arr = v => Array.isArray(v) ? v : [];
+  const str = v => typeof v === "string" ? v : "";
+  const oneLine = v => str(v).replace(/\s+/g, " ").trim();
+  const newId = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  function blankNarrative(){
+    const line = from => ({ acts: [0, 1, 2].map(i => ({ id: "a" + (from + i), title: "Act " + (i + 1), branch: null, end: false, collapsed: false, items: [] })), tray: [] });
+    return { seq: 7, events: {}, lines: { fabula: line(1), syuzhet: line(4) } };
+  }
+  /* Giữ bất biến: mỗi tình tiết nằm đúng một chỗ (một Act hoặc khay) trên mỗi line */
+  function normalizeNarrative(raw){
+    if (!raw || !raw.lines) return blankNarrative();
+    const out = { seq: 1, events: {}, lines: {} }, branchIds = new Set(), actIds = new Set();
+    const bump = id => { const n = parseInt(String(id).slice(1), 10); if (n >= out.seq) out.seq = n + 1; };
+    for (const [id, e] of Object.entries(obj(raw.events))){
+      if (!/^e\d+$/.test(id)) continue;
+      bump(id);
+      const type = EVENT_TYPES.includes(e?.type) ? e.type : "canon";
+      const branches = [];
+      if (type === "twist") for (const b of arr(e.branches)){
+        if (!/^b\d+$/.test(b?.id) || branchIds.has(b.id)) continue;
+        branchIds.add(b.id); bump(b.id);
+        branches.push({ id: b.id, label: oneLine(b.label) || "Nhánh" });
+      }
+      out.events[id] = { id, type, title: oneLine(e?.title) || "Tình tiết mới", note: str(e?.note), branches };
+    }
+    for (const ln of LINES){
+      const src = obj(obj(raw.lines)[ln]), seen = new Set();
+      const take = list => arr(list).filter(id => out.events[id] && !seen.has(id) && seen.add(id));
+      const acts = arr(src.acts).filter(a => /^a\d+$/.test(a?.id) && !actIds.has(a.id) && actIds.add(a.id)).map(a => {
+        bump(a.id);
+        return { id: a.id, title: oneLine(a.title) || "Act", branch: branchIds.has(a.branch) ? a.branch : null, end: !!a.end, collapsed: !!a.collapsed, items: take(a.items) };
+      });
+      const tray = take(src.tray);
+      for (const id of Object.keys(out.events)) if (!seen.has(id)) tray.push(id);
+      out.lines[ln] = { acts, tray };
+    }
+    return out;
+  }
+  function normalizeGdd(raw){
+    const g = obj(raw), fields = {};
+    for (const [k, v] of Object.entries(obj(g.fields))) if (typeof v === "string" && v) fields[k] = v;
+    return {
+      fields,
+      na: [...new Set(arr(g.na).filter(x => typeof x === "string"))],
+      extra: arr(g.extra).filter(x => x && typeof x === "object").map(x => ({ section: str(x.section), title: oneLine(x.title) || "Mục riêng", text: str(x.text) }))
+    };
+  }
+  function normalizeMechanics(raw){
+    const m = obj(raw), b = obj(m.board), seen = new Set(), mda = {};
+    const ids = l => arr(l).filter(x => typeof x === "string" && x && !seen.has(x) && seen.add(x));
+    for (const [k, v] of Object.entries(obj(m.briefMda))) mda[k] = Math.max(0, Math.min(2, Math.round(Number(v)) || 0));
+    const limits = { core: 2, support: 4, tech: 2, budget: 12 };
+    for (const k of Object.keys(limits)) if (Number.isFinite(Number(m.limits?.[k])) && m.limits[k] !== null) limits[k] = Math.max(0, Math.round(Number(m.limits[k])));
+    return {
+      board: { core: ids(b.core), support: ids(b.support), tech: ids(b.tech) },
+      briefText: str(m.briefText), briefMda: mda,
+      autoSortMatch: m.autoSortMatch !== false,
+      ceilingMode: ["off", "slot", "budget", "soft"].includes(m.ceilingMode) ? m.ceilingMode : "off",
+      limits, activePreset: typeof m.activePreset === "string" ? m.activePreset : null
+    };
+  }
+  function normalizeProject(raw){
+    const p = obj(raw);
+    return {
+      id: str(p.id) || newId(), title: str(p.title), updatedAt: Number(p.updatedAt) || Date.now(),
+      gdd: normalizeGdd(p.gdd), mechanics: normalizeMechanics(p.mechanics), narrative: normalizeNarrative(p.narrative)
+    };
+  }
+
+  function readStorage(){
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { saveError = "Trình duyệt chặn lưu trữ"; }
+    if (raw){
+      try {
+        const d = JSON.parse(raw), projects = {};
+        for (const p of Object.values(obj(d.projects))){ const n = normalizeProject(p); projects[n.id] = n; }
+        const ids = Object.keys(projects);
+        if (ids.length) return { version: 1, activeId: projects[d.activeId] ? d.activeId : ids[0], projects };
+      } catch (e) {
+        // Không ghi đè dữ liệu hỏng: cất bản gốc sang khóa khác trước khi tạo dự án trống
+        try { localStorage.setItem(KEY + "-hong-" + Date.now(), raw); } catch (e2) {}
+        saveError = "Dữ liệu cũ bị hỏng, đã cất riêng một bản";
+      }
+    }
+    // Lần đầu: chuyển bảng Mechanics cũ thành dự án đầu tiên (khóa cũ vẫn giữ nguyên)
+    let first = {};
+    try {
+      const old = JSON.parse(localStorage.getItem(OLD_KEY) || "null");
+      if (old && old.board) first = { title: str(old.gameTitle), mechanics: old };
+    } catch (e) {}
+    const p = normalizeProject({ title: DEFAULT_TITLE, ...first });
+    return { version: 1, activeId: p.id, projects: { [p.id]: p } };
+  }
+  function write(){
+    try { localStorage.setItem(KEY, JSON.stringify(data)); saveError = ""; }
+    catch (e) { saveError = "Chưa lưu được (trình duyệt hết chỗ hoặc chặn lưu). Hãy Export ngay"; }
+  }
+  function load(){
+    if (data) return;
+    data = readStorage();
+    snap = JSON.stringify(cur());
+  }
+  const cur = () => data.projects[data.activeId];
+  const project = () => { load(); return cur(); };
+  function resetHistory(){ undoStack = []; redoStack = []; lastKey = ""; snap = JSON.stringify(cur()); }
+
+  /* key: gộp các lần gõ liên tiếp vào cùng một bước hoàn tác */
+  function commit(key = ""){
+    load();
+    const p = cur(), now = Date.now();
+    p.updatedAt = JSON.parse(snap).updatedAt;
+    const next = JSON.stringify(p);
+    if (next === snap) return false;
+    if (!key || key !== lastKey || now - lastAt > 1500){
+      undoStack.push(snap);
+      if (undoStack.length > MAX_UNDO) undoStack.shift();
+    }
+    redoStack = []; lastKey = key; lastAt = now;
+    p.updatedAt = now; snap = JSON.stringify(p); rev++;
+    write();
+    return true;
+  }
+  function step(from, to){
+    load();
+    if (!from.length) return false;
+    to.push(snap);
+    snap = from.pop();
+    data.projects[data.activeId] = JSON.parse(snap);
+    lastKey = ""; rev++;
+    write();
+    return true;
+  }
+  function add(raw){
+    load();
+    const p = normalizeProject({ ...raw, id: newId(), updatedAt: Date.now() });
+    data.projects[p.id] = p; data.activeId = p.id;
+    resetHistory(); rev++; write();
+    return p;
+  }
+  function select(id){
+    load();
+    if (!data.projects[id] || id === data.activeId) return;
+    data.activeId = id; resetHistory(); rev++; write();
+  }
+  function removeActive(){
+    load();
+    delete data.projects[data.activeId];
+    const rest = list();
+    if (rest.length) data.activeId = rest[0].id;
+    else { const p = normalizeProject({ title: DEFAULT_TITLE }); data.projects[p.id] = p; data.activeId = p.id; }
+    resetHistory(); rev++; write();
+  }
+  const list = () => { load(); return Object.values(data.projects).sort((a, b) => b.updatedAt - a.updatedAt); };
+
+  // Một tab khác vừa lưu: nạp lại để hai tab không ghi đè lên nhau
+  window.addEventListener("storage", e => {
+    if (e.key !== KEY || !data || !e.newValue) return;
+    const keep = data.activeId;
+    data = readStorage();
+    if (data.projects[keep]) data.activeId = keep;
+    resetHistory(); rev++;
+    if (Craft.isCraftView()) { renderAll(); InputNav.toast("Đã cập nhật thay đổi từ tab khác"); }
+  });
+
+  return {
+    DEFAULT_TITLE, project, commit, add, select, removeActive, list,
+    undo: () => step(undoStack, redoStack), redo: () => step(redoStack, undoStack),
+    canUndo: () => undoStack.length > 0, canRedo: () => redoStack.length > 0,
+    rev: () => rev, error: () => saveError,
+    blankNarrative, normalizeNarrative, normalizeMechanics, normalizeGdd
+  };
+})();
+
+/* =========================================================
+   GDD TEMPLATE · khung mục lấy từ "GDD Blank Template" của Serket Studios
+   (tác giả cho phép dùng tự do cho mọi dự án). Câu gợi ý tiếng Việt do vault tự viết.
+   Mỗi mục: [id, tên gốc, tên tiếng Việt, gợi ý, là mục cốt lõi?]
+   ========================================================= */
+const GDD_TEMPLATE = {
+  credit: "Serket Studios – GDD Blank Template",
+  video: "https://www.youtube.com/watch?v=hzPZznSmbao",
+  sections: [
+    { id: "packaging", en: "Packaging", vi: "Bìa & ấn tượng đầu", fields: [
+      ["title", "Title", "Tên game", "Tên nên gợi được lối chơi hoặc không khí của game.", 1],
+      ["company", "Company", "Đội / Studio", "Ai làm game này?"],
+      ["splash-art", "Splash Art", "Ảnh bìa", "Dán link ảnh hoặc tả bức ảnh bìa bạn muốn. Phác thảo hay ảnh ghép tham khảo cũng đủ dùng."],
+      ["tagline", "Tagline / Hook", "Câu móc", "Một câu ngắn khiến người ta muốn biết thêm.", 1]] },
+    { id: "introduction", en: "Introduction", vi: "Giới thiệu", fields: [
+      ["summary", "Summary / Pitch", "Tóm tắt", "Người chơi LÀM gì trong game? Nói về lối chơi trước, cốt truyện sau. Có gì mà game khác không có?", 1],
+      ["inspirations", "Inspirations", "Nguồn cảm hứng", "Game, phim, nhạc, trải nghiệm thật. Ghi rõ bạn học điều gì ở mỗi nguồn.", 1],
+      ["player-experience", "Player Experience", "Trải nghiệm người chơi", "Bạn muốn người chơi thấy gì khi chơi? Khó tới đâu, dài bao lâu?", 1],
+      ["platform", "Platform", "Nền tảng", "PC, console, mobile, web? Phát hành ở đâu?", 1],
+      ["software", "Software", "Công cụ", "Engine, phần mềm vẽ, âm thanh và thư viện cần dùng."],
+      ["genre", "Genre", "Thể loại", "Thể loại chính, góc nhìn, 2D hay 3D.", 1],
+      ["target-audience", "Target Audience", "Người chơi mục tiêu", "Tả một người chơi điển hình: họ đang chơi game gì, thích gì, ghét gì?", 1]] },
+    { id: "concept", en: "Concept", vi: "Lối chơi", fields: [
+      ["core-loop", "Core Loop", "Vòng lặp cốt lõi", "Việc người chơi lặp đi lặp lại, viết thành chuỗi: làm A → nhận B → mở ra C → quay lại A.", 1],
+      ["themes", "Themes", "Chủ đề", "Ý tưởng hoặc biểu tượng trở đi trở lại trong cả game.", 1],
+      ["primary-mechanics", "Primary Mechanics", "Cơ chế chính", "Cách chính để đi hết vòng lặp. Danh sách lấy từ Mechanics Crafting, ở đây chỉ ghi thêm chú thích.", 1],
+      ["secondary-mechanics", "Secondary Mechanics", "Cơ chế phụ", "Làm cơ chế chính dày hơn, nhưng thiếu vẫn chơi được. Danh sách lấy từ tầng Bổ trợ."],
+      ["tertiary-mechanics", "Tertiary Mechanics", "Cơ chế bậc ba", "Có thì hay, bỏ được khi thiếu thời gian."],
+      ["combat", "Combat", "Chiến đấu", "Kiểu đánh, nhịp đánh, vai trò của kẻ địch."],
+      ["puzzles", "Puzzles", "Câu đố", "Khóa là gì, chìa là gì? Người chơi học luật ra sao?"],
+      ["quests", "Quests", "Nhiệm vụ", "Loại nhiệm vụ và cách giao."],
+      ["ai-npcs", "AI / NPCs", "AI / NPC", "Kẻ địch và nhân vật phụ cư xử thế nào?"],
+      ["special-systems", "Special Systems", "Hệ thống riêng", "Hệ thống chỉ game này có: thời tiết, ngày đêm, nguyên tố…"],
+      ["progression", "Progression", "Tiến trình", "Người chơi mạnh lên hoặc hiểu thêm bằng cách nào, từ đầu tới cuối?", 1]] },
+    { id: "story", en: "Story", vi: "Cốt truyện", fields: [
+      ["narrative", "Narrative", "Mạch truyện", "Mở đầu, giữa, kết và xung đột chính. Chi tiết từng tình tiết nằm ở Narrative Crafting.", 1],
+      ["characters", "Characters", "Nhân vật", "Tên, điểm mạnh và yếu, họ muốn gì, quan hệ với ai."],
+      ["dialogue", "Dialogue", "Lời thoại", "Giọng điệu, cách hiện thoại, có chọn câu trả lời không."],
+      ["storyboards", "Storyboards", "Phân cảnh", "Link hoặc mô tả các cảnh quan trọng."]] },
+    { id: "art", en: "Art", vi: "Hình ảnh", fields: [
+      ["art-design", "Design", "Phong cách", "2D, 3D hay 2.5D; pixel, vector, cel-shading. Hình dáng và màu nào giúp người chơi đọc nhanh?", 1],
+      ["visual-effects", "Visual Effects", "Hiệu ứng hình", "Hạt, chớp sáng, biểu tượng trạng thái."],
+      ["lighting", "Lighting", "Ánh sáng", "Có cần ánh sáng động không, hay vẽ sẵn vào hình?"],
+      ["animation", "Animation", "Hoạt ảnh", "Vẽ từng khung hay xương? Động tác nào phải thật đã?"]] },
+    { id: "audio", en: "Audio", vi: "Âm thanh", fields: [
+      ["music", "Music", "Nhạc", "Không khí, có đổi theo tình huống không, có phải là một cơ chế không."],
+      ["sound-effects", "Sound Effects", "Hiệu ứng âm thanh", "Các âm thanh bắt buộc phải có."],
+      ["voice-acting", "Voice Acting", "Lồng tiếng", "Thoại đầy đủ, tiếng hô hay không có?"]] },
+    { id: "game-experience", en: "Game Experience", vi: "Giao diện & điều khiển", fields: [
+      ["ui-ux", "UI / UX", "UI / UX", "Thông tin nào phải luôn thấy, đặt ở đâu, lúc nào thì ẩn?"],
+      ["controls", "Controls", "Điều khiển", "Nút nào làm gì trên từng thiết bị? Có đổi phím được không?", 1],
+      ["menus", "Menus", "Menu", "Danh sách màn hình cần làm: bắt đầu, tạm dừng, tùy chọn…"],
+      ["diegetics", "Diegetics", "Yếu tố trong thế giới", "Điều gì trong thế giới game tự dạy người chơi, thay cho menu?"],
+      ["integration", "Integration", "Tích hợp", "Nhiều người chơi, thành tựu, chế độ streamer, mod, bản địa hóa."]] },
+    { id: "market-requirements", en: "Market Requirements", vi: "Phạm vi & thị trường", fields: [
+      ["priorities", "Priorities", "Thứ tự ưu tiên", "Chia bốn nhóm: phải có, nên có, có thì tốt, để sau."],
+      ["mvp", "Minimum Viable Product", "Bản nhỏ nhất chơi được", "Bản tối thiểu mà vẫn chứng minh được vòng lặp cốt lõi.", 1],
+      ["stretch-goals", "Stretch Goals", "Mục tiêu mở rộng", "Chỉ làm khi bản nhỏ nhất đã xong."],
+      ["delivery", "Delivery", "Phát hành", "Khi nào, qua kênh nào, theo hình thức nào (demo, early access)?"],
+      ["marketing", "Marketing", "Tiếp thị & doanh thu", "Người ta biết tới game từ đâu, và game kiếm tiền bằng cách nào?"],
+      ["post-launch", "Post-Launch", "Sau phát hành", "Nhận phản hồi, sửa lỗi, cập nhật."]] },
+    { id: "technical-requirements", en: "Technical Requirements", vi: "Kỹ thuật & sản xuất", fields: [
+      ["known-issues", "Known Issues", "Vấn đề đã biết", "Lỗi, giới hạn và rủi ro lớn nhất."],
+      ["systems", "Systems", "Hệ thống cần làm", "Các khối tách rời được: túi đồ, máu, tìm đường… Tầng Công nghệ lấy từ Mechanics Crafting."],
+      ["work-packages", "Work Packages", "Gói công việc", "Các mốc lớn: prototype, gameplay, story, polish, demo."],
+      ["tasks", "Tasks", "Phân công", "Ai phụ trách mảng nào?"],
+      ["activities", "Activities", "Việc theo tuần", "Lịch ngắn hạn trong từng mảng."]] }
+  ]
+};
+for (const s of GDD_TEMPLATE.sections) s.fields = s.fields.map(([id, en, vi, hint, core]) => ({ id, en, vi, hint, core: !!core, section: s.id }));
+const GDD_FIELDS = GDD_TEMPLATE.sections.flatMap(s => s.fields);
+
+/* =========================================================
+   CRAFT IO · Markdown hai chiều cho cả 3 bảng
+   File xuất ra đọc và sửa được trong Obsidian. Mã trong ngoặc cuối dòng (e1, a1, b1) là để nối lại khi nhập.
+   ========================================================= */
+const CraftIO = (() => {
+  const TYPE_LABEL = { canon: "Canon", noncanon: "Non-canon", twist: "Plot twist" };
+  const TIERS = [["core", "Cơ chế Chính (Core Pillars)"], ["support", "Cơ chế Bổ trợ (Supporting)"], ["tech", "Nền Công nghệ (Tech Enablers)"]];
+  const LANES = [["fabula", "Fabula (thứ tự sự việc xảy ra)"], ["syuzhet", "Syuzhet (thứ tự được kể)"]];
+  const norm = s => slugifyRoutePart(s);
+  const clean = s => String(s ?? "").replace(/\r\n?/g, "\n").replace(/^(?:[ \t]*\n)+/, "").replace(/\s+$/, "");
+  // Dòng người dùng gõ mà trông giống tiêu đề hoặc dòng nhánh thì thêm "\" để lúc nhập không bị hiểu nhầm
+  const SPECIAL = /^(\\*)(#{1,6}(?=\s|$)|- Nhánh \(|<!-- Gợi ý:)/;
+  const HINT = /^<!-- Gợi ý:(?:(?!\n#)[\s\S])*?-->/gm;        // lời hướng dẫn trong file template, bỏ qua khi nhập
+  const hint = (...lines) => `<!-- Gợi ý: ${lines.join("\n").replace(/-->/g, "→")} -->`;
+  const escBlock = s => clean(s).split("\n").map(l => SPECIAL.test(l) ? "\\" + l : l).join("\n");
+  const unescBlock = s => clean(s).split("\n").map(l => l[0] === "\\" && SPECIAL.test(l) ? l.slice(1) : l).join("\n");
+
+  // ---------- Xuất ----------
+  function mechanicsBody(m, byId){
+    const out = ["# Mechanics Crafting", ""];
+    if (clean(m.briefText)) out.push("## Game Design Brief", "", escBlock(m.briefText), "");
+    const mda = Object.entries(m.briefMda).filter(([, v]) => v > 0);
+    if (mda.length) out.push("## Điểm neo MDA", "", ...mda.map(([k, v]) => `- ${k}: ${v}`), "");
+    for (const [t, label] of TIERS){
+      out.push("## " + label, "");
+      for (const id of m.board[t]){
+        const c = byId[id];
+        out.push(`- ${id}` + (c ? ` · ${c.name}${c.viName ? ` (${c.viName})` : ""}${c.historyNote ? ` · [[${c.historyNote}|${c.historyLabel}]]` : ""}` : ""));
+      }
+      if (!m.board[t].length) out.push("_(trống)_");
+      out.push("");
+    }
+    out.push("## Giới hạn", "", `- mode: ${m.ceilingMode}`, ...Object.entries(m.limits).map(([k, v]) => `- ${k}: ${v}`), "");
+    return out.join("\n");
+  }
+  function narrativeBody(n){
+    const out = ["# Narrative Crafting", "", "## Tình tiết", ""], branch = {};
+    for (const e of Object.values(n.events)) for (const b of e.branches) branch[b.id] = b.label;
+    for (const e of Object.values(n.events)){
+      out.push(`### [${TYPE_LABEL[e.type]}] ${e.title} (${e.id})`, "");
+      if (e.branches.length) out.push(...e.branches.map(b => `- Nhánh (${b.id}): ${b.label}`), "");
+      if (clean(e.note)) out.push(escBlock(e.note), "");
+    }
+    for (const [ln, label] of LANES){
+      out.push("## " + label, "");
+      const items = ids => ids.map((id, i) => `${i + 1}. ${n.events[id].title} (${id})`);
+      for (const a of n.lines[ln].acts){
+        out.push(`### ${a.title} (${a.id})`, "");
+        const meta = [];
+        if (a.branch) meta.push(`- Thuộc nhánh: ${branch[a.branch] || ""} (${a.branch})`);
+        if (a.end) meta.push("- Kết truyện tại đây");
+        if (meta.length) out.push(...meta, "");
+        if (a.items.length) out.push(...items(a.items), "");
+      }
+      if (n.lines[ln].tray.length) out.push("### Khay chưa xếp", "", ...items(n.lines[ln].tray), "");
+    }
+    return out.join("\n");
+  }
+  function gddBody(p){
+    const g = p.gdd, out = [`# GDD · ${p.title.trim() || CraftStore.DEFAULT_TITLE}`, ""];
+    const known = new Set(GDD_TEMPLATE.sections.map(s => s.id));
+    const block = (title, text) => out.push(`### ${title}`, "", ...(clean(text) ? [escBlock(text), ""] : []));
+    for (const s of GDD_TEMPLATE.sections){
+      const fields = s.fields.filter(f => f.id !== "title" && clean(g.fields[f.id])), extra = g.extra.filter(x => x.section === s.id);
+      if (!fields.length && !extra.length) continue;
+      out.push("## " + s.en, "");
+      fields.forEach(f => block(f.en, g.fields[f.id]));
+      extra.forEach(x => block(x.title, x.text));
+    }
+    const loose = g.extra.filter(x => !known.has(x.section));
+    if (loose.length){ out.push("## Mục riêng", ""); loose.forEach(x => block(x.title, x.text)); }
+    return out.join("\n");
+  }
+  function today(){
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  const NOTE_TYPE = { gdd: "gdd", mechanics: "mechanics-blueprint", narrative: "narrative" };
+  function build(kind, p, opts = {}){
+    const title = p.title.trim() || CraftStore.DEFAULT_TITLE;
+    const byId = Object.fromEntries(MechanicsBoard.getCatalog().map(m => [m.id, m]));
+    const day = today();
+    const fm = ["---", `title: ${JSON.stringify(`${title} – ${{ gdd: "GDD", mechanics: "Mechanics", narrative: "Narrative" }[kind]}`)}`,
+      `type: ${NOTE_TYPE[kind]}`, `craft: ${kind}`, "craft_version: 1", `game: ${JSON.stringify(title)}`];
+    if (kind === "gdd"){
+      fm.push(`template: ${JSON.stringify(GDD_TEMPLATE.credit)}`);
+      if (p.gdd.na.length) fm.push(`not_applicable: [${p.gdd.na.join(", ")}]`);
+    }
+    fm.push(`tags: [${kind === "gdd" ? "gdd" : kind}, game-design]`, `created: ${day}`, `updated: ${day}`, "---", "");
+    const parts = [];
+    if (kind === "gdd") parts.push(gddBody(p));
+    if (kind === "mechanics" || (kind === "gdd" && opts.bundle)) parts.push(mechanicsBody(p.mechanics, byId));
+    if (kind === "narrative" || (kind === "gdd" && opts.bundle)) parts.push(narrativeBody(p.narrative));
+    return fm.join("\n") + "\n" + parts.join("\n").replace(/\n{3,}$/, "\n").replace(/\s*$/, "\n");
+  }
+  const fileName = (kind, p) => `${kind}-${norm(p.title) || "game"}.md`;
+
+  // ---------- File template trống: điền bằng tay rồi Import lại ----------
+  function gddTemplate(){
+    const out = ["# GDD", "", hint("viết nội dung ngay dưới từng tiêu đề. Dấu ★ là mục cốt lõi, nên điền trước. Mục nào không dùng thì để trống.", "Giữ nguyên tên tiêu đề để Import nhận ra. Cần mục riêng thì thêm một tiêu đề ### mới."), ""];
+    for (const s of GDD_TEMPLATE.sections){
+      out.push(`## ${s.en}`, "", hint(s.vi), "");
+      for (const f of s.fields) out.push(`### ${f.en}`, "", hint(`${f.core ? "★ " : ""}${f.vi}. ${f.hint}`), "", "");
+    }
+    return out;
+  }
+  function mechanicsTemplate(){
+    const tier = [["Lối chơi không thể thiếu những cơ chế này.", 0], ["Làm cơ chế chính dày hơn, thiếu vẫn chơi được.", 1], ["Cơ chế cần kỹ thuật riêng mới làm được.", 2]];
+    const lim = CraftStore.normalizeMechanics({}).limits;
+    const out = ["# Mechanics Crafting", "", "## Game Design Brief", "", hint("vài câu về điều bạn muốn người chơi cảm thấy ở game hoặc màn chơi này."), "", "",
+      "## Điểm neo MDA", "", hint("chấm từng cảm xúc: 0 là không nhắm tới, 1 là có, 2 là trọng tâm."), "", ...MechanicsBoard.MDA_KEYS.map(k => `- ${k}: 0`), ""];
+    tier.forEach(([text, i]) => out.push("## " + TIERS[i][1], "", hint(text + (i ? "" : " Mỗi dòng một cơ chế, ghi mã hoặc tên trong Kho, ví dụ “- MEC-01”. Danh sách Kho ở cuối file.")), "", "- ", ""));
+    out.push("## Giới hạn", "", hint("mode là off (tự do), slot (khóa số ô mỗi tầng), budget (trần độ phức tạp) hoặc soft (chỉ cảnh báo)."), "",
+      "- mode: off", ...Object.entries(lim).map(([k, v]) => `- ${k}: ${v}`), "",
+      hint("Kho Cơ chế lúc tải file này:", ...MechanicsBoard.getCatalog().map(m => `${m.id} · ${m.name}${m.viName ? ` (${m.viName})` : ""}`), ""));
+    return out;
+  }
+  function narrativeTemplate(){
+    return ["# Narrative Crafting", "",
+      hint("phần Tình tiết liệt kê mọi tình tiết. Hai phần Fabula và Syuzhet xếp chính các tình tiết đó vào Act.", "Thay các tên mẫu bên dưới bằng câu chuyện của bạn. Mã trong ngoặc như (e1), (b1) dùng để nối các phần, nên giữ nguyên.", "Thêm tình tiết mới thì không cần mã, chỉ cần ghi đúng cùng một tên ở mọi chỗ."), "",
+      "## Tình tiết", "", hint("có 3 loại: [Canon] bỏ đi là truyện gãy, [Non-canon] không quá ảnh hưởng, [Plot twist] làm cốt truyện rẽ nhánh.", "Ghi chú viết dưới tiêu đề của tình tiết."), "",
+      "### [Canon] Biến cố mở đầu (e1)", "", "### [Canon] Nhân vật chính nhập cuộc (e2)", "", "### [Non-canon] Chuyện bên lề (e3)", "",
+      "### [Plot twist] Sự thật lộ ra (e4)", "", "- Nhánh (b1): Lựa chọn A", "- Nhánh (b2): Lựa chọn B", "",
+      "### [Canon] Hậu quả của A (e5)", "", "### [Canon] Hậu quả của B (e6)", "",
+      "## " + LANES[0][1], "", hint("xếp theo thứ tự sự việc thật sự xảy ra. Mỗi tiêu đề ### là một Act."), "",
+      "### Quá khứ (a1)", "", "1. Biến cố mở đầu (e1)", "", "### Hiện tại (a2)", "", "1. Nhân vật chính nhập cuộc (e2)", "2. Chuyện bên lề (e3)", "3. Sự thật lộ ra (e4)", "",
+      "### Kết A (a3)", "", "- Thuộc nhánh: Lựa chọn A (b1)", "- Kết truyện tại đây", "", "1. Hậu quả của A (e5)", "",
+      "### Kết B (a4)", "", "- Thuộc nhánh: Lựa chọn B (b2)", "- Kết truyện tại đây", "", "1. Hậu quả của B (e6)", "",
+      "## " + LANES[1][1], "", hint("xếp theo thứ tự người chơi được kể. Ở mẫu này, biến cố mở đầu được kể muộn như một đoạn hồi tưởng.", "Tình tiết chưa muốn kể thì đặt dưới tiêu đề “### Khay chưa xếp”."), "",
+      "### Act 1 (a5)", "", "1. Nhân vật chính nhập cuộc (e2)", "2. Chuyện bên lề (e3)", "", "### Act 2 (a6)", "", "1. Biến cố mở đầu (e1)", "2. Sự thật lộ ra (e4)", "",
+      "### Kết A (a7)", "", "- Thuộc nhánh: Lựa chọn A (b1)", "- Kết truyện tại đây", "", "1. Hậu quả của A (e5)", "",
+      "### Kết B (a8)", "", "- Thuộc nhánh: Lựa chọn B (b2)", "- Kết truyện tại đây", "", "1. Hậu quả của B (e6)", ""];
+  }
+  function template(kind){
+    const day = today(), name = { gdd: "GDD", mechanics: "Mechanics", narrative: "Narrative" }[kind];
+    const fm = ["---", `title: "Template ${name} Crafting"`, `type: ${NOTE_TYPE[kind]}`, `craft: ${kind}`, "craft_version: 1"];
+    if (kind === "gdd") fm.push(`template: ${JSON.stringify(GDD_TEMPLATE.credit)}`);   // tên game điền ở mục Title
+    else fm.push('game: ""');
+    fm.push(`tags: [${kind}, game-design]`, `created: ${day}`, `updated: ${day}`, "---", "");
+    const body = { gdd: gddTemplate, mechanics: mechanicsTemplate, narrative: narrativeTemplate }[kind]();
+    return [...fm, ...body].join("\n").replace(/\s*$/, "\n");
+  }
+
+  // ---------- Nhập ----------
+  function readString(v){
+    v = v.trim();
+    if (v[0] === '"'){ try { return JSON.parse(v); } catch (e) { return v.replace(/^"|"$/g, "").replace(/\\"/g, '"'); } }
+    return v.replace(/^'|'$/g, "");
+  }
+  function parseLegacyMechanics(fmText){          // file "Xuất Blueprint" của bản cũ: dữ liệu nằm trong YAML
+    const m = { board: { core: [], support: [], tech: [] }, briefMda: {} };
+    const keyOf = { core_pillars: "core", supporting: "support", tech_enablers: "tech" };
+    let tier = null;
+    for (const l of fmText.split("\n")){
+      const k = l.match(/^\s*(core_pillars|supporting|tech_enablers)\s*:/), it = l.match(/^\s*-\s*"?([^":]+?)\s*:/);
+      if (k) tier = keyOf[k[1]];
+      else if (tier && it) m.board[tier].push(it[1]);
+    }
+    const b = fmText.match(/^brief\s*:\s*("(?:[^"\\]|\\[\s\S])*")/m);
+    if (b) m.briefText = readString(b[1].replace(/\n/g, "\\n"));
+    for (const x of (fmText.match(/^mda_target\s*:\s*\{(.*)\}/m)?.[1] || "").matchAll(/(\w+)\s*:\s*(\d)/g)) m.briefMda[x[1]] = Number(x[2]);
+    return m;
+  }
+  function parseMechanics(lines, warn){
+    const m = { board: { core: [], support: [], tech: [] }, briefMda: {}, limits: {} }, brief = [];
+    const byName = {};
+    for (const c of MechanicsBoard.getCatalog()) for (const x of [c.name, c.viName, c.id]) if (x) byName[norm(x)] = c.id;
+    let at = "";
+    for (const l of lines){
+      const h = l.match(/^##\s+(.*)/);
+      if (h){
+        const k = norm(h[1]);
+        at = k.includes("brief") ? "brief" : k.includes("mda") ? "mda" : /core|chinh/.test(k) ? "core" : /support|bo-tro/.test(k) ? "support" : /tech|cong-nghe/.test(k) ? "tech" : k.includes("gioi-han") ? "limits" : "";
+        if (!at) warn.push(`Bỏ qua mục lạ “${h[1]}” trong phần Mechanics`);
+        continue;
+      }
+      if (at === "brief"){ brief.push(l); continue; }
+      const it = l.match(/^\s*[-*]\s+(.+?)\s*$/);
+      if (!it) continue;
+      if (at === "mda" || at === "limits"){
+        const kv = it[1].match(/^([\w-]+)\s*:\s*(\w+)$/);
+        if (!kv) continue;
+        if (at === "mda") m.briefMda[kv[1]] = Number(kv[2]);
+        else if (kv[1] === "mode") m.ceilingMode = kv[2];
+        else m.limits[kv[1]] = Number(kv[2]);
+      } else if (at){ const x = it[1].split(" · ")[0].trim(); m.board[at].push(byName[norm(x)] || x); }   // ghi mã hay tên đều được
+    }
+    m.briefText = unescBlock(brief.join("\n"));
+    return m;
+  }
+  function parseNarrative(lines, warn){
+    const n = { events: {}, lines: { fabula: { acts: [], tray: [] }, syuzhet: { acts: [], tray: [] } } };
+    let seq = 1, at = "", ev = null, act = null, head = false, note = [];
+    const evMap = {}, brMap = {}, late = [];
+    const typeOf = s => { const k = norm(s).replace(/-/g, ""); return k.includes("twist") ? "twist" : k.startsWith("non") ? "noncanon" : k === "canon" ? "canon" : null; };
+    const addEvent = (title, type) => { const id = "e" + seq++; return n.events[id] = { id, type, title: title.trim() || "Tình tiết mới", note: "", branches: [] }; };
+    const closeEvent = () => { if (ev) ev.note = unescBlock(note.join("\n")); ev = null; note = []; };
+    for (const l of lines){
+      const h2 = l.match(/^##\s+(.*)/), h3 = l.match(/^###\s+(.*?)\s*$/);
+      if (h2){
+        closeEvent(); act = null;
+        const k = norm(h2[1]);
+        at = k.startsWith("tinh-tiet") ? "events" : k.startsWith("fabula") ? "fabula" : /^s[yj]uzhet|^syuzchet/.test(k) ? "syuzhet" : "";
+        if (!at) warn.push(`Bỏ qua mục lạ “${h2[1]}” trong phần Narrative`);
+        continue;
+      }
+      if (at === "events"){
+        if (h3){
+          closeEvent();
+          const m = h3[1].match(/^(?:\[([^\]]*)\]\s*)?(.*?)(?:\s*\((e\d+)\))?$/);
+          const type = m[1] === undefined ? "canon" : typeOf(m[1]);
+          if (!type) warn.push(`Loại “${m[1]}” không có trong hệ thống, đổi thành Canon`);
+          ev = addEvent(m[2], type || "canon");
+          if (m[3]){ if (evMap[m[3]]) warn.push(`Mã ${m[3]} bị trùng, tình tiết sau được cấp mã mới`); else evMap[m[3]] = ev.id; }
+          head = true;
+        } else if (ev){
+          const b = head && l.match(/^- Nhánh \((b\d+)\):\s*(.*)$/);
+          if (b){
+            if (ev.type !== "twist") warn.push(`“${ev.title}” có nhánh nhưng không phải Plot twist, đã bỏ nhánh`);
+            else { const id = "b" + seq++; ev.branches.push({ id, label: b[2] }); if (!brMap[b[1]]) brMap[b[1]] = id; }
+          } else { if (l.trim()) head = false; note.push(l); }
+        }
+      } else if (at){
+        const line = n.lines[at];
+        if (h3){
+          const m = h3[1].match(/^(.*?)(?:\s*\(a\d+\))?$/);
+          if (!/\(a\d+\)$/.test(h3[1]) && norm(h3[1]).startsWith("khay")) act = { items: line.tray };
+          else line.acts.push(act = { id: "a" + seq++, title: m[1] || "Act", branch: null, end: false, items: [] });
+          continue;
+        }
+        const br = l.match(/^- Thuộc nhánh:.*\((b\d+)\)\s*$/), it = l.match(/^\s*(?:\d+[.)]|[-*])\s+(.*?)\s*$/);
+        if (br && act){ act.branch = br[1]; continue; }
+        if (/^- Kết truyện tại đây\s*$/.test(l) && act){ act.end = true; continue; }
+        if (!it) continue;
+        const box = act ? act.items : line.tray, m = it[1].match(/^(.*?)(?:\s*\((e\d+)\))?$/);
+        late.push(() => {                          // xếp sau khi đã đọc hết mục Tình tiết, dù mục đó nằm ở đâu trong file
+          let id = m[2] && evMap[m[2]];
+          if (!id) id = Object.values(n.events).find(e => e.title === m[1])?.id;
+          if (!id){ id = addEvent(m[1], "canon").id; if (m[2]) evMap[m[2]] = id; warn.push(`“${m[1]}” chưa có trong mục Tình tiết, đã tạo mới dạng Canon`); }
+          else if (n.events[id].title !== m[1]) warn.push(`“${m[1]}” khác tên ở mục Tình tiết, dùng tên “${n.events[id].title}”`);
+          if ([line.tray, ...line.acts.map(a => a.items)].some(x => x.includes(id))) warn.push(`“${n.events[id].title}” xuất hiện hai lần trên một line, chỉ giữ lần đầu`);
+          else box.push(id);
+        });
+      }
+    }
+    closeEvent();
+    late.forEach(f => f());
+    for (const ln of Object.values(n.lines)) for (const a of ln.acts) if (a.branch){
+      if (!brMap[a.branch]) warn.push(`“${a.title}” thuộc nhánh không tồn tại (${a.branch}), đã đưa về trục chính`);
+      a.branch = brMap[a.branch] || null;
+    }
+    return CraftStore.normalizeNarrative(n);
+  }
+  function parseGdd(lines, warn){
+    const secBy = {}, fieldBy = {}, g = { fields: {}, na: [], extra: [] };
+    for (const s of GDD_TEMPLATE.sections) secBy[norm(s.en)] = s.id;
+    for (const f of GDD_FIELDS){ fieldBy[norm(f.en)] = f.id; fieldBy[f.id] = fieldBy[f.id] || f.id; }
+    let section = "", put = null, buf = [], hits = 0;
+    const flush = () => { const t = unescBlock(buf.join("\n")); if (put) put(t); else if (t) g.extra.push({ section, title: "Ghi chú", text: t }); buf = []; put = null; };
+    for (const l of lines){
+      const h = l.match(/^(#{1,6})\s+(.*?)\s*$/);
+      if (!h){ buf.push(l); continue; }
+      flush();
+      const k = norm(h[2]);
+      if (fieldBy[k]){ hits++; const id = fieldBy[k]; put = t => { if (t) g.fields[id] = g.fields[id] ? g.fields[id] + "\n\n" + t : t; }; }
+      else if (secBy[k]){ hits++; section = secBy[k]; }
+      else if (k === "muc-rieng") section = "";
+      else if (h[1].length <= 2 && !/^GDD\b/.test(h[2]) && k !== "table-of-contents"){ section = ""; warn.push(`Mục lạ “${h[2]}” được giữ trong nhóm Mục riêng`); const t0 = h[2]; put = t => { if (t) g.extra.push({ section: "", title: t0, text: t }); }; }
+      else if (h[1].length > 2){ const t0 = h[2], s0 = section; put = t => g.extra.push({ section: s0, title: t0, text: t }); }
+    }
+    flush();
+    return { gdd: g, hits };
+  }
+  /* Nhận mọi file .md do 3 bảng xuất ra; trả về phần nào có trong file */
+  function parse(text){
+    const src = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(HINT, ""), warnings = [], res = { title: "", warnings };
+    const fm = src.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/), fmText = fm ? fm[1] : "";
+    const get = k => { const m = fmText.match(new RegExp("^" + k + "\\s*:\\s*(.+)$", "m")); return m ? readString(m[1]) : ""; };
+    res.title = get("game");
+    if (/^mechanics_blueprint\s*:/m.test(fmText)){ res.mechanics = CraftStore.normalizeMechanics(parseLegacyMechanics(fmText)); return res; }
+    const parts = { gdd: [], mechanics: [], narrative: [] };
+    const craft = get("craft");
+    let at = "gdd";
+    for (const l of src.slice(fm ? fm[0].length : 0).split("\n")){
+      if (/^#\s+Mechanics Crafting\b/i.test(l)){ at = "mechanics"; res.hasM = true; continue; }
+      if (/^#\s+Narrative Crafting\b/i.test(l)){ at = "narrative"; res.hasN = true; continue; }
+      const g = l.match(/^#\s+GDD\s*·\s*(.*)$/);
+      if (g){ at = "gdd"; res.hasG = true; if (!res.title) res.title = g[1].trim(); continue; }
+      parts[at].push(l);
+    }
+    if (res.hasM) res.mechanics = CraftStore.normalizeMechanics(parseMechanics(parts.mechanics, warnings));
+    if (res.hasN) res.narrative = parseNarrative(parts.narrative, warnings);
+    if (craft !== "mechanics" && craft !== "narrative"){
+      const own = [], r = parseGdd(parts.gdd, own);
+      if (res.hasG || craft === "gdd" || r.hits >= 2){
+        warnings.push(...own);
+        const ids = new Set(GDD_FIELDS.map(f => f.id));
+        r.gdd.na = (fmText.match(/^not_applicable\s*:\s*\[(.*)\]/m)?.[1] || "").split(",").map(s => s.trim()).filter(x => ids.has(x));
+        if (r.gdd.fields.title){ if (!res.title) res.title = r.gdd.fields.title.split("\n")[0]; delete r.gdd.fields.title; }
+        res.gdd = CraftStore.normalizeGdd(r.gdd);
+      }
+    }
+    return res;
+  }
+  return { build, template, parse, fileName, TYPE_LABEL, clean };
+})();
+
+/* =========================================================
    MECHANICS ASSEMBLY BOARD (Kho Cơ chế Nguyên tử & Bàn Lắp ghép)
    Nguồn chân lý đọc Read-Only từ Vault:
    - 10-Atoms/12-Atomic-Mechanics/mechanics-catalog.md (```json mechanics-catalog)
@@ -4858,13 +5648,12 @@ const MechanicsBoard = (() => {
     { id:"blank", label:"+ Game mới trống", title:"Ý tưởng Game mới (Chưa đặt tên)", core:[], support:[], tech:[] }
   ];
 
-  const STORAGE_KEY = "ks-mechanics-board-v1";
   const mb = {
     search: "",
     category: "Tất cả",
     selectedId: "MEC-01",
-    activePreset: "hollow-knight",
-    gameTitle: "Hollow Knight (Phân rã mẫu)",
+    activePreset: null,
+    gameTitle: "",
     briefText: "",
     briefMda: ZERO_MDA(),
     autoSortMatch: true,
@@ -4872,7 +5661,8 @@ const MechanicsBoard = (() => {
     ceilingMode: "off",
     limits: { core: 2, support: 4, tech: 2, budget: 12 },
     blockMsg: "",
-    board: { core: ["MEC-01", "MEC-04"], support: ["MEC-02", "MEC-03", "MEC-07", "MEC-08"], tech: [] },
+    board: { core: [], support: [], tech: [] },
+    rev: 0,
     initialized: false
   };
 
@@ -4914,31 +5704,19 @@ const MechanicsBoard = (() => {
     return { raw: sums, norm, count: weighted.length };
   }
 
+  /* Dữ liệu nằm trong dự án đang mở của CraftStore; mb chỉ là bản làm việc */
   function loadSaved() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const d = JSON.parse(raw);
-      if (d && d.board && Array.isArray(d.board.core)) {
-        mb.board = { core: d.board.core, support: d.board.support || [], tech: d.board.tech || [] };
-        if (d.gameTitle) mb.gameTitle = d.gameTitle;
-        if (typeof d.briefText === "string") mb.briefText = d.briefText;
-        if (d.briefMda) mb.briefMda = { ...ZERO_MDA(), ...d.briefMda };
-        if (typeof d.autoSortMatch === "boolean") mb.autoSortMatch = d.autoSortMatch;
-        if (d.ceilingMode) mb.ceilingMode = d.ceilingMode;
-        if (d.limits) Object.assign(mb.limits, d.limits);
-        mb.activePreset = d.activePreset ?? null;
-      }
-    } catch {}
+    if (mb.rev === CraftStore.rev()) return;
+    const p = CraftStore.project(), d = JSON.parse(JSON.stringify(p.mechanics));
+    Object.assign(mb, d, { gameTitle: p.title, briefMda: { ...ZERO_MDA(), ...d.briefMda }, blockMsg: "", rev: CraftStore.rev() });
   }
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        board: mb.board, gameTitle: mb.gameTitle,
-        briefText: mb.briefText, briefMda: mb.briefMda, autoSortMatch: mb.autoSortMatch,
-        ceilingMode: mb.ceilingMode, limits: mb.limits, activePreset: mb.activePreset
-      }));
-    } catch {}
+  function saveState(key) {
+    const p = CraftStore.project();
+    p.title = mb.gameTitle;
+    p.mechanics = CraftStore.normalizeMechanics(JSON.parse(JSON.stringify(mb)));
+    CraftStore.commit(key ? "mec:" + key : "");
+    mb.rev = CraftStore.rev();
+    Craft.refreshStatus();
   }
 
   function getCatalog() {
@@ -4998,19 +5776,18 @@ const MechanicsBoard = (() => {
 
   function ensureShell() {
     const root = $("#view-mechanics");
-    if (!root || mb.initialized) return;
     loadSaved();
+    if (!root || mb.initialized) return;
     mb.initialized = true;
     root.innerHTML = `
       <div class="mb-head-bar">
         <div class="mb-head-left">
-          <strong style="font-family:var(--font-display,sans-serif);letter-spacing:.04em;text-transform:uppercase">⚙ Bảng Mô tả &amp; Lắp ghép Cơ chế Game</strong>
+          <strong style="font-family:var(--font-display,sans-serif);letter-spacing:.04em;text-transform:uppercase">⚙ Mechanics Crafting</strong>
           <span class="mb-pill" title="Kho cơ chế đọc Read-Only từ 10-Atoms/12-Atomic-Mechanics/mechanics-catalog.md">🔒 Kho Cơ chế: Chỉ chủ Vault thêm mới</span>
         </div>
         <div class="mb-head-actions">
           <button type="button" id="mbOpenCatalogNote">📄 Xem file Kho Cơ chế</button>
           <button type="button" id="mbClearBoard">Làm trống bảng</button>
-          <button type="button" id="mbExportBtn" class="primary">Xuất Blueprint (MD)</button>
         </div>
       </div>
       <div class="mb-shell">
@@ -5167,8 +5944,8 @@ const MechanicsBoard = (() => {
 
     // Wire static controls once
     $("#mbSearch").addEventListener("input", e => { mb.search = e.target.value; render(); });
-    $("#mbGameTitle").addEventListener("input", e => { mb.gameTitle = e.target.value; saveState(); });
-    $("#mbBriefText").addEventListener("input", e => { mb.briefText = e.target.value; saveState(); });
+    $("#mbGameTitle").addEventListener("input", e => { mb.gameTitle = e.target.value; saveState("title"); });
+    $("#mbBriefText").addEventListener("input", e => { mb.briefText = e.target.value; saveState("brief"); });
     $("#mbAutoSortMatch").addEventListener("change", e => { mb.autoSortMatch = e.target.checked; saveState(); render(); });
     $("#mbResetBrief").addEventListener("click", () => {
       mb.briefText = "";
@@ -5185,7 +5962,6 @@ const MechanicsBoard = (() => {
     $("#mbClearBoard").addEventListener("click", () => {
       mb.board = { core: [], support: [], tech: [] };
       mb.activePreset = "blank";
-      mb.gameTitle = "Ý tưởng Game mới";
       mb.blockMsg = "";
       saveState();
       render();
@@ -5207,21 +5983,6 @@ const MechanicsBoard = (() => {
         const id = e.dataTransfer.getData("text/plain");
         if (id) addToBoard(id, zone.dataset.tier);
       });
-    });
-
-    const modal = $("#mbExportModal");
-    $("#mbExportBtn").addEventListener("click", () => {
-      $("#mbExportPreview").textContent = buildExportMarkdown();
-      modal.classList.add("open");
-    });
-    $("#mbCloseModal").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
-    $("#mbCopyExport").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText($("#mbExportPreview").textContent);
-        $("#mbCopyExport").textContent = "Đã sao chép ✓";
-        setTimeout(() => $("#mbCopyExport").textContent = "Sao chép vào Clipboard", 1500);
-      } catch {}
     });
   }
 
@@ -5293,46 +6054,13 @@ const MechanicsBoard = (() => {
     const p = PRESETS.find(x => x.id === pid);
     if (!p) return;
     mb.activePreset = p.id;
-    mb.gameTitle = p.title;
+    // Chỉ đổi tên khi dự án chưa có tên riêng, để nạp mẫu không xóa tên game của bạn
+    if (!mb.gameTitle.trim() || mb.gameTitle === CraftStore.DEFAULT_TITLE || PRESETS.some(x => x.title === mb.gameTitle)) mb.gameTitle = p.title;
     mb.blockMsg = "";
     mb.board = { core: [...p.core], support: [...p.support], tech: [...p.tech] };
     mb.selectedId = p.core[0] || p.support[0] || p.tech[0] || "MEC-01";
     saveState();
     render();
-  }
-
-  function buildExportMarkdown() {
-    const cat = getCatalog();
-    const byId = Object.fromEntries(cat.map(m => [m.id, m]));
-    const title = (mb.gameTitle || "Untitled Game").trim();
-    const brief = (mb.briefText || "").trim();
-    const activeTargets = MDA_ALL.filter(a => (mb.briefMda[a.key] || 0) > 0)
-      .map(a => `${a.key}: ${mb.briefMda[a.key]}`);
-    const fmt = ids => ids.length
-      ? ids.filter(id => byId[id]).map(id => {
-          const m = byId[id];
-          return `  - "${m.id}: ${m.name} (${m.viName})" # [[${m.historyNote}|${m.historyLabel}]]`;
-        }).join("\n")
-      : "  []";
-    return `---
-game: "${title}"
-brief: "${brief.replace(/"/g, '\\"')}"
-mda_target: { ${activeTargets.join(", ")} }
-mechanics_blueprint:
-  scope: "Mechanics + Tech Enablers (Excluded: Story, Aesthetics)"
-  core_pillars:
-${fmt(mb.board.core)}
-  supporting:
-${fmt(mb.board.support)}
-  tech_enablers:
-${fmt(mb.board.tech)}
----
-
-## ⚙ Bản rã Cơ chế: ${title}
-${brief ? `> **Game Design Brief:** ${brief}\n\n` : ""}${activeTargets.length ? `- **Điểm neo MDA:** ${activeTargets.join(" · ")}\n` : ""}- **Cơ chế Chính (${mb.board.core.length}):** ${mb.board.core.map(id => byId[id]?.name || id).join(", ") || "—"}
-- **Cơ chế Bổ trợ (${mb.board.support.length}):** ${mb.board.support.map(id => byId[id]?.name || id).join(", ") || "—"}
-- **Nền tảng Công nghệ (${mb.board.tech.length}):** ${mb.board.tech.map(id => byId[id]?.name || id).join(", ") || "—"}
-`;
   }
 
   function render() {
@@ -5490,13 +6218,18 @@ ${brief ? `> **Game Design Brief:** ${brief}\n\n` : ""}${activeTargets.length ? 
     // 6. Three Tiers
     for (const tier of ["core", "support", "tech"]) {
       const grid = $(`#mbZone-${tier}`);
-      const ids = mb.board[tier].filter(id => byId[id]);
+      const ids = mb.board[tier];
       if (!ids.length) {
         grid.innerHTML = `<div class="mb-slot-empty">Kéo thả cơ chế vào tầng này hoặc bấm <b>+ Lắp</b> từ Kho bên trái</div>`;
         continue;
       }
       grid.innerHTML = ids.map(id => {
         const m = byId[id];
+        if (!m) return `
+          <div class="mb-placed" data-id="${esc(id)}">
+            <div class="mb-placed-top"><span class="mb-placed-name">${esc(id)}</span><button type="button" class="mb-btn-x" data-remove="${esc(id)}" title="Gỡ khỏi bảng">✕</button></div>
+            <div class="mb-placed-origin">Không có trong Kho Cơ chế hiện tại</div>
+          </div>`;
         return `
           <div class="mb-placed" draggable="true" data-id="${esc(m.id)}">
             <div class="mb-placed-top">
@@ -5608,7 +6341,907 @@ ${brief ? `> **Game Design Brief:** ${brief}\n\n` : ""}${activeTargets.length ? 
     }
   }
 
-  return { getCatalog, render };
+  return { getCatalog, render, MDA_KEYS: MDA_ALL.map(a => a.key) };
+})();
+
+/* =========================================================
+   CRAFT BAR · điều hướng cha – con, chọn dự án, hoàn tác, import / export
+   ========================================================= */
+const Craft = (() => {
+  const VIEWS = { gdd: "GDD Crafting", mechanics: "Mechanics Crafting", narrative: "Narrative Crafting" };
+  const isCraftView = () => !!VIEWS[state.view];
+  const toast = msg => InputNav.toast(msg);
+  const modal = () => $("#mbExportModal");
+  const closeModal = () => modal().classList.remove("open");
+
+  function openModal(title, html){
+    $("#craftModalTitle").textContent = title;
+    $("#craftModalBody").innerHTML = html;
+    modal().classList.add("open");
+  }
+  function renderBar(){
+    const bar = $("#craftBar"), on = isCraftView();
+    bar.classList.toggle("show", on);
+    document.body.classList.toggle("craft-view", on);
+    if (!on) return;
+    if (!bar.firstChild){
+      bar.innerHTML = `
+        <nav class="cr-nav" aria-label="Các bảng Crafting">
+          <button type="button" class="cr-step" data-go="gdd">📘 GDD Crafting</button><span class="cr-sep">▸</span>
+          <button type="button" class="cr-step" data-go="mechanics">⚙ Mechanics</button>
+          <button type="button" class="cr-step" data-go="narrative">📖 Narrative</button>
+        </nav>
+        <div class="cr-proj">
+          <select id="craftProject" aria-label="Chọn dự án game" title="Mỗi dự án gồm đủ GDD, Mechanics và Narrative"></select>
+          <button type="button" id="craftNew" title="Tạo dự án trống">+ Dự án</button>
+          <button type="button" id="craftDelete" title="Xóa dự án đang mở" aria-label="Xóa dự án đang mở">🗑</button>
+        </div>
+        <div class="cr-tools">
+          <span class="cr-save" id="craftSave" role="status"></span>
+          <button type="button" id="craftUndo" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">↶</button>
+          <button type="button" id="craftRedo" title="Làm lại (Ctrl+Y)" aria-label="Làm lại">↷</button>
+          <button type="button" id="craftTemplate">Template .md</button>
+          <button type="button" id="craftImport">Import .md</button>
+          <button type="button" id="craftExport" class="primary">Export .md</button>
+        </div>`;
+      bar.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) switchView(b.dataset.go); });
+      $("#craftProject").onchange = e => { CraftStore.select(e.target.value); renderAll(); };
+      $("#craftNew").onclick = () => { CraftStore.add({ title: "" }); switchView("gdd"); GddBoard.focusTitle(); toast("Đã tạo dự án mới"); };
+      $("#craftDelete").onclick = askDelete;
+      $("#craftUndo").onclick = undo;
+      $("#craftRedo").onclick = redo;
+      $("#craftTemplate").onclick = () => download(CraftIO.template(state.view), `template-${state.view}.md`);
+      $("#craftImport").onclick = openImport;
+      $("#craftExport").onclick = openExport;
+    }
+    const p = CraftStore.project();
+    bar.querySelectorAll("[data-go]").forEach(b => b.dataset.go === state.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    $("#craftTemplate").title = `Tải template trống của ${VIEWS[state.view]}, điền xong thì Import lại`;
+    $("#craftProject").innerHTML = CraftStore.list().map(x => `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.title.trim() || "(chưa đặt tên)")}</option>`).join("");
+    refreshStatus();
+  }
+  function refreshStatus(){
+    if (!$("#craftUndo")) return;
+    $("#craftUndo").disabled = !CraftStore.canUndo();
+    $("#craftRedo").disabled = !CraftStore.canRedo();
+    const err = CraftStore.error(), el = $("#craftSave");
+    el.classList.toggle("err", !!err);
+    el.textContent = err ? "⚠ " + err : "Tự lưu trên trình duyệt này";
+    const opt = $("#craftProject").selectedOptions[0], t = CraftStore.project().title.trim() || "(chưa đặt tên)";
+    if (opt && opt.textContent !== t) opt.textContent = t;
+  }
+  function undo(){ if (CraftStore.undo()) { renderAll(); toast("Đã hoàn tác"); } }
+  function redo(){ if (CraftStore.redo()) { renderAll(); toast("Đã làm lại"); } }
+
+  function askDelete(){
+    const p = CraftStore.project();
+    openModal("Xóa dự án?", `
+      <p style="margin:0;font-size:13.5px;line-height:1.5">Xóa <b>${esc(p.title.trim() || "(chưa đặt tên)")}</b> gồm cả GDD, Mechanics và Narrative. Bước này <b>không hoàn tác được</b>. Nếu còn phân vân, hãy Export trước.</p>
+      <div class="cr-modal-row"><button type="button" id="crNo">Giữ lại</button><button type="button" id="crYes" class="primary">Xóa dự án</button></div>`);
+    $("#crNo").onclick = closeModal;
+    $("#crYes").onclick = () => { CraftStore.removeActive(); closeModal(); renderAll(); toast("Đã xóa dự án"); };
+  }
+
+  // ---------- Export ----------
+  function download(text, name){
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Đã tải " + name);
+  }
+  function openExport(){
+    const kind = state.view, p = CraftStore.project(), isGdd = kind === "gdd";
+    openModal("Export " + VIEWS[kind], `
+      ${isGdd ? `<label class="toggle" style="margin-bottom:8px"><input type="checkbox" id="crBundle" checked> Kèm cả Mechanics và Narrative trong cùng file</label>` : ""}
+      <pre id="mbExportPreview"></pre>
+      <p class="mb-panel-sub" style="margin:8px 0 0">Sửa file trong Obsidian rồi Import lại được. Giữ nguyên mã trong ngoặc cuối dòng như <code>(e1)</code>. Repo vault đang công khai, nên file đặt trong vault sẽ lên web khi push; muốn giữ riêng thì để ở <code>_staging/</code>.</p>
+      <div class="cr-modal-row"><button type="button" id="mbCopyExport">Sao chép</button><button type="button" id="crDownload" class="primary">Tải ${esc(CraftIO.fileName(kind, p))}</button></div>`);
+    const pre = $("#mbExportPreview");
+    const fill = () => { pre.textContent = CraftIO.build(kind, p, { bundle: isGdd && $("#crBundle").checked }); };
+    if (isGdd) $("#crBundle").onchange = fill;
+    fill();
+    $("#mbCopyExport").onclick = async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); toast("Đã sao chép Markdown"); }
+      catch (e) { getSelection().selectAllChildren(pre); toast("Trình duyệt chặn sao chép. Đã bôi đen, bấm Ctrl+C"); }
+    };
+    $("#crDownload").onclick = () => download(pre.textContent, CraftIO.fileName(kind, p));
+  }
+
+  // ---------- Import: luôn xem trước rồi mới ghi ----------
+  function openImport(){
+    const kind = state.view;
+    openModal("Import vào " + VIEWS[kind], `
+      <div class="cr-drop" id="crDrop">Kéo file <b>.md</b> vào đây hoặc <button type="button" id="crPick">Chọn file</button>
+        <input type="file" id="crFile" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></div>
+      <textarea class="cr-paste" id="crPaste" placeholder="…hoặc dán nội dung Markdown" aria-label="Dán nội dung Markdown"></textarea>
+      <div class="cr-report" id="crReport" role="status"></div>
+      <div class="cr-modal-row" id="crGo"></div>`);
+    const ta = $("#crPaste"), drop = $("#crDrop");
+    const read = async f => {
+      if (!f) return;
+      if (f.size > 2e6) { $("#crReport").innerHTML = `<span class="bad">File lớn hơn 2 MB, không giống file do Crafting xuất ra.</span>`; $("#crGo").innerHTML = ""; return; }
+      ta.value = await f.text(); check(kind, ta.value);
+    };
+    $("#crPick").onclick = () => $("#crFile").click();
+    $("#crFile").onchange = e => read(e.target.files[0]);
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); read(e.dataTransfer.files[0]); };
+    ta.oninput = () => check(kind, ta.value);
+  }
+  function check(kind, text){
+    const rep = $("#crReport"), go = $("#crGo");
+    rep.innerHTML = go.innerHTML = "";
+    if (!text.trim()) return;
+    let r;
+    try { r = CraftIO.parse(text); } catch (e) { console.error(e); rep.innerHTML = `<span class="bad">Không đọc được file này: ${esc(e.message)}</span>`; return; }
+    const has = Object.keys(VIEWS).filter(k => r[k]);
+    if (!has.length){ rep.innerHTML = `<span class="bad">Không nhận ra nội dung. File cần có một trong các tiêu đề <code># GDD · …</code>, <code># Mechanics Crafting</code>, <code># Narrative Crafting</code>.</span>`; return; }
+    const lines = [];
+    if (r.gdd) lines.push(`GDD: ${Object.keys(r.gdd.fields).length} mục đã điền${r.gdd.extra.length ? `, ${r.gdd.extra.length} mục riêng` : ""}`);
+    if (r.mechanics){
+      const ids = Object.values(r.mechanics.board).flat(), known = new Set(MechanicsBoard.getCatalog().map(m => m.id)), miss = ids.filter(i => !known.has(i));
+      lines.push(`Mechanics: ${ids.length} cơ chế`);
+      if (miss.length) r.warnings.push(`${miss.length} cơ chế không có trong Kho hiện tại (${miss.join(", ")}), vẫn được giữ trên bảng`);
+    }
+    if (r.narrative) lines.push(`Narrative: ${Object.keys(r.narrative.events).length} tình tiết, ${r.narrative.lines.fabula.acts.length} Act Fabula, ${r.narrative.lines.syuzhet.acts.length} Act Syuzhet`);
+    rep.innerHTML = `<b>${esc(r.title || "(file không ghi tên game)")}</b><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}${r.warnings.map(w => `<li class="warn">${esc(w)}</li>`).join("")}</ul>`;
+    // Ở bảng con chỉ thay phần của bảng đó; ở GDD thay mọi phần có trong file
+    const parts = kind === "gdd" ? has : has.filter(k => k === kind);
+    const cur = CraftStore.project().title.trim() || "(chưa đặt tên)";
+    if (!parts.length) rep.innerHTML += `<p class="warn">File này không có phần ${esc(VIEWS[kind])}. Bạn vẫn có thể tạo dự án mới từ file.</p>`;
+    go.innerHTML = `${parts.length ? `<button type="button" id="crReplace" title="Hoàn tác được bằng Ctrl+Z">Thay ${esc(parts.map(k => VIEWS[k].replace(" Crafting", "")).join(" + "))} của “${esc(cur)}”</button>` : ""}
+      <button type="button" id="crCreate" class="primary">Tạo dự án mới</button>`;
+    $("#crCreate").onclick = () => {
+      CraftStore.add({ title: r.title || "Game nhập từ file", gdd: r.gdd, mechanics: r.mechanics, narrative: r.narrative });
+      closeModal();
+      if (!r[kind]) switchView(has[0]); else renderAll();
+      toast("Đã nhập thành dự án mới");
+    };
+    if (parts.length) $("#crReplace").onclick = () => {
+      const p = CraftStore.project();
+      for (const k of parts) p[k] = r[k];
+      if (kind === "gdd" && r.title) p.title = r.title;
+      CraftStore.commit(); closeModal(); renderAll();
+      toast("Đã nhập. Ctrl+Z để quay lại bản cũ");
+    };
+  }
+
+  document.addEventListener("keydown", e => {
+    if (!isCraftView() || !(e.ctrlKey || e.metaKey) || e.altKey || modal().classList.contains("open")) return;
+    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "") && document.activeElement.type !== "checkbox") return; // đang gõ: để trình duyệt tự hoàn tác chữ
+    const k = e.key.toLowerCase();
+    if (k === "z" && !e.shiftKey){ e.preventDefault(); undo(); }
+    else if (k === "y" || (k === "z" && e.shiftKey)){ e.preventDefault(); redo(); }
+  });
+  $("#mbCloseModal").addEventListener("click", closeModal);
+  modal().addEventListener("click", e => { if (e.target === modal()) closeModal(); });
+
+  return { VIEWS, isCraftView, renderBar, refreshStatus, toast };
+})();
+
+/* =========================================================
+   GDD CRAFTING · bảng cha: mở 2 bảng con và điền khung GDD
+   ========================================================= */
+const GddBoard = (() => {
+  const ui = { section: "packaging", mode: "fill", coreOnly: true };
+  let drawn = "";
+  const filled = (p, f) => {
+    if (f.id === "title") return !!p.title.trim();
+    if (CraftIO.clean(p.gdd.fields[f.id])) return true;
+    if (f.id === "primary-mechanics") return p.mechanics.board.core.length > 0;
+    if (f.id === "secondary-mechanics") return p.mechanics.board.support.length > 0;
+    if (f.id === "narrative") return Object.keys(p.narrative.events).length > 0;
+    return false;
+  };
+  const isNa = (p, f) => p.gdd.na.includes(f.id);
+  const visible = (p, s) => s.fields.filter(f => !ui.coreOnly || f.core || filled(p, f));
+  const extras = (p, sid) => p.gdd.extra.filter(x => x.section === sid || (sid === "technical-requirements" && !GDD_TEMPLATE.sections.some(s => s.id === x.section)));
+
+  function mecNames(p, tier){
+    const byId = Object.fromEntries(MechanicsBoard.getCatalog().map(m => [m.id, m]));
+    return p.mechanics.board[tier].map(id => byId[id]?.name || id);
+  }
+  function narrativeStat(p){
+    const ev = Object.values(p.narrative.events), c = t => ev.filter(e => e.type === t).length;
+    return { total: ev.length, acts: p.narrative.lines.syuzhet.acts.length, text: `${ev.length} tình tiết (${c("canon")} canon, ${c("noncanon")} non-canon, ${c("twist")} plot twist)` };
+  }
+  /* Dữ liệu sống từ bảng con: chỉ đọc, để không phải nhập một thứ ở hai nơi */
+  function live(p, id){
+    const tier = { "primary-mechanics": "core", "secondary-mechanics": "support", systems: "tech" }[id];
+    if (tier){ const n = mecNames(p, tier); return { go: "mechanics", text: n.length ? n.join(", ") : "Chưa có cơ chế nào ở tầng này" , has: n.length > 0 }; }
+    if (id === "narrative"){ const s = narrativeStat(p); return { go: "narrative", text: s.total ? `${s.acts} Act, ${s.text}` : "Chưa có tình tiết nào", has: s.total > 0 }; }
+    if (id === "player-experience"){ const m = Object.entries(p.mechanics.briefMda).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}/2`); return m.length ? { go: "mechanics", text: "Điểm neo MDA: " + m.join(", "), has: true } : null; }
+    return null;
+  }
+  const liveHtml = (p, id) => { const l = live(p, id); return l ? `<div class="gd-live"><span><b>Từ ${l.go === "mechanics" ? "Mechanics" : "Narrative"}:</b> ${esc(l.text)}</span><button type="button" data-open-board="${l.go}">Mở</button></div>` : ""; };
+
+  function kidsHtml(p){
+    const b = p.mechanics.board, s = narrativeStat(p), total = b.core.length + b.support.length + b.tech.length;
+    return `
+      <div class="gd-kid mec"><div><h3>⚙ Mechanics Crafting</h3><p>${total ? `${b.core.length} chính, ${b.support.length} bổ trợ, ${b.tech.length} công nghệ` : "Lắp các cơ chế từ Kho thành bộ khung lối chơi"}</p></div>
+        <button type="button" class="primary" data-open-board="mechanics">Mở</button></div>
+      <div class="gd-kid nar"><div><h3>📖 Narrative Crafting</h3><p>${s.total ? `${s.acts} Act, ${s.text}` : "Kéo thả tình tiết vào các Act trên hai line Fabula và Syuzhet"}</p></div>
+        <button type="button" class="primary" data-open-board="narrative">Mở</button></div>`;
+  }
+  function progress(p){
+    const core = GDD_FIELDS.filter(f => f.core && !isNa(p, f)), done = core.filter(f => filled(p, f)).length;
+    return { done, total: core.length };
+  }
+  function secCount(p, s){
+    const f = visible(p, s).filter(x => !isNa(p, x));
+    return `${f.filter(x => filled(p, x)).length}/${f.length}`;
+  }
+  function fieldHtml(p, f){
+    const na = isNa(p, f), val = f.id === "title" ? p.title : (p.gdd.fields[f.id] || "");
+    return `<div class="gd-field ${na ? "na" : ""}">
+      <div class="gd-field-head"><label for="gd-${f.id}">${esc(f.vi)}${f.core ? ` <span class="gd-star" title="Mục cốt lõi">★</span>` : ""}</label>${f.en !== f.vi ? `<small>${esc(f.en)}</small>` : ""}
+        ${f.id === "title" ? "" : `<button type="button" class="gd-mini" data-na="${f.id}" title="Game này không có phần đó">${na ? "Dùng lại mục này" : "Không áp dụng"}</button>`}</div>
+      <p class="gd-hint" id="gdh-${f.id}">${esc(f.hint)}</p>${liveHtml(p, f.id)}
+      ${f.id === "title" || f.id === "tagline"
+        ? `<input class="gd-input" type="text" id="gd-${f.id}" data-field="${f.id}" value="${esc(val)}" aria-describedby="gdh-${f.id}">`
+        : `<textarea class="gd-input" id="gd-${f.id}" data-field="${f.id}" rows="3" aria-describedby="gdh-${f.id}">${esc(val)}</textarea>`}
+    </div>`;
+  }
+  function extraHtml(p, x){
+    const i = p.gdd.extra.indexOf(x);
+    return `<div class="gd-field"><div class="gd-field-head"><input class="gd-input" style="width:auto;flex:1;font-weight:700" type="text" data-extra-title="${i}" value="${esc(x.title)}" aria-label="Tên mục riêng">
+      <button type="button" class="gd-mini" data-extra-del="${i}">Xóa mục</button></div>
+      <textarea class="gd-input" style="margin-top:6px" rows="3" data-extra="${i}" aria-label="${esc(x.title)}">${esc(x.text)}</textarea></div>`;
+  }
+  function fillHtml(p){
+    const S = GDD_TEMPLATE.sections, i = Math.max(0, S.findIndex(s => s.id === ui.section)), s = S[i];
+    const shown = visible(p, s), hidden = s.fields.length - shown.length;
+    return `<div class="gd-shell">
+      <nav class="gd-secs" aria-label="Các phần của GDD">${S.map(x => `<button type="button" class="gd-sec ${x.id === s.id ? "active" : ""}" data-sec="${x.id}">${esc(x.vi)}<span>${secCount(p, x)}</span></button>`).join("")}</nav>
+      <section class="gd-form"><h2>${esc(s.vi)}</h2><small class="mb-panel-sub">${esc(s.en)}</small>
+        ${shown.map(f => fieldHtml(p, f)).join("") || `<p class="gd-hint" style="margin-top:14px">Phần này không có mục cốt lõi. Bỏ qua cũng được, hoặc mở các mục nâng cao bên dưới.</p>`}
+        ${extras(p, s.id).map(x => extraHtml(p, x)).join("")}
+        <div class="nb-acts">${hidden ? `<button type="button" id="gdMore">Hiện thêm ${hidden} mục nâng cao</button>` : ""}<button type="button" id="gdExtra">+ Mục riêng</button></div>
+        <div class="gd-foot"><button type="button" data-sec="${S[i - 1]?.id || ""}" ${i ? "" : "disabled"}>← ${esc(S[i - 1]?.vi || "Phần trước")}</button>
+          <button type="button" data-sec="${S[i + 1]?.id || ""}" ${S[i + 1] ? "" : "disabled"}>${esc(S[i + 1]?.vi || "Hết")} →</button></div>
+      </section></div>`;
+  }
+  function overviewHtml(p){
+    const cards = GDD_TEMPLATE.sections.map(s => {
+      const rows = s.fields.filter(f => !isNa(p, f) && f.id !== "title").map(f => {
+        const l = live(p, f.id), t = [l?.has ? l.text : "", CraftIO.clean(p.gdd.fields[f.id])].filter(Boolean).join("\n");
+        return t ? `<h4>${esc(f.vi)}</h4><p>${esc(t)}</p>` : "";
+      }).join("") + extras(p, s.id).map(x => `<h4>${esc(x.title)}</h4><p>${esc(x.text)}</p>`).join("");
+      return rows ? `<article class="gd-card"><h3>${esc(s.vi)}</h3>${rows}</article>` : "";
+    }).join("");
+    const missing = GDD_FIELDS.filter(f => f.core && !isNa(p, f) && !filled(p, f));
+    return `<h2 style="margin:0 0 12px;font-size:22px">${esc(p.title.trim() || "(chưa đặt tên)")}</h2>
+      ${cards ? `<div class="gd-over">${cards}</div>` : `<div class="empty">Chưa có gì để xem. Quay lại tab Điền và bắt đầu từ tên game.</div>`}
+      ${missing.length ? `<div class="gd-card" style="margin-top:4px"><h3>Còn thiếu ${missing.length} mục cốt lõi</h3><div class="nb-acts" style="margin-top:0">${missing.map(f => `<button type="button" class="gd-sec-btn" data-sec="${f.section}" data-focus="${f.id}">${esc(f.vi)}</button>`).join("")}</div></div>` : ""}`;
+  }
+
+  function render(){
+    const root = $("#view-gdd"), p = CraftStore.project();
+    const key = [p.id, CraftStore.rev(), MechanicsBoard.getCatalog().length, JSON.stringify(ui)].join("|");
+    if (key === drawn && root.firstChild) return;      // không dựng lại form khi chỉ đổi giao diện hoặc tìm kiếm
+    drawn = key;
+    const g = progress(p);
+    root.innerHTML = `
+      <div class="gd-kids">${kidsHtml(p)}</div>
+      <div class="gd-bar">
+        <div class="gd-seg" role="group" aria-label="Chế độ xem"><button type="button" data-mode="fill" class="${ui.mode === "fill" ? "active" : ""}">Điền</button><button type="button" data-mode="over" class="${ui.mode === "over" ? "active" : ""}">Toàn cảnh</button></div>
+        <div class="gd-prog"><span id="gdProg">${g.done}/${g.total} mục cốt lõi</span><i><b id="gdProgBar" style="width:${g.total ? g.done / g.total * 100 : 0}%"></b></i></div>
+        ${ui.mode === "fill" ? `<label class="toggle"><input type="checkbox" id="gdCore" ${ui.coreOnly ? "checked" : ""}> Chỉ hiện mục cốt lõi ★</label>` : ""}
+      </div>
+      ${ui.mode === "fill" ? fillHtml(p) : overviewHtml(p)}
+      <p class="gd-credit">Khung mục: <a href="${GDD_TEMPLATE.video}" target="_blank" rel="noopener">${esc(GDD_TEMPLATE.credit)}</a>, tác giả cho phép dùng tự do.</p>`;
+  }
+  function refreshCounts(p){
+    const g = progress(p);
+    $("#gdProg").textContent = `${g.done}/${g.total} mục cốt lõi`;
+    $("#gdProgBar").style.width = (g.total ? g.done / g.total * 100 : 0) + "%";
+    document.querySelectorAll("#view-gdd .gd-secs .gd-sec").forEach(b => { b.lastElementChild.textContent = secCount(p, GDD_TEMPLATE.sections.find(s => s.id === b.dataset.sec)); });
+  }
+  function goSection(id, focusId){
+    ui.section = id; ui.mode = "fill"; render();
+    const el = focusId ? $("#gd-" + focusId) : null;
+    if (el) el.focus();
+    else if ($("#view-gdd .gd-shell").getBoundingClientRect().top < 0) $("#view-gdd .gd-shell").scrollIntoView({ block: "start" });
+  }
+
+  const root = $("#view-gdd");
+  root.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    const p = CraftStore.project(), d = t.dataset;
+    const save = () => { CraftStore.commit(); render(); Craft.refreshStatus(); };
+    if (d.openBoard) switchView(d.openBoard);
+    else if (d.mode){ ui.mode = d.mode; render(); }
+    else if (d.sec) goSection(d.sec, d.focus);
+    else if (d.na){ p.gdd.na = p.gdd.na.includes(d.na) ? p.gdd.na.filter(x => x !== d.na) : [...p.gdd.na, d.na]; save(); }
+    else if (t.id === "gdMore"){ ui.coreOnly = false; render(); }
+    else if (t.id === "gdExtra"){
+      p.gdd.extra.push({ section: ui.section, title: "Mục riêng", text: "" }); save();
+      const el = root.querySelector(`[data-extra-title="${p.gdd.extra.length - 1}"]`); el.focus(); el.select();
+    }
+    else if (d.extraDel){ p.gdd.extra.splice(Number(d.extraDel), 1); save(); Craft.toast("Đã xóa mục. Bấm ↶ để lấy lại"); }
+  });
+  root.addEventListener("change", e => { if (e.target.id === "gdCore"){ ui.coreOnly = e.target.checked; render(); } });
+  root.addEventListener("input", e => {
+    const d = e.target.dataset, p = CraftStore.project(), v = e.target.value;
+    if (d.field === "title") p.title = v;
+    else if (d.field){ if (v) p.gdd.fields[d.field] = v; else delete p.gdd.fields[d.field]; }
+    else if (d.extra !== undefined) p.gdd.extra[d.extra].text = v;
+    else if (d.extraTitle !== undefined) p.gdd.extra[d.extraTitle].title = v;
+    else return;
+    CraftStore.commit("gdd:" + (d.field || d.extra || "t" + d.extraTitle));
+    drawn = [p.id, CraftStore.rev(), MechanicsBoard.getCatalog().length, JSON.stringify(ui)].join("|");
+    refreshCounts(p); Craft.refreshStatus();
+  });
+
+  function focusTitle(){ ui.section = "packaging"; ui.mode = "fill"; render(); $("#gd-title")?.focus(); }
+  return { render, focusTitle };
+})();
+
+/* =========================================================
+   NARRATIVE CRAFTING · một câu chuyện, hai line kéo thả
+   - Mỗi tình tiết chỉ có MỘT bản ghi và có mặt trên cả 2 line: Fabula (thứ tự xảy ra) và Syuzhet (thứ tự được kể)
+   - Act là thư mục riêng của từng line. Plot twist có nhánh, Act có thể thuộc về một nhánh
+   ========================================================= */
+const NarrativeBoard = (() => {
+  const TYPES = {
+    canon: { icon: "◆", label: "Canon", tip: "Tình tiết chính, bỏ đi là truyện gãy" },
+    noncanon: { icon: "◇", label: "Non-canon", tip: "Tình tiết phụ, không ảnh hưởng nhiều tới mạch chính" },
+    twist: { icon: "⑂", label: "Plot twist", tip: "Điểm khiến cốt truyện rẽ nhánh" }
+  };
+  const LINES = {
+    fabula: { label: "Fabula", sub: "Thứ tự sự việc thật sự xảy ra", tray: "Chưa xếp thời điểm" },
+    syuzhet: { label: "Syuzhet", sub: "Thứ tự người chơi được kể", tray: "Chưa được kể" }
+  };
+  const other = ln => ln === "fabula" ? "syuzhet" : "fabula";
+  const ui = { sel: new Set(), line: "fabula", act: null, anchor: null };
+  let drag = null, menuEl = null, projectId = "", resizeObs = null;
+
+  const N = () => CraftStore.project().narrative;
+  const uid = (n, c) => c + n.seq++;
+  const findAct = id => { for (const ln of Object.keys(LINES)){ const a = N().lines[ln].acts.find(x => x.id === id); if (a) return { line: ln, act: a }; } return null; };
+  const boxOf = (n, ln, eid) => n.lines[ln].acts.find(a => a.items.includes(eid)) || null;
+  const twistOf = (n, bid) => Object.values(n.events).find(e => e.branches.some(b => b.id === bid)) || null;
+  const branchLabel = (n, bid) => twistOf(n, bid)?.branches.find(b => b.id === bid)?.label || "";
+
+  /* Đường nhánh từ trục chính tới một Act: [] là trục chính */
+  function pathOf(n, ln, bid, seen = new Set()){
+    if (!bid || seen.has(bid)) return [];
+    seen.add(bid);
+    const tw = twistOf(n, bid), box = tw && boxOf(n, ln, tw.id);
+    return [...pathOf(n, ln, box?.branch, seen), bid];
+  }
+  const compat = (a, b) => { const k = Math.min(a.length, b.length); for (let i = 0; i < k; i++) if (a[i] !== b[i]) return false; return true; };
+  /* Act không được nằm trong nhánh do chính tình tiết bên trong nó tạo ra */
+  const makesLoop = (n, ln, bid, eids) => { const path = pathOf(n, ln, bid); return eids.some(id => n.events[id].branches.some(b => path.includes(b.id))); };
+
+  function layout(n, ln){
+    const acts = n.lines[ln].acts, info = acts.map(a => ({ a, path: pathOf(n, ln, a.branch), col: 0, row: 0 })), rows = [""];
+    info.forEach((x, i) => { for (let j = 0; j < i; j++) if (compat(x.path, info[j].path)) x.col = Math.max(x.col, info[j].col + 1); });
+    for (const x of info) for (const b of x.path) if (!rows.includes(b)) rows.push(b);
+    for (const x of info) x.row = rows.indexOf(x.path[x.path.length - 1] || "");
+    const edges = [];
+    info.forEach((x, i) => {
+      for (let j = 0; j < i; j++){
+        const y = info[j];
+        if (y.a.end || y.col >= x.col || !compat(x.path, y.path)) continue;
+        // y còn một nhánh chưa có Act thì vẫn nối thẳng ra trục
+        const open = y.a.items.some(id => n.events[id].branches.some(b => !acts.some(a => a.branch === b.id)));
+        let direct = true;
+        for (let k = j + 1; k < i; k++){
+          const z = info[k];
+          if (!compat(z.path, x.path) || !compat(z.path, y.path) || z.col <= y.col || z.col >= x.col) continue;
+          if (open && z.path.length > y.path.length) continue;
+          direct = false; break;
+        }
+        if (direct) edges.push([y.a, x.a]);
+      }
+    });
+    return { info, edges, cols: Math.max(0, ...info.map(x => x.col + 1)) };
+  }
+  /* Thứ tự phẳng trên một line, kèm đường nhánh để so sánh hồi tưởng */
+  function flat(n, ln){
+    const out = new Map(); let i = 0;
+    for (const a of n.lines[ln].acts){ const path = pathOf(n, ln, a.branch); for (const id of a.items) out.set(id, { no: ++i, path }); }
+    return out;
+  }
+  function flashbacks(fab, syu){
+    const out = new Set(), told = [];
+    for (const [id, s] of syu){
+      const f = fab.get(id);
+      if (!f) continue;
+      if (told.some(t => t.f.no > f.no && compat(t.f.path, f.path) && compat(t.s.path, s.path))) out.add(id);
+      told.push({ f, s });
+    }
+    return out;
+  }
+
+  // ---------- Thao tác dữ liệu ----------
+  function done(msg){ CraftStore.commit(); render(); Craft.refreshStatus(); if (msg) Craft.toast(msg); }
+  const place = (n, ln, actId, ids, idx) => {
+    const L = n.lines[ln], dest = actId ? L.acts.find(a => a.id === actId).items : L.tray;
+    const before = idx == null ? dest.length : idx, at = before - dest.slice(0, before).filter(id => ids.includes(id)).length;
+    for (const a of L.acts) a.items = a.items.filter(id => !ids.includes(id));
+    L.tray = L.tray.filter(id => !ids.includes(id));
+    (actId ? L.acts.find(a => a.id === actId).items : L.tray).splice(at, 0, ...ids);
+  };
+  function moveEvents(ids, ln, actId, idx){
+    const n = N(), act = actId && n.lines[ln].acts.find(a => a.id === actId);
+    if (act && makesLoop(n, ln, act.branch, ids)){ Craft.toast("Không được: plot twist không thể nằm trong nhánh do chính nó tạo ra"); return false; }
+    place(n, ln, actId, ids, idx);
+    done(); return true;
+  }
+  function newBranches(n){ return ["Nhánh A", "Nhánh B"].map(label => ({ id: uid(n, "b"), label })); }
+  function addEvent(type, ln, actId, idx){
+    const n = N(), id = uid(n, "e");
+    n.events[id] = { id, type, title: type === "twist" ? "Plot twist mới" : "Tình tiết mới", note: "", branches: type === "twist" ? newBranches(n) : [] };
+    n.lines[other(ln)].tray.push(id);
+    n.lines[ln].tray.push(id);
+    place(n, ln, actId, [id], idx);
+    if (actId){ const a = n.lines[ln].acts.find(x => x.id === actId); a.collapsed = false; }
+    ui.sel = new Set([id]); ui.line = ln; ui.act = null;
+    done(); focusTitle();
+  }
+  function addAct(ln, idx, branch = null, title){
+    const n = N(), L = n.lines[ln], id = uid(n, "a");
+    L.acts.splice(idx == null ? L.acts.length : idx, 0, { id, title: title || "Act " + (L.acts.length + 1), branch, end: false, collapsed: false, items: [] });
+    return id;
+  }
+  function addActUi(ln, idx){ ui.act = addAct(ln, idx); ui.sel.clear(); ui.line = ln; done(); focusTitle(); }
+  /* Mỗi nhánh chỉ cần một nút để có Act riêng, đặt ngay sau Act chứa plot twist (sau các nhánh anh em) */
+  function branchAct(ln, bid){
+    const n = N(), tw = twistOf(n, bid), box = boxOf(n, ln, tw.id);
+    if (!box){ Craft.toast(`Hãy xếp “${tw.title}” vào một Act của ${LINES[ln].label} trước`); return; }
+    const acts = n.lines[ln].acts, sib = tw.branches.map(b => b.id);
+    let i = acts.indexOf(box) + 1;
+    while (i < acts.length && pathOf(n, ln, acts[i].branch).some(b => sib.includes(b))) i++;
+    ui.act = addAct(ln, i, bid, branchLabel(n, bid)); ui.sel.clear(); ui.line = ln;
+    done(`Đã tạo Act cho nhánh “${branchLabel(n, bid)}”`);
+  }
+  function freeBranches(n, bids){ for (const L of Object.values(n.lines)) for (const a of L.acts) if (bids.includes(a.branch)) a.branch = null; }
+  function setType(ids, type){
+    const n = N();
+    for (const id of ids){
+      const e = n.events[id];
+      if (e.type === type) continue;
+      if (e.type === "twist"){ freeBranches(n, e.branches.map(b => b.id)); e.branches = []; }
+      e.type = type;
+      if (type === "twist") e.branches = newBranches(n);
+    }
+    done();
+  }
+  function removeEvents(ids){
+    const n = N();
+    for (const id of ids){
+      freeBranches(n, n.events[id].branches.map(b => b.id));
+      for (const L of Object.values(n.lines)){ L.tray = L.tray.filter(x => x !== id); for (const a of L.acts) a.items = a.items.filter(x => x !== id); }
+      delete n.events[id];
+    }
+    ui.sel.clear();
+    done(`Đã xóa ${ids.length} tình tiết. Ctrl+Z để lấy lại`);
+  }
+  function removeAct(id){
+    const f = findAct(id), L = N().lines[f.line], k = f.act.items.length;
+    L.tray.push(...f.act.items);
+    L.acts = L.acts.filter(a => a !== f.act);
+    ui.act = null;
+    done(k ? `Đã xóa Act, ${k} tình tiết chuyển về khay` : "Đã xóa Act");
+  }
+  function moveAct(id, idx){
+    const f = findAct(id), acts = N().lines[f.line].acts, from = acts.indexOf(f.act);
+    acts.splice(from, 1); acts.splice(idx > from ? idx - 1 : idx, 0, f.act);
+    done();
+  }
+  function copyFromFabula(){
+    const n = N();
+    n.lines.syuzhet = { acts: n.lines.fabula.acts.map(a => ({ ...a, id: uid(n, "a"), items: [...a.items] })), tray: [...n.lines.fabula.tray] };
+    ui.act = null;
+    done("Syuzhet đã theo đúng thứ tự Fabula. Giờ kéo để đổi cách kể");
+  }
+  function loadSample(){
+    const n = CraftStore.blankNarrative(), F = n.lines.fabula, S = n.lines.syuzhet;
+    const ev = (type, title, note) => { const id = uid(n, "e"); n.events[id] = { id, type, title, note, branches: [] }; return id; };
+    const a = ev("canon", "Người gác đèn tắt hải đăng", "Đêm bão, con tàu của em gái không về được."), b = ev("canon", "Làng dựng lại ngọn đèn", ""),
+      c = ev("noncanon", "Hội chợ cá đầu mùa", "Cho người chơi thở và nghe tin đồn."), d = ev("canon", "Lan nhận việc ở hải đăng", "Người chơi bắt đầu từ đây."),
+      t = ev("twist", "Nhật ký lộ ra ai đã tắt đèn", "Lan phải chọn."), e1 = ev("canon", "Cả làng biết sự thật", ""), e2 = ev("canon", "Lan giữ bí mật một mình", "");
+    n.events[t].branches = [{ id: uid(n, "b"), label: "Nói ra" }, { id: uid(n, "b"), label: "Giấu đi" }];
+    const [x, y] = n.events[t].branches;
+    F.acts[0].title = "Quá khứ"; F.acts[0].items = [a, b]; F.acts[1].title = "Hiện tại"; F.acts[1].items = [d, c, t];
+    S.acts[0].title = "Act 1 · Người mới"; S.acts[0].items = [d, c]; S.acts[1].title = "Act 2 · Cuốn nhật ký"; S.acts[1].items = [b, a, t];
+    for (const L of [F, S]){
+      const last = L.acts.pop();
+      L.acts.push({ ...last, title: "Kết · Nói ra", branch: x.id, end: true, items: [e1] }, { ...last, id: uid(n, "a"), title: "Kết · Giấu đi", branch: y.id, end: true, items: [e2] });
+    }
+    CraftStore.project().narrative = n;
+    done("Đã nạp ví dụ. Ctrl+Z để bỏ");
+  }
+
+  // ---------- Kiểm tra ----------
+  function checks(n){
+    const out = [], ev = Object.values(n.events), link = id => `<a data-pick="${id}" tabindex="0" role="button">${esc(n.events[id].title)}</a>`;
+    if (!ev.length) return out;
+    for (const e of ev) if (e.type === "twist"){
+      if (e.branches.length < 2) out.push(`${link(e.id)} mới có ${e.branches.length} nhánh, cần ít nhất 2 để gọi là rẽ`);
+      for (const ln of Object.keys(LINES)){
+        const L = n.lines[ln], at = L.acts.indexOf(boxOf(n, ln, e.id));
+        const mine = L.acts.filter(a => e.branches.some(b => b.id === a.branch));
+        const none = e.branches.filter(b => !mine.some(a => a.branch === b.id));
+        if (at >= 0 && none.length) out.push(`${LINES[ln].label}: ${link(e.id)} còn nhánh chưa có Act (${none.map(b => esc(b.label)).join(", ")})`);
+        if (at < 0 && mine.length) out.push(`${LINES[ln].label}: nhánh của ${link(e.id)} đã có Act nhưng plot twist này chưa được xếp`);
+        else if (mine.some(a => L.acts.indexOf(a) < at)) out.push(`${LINES[ln].label}: có Act nhánh đứng trước plot twist ${link(e.id)}`);
+      }
+    }
+    const f = n.lines.fabula.tray.length, s = n.lines.syuzhet.tray.length;
+    if (f) out.push(`${f} tình tiết chưa rõ xảy ra lúc nào trên Fabula`);
+    if (s) out.push(`${s} tình tiết người chơi chưa được kể. Cố ý giấu thì cứ để trong khay`);
+    return out;
+  }
+
+  // ---------- Vẽ ----------
+  function cardHtml(n, ln, id, ctx){
+    const e = n.events[id], t = TYPES[e.type], own = ctx[ln].get(id), oth = ctx[other(ln)].get(id), acts = n.lines[ln].acts;
+    const meta = [own ? "#" + own.no : "", oth ? `${LINES[other(ln)].label} #${oth.no}` : (ln === "fabula" ? "chưa kể" : "chưa rõ lúc"),
+      ln === "syuzhet" && ctx.back.has(id) ? `<span class="fl" title="Việc này xảy ra trước một việc đã kể">⟲ hồi tưởng</span>` : "", e.note.trim() ? "✎" : ""].filter(Boolean);
+    return `<div class="nb-ev ${e.type} ${ui.sel.has(id) ? "sel" : ""}" data-ev="${id}" data-line="${ln}" tabindex="0" role="button" aria-pressed="${ui.sel.has(id)}" aria-label="${esc(t.label + ": " + e.title)}" title="${esc(t.label)}">
+      <div class="tt"><b>${t.icon}</b>${esc(e.title)}</div><div class="mt">${meta.map(m => `<span>${m}</span>`).join("")}</div>
+      ${own ? e.branches.map(b => `<div class="nb-br" data-bid="${b.id}"><span>↳ ${esc(b.label)}</span>${acts.some(a => a.branch === b.id) ? "" : `<button type="button" data-branch-act="${b.id}" data-line="${ln}" title="Tạo Act riêng cho nhánh này">+ 📁</button>`}</div>`).join("") : ""}</div>`;
+  }
+  function actHtml(n, ln, x, ctx){
+    const a = x.a;
+    return `<div class="nb-act ${a.branch ? "branch" : ""} ${ui.act === a.id ? "sel" : ""}" data-act="${a.id}" data-line="${ln}">
+      <div class="nb-act-head" data-act-head="${a.id}" tabindex="0" role="button" aria-label="${esc("Act: " + a.title)}">
+        <button type="button" class="nb-ico" data-fold="${a.id}" aria-expanded="${!a.collapsed}" aria-label="${a.collapsed ? "Mở" : "Gập"} thư mục" title="Gập / mở thư mục">${a.collapsed ? "📁" : "📂"}</button>
+        <span class="nm" title="${esc(a.title)}">${esc(a.title)}</span><span class="ct">${a.items.length}</span></div>
+      ${a.branch || a.end ? `<div class="nb-act-tag">${a.branch ? `⑂ ${esc(branchLabel(n, a.branch))}` : ""}${a.branch && a.end ? " · " : ""}${a.end ? "■ Kết truyện" : ""}</div>` : ""}
+      ${a.collapsed ? "" : `<div class="nb-list">${a.items.map(id => cardHtml(n, ln, id, ctx)).join("") || `<div class="nb-hollow">Kéo tình tiết vào đây</div>`}</div>`}</div>`;
+  }
+  function renderLanes(){
+    const n = N(), ctx = { fabula: flat(n, "fabula"), syuzhet: flat(n, "syuzhet") };
+    ctx.back = flashbacks(ctx.fabula, ctx.syuzhet);
+    const scroll = {};
+    document.querySelectorAll("#nbLanes .nb-scroll").forEach(s => { scroll[s.closest(".nb-lane").dataset.line] = s.scrollLeft; });
+    $("#nbLanes").innerHTML = Object.entries(LINES).map(([ln, L]) => {
+      const lay = layout(n, ln), tray = n.lines[ln].tray;
+      return `<section class="nb-lane" data-line="${ln}" aria-label="${L.label}">
+        <div class="nb-lane-head"><h3>${L.label}</h3><span>${L.sub}</span><i class="sp"></i>${ln === "syuzhet" ? `<button type="button" id="nbCopy" title="Xếp lại Syuzhet giống hệt Fabula">Chép thứ tự từ Fabula</button>` : ""}<button type="button" data-add-act="${ln}">+ 📁 Act</button></div>
+        <div class="nb-scroll"><div class="nb-grid"><svg class="nb-wires" aria-hidden="true"></svg>${Array.from({ length: lay.cols }, (_, c) => `<div class="nb-col">${lay.info.filter(x => x.col === c).sort((a, b) => a.row - b.row).map(x => actHtml(n, ln, x, ctx)).join("")}</div>`).join("") || `<div class="nb-hollow">Chưa có Act nào. Bấm + 📁 Act để tạo.</div>`}</div></div>
+        <div class="nb-tray" data-tray="${ln}"><span>${L.tray}${tray.length ? ` (${tray.length})` : ": trống"}</span>${tray.map(id => cardHtml(n, ln, id, ctx)).join("")}</div></section>`;
+    }).join("");
+    document.querySelectorAll("#nbLanes .nb-scroll").forEach(s => { s.scrollLeft = scroll[s.closest(".nb-lane").dataset.line] || 0; });
+    $("#nbSample").style.display = Object.keys(n.events).length ? "none" : "";
+    drawWires();
+    const list = checks(n);
+    $("#nbChecks").innerHTML = Object.keys(n.events).length ? (list.length ? list.map(t => `<li class="warn"><span>${t}</span></li>`).join("") : `<li class="ok">Không thấy lỗ hổng nào về cấu trúc</li>`) : `<li>Chưa có tình tiết. Kéo một loại từ thanh phía trên vào Act, hoặc bấm vào nó.</li>`;
+  }
+  function drawWires(){
+    const n = N();
+    document.querySelectorAll("#nbLanes .nb-lane").forEach(lane => {
+      const ln = lane.dataset.line, grid = lane.querySelector(".nb-grid"), g = grid.getBoundingClientRect(), color = getComputedStyle(lane).getPropertyValue("--l"), tw = getComputedStyle($("#view-narrative")).getPropertyValue("--nb-twist");
+      if (!g.width) return;
+      const box = a => { const r = grid.querySelector(`[data-act="${a.id}"]`).getBoundingClientRect(); return { l: r.left - g.left, r: r.right - g.left, y: r.top - g.top + 18, el: r }; };
+      lane.querySelector(".nb-wires").innerHTML = layout(n, ln).edges.map(([a, b]) => {
+        const p = box(a), q = box(b), chip = b.branch && b.branch !== a.branch ? grid.querySelector(`[data-act="${a.id}"] [data-bid="${b.branch}"]`) : null;
+        const y1 = chip ? chip.getBoundingClientRect().top - g.top + chip.offsetHeight / 2 : p.y, mid = q.l - 23;
+        return `<path d="M${p.r} ${y1} H${mid} V${q.y} H${q.l}" fill="none" stroke="${(b.branch ? tw : color).trim()}" stroke-width="3" stroke-linejoin="round" ${b.branch ? 'stroke-dasharray="7 4"' : ""}/>`;
+      }).join("");
+    });
+  }
+  const actOptions = (n, ln, eid) => { const cur = boxOf(n, ln, eid)?.id || ""; return `<option value="">${LINES[ln].tray}</option>` + n.lines[ln].acts.map(a => `<option value="${a.id}" ${a.id === cur ? "selected" : ""}>${esc(a.title)}${a.branch ? ` (⑂ ${esc(branchLabel(n, a.branch))})` : ""}</option>`).join(""); };
+  function renderInspector(){
+    const n = N(), box = $("#nbInsp"), ids = [...ui.sel], close = `<button type="button" class="nb-close" data-do="close" aria-label="Đóng">✕</button>`;
+    box.classList.toggle("open", !!(ids.length || ui.act));
+    const typeBtns = cur => `<div class="nb-types">${Object.entries(TYPES).map(([k, t]) => `<button type="button" data-type="${k}" class="${cur === k ? "active" : ""}" title="${esc(t.tip)}">${t.icon} ${t.label}</button>`).join("")}</div>`;
+    if (ids.length === 1){
+      const e = n.events[ids[0]];
+      box.innerHTML = `${close}<h3>Tình tiết</h3>
+        <input type="text" data-in="title" value="${esc(e.title)}" aria-label="Tên tình tiết">${typeBtns(e.type)}
+        <p class="mb-panel-sub" style="margin:6px 0 0">${esc(TYPES[e.type].tip)}</p>
+        ${e.type === "twist" ? `<label class="f">Các nhánh</label>${e.branches.map(b => `<div class="nb-row"><input type="text" data-in="branch" data-bid="${b.id}" value="${esc(b.label)}" aria-label="Tên nhánh"><button type="button" data-del-branch="${b.id}" aria-label="Xóa nhánh ${esc(b.label)}">✕</button></div>`).join("")}<div class="nb-row"><button type="button" data-do="add-branch">+ Nhánh</button></div>` : ""}
+        <label class="f">Ghi chú<textarea data-in="note" placeholder="Ai, ở đâu, vì sao quan trọng?">${esc(e.note)}</textarea></label>
+        ${Object.keys(LINES).map(ln => `<label class="f" for="nbTo-${ln}">Vị trí trên ${LINES[ln].label}</label><div class="nb-row"><select id="nbTo-${ln}" data-to="${ln}">${actOptions(n, ln, e.id)}</select><button type="button" data-nudge="-1" data-line="${ln}" aria-label="Lên trước">↑</button><button type="button" data-nudge="1" data-line="${ln}" aria-label="Xuống sau">↓</button></div>`).join("")}
+        <div class="nb-acts"><button type="button" data-do="dup">Nhân bản</button><button type="button" data-do="del">Xóa</button></div>`;
+    } else if (ids.length){
+      box.innerHTML = `${close}<h3>Đang chọn ${ids.length} tình tiết</h3>${typeBtns("")}
+        ${Object.keys(LINES).map(ln => `<label class="f">Chuyển tất cả trên ${LINES[ln].label}<select data-to="${ln}"><option value="-" selected>Chọn Act…</option>${actOptions(n, ln, "")}</select></label>`).join("")}
+        <div class="nb-acts"><button type="button" data-do="del">Xóa cả ${ids.length}</button></div>`;
+    } else if (ui.act){
+      const { act: a, line: ln } = findAct(ui.act), opts = [];
+      for (const e of Object.values(n.events)) for (const b of e.branches) if (!makesLoop(n, ln, b.id, a.items)) opts.push(`<option value="${b.id}" ${a.branch === b.id ? "selected" : ""}>${esc(e.title)} › ${esc(b.label)}</option>`);
+      box.innerHTML = `${close}<h3>Act trên ${LINES[ln].label}</h3>
+        <input type="text" data-in="act" value="${esc(a.title)}" aria-label="Tên Act">
+        <label class="f">Thuộc nhánh<select data-act-branch><option value="">Trục chính</option>${opts.join("")}</select></label>
+        <label class="toggle" style="margin-top:10px"><input type="checkbox" data-act-end ${a.end ? "checked" : ""}> Truyện kết thúc ở Act này</label>
+        <div class="nb-acts"><button type="button" data-do="act-left">← Lên trước</button><button type="button" data-do="act-right">Ra sau →</button><button type="button" data-do="act-del">Xóa Act</button></div>`;
+    } else box.innerHTML = `<h3>Chi tiết</h3><p class="mb-panel-sub" style="margin:0;line-height:1.55">Bấm một tình tiết hoặc Act để sửa.<br>Ctrl hoặc Shift + bấm để chọn nhiều.<br>Chuột phải để mở menu, F2 để đổi tên, Delete để xóa.<br>Trên điện thoại: giữ một lúc rồi kéo.</p>`;
+  }
+  function render(){
+    const root = $("#view-narrative");
+    if (drag?.on) endDrag(false);
+    if (!root.firstChild) build(root);
+    const p = CraftStore.project(), n = p.narrative;
+    if (projectId !== p.id){ projectId = p.id; ui.sel.clear(); ui.act = null; }
+    ui.sel = new Set([...ui.sel].filter(id => n.events[id]));
+    if (ui.act && !findAct(ui.act)) ui.act = null;
+    renderLanes(); renderInspector();
+  }
+  function build(root){
+    root.innerHTML = `
+      <div class="nb-pal"><span>Kéo vào Act:</span>
+        ${Object.entries(TYPES).map(([k, t]) => `<div class="nb-new" data-new="${k}" tabindex="0" role="button" title="${esc(t.tip)}"><b>${t.icon}</b>${t.label}</div>`).join("")}
+        <div class="nb-new" data-new="act" tabindex="0" role="button" title="Thư mục chứa tình tiết">📁 Act</div>
+        <span class="sp"></span><button type="button" id="nbSample">Nạp ví dụ mẫu</button>
+      </div>
+      <div class="nb-shell"><div class="nb-lanes" id="nbLanes"></div>
+        <aside class="nb-side"><section class="nb-panel nb-insp" id="nbInsp"></section>
+          <section class="nb-panel"><h3>Kiểm tra cốt truyện</h3><ul class="nb-checks" id="nbChecks"></ul></section></aside></div>`;
+    root.addEventListener("click", onClick);
+    root.addEventListener("dblclick", e => { if (e.target.closest("[data-ev],[data-act-head]") && !e.target.closest("button")) focusTitle(); });
+    root.addEventListener("input", onInput);
+    root.addEventListener("focusout", e => { if (e.target.dataset?.in && !e.target.value.trim() && e.target.dataset.in !== "note") { onInput(e, true); renderInspector(); } });
+    root.addEventListener("change", onChange);
+    root.addEventListener("pointerdown", onDown);
+    root.addEventListener("contextmenu", onMenu);
+    root.addEventListener("mouseover", e => { const c = e.target.closest?.("[data-ev]"); document.querySelectorAll("#nbLanes .twin").forEach(x => x.classList.remove("twin")); if (c && !drag) document.querySelectorAll(`#nbLanes [data-ev="${c.dataset.ev}"]`).forEach(x => { if (x !== c) x.classList.add("twin"); }); });
+    resizeObs = new ResizeObserver(() => { if (state.view === "narrative" && !drag) drawWires(); });
+    resizeObs.observe($("#nbLanes"));
+    document.fonts?.ready.then(() => { if (state.view === "narrative") drawWires(); });
+  }
+  function focusTitle(){ const i = $("#nbInsp input[type=text]"); if (i){ i.focus(); i.select(); } }
+
+  // ---------- Bấm, gõ, chọn ----------
+  function pick(id, ln, e){
+    ui.act = null;
+    if (e && (e.ctrlKey || e.metaKey)){ ui.sel.has(id) ? ui.sel.delete(id) : ui.sel.add(id); ui.anchor = id; }
+    else if (e && e.shiftKey && ui.anchor && ui.line === ln){
+      const order = [...document.querySelectorAll(`.nb-lane[data-line="${ln}"] [data-ev]`)].map(x => x.dataset.ev), a = order.indexOf(ui.anchor), b = order.indexOf(id);
+      ui.sel = new Set(a < 0 ? [id] : order.slice(Math.min(a, b), Math.max(a, b) + 1));
+    } else { ui.sel = new Set([id]); ui.anchor = id; }
+    ui.line = ln;
+    refreshSel();
+  }
+  function refreshSel(){
+    document.querySelectorAll("#nbLanes [data-ev]").forEach(c => { const on = ui.sel.has(c.dataset.ev); c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); });
+    document.querySelectorAll("#nbLanes [data-act]").forEach(c => c.classList.toggle("sel", c.dataset.act === ui.act));
+    renderInspector();
+  }
+  /* Bấm (không kéo) vào thanh công cụ: thêm vào Act đang chọn, hoặc Act đầu của line vừa dùng */
+  function addByClick(kind){
+    const n = N(), cur = ui.act && findAct(ui.act), selId = [...ui.sel][0], ln = cur ? cur.line : ui.line;
+    if (kind === "act") return addActUi(ln);
+    const act = cur ? cur.act : (selId && boxOf(n, ln, selId)) || n.lines[ln].acts[0];
+    addEvent(kind, ln, act?.id || null);
+  }
+  function onClick(e){
+    if (drag?.justEnded) return;
+    const b = e.target.closest("button"), d = b?.dataset, n = N(), ids = [...ui.sel];
+    if (b){
+      if (b.id === "nbSample") return loadSample();
+      if (b.id === "nbCopy") return copyFromFabula();
+      if (d.addAct) return addActUi(d.addAct);
+      if (d.branchAct) return branchAct(d.line, d.branchAct);
+      if (d.fold){ const a = findAct(d.fold).act; a.collapsed = !a.collapsed; return done(); }
+      if (d.type) return setType(ids, d.type);
+      if (d.nudge) return nudge(ids[0], d.line, Number(d.nudge));
+      if (d.delBranch){ freeBranches(n, [d.delBranch]); const ev = n.events[ids[0]]; ev.branches = ev.branches.filter(x => x.id !== d.delBranch); return done(); }
+      const ln = ui.act && findAct(ui.act).line, i = ui.act && n.lines[ln].acts.findIndex(a => a.id === ui.act);
+      switch (d.do){
+        case "close": ui.sel.clear(); ui.act = null; return refreshSel();
+        case "add-branch": { const ev = n.events[ids[0]]; ev.branches.push({ id: uid(n, "b"), label: "Nhánh " + String.fromCharCode(65 + ev.branches.length % 26) }); return done(); }
+        case "dup": return duplicate(ids[0]);
+        case "del": return removeEvents(ids);
+        case "act-left": if (i > 0) moveAct(ui.act, i - 1); return;
+        case "act-right": if (i < n.lines[ln].acts.length - 1) moveAct(ui.act, i + 2); return;
+        case "act-del": return removeAct(ui.act);
+      }
+      return;
+    }
+    const pk = e.target.closest("[data-pick]"), c = e.target.closest("[data-ev]"), h = e.target.closest("[data-act-head]"), nw = e.target.closest("[data-new]");
+    if (pk){ pick(pk.dataset.pick, ui.line); document.querySelector(`#nbLanes [data-ev="${pk.dataset.pick}"]`)?.scrollIntoView({ block: "center", inline: "center" }); }
+    else if (c) pick(c.dataset.ev, c.dataset.line, e);
+    else if (h){ ui.act = h.dataset.actHead; ui.sel.clear(); ui.line = findAct(ui.act).line; refreshSel(); }
+    else if (nw) addByClick(nw.dataset.new);
+    else if (e.target.closest(".nb-lane") && (ui.sel.size || ui.act)){ ui.sel.clear(); ui.act = null; refreshSel(); }
+  }
+  function onInput(e, blank){
+    const d = e.target.dataset, n = N(), v = e.target.value, ev = n.events[[...ui.sel][0]];
+    if (!d.in || (!v.trim() && d.in !== "note" && !blank)) return;   // tên trống: đợi rời ô rồi mới điền tên mặc định
+    const one = v.replace(/\s+/g, " ").trim();
+    if (d.in === "title" && ev) ev.title = one || "Tình tiết mới";
+    else if (d.in === "note" && ev) ev.note = v;
+    else if (d.in === "branch" && ev) ev.branches.find(b => b.id === d.bid).label = one || "Nhánh";
+    else if (d.in === "act" && ui.act) findAct(ui.act).act.title = one || "Act";
+    else return;
+    CraftStore.commit("nar:" + d.in + (d.bid || ui.act || ev.id));
+    renderLanes(); Craft.refreshStatus();
+  }
+  function onChange(e){
+    const t = e.target, n = N();
+    if (t.dataset.to){ if (t.value !== "-" && !moveEvents([...ui.sel], t.dataset.to, t.value || null)) renderInspector(); }
+    else if (t.matches("[data-act-branch]")){ findAct(ui.act).act.branch = t.value || null; done(); }
+    else if (t.matches("[data-act-end]")){ findAct(ui.act).act.end = t.checked; done(); }
+  }
+  /* Nhích một bậc: hết Act này thì sang Act kế bên */
+  function nudge(id, ln, dir){
+    const n = N(), acts = n.lines[ln].acts, box = boxOf(n, ln, id);
+    if (!box){ if (acts.length) moveEvents([id], ln, acts[dir > 0 ? 0 : acts.length - 1].id); return; }
+    const i = box.items.indexOf(id), j = i + dir;
+    if (j >= 0 && j < box.items.length) moveEvents([id], ln, box.id, dir > 0 ? j + 1 : j);
+    else { const next = acts[acts.indexOf(box) + dir]; if (next) moveEvents([id], ln, next.id, dir > 0 ? 0 : null); }
+  }
+  function duplicate(id){
+    const n = N(), src = n.events[id], nid = uid(n, "e");
+    n.events[nid] = { ...src, id: nid, title: src.title + " (bản sao)", branches: src.branches.map(b => ({ id: uid(n, "b"), label: b.label })) };
+    for (const L of Object.values(n.lines)) for (const list of [L.tray, ...L.acts.map(a => a.items)]){ const i = list.indexOf(id); if (i >= 0) list.splice(i + 1, 0, nid); }
+    ui.sel = new Set([nid]); done(); focusTitle();
+  }
+
+  // ---------- Kéo thả (chuột: kéo ngay; cảm ứng: giữ 0,3 giây rồi kéo để vẫn cuộn được trang) ----------
+  function onDown(e){
+    closeMenu();
+    if (e.button || drag || e.target.closest("button,input,select,textarea")) return;
+    const c = e.target.closest("[data-ev]"), h = e.target.closest("[data-act-head]"), nw = e.target.closest("[data-new]"), src = c || h || nw;
+    if (!src) return;
+    drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, src, on: false, touch: e.pointerType !== "mouse", pid: e.pointerId,
+      kind: c ? "ev" : h ? "act" : nw.dataset.new === "act" ? "newact" : "new", id: c?.dataset.ev || h?.dataset.actHead || nw?.dataset.new, line: src.dataset.line || src.closest("[data-line]")?.dataset.line };
+    if (drag.touch) drag.timer = setTimeout(startDrag, 300);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+    window.addEventListener("keydown", onDragKey, true);
+    window.addEventListener("touchmove", onTouch, { passive: false });
+  }
+  const onTouch = e => { if (drag?.on && e.cancelable) e.preventDefault(); };
+  const onDragKey = e => { if (e.key === "Escape" && drag?.on){ e.preventDefault(); e.stopPropagation(); endDrag(true); } };
+  const onCancel = () => endDrag(false);
+  function startDrag(){
+    if (!drag) return;
+    drag.on = true;
+    if (drag.kind === "ev"){
+      if (!ui.sel.has(drag.id)){ ui.sel = new Set([drag.id]); ui.act = null; ui.anchor = drag.id; ui.line = drag.line; refreshSel(); }
+      const order = [...document.querySelectorAll(`.nb-lane[data-line="${drag.line}"] [data-ev]`)].map(x => x.dataset.ev);
+      drag.ids = [...ui.sel].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      drag.ids.forEach(id => document.querySelectorAll(`.nb-lane[data-line="${drag.line}"] [data-ev="${id}"]`).forEach(x => x.classList.add("dragging")));
+    } else if (drag.kind === "act") drag.src.closest(".nb-act").classList.add("dragging");
+    const n = N(), g = drag.ghost = document.createElement("div");
+    g.className = "nb-ghost";
+    g.textContent = drag.kind === "ev" ? (drag.ids.length > 1 ? `${drag.ids.length} tình tiết` : n.events[drag.id].title) : drag.kind === "act" ? "📁 " + findAct(drag.id).act.title : drag.kind === "newact" ? "📁 Act mới" : `${TYPES[drag.id].icon} ${TYPES[drag.id].label} mới`;
+    document.body.appendChild(g);
+    document.body.classList.add("nb-dragging");
+    if (drag.touch) navigator.vibrate?.(12);
+    const tick = () => { if (!drag?.on) return; autoScroll(); drag.raf = requestAnimationFrame(tick); };
+    tick(); aim();
+  }
+  function onMove(e){
+    if (!drag || e.pointerId !== drag.pid) return;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.on){
+      const far = Math.hypot(drag.x - drag.sx, drag.y - drag.sy);
+      if (drag.touch){ if (far > 9) endDrag(false); return; }
+      if (far < 5) return;
+      startDrag();
+    }
+    aim();
+  }
+  function clearAim(){
+    document.querySelectorAll("#nbLanes .over,#nbLanes .drop-before,#nbLanes .drop-after").forEach(x => x.classList.remove("over", "drop-before", "drop-after"));
+    document.querySelectorAll("#nbLanes .nb-mark").forEach(x => x.remove());
+  }
+  /* Tìm chỗ thả dưới con trỏ và vẽ vạch chèn */
+  function aim(){
+    drag.ghost.style.transform = `translate(${drag.x + 12}px,${drag.y + 10}px)`;
+    clearAim(); drag.to = null;
+    const el = document.elementFromPoint(drag.x, drag.y), lane = el?.closest(".nb-lane");
+    if (!lane) return;
+    const ln = lane.dataset.line, acts = N().lines[ln].acts;
+    if (drag.kind === "act" || drag.kind === "newact"){
+      if (drag.kind === "act" && ln !== drag.line) return;
+      let a = el.closest(".nb-act");
+      if (!a){                                         // thả vào khoảng trống: lấy Act gần nhất
+        let best = Infinity;
+        lane.querySelectorAll(".nb-act").forEach(x => { const r = x.getBoundingClientRect(), dd = Math.hypot(Math.max(r.left - drag.x, 0, drag.x - r.right), Math.max(r.top - drag.y, 0, drag.y - r.bottom)); if (dd < best){ best = dd; a = x; } });
+      }
+      if (!a){ drag.to = { line: ln, idx: 0 }; return; }
+      const r = a.getBoundingClientRect(), after = drag.x > r.left + r.width / 2;
+      a.classList.add(after ? "drop-after" : "drop-before");
+      drag.to = { line: ln, idx: acts.findIndex(x => x.id === a.dataset.act) + (after ? 1 : 0) };
+      return;
+    }
+    const a = el.closest(".nb-act"), tray = el.closest(".nb-tray");
+    if (!a && !tray) return;
+    const host = a || tray, list = a ? a.querySelector(".nb-list") : tray;
+    host.classList.add("over");
+    if (!list){ drag.to = { line: ln, act: a.dataset.act, idx: null }; return; }   // thư mục đang gập: thả vào cuối
+    const cards = [...list.querySelectorAll("[data-ev]")];
+    let idx = cards.findIndex(c => { const r = c.getBoundingClientRect(); return tray ? drag.y < r.bottom && drag.x < r.left + r.width / 2 : drag.y < r.top + r.height / 2; });
+    if (idx < 0) idx = cards.length;
+    const mark = document.createElement("div"); mark.className = "nb-mark";
+    cards[idx] ? list.insertBefore(mark, cards[idx]) : list.appendChild(mark);
+    drag.to = { line: ln, act: a ? a.dataset.act : null, idx };
+  }
+  function autoScroll(){
+    const s = document.elementFromPoint(drag.x, drag.y)?.closest(".nb-lane")?.querySelector(".nb-scroll"), edge = 46;
+    let moved = false;
+    if (s){ const r = s.getBoundingClientRect(), dx = drag.x < r.left + edge ? -11 : drag.x > r.right - edge ? 11 : 0; if (dx){ const p = s.scrollLeft; s.scrollLeft += dx; moved = p !== s.scrollLeft; } }
+    const dy = drag.y < 70 ? -12 : drag.y > innerHeight - edge ? 12 : 0;
+    if (dy){ const y = scrollY; window.scrollBy(0, dy); moved = moved || y !== scrollY; }
+    if (moved) aim();
+  }
+  function onUp(e){
+    if (!drag || e.pointerId !== drag.pid) return;
+    const d = drag;
+    if (!d.on) return endDrag(false);
+    endDrag(true);
+    if (!d.to){ if (d.kind === "act" && document.elementFromPoint(d.x, d.y)?.closest(".nb-lane")) Craft.toast("Act chỉ đổi chỗ trong line của nó. Line kia có Act riêng"); return; }
+    if (d.kind === "ev"){ ui.line = d.to.line; moveEvents(d.ids, d.to.line, d.to.act, d.to.idx); }
+    else if (d.kind === "act") moveAct(d.id, d.to.idx);
+    else if (d.kind === "newact") addActUi(d.to.line, d.to.idx);
+    else addEvent(d.id, d.to.line, d.to.act, d.to.idx);
+  }
+  function endDrag(swallowClick){
+    if (!drag) return;
+    clearTimeout(drag.timer); cancelAnimationFrame(drag.raf); drag.ghost?.remove();
+    clearAim();
+    document.querySelectorAll("#nbLanes .dragging").forEach(x => x.classList.remove("dragging"));
+    document.body.classList.remove("nb-dragging");
+    window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onCancel); window.removeEventListener("keydown", onDragKey, true);
+    window.removeEventListener("touchmove", onTouch);
+    drag = swallowClick ? { justEnded: true } : null;      // nuốt cú click sinh ra ngay sau khi thả
+    if (swallowClick) setTimeout(() => { if (drag?.justEnded) drag = null; }, 0);
+  }
+
+  // ---------- Menu chuột phải và phím tắt ----------
+  function closeMenu(){ menuEl?.remove(); menuEl = null; }
+  function onMenu(e){
+    const c = e.target.closest("[data-ev]"), a = e.target.closest("[data-act]"), lane = e.target.closest(".nb-lane");
+    if (!lane || e.target.closest("input,textarea")) return;
+    e.preventDefault();
+    if (drag){ if (drag.touch) return; endDrag(false); }
+    closeMenu();
+    const ln = lane.dataset.line, items = [];
+    if (c){
+      if (!ui.sel.has(c.dataset.ev)) pick(c.dataset.ev, ln);
+      const ids = [...ui.sel];
+      if (ids.length === 1) items.push(["Đổi tên (F2)", focusTitle], ["Nhân bản", () => duplicate(ids[0])]);
+      items.push(null, ...Object.entries(TYPES).map(([k, t]) => [`${t.icon} Đổi thành ${t.label}`, () => setType(ids, k)]), null,
+        [`Đưa về khay “${LINES[ln].tray}”`, () => moveEvents(ids, ln, null)], ["Xóa (Delete)", () => removeEvents(ids)]);
+    } else if (a){
+      const id = a.dataset.act;
+      ui.act = id; ui.sel.clear(); ui.line = ln; refreshSel();
+      items.push(["Đổi tên (F2)", focusTitle], ...Object.entries(TYPES).map(([k, t]) => [`${t.icon} Thêm ${t.label}`, () => addEvent(k, ln, id)]), null, ["Xóa Act (giữ tình tiết)", () => removeAct(id)]);
+    } else items.push(["📁 Thêm Act", () => addActUi(ln)]);
+    menuEl = document.createElement("div");
+    menuEl.className = "nb-menu"; menuEl.id = "nbMenu"; menuEl.setAttribute("role", "menu");
+    items.forEach(it => {
+      if (!it) return menuEl.appendChild(document.createElement("hr"));
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = it[0]; b.setAttribute("role", "menuitem");
+      b.onclick = () => { closeMenu(); it[1](); };
+      menuEl.appendChild(b);
+    });
+    document.body.appendChild(menuEl);
+    menuEl.style.left = Math.max(6, Math.min(e.clientX, innerWidth - menuEl.offsetWidth - 6)) + "px";
+    menuEl.style.top = Math.max(6, Math.min(e.clientY, innerHeight - menuEl.offsetHeight - 6)) + "px";
+  }
+  document.addEventListener("pointerdown", e => { if (menuEl && !menuEl.contains(e.target)) closeMenu(); });
+  window.addEventListener("scroll", closeMenu, true);
+  // Bắt trước trình điều hướng phím chung của trang
+  window.addEventListener("keydown", e => {
+    if (state.view !== "narrative" || $("#mbExportModal").classList.contains("open") || $("#ksHelpModal").classList.contains("open")) return;
+    if (menuEl && e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); return closeMenu(); }
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    const use = fn => { e.preventDefault(); e.stopPropagation(); fn(); }, ids = [...ui.sel];
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") use(() => { ui.act = null; ui.sel = new Set(Object.keys(N().events)); refreshSel(); });
+    else if (e.key === "Delete" && ids.length) use(() => removeEvents(ids));
+    else if (e.key === "Delete" && ui.act) use(() => removeAct(ui.act));
+    else if (e.key === "F2" && (ids.length === 1 || ui.act)) use(focusTitle);
+    else if (e.altKey && /^Arrow(Up|Down)$/.test(e.key) && ids.length === 1) use(() => nudge(ids[0], ui.line, e.key === "ArrowUp" ? -1 : 1));
+    else if (e.key === "Escape" && (ids.length || ui.act)) use(() => { ui.sel.clear(); ui.act = null; refreshSel(); });
+  }, true);
+
+  return { render };
 })();
 
 /* =========================================================
@@ -5617,7 +7250,7 @@ ${brief ? `> **Game Design Brief:** ${brief}\n\n` : ""}${activeTargets.length ? 
 function switchView(v){
   if (v !== "reader"){ Drawer.current = null; state.activeTourId = null; syncRouteUrl(null, false); NoteWidgets.cleanup(); }
   state.view = v;
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view === (Craft.VIEWS[v] ? "gdd" : v)));   // 3 bảng Crafting chung một tab
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active", s.id==="view-"+v));
   renderAll();
   if (typeof InputNav !== "undefined") InputNav.renderPromptBar();
@@ -5747,7 +7380,7 @@ $("#btnExpandAll").onclick = () => {
    - Web Gamepad API (Xbox / PlayStation auto-detect)
    ========================================================= */
 const InputNav = (() => {
-  const TAB_VIEWS = ["overview", "notes", "graph", "plan", "tours", "mechanics"];
+  const TAB_VIEWS = ["overview", "notes", "graph", "plan", "tours", "gdd"];
   const SORT_COLS = ["title", "section", "status", "type", "in", "out", "words", "modified"];
   const FOCUS_SELECTOR = [
     'button:not(:disabled)',
@@ -5759,7 +7392,7 @@ const InputNav = (() => {
     '.sec-card', '.tag[data-tag]',
     '.nav-item', '.nav-head', '.nav-sub', '.nav-note',
     '[data-toggle-index]', '[data-tour-start]', '[data-tour-jump]', '[data-tour-reset]',
-    '.mb-mec-card', '.mb-placed',
+    '.mb-mec-card', '.mb-placed', '.nb-new', '.nb-ev', '[data-act-head]',
     '#graph'
   ].join(',');
 
@@ -5841,13 +7474,14 @@ const InputNav = (() => {
           { id: "flyout", label: "NHÁNH", root: $("#menuFlyout") }
         ];
       }
-      return [{ id: "modal", label: overlay.id === "ksHelpModal" ? "HƯỚNG DẪN" : (overlay.id === "mbExportModal" ? "EXPORT" : "MENU"), root: overlay }];
+      return [{ id: "modal", label: overlay.id === "ksHelpModal" ? "HƯỚNG DẪN" : (overlay.id === "mbExportModal" ? "CRAFTING" : "MENU"), root: overlay }];
     }
     const zones = [];
     if (!isSideCollapsed() && isVisible($("aside.sidebar") || $("#nav"))){
       zones.push({ id: "sidebar", label: "SIDEBAR", root: $("#nav")?.closest("aside") || $("#nav") });
     }
     zones.push({ id: "tabs", label: "TABS", root: $("#tabs") });
+    if (Craft.isCraftView()) zones.push({ id: "craft", label: "DỰ ÁN", root: $("#craftBar") });
     if (state.view === "reader"){
       const grid = $("#rWikiGrid");
       if (grid && !grid.classList.contains("hide-toc") && isVisible($("#rTocCol"))){
@@ -5869,7 +7503,7 @@ const InputNav = (() => {
       const viewEl = $("#view-" + state.view);
       const labelMap = {
         overview: "TỔNG QUAN", notes: "GHI CHÚ", graph: "ĐỒ THỊ",
-        plan: "KẾ HOẠCH", tours: "TOUR"
+        plan: "KẾ HOẠCH", tours: "TOUR", gdd: "GDD", narrative: "NARRATIVE"
       };
       zones.push({ id: "main", label: labelMap[state.view] || "MAIN", root: viewEl || document.querySelector("main") });
     }
@@ -6122,6 +7756,7 @@ const InputNav = (() => {
       setTimeout(() => ensureFocus("main"), 40);
       return;
     }
+    if (Craft.isCraftView() && state.view !== "gdd"){ switchView("gdd"); setTimeout(() => ensureFocus("main"), 40); return; }
     if (state.search.trim()){
       $("#search").value = "";
       state.search = "";
@@ -6143,7 +7778,7 @@ const InputNav = (() => {
       renderPromptBar();
       return;
     }
-    const cur = TAB_VIEWS.indexOf(state.view);
+    const cur = TAB_VIEWS.indexOf(Craft.isCraftView() ? "gdd" : state.view);
     const next = TAB_VIEWS[(cur < 0 ? 0 : cur + delta + TAB_VIEWS.length) % TAB_VIEWS.length];
     switchView(next);
     setTimeout(() => ensureFocus("main"), 40);
@@ -6195,7 +7830,7 @@ const InputNav = (() => {
         setTimeout(() => ensureFocus("main"), 30);
         return;
       }
-      $("#mbExportBtn")?.click();
+      $("#craftExport")?.click();
       return;
     }
     cycleZone(1);
@@ -6399,12 +8034,14 @@ const InputNav = (() => {
           ${row("Xem Glossary / Xong bài Tour", keyHtml("I") + keyHtml("Shift+Enter"))}
         </div>
         <div class="ks-help-sec">
-          <h4>Đồ thị, Ghi chú &amp; Lắp ghép Cơ chế</h4>
+          <h4>Đồ thị, Ghi chú &amp; Mechanics Crafting</h4>
           ${row("Đồ thị: Pan / Khóa Node", keyHtml("WASD") + keyHtml("↑↓←→"))}
           ${row("Đồ thị: Zoom / Căn giữa", keyHtml("+ / -") + keyHtml("R"))}
           ${row("Đồ thị: Kế hoạch / Nhãn", keyHtml("P") + keyHtml("L"))}
           ${row("Ghi chú: Bộ lọc / Sort", keyHtml("F") + keyHtml("Shift+S"))}
           ${row("Cơ chế: Tìm / Gỡ / Export", keyHtml("N") + keyHtml("Del") + keyHtml("X"))}
+          ${row("Crafting: Hoàn tác / Làm lại", keyHtml("Ctrl+Z") + keyHtml("Ctrl+Y"))}
+          ${row("Narrative: Đổi tên / Xóa / Nhích", keyHtml("F2") + keyHtml("Del") + keyHtml("Alt+↑↓"))}
         </div>
       `;
       return;
@@ -6439,7 +8076,7 @@ const InputNav = (() => {
         ${row("Thoát bài đọc", g("b"))}
       </div>
       <div class="ks-help-sec">
-        <h4>Đồ thị, Ghi chú &amp; Lắp ghép Cơ chế</h4>
+        <h4>Đồ thị, Ghi chú &amp; Mechanics Crafting</h4>
         ${row("Đồ thị: Pan / Khóa Node", keyHtml("LS", "gp-btn") + keyHtml("D-Pad", "gp-btn"))}
         ${row("Đồ thị: Zoom / Căn giữa", g("ltrt") + g("y"))}
         ${row("Đồ thị: Thanh công cụ", g("x"))}
@@ -6630,7 +8267,7 @@ const InputNav = (() => {
     }
     if (state.view === "mechanics" && !getActiveOverlay()){
       if (low === "n"){ e.preventDefault(); setMode("keyboard"); setFocus($("#mbSearch"), { nativeFocus: true }); return; }
-      if (low === "x"){ e.preventDefault(); setMode("keyboard"); $("#mbExportBtn")?.click(); return; }
+      if (low === "x"){ e.preventDefault(); setMode("keyboard"); $("#craftExport")?.click(); return; }
       if (key === "Delete"){
         const placed = stateNav.focused?.closest(".mb-placed");
         if (placed){ e.preventDefault(); setMode("keyboard"); placed.querySelector(".mb-btn-x")?.click(); setTimeout(() => ensureFocus("main"), 30); return; }
@@ -6802,7 +8439,7 @@ const InputNav = (() => {
     } catch (e) {}
   }
 
-  return { init, setMode, setFocus, ensureFocus, toggleHelp, renderPromptBar };
+  return { init, setMode, setFocus, ensureFocus, toggleHelp, renderPromptBar, toast };
 })();
 
 window.addEventListener("popstate", () => {

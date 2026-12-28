@@ -6,7 +6,7 @@ status: scaffold
 reviewed: false
 tags: [moc, meta, home, zettelkasten]
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-28
 ---
 
 # 🏙️ Cổng chào – Bản đồ Đô thị Tri thức (Zettelkasten 5 Lớp)
@@ -67,4 +67,4 @@ updated: YYYY-MM-DD
 ```
 
 > [!tip] Dashboard
-> Mở `Knowledge-Dashboard.html` (hoặc bản web GitHub Pages) để duyệt cây 3 cấp, đồ thị liên kết, Tour hướng dẫn và **Bảng Lắp ghép Cơ chế**.
+> Mở `Knowledge-Dashboard.html` (hoặc bản web GitHub Pages) để duyệt cây 3 cấp, đồ thị liên kết, Tour hướng dẫn và **GDD Crafting** (gồm Mechanics Crafting và Narrative Crafting, cả ba nhập xuất được file `.md`).

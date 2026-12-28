@@ -14,7 +14,7 @@ tags:
   - zettelkasten
   - sources
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Quy trình Nạp Nguồn & Đối chiếu Đa Tác giả
@@ -79,7 +79,7 @@ Trước khi viết bất cứ chữ nào, chọn **1 trong 3 mức** dựa trê
 - **YouTube Hover Preview (`7d07cb0`):** Luôn gắn link YouTube chuẩn cho từng tập (`https://www.youtube.com/watch?v=...`), playlist (`https://www.youtube.com/playlist?list=...`) và timestamp (`[2:46](https://www.youtube.com/watch?v=...&t=166s)`). Dashboard sẽ tự hiện thẻ xem trước thumbnail khi rê chuột.
 - **Liên kết hai tầng nguyên tử (`584d5b7`):**
   - Ý tưởng / lý thuyết → nối sang `10-Atoms/11-Game-Concepts/`.
-  - Cơ chế lắp ghép cụ thể *(Hitstop, Fast Travel, Risk-Reward Wager…)* → kiểm tra xem có thể bổ sung/đối chiếu sang `10-Atoms/12-Atomic-Mechanics/mechanics-catalog.md` (gắn trục thẩm mỹ **MDA Aesthetic Anchor** gồm 5 chính + 3 phụ cho tab *Lắp ghép Cơ chế*).
+  - Cơ chế lắp ghép cụ thể *(Hitstop, Fast Travel, Risk-Reward Wager…)* → kiểm tra xem có thể bổ sung/đối chiếu sang `10-Atoms/12-Atomic-Mechanics/mechanics-catalog.md` (gắn trục thẩm mỹ **MDA Aesthetic Anchor** gồm 5 chính + 3 phụ cho *Mechanics Crafting*).
 - **Ngày cập nhật thật theo từng bài (`6076826`):** Khi chạy commit hàng loạt chỉ chỉnh metadata/frontmatter, gắn `[skip-mtime]` trong commit message để không làm mất ngày cập nhật thật của từng bài viết trên Dashboard.
 
 ---

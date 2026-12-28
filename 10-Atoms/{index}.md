@@ -14,7 +14,7 @@ tags:
   - atoms
   - game-design
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-28
 ---
 
 # ⚛️ 10 · Atoms — Lý thuyết & Cơ chế Nguyên tử
@@ -26,7 +26,7 @@ updated: 2026-12-19
 
 ## 🧭 Nguyên tắc của Lớp `10-Atoms`
 1. **Độc lập ngữ cảnh:** Một khái niệm hoặc cơ chế phải đứng vững được mà không phụ thuộc vào cốt truyện hay mỹ thuật của một game đơn lẻ.
-2. **Tái lắp ghép (Composable):** Case Study (`40-Case-Studies-and-Analysis`) và Lịch sử (`30-History-and-Lineages`) chỉ **trích dẫn** ngược về `10-Atoms` qua `[[wikilink]]` hoặc **Bảng Lắp ghép Cơ chế**, không chép lại định nghĩa lý thuyết.
+2. **Tái lắp ghép (Composable):** Case Study (`40-Case-Studies-and-Analysis`) và Lịch sử (`30-History-and-Lineages`) chỉ **trích dẫn** ngược về `10-Atoms` qua `[[wikilink]]` hoặc **Mechanics Crafting**, không chép lại định nghĩa lý thuyết.
 
 ## 🗺️ 3 Nhánh con
 
@@ -45,7 +45,7 @@ graph TD
 | Nhánh | Vai trò | Cổng vào |
 | :--- | :--- | :--- |
 | `11-Game-Concepts` | 7 trụ cột lý thuyết thiết kế game (`01`–`06`, `08`) | [[10-Atoms/11-Game-Concepts/{index}\|11 · Game Concepts MOC]] |
-| `12-Atomic-Mechanics` | Kho Cơ chế Nguyên tử cấp cho Bảng Lắp ghép Cơ chế | [[10-Atoms/12-Atomic-Mechanics/{index}\|12 · Atomic Mechanics MOC]] |
+| `12-Atomic-Mechanics` | Kho Cơ chế Nguyên tử cấp cho Mechanics Crafting | [[10-Atoms/12-Atomic-Mechanics/{index}\|12 · Atomic Mechanics MOC]] |
 | `13-Foundational-Sciences` | Nguyên lý khoa học nền tảng (Tâm lý, Kinh tế, Điều khiển học, Tự sự, HCI) | [[10-Atoms/13-Foundational-Sciences/{index}\|13 · Foundational Sciences MOC]] |
 
 ## 🔗 Liên kết sang các Lớp khác
