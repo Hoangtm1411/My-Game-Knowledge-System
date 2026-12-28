@@ -6,7 +6,7 @@ status: scaffold
 reviewed: false
 tags: [meta, readme, zettelkasten]
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # 🏙️ Knowledge System – Đô thị Tri thức (Zettelkasten 5 Lớp)
@@ -26,7 +26,7 @@ Knowledge System/
 │
 ├── 10-Atoms/                         # ★ LỚP 1: LÝ THUYẾT & CƠ CHẾ NGUYÊN TỬ (1 file = 1 ý)
 │   ├── 11-Game-Concepts/             # 7 trụ cột Game Design (01–06, 08)
-│   ├── 12-Atomic-Mechanics/          # Kho Cơ chế Nguyên tử (cấp cho Bảng Lắp ghép Cơ chế)
+│   ├── 12-Atomic-Mechanics/          # Kho Cơ chế Nguyên tử (cấp cho Mechanics Crafting)
 │   └── 13-Foundational-Sciences/     # 5 ngành khoa học nền tảng (Psychology, Economics, Cybernetics, Narratology, Physics-HCI)
 │
 ├── 20-Sources/                       # ★ LỚP 2: LITERATURE NOTES (Ghi chép theo nguồn đọc/xem)

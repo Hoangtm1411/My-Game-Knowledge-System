@@ -14,7 +14,7 @@ tags:
   - atomic-mechanics
   - catalog
 created: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-28
 ---
 
 # ⚙ Kho Cơ chế Nguyên tử (Atomic Mechanics Catalog)
@@ -22,7 +22,7 @@ updated: 2026-12-21
 ↑ [[10-Atoms/12-Atomic-Mechanics/{index}|11 · Atomic Mechanics MOC]]
 
 > [!note] Nguồn chân lý (Source of Truth — Chỉ chủ Vault chỉnh sửa)
-> Tab **Lắp ghép Cơ chế** trên `Knowledge-Dashboard.html` tự động đọc khối dữ liệu `mechanics-catalog` bên dưới (và mọi ghi chú khác trong Vault có `type: mechanic`). Người xem trên web chỉ có thể dùng kho này để lắp ghép, không thể tự thêm cơ chế mới.
+> **Mechanics Crafting** (trong tab **GDD Crafting**) trên `Knowledge-Dashboard.html` tự động đọc khối dữ liệu `mechanics-catalog` bên dưới (và mọi ghi chú khác trong Vault có `type: mechanic`). Người xem trên web chỉ có thể dùng kho này để lắp ghép, không thể tự thêm cơ chế mới.
 
 ## 🧭 Hệ tọa độ Cảm xúc MDA (Điểm neo cho Game Design Brief)
 
@@ -30,7 +30,7 @@ updated: 2026-12-21
 > Theo khung **MDA** (*Hunicke, LeBlanc, Zubek, 2004*), cảm xúc cuối cùng nảy sinh ở tầng **Dynamics** khi nhiều cơ chế tương tác với nhau. Mỗi cơ chế trong kho chỉ gắn **khuynh hướng gốc (`0`: không · `1`: hỗ trợ · `2`: tạo mạnh)** để hỗ trợ gợi ý khi bạn viết *Game Design Brief*:
 > - **5 trục chính (dẫn dắt trực tiếp bởi cơ chế nguyên tử):** `challenge` *(Thử thách / Kỷ luật)* · `tension` *(Căng thẳng / Rủi ro)* · `flow` *(Trơn tru / Quyền năng)* · `discovery` *(Khám phá / Tò mò)* · `expression` *(Biểu đạt / Sáng tạo)*.
 > - **3 trục phụ (MDA mở rộng — phụ thuộc ngữ cảnh/thẩm mỹ/xã hội):** `fellowship` *(Kết nối xã hội)* · `submission` *(Thư giãn / Lặp êm dịu)* · `sensation` *(Cảm giác giác quan / Juice)*.
-> - *(Hai trục `Narrative` và `Fantasy` thuộc lớp Cốt truyện & Thẩm mỹ — nằm ngoài phạm vi của Bảng Lắp ghép Cơ chế.)*
+> - *(Hai trục `Narrative` và `Fantasy` thuộc lớp Cốt truyện & Thẩm mỹ — nằm ngoài phạm vi của Mechanics Crafting. Cốt truyện dựng ở **Narrative Crafting**.)*
 
 ## 📋 Bảng tra cứu nhanh & Liên kết Lịch sử
 

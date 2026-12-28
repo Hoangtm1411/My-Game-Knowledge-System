@@ -16,13 +16,13 @@ tags:
   - atomic-mechanics
   - gaming-history
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-28
 ---
 
 # ⚙ 11 · Atomic Mechanics (Kho Cơ chế Nguyên tử)
 
 > [!abstract] Tóm tắt cốt lõi
-> Nhánh này lưu trữ **Kho Cơ chế Nguyên tử** — tập hợp các khối cơ chế cơ bản dùng để mô tả và lắp ghép mọi tựa game trên **Bảng Lắp ghép Cơ chế** của Knowledge Dashboard. Toàn bộ kho cơ chế được nối trực tiếp về [[30-History-and-Lineages/{index}|07 · Gaming Evolution & History]] để giữ rõ phả hệ lịch sử.
+> Nhánh này lưu trữ **Kho Cơ chế Nguyên tử** — tập hợp các khối cơ chế cơ bản dùng để mô tả và lắp ghép mọi tựa game trên **Mechanics Crafting** của Knowledge Dashboard. Toàn bộ kho cơ chế được nối trực tiếp về [[30-History-and-Lineages/{index}|07 · Gaming Evolution & History]] để giữ rõ phả hệ lịch sử.
 
 ↑ [[10-Atoms/11-Game-Concepts/{index}|Game Design MOC]]
 
@@ -37,7 +37,7 @@ updated: 2026-12-19
 
 | Ghi chú | Vai trò |
 | :--- | :--- |
-| [[10-Atoms/12-Atomic-Mechanics/mechanics-catalog\|Kho Cơ chế Nguyên tử (Catalog)]] | Nguồn dữ liệu chính thức cấp cho tab **Lắp ghép Cơ chế** trên Dashboard, nối trực tiếp về `30-History-and-Lineages` |
+| [[10-Atoms/12-Atomic-Mechanics/mechanics-catalog\|Kho Cơ chế Nguyên tử (Catalog)]] | Nguồn dữ liệu chính thức cấp cho **Mechanics Crafting** (tab **GDD Crafting**) trên Dashboard, nối trực tiếp về `30-History-and-Lineages` |
 
 ## 🔗 Liên kết nền tảng
 - [[30-History-and-Lineages/{index}|07 · Gaming Evolution & History]]
