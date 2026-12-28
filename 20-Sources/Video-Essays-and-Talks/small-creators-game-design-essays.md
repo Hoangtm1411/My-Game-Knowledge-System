@@ -1,5 +1,5 @@
 ---
-title: "Tản mạn về Thiết kế Game – 17 video của các kênh nhỏ (Source Map)"
+title: "Tản mạn về Thiết kế Game – 18 video của các kênh nhỏ (Source Map)"
 aliases:
   - Small Creators
   - Tản mạn về Thiết kế game
@@ -8,24 +8,25 @@ section: 20-Sources
 status: blueprint
 reviewed: false
 tags: [source, video-essay, talk, game-design]
-author: "Tihshoo, TheChiptide, Eddventure, Surnex, MightyNifty, Fractal Philosophy, Peter Field, Blargis, Bind, Jet_Amrmans2, Game Designer Plays, GenIsTalking, Ian Bogost (WIRED), crt_craig, Runan Gaming"
-edition_or_year: "YouTube, 2014–2026 (17 video)"
+author: "Tihshoo, TheChiptide, Eddventure, Surnex, MightyNifty, Fractal Philosophy, Peter Field, Blargis, Bind, Jet_Amrmans2, Game Designer Plays, GenIsTalking, Ian Bogost (WIRED), crt_craig, Runan Gaming, Serket Studios"
+edition_or_year: "YouTube, 2014–2026 (18 video)"
 sources:
-  - "Tuyển tập cá nhân: Tản mạn về Thiết kế game – Các youtube small creators (17 transcript YouTube)"
+  - "Tuyển tập cá nhân: Tản mạn về Thiết kế game – Các youtube small creators (18 transcript YouTube)"
+  - "Serket Studios – GDD Blank Template (.docx), tác giả cho phép dùng tự do"
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
-# Tản mạn về Thiết kế Game – 17 video của các kênh nhỏ (Source Map)
+# Tản mạn về Thiết kế Game – 18 video của các kênh nhỏ (Source Map)
 
 ↑ [[20-Sources/Video-Essays-and-Talks/{index}|Video Essays & Talks MOC]]
 
-> **Sợi chỉ chung:** Mười lăm người nói về những thứ khác nhau nhưng cùng quay lại một câu hỏi: **người chơi thật sự được quyết định điều gì?** Độ khó, công bằng, oẳn tù tì, chơi lại hay kể chuyện phi tuyến đều là những cách trả lời câu đó.
+> **Sợi chỉ chung:** Phần lớn người nói về những thứ khác nhau nhưng cùng quay lại một câu hỏi: **người chơi thật sự được quyết định điều gì?** Độ khó, công bằng, oẳn tù tì, chơi lại hay kể chuyện phi tuyến đều là những cách trả lời câu đó. Riêng video 18 nói về việc **viết các quyết định ấy ra giấy** trước khi làm.
 
 > [!info] Phạm vi nạp
-> **Mức 1** (1 file cho cả tuyển tập). Đã đọc trọn 17 transcript. Nội dung thuộc về từng tác giả, ở đây chỉ diễn đạt lại kèm timestamp. Phần lớn là **ý kiến và kinh nghiệm cá nhân**, không phải nghiên cứu. Riêng Peter Field là nhà thiết kế của Media Molecule nói từ thực chiến.
+> **Mức 1** (1 file cho cả tuyển tập). Đã đọc trọn 18 transcript. Nội dung thuộc về từng tác giả, ở đây chỉ diễn đạt lại kèm timestamp. Phần lớn là **ý kiến và kinh nghiệm cá nhân**, không phải nghiên cứu. Riêng Peter Field là nhà thiết kế của Media Molecule nói từ thực chiến.
 
-## Danh mục 17 video
+## Danh mục 18 video
 
 | # | Video | Tác giả | Năm | Cụm |
 | :-: | :--- | :--- | :-: | :-: |
@@ -46,6 +47,7 @@ updated: 2026-12-27
 | 15 | [An Ode to Hack & Slash](https://www.youtube.com/watch?v=DtY4G54RkXE) | crt_craig | 2026 | 4 |
 | 16 | [Narrative Là Gì? 7 Cách Game Kể Chuyện](https://www.youtube.com/watch?v=TQYJsiyJiO4) | Runan Gaming (tiếng Việt) | 2026 | 6 |
 | 17 | [Stories That Can't Be Told Linearly](https://www.youtube.com/watch?v=N8QkFFe4zMA) | Fractal Philosophy | không ghi | 6 |
+| 18 | [Game Design Documents - A Comprehensive Guide](https://www.youtube.com/watch?v=hzPZznSmbao) | Serket Studios | 2024 | 7 |
 
 ---
 
@@ -109,15 +111,39 @@ updated: 2026-12-27
 - **Fractal Philosophy · năm kiểu phi tuyến:** rẽ nhánh, lặp vòng, siêu tự sự, siêu tự sự lồng nhau, tổ hợp. [`1:04`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=64s) [`11:39`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=699s) [`16:41`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=1001s) [`26:17`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=1577s) [`35:45`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=2145s) Tác giả nói rõ đây là khung để làm video, không phải phân loại chuẩn. [`42:57`](https://www.youtube.com/watch?v=N8QkFFe4zMA&t=2577s)
 - **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/04-Narrative/nonlinear-narrative-structures|Nonlinear Narrative Structures]] · [[10-Atoms/11-Game-Concepts/04-Narrative/ludonarrative-dissonance-and-harmony|Ludonarrative Dissonance & Harmony]]
 
+### Cụm 7 — Viết GDD *(Video 18)*
+- **GDD là gì:** một **dàn ý, bản vẽ mặt bằng** cho cả dự án, không phải bài chào hàng. [`5:16`](https://www.youtube.com/watch?v=hzPZznSmbao&t=316s) [`16:44`](https://www.youtube.com/watch?v=hzPZznSmbao&t=1004s) Làm một mình vẫn nên viết để sắp ý và đo phạm vi. [`6:00`](https://www.youtube.com/watch?v=hzPZznSmbao&t=360s)
+- **Vì sao đáng viết:**
+  - Thử và loại ý tưởng trên giấy rẻ hơn nhiều so với loại sau khi đã viết code, vẽ hình. [`7:23`](https://www.youtube.com/watch?v=hzPZznSmbao&t=443s)
+  - Thấy trước chỗ khó để kịp học hoặc tìm người. [`9:00`](https://www.youtube.com/watch?v=hzPZznSmbao&t=540s) Ghi rõ cái gì **không làm** để chặn phình phạm vi. [`10:17`](https://www.youtube.com/watch?v=hzPZznSmbao&t=617s)
+  - Game jam hay dự án nhỏ thì bản **một trang**, điền dưới một giờ, là đủ. [`7:54`](https://www.youtube.com/watch?v=hzPZznSmbao&t=474s)
+- **Giữ bản GDD sống:** cả nhóm phải biết bản mới nhất nằm ở đâu. [`14:20`](https://www.youtube.com/watch?v=hzPZznSmbao&t=860s) Vào sản xuất thì **đóng băng** phần lõi (cơ chế chính, mạch truyện, tính năng chủ đạo). [`14:42`](https://www.youtube.com/watch?v=hzPZznSmbao&t=882s) Dự án lớn cần thêm nhật ký thay đổi. [`16:10`](https://www.youtube.com/watch?v=hzPZznSmbao&t=970s)
+- **Viết từng phần thế nào:**
+  - *Tóm tắt:* tả lối chơi, đừng tả cốt truyện hay không khí. [`24:05`](https://www.youtube.com/watch?v=hzPZznSmbao&t=1445s)
+  - *Nguồn cảm hứng:* để định hướng, không ghép mỗi nơi một mảnh thành quái vật Frankenstein. [`25:42`](https://www.youtube.com/watch?v=hzPZznSmbao&t=1542s)
+  - *Người chơi mục tiêu:* không ai làm game cho tất cả mọi người. Chọn người chơi rồi mới có căn cứ để chọn tính năng. [`30:02`](https://www.youtube.com/watch?v=hzPZznSmbao&t=1802s) [`33:42`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2022s)
+  - *Vòng lặp cốt lõi:* việc duy nhất người chơi lặp lại mãi, bỏ đi là game mất bản sắc. [`34:26`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2066s)
+  - *Cốt truyện:* truyện phức tạp thì viết dàn ý **song song** với GDD, không nhét hết vào GDD. [`47:05`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2825s)
+  - *Điều khiển:* số nút có sẵn là một giới hạn thiết kế, nên tính từ đầu. [`1:02:09`](https://www.youtube.com/watch?v=hzPZznSmbao&t=3729s)
+- **Ba bậc cơ chế:** *chính* là cách người chơi đi hết vòng lặp [`38:23`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2303s), *phụ* là thứ bổ trợ nhưng không bắt buộc [`40:45`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2445s), *bậc ba* là có thì hay [`41:26`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2486s). *(Suy ra: thiếu thời gian thì cắt từ bậc ba lên.)*
+- **Không có mục nào bắt buộc:** game không có chiến đấu thì bỏ mục chiến đấu, game có hệ thống riêng thì thêm mục riêng. [`22:04`](https://www.youtube.com/watch?v=hzPZznSmbao&t=1324s) [`43:23`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2603s)
+- **Liên kết Atom:** [[10-Atoms/11-Game-Concepts/05-Level-Spatial/puzzle-design-and-lock-key-logic|Lock–Key Logic]] · [[10-Atoms/11-Game-Concepts/04-Narrative/nonlinear-narrative-structures|Nonlinear Narrative Structures]] · [[10-Atoms/12-Atomic-Mechanics/mechanics-catalog|Kho Cơ chế Nguyên tử]]
+
+> [!tip] Áp dụng trong Knowledge System
+> Tab **GDD Crafting** trên `Knowledge-Dashboard.html` dùng khung mục của *GDD Blank Template* do Serket Studios soạn kèm video này. Đầu file ghi rõ ai cũng được dùng cho dự án của mình. Lời gợi ý ở từng mục là viết lại, không chép từ video.
+> - Ba bậc cơ chế lấy từ **Mechanics Crafting** (lõi là chính, bổ trợ là phụ), riêng bậc ba điền tay.
+> - Dàn ý cốt truyện nằm ở **Narrative Crafting**, chạy song song với GDD đúng như lời khuyên ở [`47:05`](https://www.youtube.com/watch?v=hzPZznSmbao&t=2825s).
+
 ---
 
 ## Phần bỏ qua / Đã sửa
 - **Bỏ qua:** đoạn quảng cáo tài trợ trong video 9 [`6:41`](https://www.youtube.com/watch?v=rZCOp52gj-Y&t=401s), phần điểm nhanh 19 game cuối video 15 và lời kêu gọi đăng ký kênh.
 - **Lỗi dữ kiện trong video 15:** tác giả có hai lần gọi Hideaki Itsuno là đạo diễn *Devil May Cry* bản đầu [`15:41`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=941s) [`16:09`](https://www.youtube.com/watch?v=DtY4G54RkXE&t=969s). Đạo diễn là **Hideki Kamiya**, như chính video nói đúng ở chỗ khác. Không dùng video này làm nguồn lịch sử duy nhất.
 - **Diễn giả của video 14:** transcript không nêu tên. Trang của [Georgia Tech](https://hg.gatech.edu/node/360621/xml) xác nhận đó là Ian Bogost.
-- **Transcript tự động:** vài tên riêng trong video 16 bị nhận dạng sai nên đã lược.
+- **Transcript tự động:** vài tên riêng trong video 16 bị nhận dạng sai nên đã lược. Video 18 có chỗ ghi "Circuit Studios", đúng là **Serket Studios**. Tên game của họ cũng bị ghi ba kiểu khác nhau nên không nhắc ở đây.
+- **Video 18 chưa đủ:** phần yêu cầu thị trường và yêu cầu kỹ thuật chỉ được nêu tên, tác giả để dành cho video khác. [`1:14:15`](https://www.youtube.com/watch?v=hzPZznSmbao&t=4455s)
 
 ## Điểm đặc thù & Phản biện cá nhân
 - **Sắc bén hơn nguồn sách ở:** các phép thử một câu dùng được ngay, như "kiểu gian lận nào phá được game này" hay "người chơi giỏi có cách thắng ổn định không".
 - **Điểm yếu chung:** ví dụ lấy từ gu cá nhân, nghiêng về game hành động khó.
-- **Chủ đề chưa có Atom riêng:** *tầng kỹ năng micro / meso / macro* và *trụ vai trò công, thủ, hỗ trợ* mới có một nguồn. Khi có nguồn thứ hai thì tách.
+- **Chủ đề chưa có Atom riêng:** *tầng kỹ năng micro / meso / macro* và *trụ vai trò công, thủ, hỗ trợ* mới có một nguồn. Khi có nguồn thứ hai thì tách. *Viết GDD* cũng vậy, và vault chưa có trụ nào về quy trình làm game.
