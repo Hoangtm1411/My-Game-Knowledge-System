@@ -443,6 +443,12 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
 #yt-hover-pop .yt-pl-fallback strong { color: var(--accent); font-size: 14px; letter-spacing: .06em; }
 #yt-hover-pop .yt-pl-fallback span { font-size: 11px; color: var(--muted); }
 
+/* ==highlight== theo màu nhấn của theme */
+.md mark {
+  background: var(--accent); color: var(--accent-text, #000);
+  padding: 1px 6px; font-weight: 700;
+}
+
 /* Inline Markdown image previews */
 .md-img-wrap {
   margin: 10px 0 14px; padding: 8px;
@@ -4016,9 +4022,10 @@ function resolveArtistLyric(name, links, explicitLyric, artist){
   const [url, cover] = explicitLyric ? explicitLyric.url.split(/#(?:cover|thumb)=/i) : [`https://genius.com/search?q=${encodeURIComponent(`${artist} ${name}`.trim())}`];
   const audio = links.find(x => /audio/i.test(x.label)) || links[links.length - 1];
   const vid = audio ? ytVideoId(audio.url) : null;
+  const thumb = audio ? audio.url.split("#thumb=")[1] : "";
   return {
     url,
-    cover: cover ? decodeURIComponent(cover) : (vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : ""),
+    cover: cover || thumb ? decodeURIComponent(cover || thumb) : (vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : ""),
     albumLabel: audio ? audio.label : "Genius",
     tag: "COVER",
     isInstrumental: /\(instrumental\)/i.test(name)
@@ -4035,7 +4042,7 @@ function renderListText(t, note, ctx){
   const secRefs = allLinks.filter(x => /^#sec:/i.test(x.url));
   if (!links.length) return inline(t, note);
   const badge = links.length > 1 ? `▶ ${links.length}` : "▶";
-  const isMvLabel = lbl => /\b(official\s*mv|short\s*mv|mv|visualizer|lyric\s*video|music\s*video|official\s*audio)\b/i.test(lbl);
+  const isMvLabel = lbl => /\b(mv|visualizer|video|official\s*(?:audio|live))\b/i.test(lbl); // nhãn video: khung 16:9
   const mvLinks = [];
   const audioLinks = [];
   for (const lk of links){
@@ -4050,14 +4057,15 @@ function renderListText(t, note, ctx){
     const [cleanUrl, thumbHash] = lk.url.split("#thumb=");
     const vid = ytVideoId(cleanUrl);
     const thumb = thumbHash ? decodeURIComponent(thumbHash) : (vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : "");
+    const isNico = /^https?:\/\/(?:www\.)?(?:nicovideo\.jp|nico\.ms)\//i.test(cleanUrl);
     const shortTag = lk.kind === "mv" ? lk.label : lk.label.replace(/^YouTube\s+/i, "").replace(/\s+Version$/i, "");
     const thumbHtml = thumb
-      ? `<a class="track-thumb" href="${esc(cleanUrl)}" target="_blank" rel="noopener" title="Mở ${esc(lk.label)} trên YouTube"><img src="${esc(thumb)}" alt="${esc(name + ' — ' + lk.label)}" loading="lazy"><span class="track-thumb-tag">${esc(shortTag)}</span></a>`
+      ? `<a class="track-thumb" href="${esc(cleanUrl)}" target="_blank" rel="noopener" title="Mở ${esc(lk.label)} trên ${isNico ? "Niconico" : "YouTube"}"><img src="${esc(thumb)}" alt="${esc(name + ' — ' + lk.label)}" loading="lazy"><span class="track-thumb-tag">${esc(shortTag)}</span></a>`
       : "";
     const ytMusic = vid
       ? `<a class="yt-music" href="https://music.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" title="Mở trên YouTube Music">${lk.kind === "mv" ? "🎵 YT Music" : "🎵"}</a>`
       : "";
-    const mainLabel = lk.kind === "mv" ? "▶ YouTube" : "▶ Play";
+    const mainLabel = isNico ? "▶ Niconico" : (lk.kind === "mv" ? "▶ YouTube" : "▶ Play");
     return `<div class="track-slot ${lk.kind === "mv" ? "is-mv" : "is-audio"}">${thumbHtml}<div class="track-btns"><a class="yt-main" href="${esc(cleanUrl)}" target="_blank" rel="noopener" title="${esc(lk.label)}">${mainLabel}</a>${ytMusic}</div></div>`;
   }).join("");
   const chapBtns = chapRefs.map(ref => {
@@ -4068,13 +4076,13 @@ function renderListText(t, note, ctx){
     if (idx < 0 || idx >= Drawer.chapters.length) return "";
     return `<button type="button" class="track-chap-btn" data-chap="${idx}" title="Nhảy tới chap ${esc(Drawer.chapters[idx].title)}">↗ ${esc(ref.label)}</button>`;
   }).join("");
-  const hasYt = links.some(x => ytVideoId(x.url));
+  const hasVideo = links.some(x => ytVideoId(x.url) || /nicovideo\.jp\/watch\//i.test(x.url));
   let lyricHtml = "";
   // Nút Lyric: cần biết nghệ sĩ (tag linkin-park hoặc frontmatter artist); nhạc nền (tag soundtrack) không có lời
   const noteTags = (note && note.tags) || [];
   const isLP = noteTags.includes("linkin-park");
   const artist = isLP || noteTags.includes("soundtrack") ? "" : String(note && note.fm && note.fm.artist || "");
-  if (explicitLyric || (hasYt && (isLP || artist))){
+  if (explicitLyric || (hasVideo && (isLP || artist))){
     const lyr = isLP ? resolveTrackLyric(name, links, explicitLyric, ctx) : resolveArtistLyric(name, links, explicitLyric, artist);
     const btnText = lyr.isInstrumental ? "Instrument only" : "Lyric";
     const btnTitle = lyr.isInstrumental
@@ -4090,7 +4098,7 @@ function renderListText(t, note, ctx){
     const target = ref.url.slice(5).trim();
     return `<button type="button" class="track-pop-sec-btn" data-sec="${esc(target)}" title="Nhảy tới mục ${esc(target)}">${esc(ref.label)}</button>`;
   }).join("");
-  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name)}</span>${secBtns}<span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${lyricHtml}${chapBtns}`;
+  return `<span class="track-wrap" tabindex="0"><span class="track-name">${inline(name, note)}</span><span class="track-badge">${badge}</span><div class="track-pop"><div class="track-pop-card"><div class="track-pop-head"><span>${esc(name.replace(/`/g, ""))}</span>${secBtns}<span>${links.length} link</span></div><div class="track-pop-grid">${slots}</div></div></div></span>${lyricHtml}${chapBtns}`;
 }
 function renderMd(src, note, parentCtx){
   const L = src.split("\n"); let i = 0, html = "";
@@ -9305,6 +9313,29 @@ const NoteWidgets = (() => {
 
 const YtHover = (() => {
   const PLAYLIST_META = {
+    "PLaxauk3chSWgwI1W0yo5Bv9GAn1O1cwKB": { vid: "Kd8gn8lqXqk", title: "Ado · Bài gốc", count: 59 },
+    "PLaxauk3chSWjJUBirUlCQH9fOgvfiNjcc": { vid: "wodpaLwL7II", title: "Ado · Cover", count: 76 },
+    "PLaxauk3chSWizBh8KxPj83Ue03qy0A_Xv": { vid: "0tmJOrV-UE4", title: "Ado · Remix", count: 10 },
+    "PLaxauk3chSWjVFK0vMo9TGiOzyYZOXt9j": { vid: "5Duje_sZko8", title: "Ado · Khách mời", count: 27 },
+    "PLaxauk3chSWj6Lg0HZtQ8mhTeGRyopOl5": { vid: "mYJshNOfv_w", title: "Ado · Live", count: 27 },
+    "OLAK5uy_lyNJOMwnnxFz32fxlQc2pyJOBYIq8WLp4": { vid: "irsiKVsaCSo", title: "Ado · Kigeki (live)", count: 16 },
+    "OLAK5uy_mkAcGjiRD_x7SiLKhpQwwUHT0IZewMFQA": { vid: "I0SVv3Y_4ok", title: "Ado · Campanella (live)", count: 24 },
+    "OLAK5uy_kKgkhD1ycr-PakkcJhrSAkaO1YTM6HNAI": { vid: "tsDD8npFUjQ", title: "Ado · Mars (live)", count: 23 },
+    "OLAK5uy_nUJqL1cLjhOu7yLxqZifA-X2-AwxesNEQ": { vid: "bylv-6ghf5o", title: "Ado · THE FIRST WORLD TOUR \"Wish\" (live)", count: 21 },
+    "OLAK5uy_mpfE6YWexQ2DTFNAkeawxkwBOQTETBTV8": { vid: "PdV0aSQg6m0", title: "Ado · Shinzou (live)", count: 26 },
+    "OLAK5uy_nKNaB7m9tV20Y2_ea5ynD6n9ajyTh0UiU": { vid: "fZcJLXmHDCk", title: "Ado · Profile of Mona Lisa (live)", count: 23 },
+    "OLAK5uy_lP5kQRAseLZsslD0TuRXqWxmIymjQncgY": { vid: "NfqZ2kl6LC8", title: "Ado · Hibana (live)", count: 22 },
+    "PLlqZM4covn1FcT5o-ieQJTWSlraCefqTw": { vid: "zNYsw-cW8v8", title: "Linkin Park · From Zero World Tour (live)", count: 27 },
+    "PLlqZM4covn1FsdckpAG6lrQU3DpkpAARK": { vid: "E5-BCHFajbM", title: "Linkin Park · Live Around The World (video)", count: 68 },
+    "PLlqZM4covn1Es6EzMFXu_anBaNrrh1xEa": { vid: "KxdDOeZulek", title: "Linkin Park · San Diego 2001 (live)", count: 13 },
+    "OLAK5uy_m0pvsZbcoyFZ4vqU7Q-umldSOtzyTfads": { vid: "nOohazQO-VM", title: "Linkin Park · Live in Texas", count: 12 },
+    "OLAK5uy_nbi_7NFIroHrqbQG9vUSFenKcmb35aBQk": { vid: "zBzyHEfCtUQ", title: "Linkin Park · Road to Revolution (live)", count: 18 },
+    "OLAK5uy_kFoQGWwp8lFj9CXD5LA635XkLKHPVugjE": { vid: "ml-85bsmGms", title: "Linkin Park · Hybrid Theory Live Around the World", count: 8 },
+    "OLAK5uy_ktGqzKfNLvIXiS5RLtyMOGykBF6Su1shc": { vid: "MLXAms34PrQ", title: "Linkin Park · Meteora Live Around the World", count: 7 },
+    "OLAK5uy_kLo47ze1CNVmAD_D4LAkweHqt5fY-iZy0": { vid: "CnVdK0JHpVw", title: "Linkin Park · Minutes to Midnight Live Around the World", count: 12 },
+    "OLAK5uy_n8I3TFR4mwIWIiGDoRwmCPiMSzRPdSfSE": { vid: "VmH449oK38w", title: "Linkin Park · A Thousand Suns: Around the World (live)", count: 10 },
+    "OLAK5uy_kawBht340d36Ms-mQmJe2NM8KBpBLXB20": { vid: "vvGxMUPoclE", title: "Linkin Park · One More Light Live", count: 16 },
+    "OLAK5uy_m3yeiWb9sarN4GJnFnKDo7a4PyiWid-_c": { vid: "MGOGz3kYBjE", title: "Linkin Park · Unshatter Film Soundtrack (live)", count: 19 },
     "PLgKCjZ2WsVLSHTbG4lQadRRtjzjARK69h": { vid: "jlFkxfkICO8", title: "A: Work Ethic", count: 23 },
     "PLgKCjZ2WsVLScUWJZ7ppkHGlCUIXEj5Io": { vid: "FXqEykD5Ub4", title: "B: Game Essence", count: 29 },
     "PLgKCjZ2WsVLSmJwGC258l2HhWgf-P877B": { vid: "Rjdmi7628GM", title: "C: Planning & Game Design", count: 30 },

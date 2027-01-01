@@ -33,6 +33,21 @@ updated: 2026-12-04
 > [!tip] Hậu trường & Hành trình ở background — LPTV Episodes
 > Playlist tham khảo những gì Linkin Park đã làm phía sau hậu trường (phòng thu, lưu diễn vòng quanh thế giới, quá trình làm album từ 2003–2015 với hơn 130 tập phim tài liệu ngắn): **[Linkin Park - LPTV Episodes (YouTube Playlist)](https://www.youtube.com/playlist?list=PLC8B88958B81AB3E1)**.
 
+> [!tip] Album live & bản live của Linkin Park
+> - ==Live== Video tour *From Zero* (2024 trở đi): [YouTube Playlist](https://www.youtube.com/playlist?list=PLlqZM4covn1FcT5o-ieQJTWSlraCefqTw)
+> - ==Live== Video tổng hợp nhiều năm *Live Around The World*: [YouTube Playlist](https://www.youtube.com/playlist?list=PLlqZM4covn1FsdckpAG6lrQU3DpkpAARK)
+> - ==Live== Video San Diego (2001, 13 track): [YouTube Playlist](https://www.youtube.com/playlist?list=PLlqZM4covn1Es6EzMFXu_anBaNrrh1xEa)
+> - ==Live== Album *Live in Texas* (2003, 12 track): [YouTube Playlist](https://www.youtube.com/playlist?list=OLAK5uy_m0pvsZbcoyFZ4vqU7Q-umldSOtzyTfads). Bản đủ 17 track trong Meteora20: [↓ Tới danh sách](#sec:Live in Texas)
+> - ==Live== Album *Live in Nottingham 2003* (16 track, trong Meteora20): [↓ Tới danh sách](#sec:Live in Nottingham 2003)
+> - ==Live== *Live Rarities 2003–2004* (10 track, trong Meteora20): [↓ Tới danh sách](#sec:Live Rarities 2003–2004)
+> - ==Live== Album *Road to Revolution* (Milton Keynes, 2008, 18 track): [YouTube Playlist](https://www.youtube.com/playlist?list=OLAK5uy_nbi_7NFIroHrqbQG9vUSFenKcmb35aBQk)
+> - ==Live== Loạt *Live Around the World* (thu 2007–2011): [Hybrid Theory (8 track)](https://www.youtube.com/playlist?list=OLAK5uy_kFoQGWwp8lFj9CXD5LA635XkLKHPVugjE), [Meteora (7 track)](https://www.youtube.com/playlist?list=OLAK5uy_ktGqzKfNLvIXiS5RLtyMOGykBF6Su1shc), [Minutes to Midnight (12 track)](https://www.youtube.com/playlist?list=OLAK5uy_kLo47ze1CNVmAD_D4LAkweHqt5fY-iZy0), [A Thousand Suns (10 track)](https://www.youtube.com/playlist?list=OLAK5uy_n8I3TFR4mwIWIiGDoRwmCPiMSzRPdSfSE)
+> - ==Live== Album *One More Light Live* (châu Âu, 2017, 16 track): [YouTube Playlist](https://www.youtube.com/playlist?list=OLAK5uy_kawBht340d36Ms-mQmJe2NM8KBpBLXB20)
+> - ==Live== Album *Unshatter Film Soundtrack* (São Paulo, phát hành 2026, 19 track): [YouTube Playlist](https://www.youtube.com/playlist?list=OLAK5uy_m3yeiWb9sarN4GJnFnKDo7a4PyiWid-_c)
+> - ==Live== BBC: [Papercut](https://youtu.be/Rwp0Vu5q-hc), [In the End](https://youtu.be/bE9O1xcYUJE), [Points of Authority](https://youtu.be/UNzmLSsNoLw)
+> - ==Live== Docklands Arena, London: [A Place for My Head](https://youtu.be/IS6zneAr6qU), [Points of Authority](https://youtu.be/n4ccArUXPVM), [Papercut](https://youtu.be/Ruja_A4UkYs), [With You](https://youtu.be/aGBSJ470yOY), [High Voltage](https://youtu.be/_y3JubAjFMc)
+> - ==Live== Bản lẻ khác: [QWERTY (Tokyo, 2006)](https://youtu.be/NH0vXgYiCww), [Faint (Nhật Bản)](https://youtu.be/aM_0ja3smrU), [In Pieces (Projekt Revolution, 2007)](https://youtu.be/WIW3-Jm8Vvo), [Given Up (Third Encore Session)](https://youtu.be/fKVlgTdQujg)
+
 <div class="html-viz" style="margin:16px 0;padding:14px 16px;background:var(--panel-2,#12141a);border:1px solid var(--line,rgba(255,255,255,0.14));">
   <div style="font-size:12.5px;font-weight:700;color:var(--text,#f3f4f6);margin-bottom:10px;letter-spacing:.03em;">DÒNG THỜI GIAN DISCOGRAPHY LINKIN PARK (2000 – 2025)</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;">
