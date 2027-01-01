@@ -1,7 +1,7 @@
 ---
 title: "40 · Case Studies & Analysis – Phân tích & Case Study"
 aliases:
-  - Field Notes & Reviews
+  - Field Notes
   - Case Studies & Analysis MOC
 type: moc
 section: 40-Case-Studies-and-Analysis
@@ -9,7 +9,7 @@ status: scaffold
 reviewed: false
 tags: [moc, case-study, field-notes, analysis]
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2027-01-01
 ---
 
 # 🔍 40 · Case Studies & Analysis — Phân tích & Case Study
@@ -25,7 +25,7 @@ updated: 2026-12-19
 | :--- | :--- | :--- |
 | `Game-Case-Studies` | 7 bài phân tích game điển hình (*Super Mario 64, Dark Souls, Celeste, Hollow Knight, Street Fighter II, Zelda: BotW, BlazBlue Entropy Effect*) | [[40-Case-Studies-and-Analysis/Game-Case-Studies/{index}\|Game Case Studies MOC]] |
 | `Field-Notes-and-Taxonomies` | Khảo sát thị trường/nền tảng (`pc-unplayable-games-taxonomy`) & template điều khiển (`template-control-layouts`) | [[40-Case-Studies-and-Analysis/Field-Notes-and-Taxonomies/{index}\|Field Notes & Taxonomies MOC]] |
-| `Music-and-Media` | Đối chiếu album & phân tích media ngoài game (*Linkin Park*) | [[40-Case-Studies-and-Analysis/Music-and-Media/{index}\|Music & Media MOC]] |
+| `Music-and-Media` | Đối chiếu album & phân tích media ngoài game (*Linkin Park, Ado, Christopher Larkin, Hans Zimmer*) | [[40-Case-Studies-and-Analysis/Music-and-Media/{index}\|Music & Media MOC]] |
 
 ## 🧾 Mẫu Case Study
 ```markdown

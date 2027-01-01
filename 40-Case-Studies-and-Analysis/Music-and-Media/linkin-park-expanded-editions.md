@@ -21,7 +21,7 @@ created: 2026-12-04
 updated: 2026-12-04
 ---
 # Linkin Park — Toàn bộ những gì tôi biết về band nhạc tôi yêu
-↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 
 > [!abstract] Tóm tắt & Quy ước
 > Đối chiếu đầy đủ tracklist audio của ba bản mở rộng lớn theo trình tự thời gian (*Hybrid Theory 20th Anniversary* → *Meteora 20th Anniversary* → *From Zero Deluxe*) để tách bạch **nhạc gốc**, **nhạc mới**, **phát hành lại**, và **phần chồng chéo với *Reanimation***.

@@ -20,6 +20,7 @@ LAYERS = [
     "30-History-and-Lineages",
     "40-Case-Studies-and-Analysis",
     "50-Synthesis-and-My-Lenses",
+    "70-My-Opinion",
 ]
 AUTHORS = ["schell", "swink", "sellers", "sakurai", "design-doc", "phe-game", "gmtk", "mckee"]
 LONG_WORDS = 1500

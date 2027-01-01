@@ -23,7 +23,7 @@ updated: 2026-12-10
 
 # Template — 3 Layout Điều khiển cho Review Game
 
-↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 
 > [!abstract] Cách sử dụng Template
 > Bộ khung vector (SVG) vẽ lại **3 kiểu bố cục điều khiển chuẩn** để copy thẳng vào các bài review / case study game về sau:

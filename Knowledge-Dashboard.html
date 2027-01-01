@@ -2309,6 +2309,7 @@ const SECTION_COLOR_VARS = {      // tên biến màu trong Cyberpunk.css
   "30-History-and-Lineages":"--branch-narratology",
   "40-Case-Studies-and-Analysis":"--branch-field-notes",
   "50-Synthesis-and-My-Lenses":"--branch-psychology",
+  "70-My-Opinion":"--branch-cybernetics",
   "root":"--branch-root"
 };
 const SECTION_LABELS = {
@@ -2318,6 +2319,7 @@ const SECTION_LABELS = {
   "30-History-and-Lineages":"30 · Lịch sử & Phả hệ Game",
   "40-Case-Studies-and-Analysis":"40 · Phân tích & Case Study",
   "50-Synthesis-and-My-Lenses":"50 · Tổng hợp & Góc nhìn riêng",
+  "70-My-Opinion":"70 · My Opinion",
   "root":"Gốc vault"
 };
 const STATUSES = ["blueprint","scaffold","landmark","none"];
@@ -3741,7 +3743,8 @@ function inline(s, src){
     const target = t.split("#")[0].trim();
     const r = resolveFrom(target, src);
     const label = esc(alias || t.split("/").pop());
-    return r ? `<a class="wl" data-open="${esc(r.id)}">${label}</a>` : `<a class="wl missing" title="Chưa có file: ${esc(target)}" href="${obsidianUri("new", target)}">${label}</a>`;
+    const sec = t.split("#").slice(1).join("#").trim(); // [[file#mục]]: mở file rồi nhảy tới đúng mục
+    return r ? `<a class="wl" data-open="${esc(r.id)}"${sec ? ` data-heading="${esc(sec)}"` : ""}>${label}</a>` : `<a class="wl missing" title="Chưa có file: ${esc(target)}" href="${obsidianUri("new", target)}">${label}</a>`;
   });
   s = s.replace(/\u0000(\d+)\u0000/g, (m,i)=>`<code>${esc(codes[+i])}</code>`);
   return s;
@@ -3973,6 +3976,18 @@ function resolveTrackLyric(name, links, explicitLyric, ctx){
   if (isInstrumental) tag = "INSTRUMENT ONLY";
   return { url, cover, albumLabel, tag, isInstrumental };
 }
+function resolveArtistLyric(name, links, explicitLyric, artist){
+  const [url, cover] = explicitLyric ? explicitLyric.url.split(/#(?:cover|thumb)=/i) : [`https://genius.com/search?q=${encodeURIComponent(`${artist} ${name}`.trim())}`];
+  const audio = links.find(x => /audio/i.test(x.label)) || links[links.length - 1];
+  const vid = audio ? ytVideoId(audio.url) : null;
+  return {
+    url,
+    cover: cover ? decodeURIComponent(cover) : (vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : ""),
+    albumLabel: audio ? audio.label : "Genius",
+    tag: "COVER",
+    isInstrumental: /\(instrumental\)/i.test(name)
+  };
+}
 function renderListText(t, note, ctx){
   const m = t.match(/^(.+?)\s+—\s+((?:\[[^\]]+\]\((?:https?:\/\/[^)\s]+|(?:#chap:|#sec:)[^)]+)\)(?:\s*\|\s*)?)+)$/);
   if (!m) return inline(t, note);
@@ -4019,8 +4034,12 @@ function renderListText(t, note, ctx){
   }).join("");
   const hasYt = links.some(x => ytVideoId(x.url));
   let lyricHtml = "";
-  if (explicitLyric || hasYt){
-    const lyr = resolveTrackLyric(name, links, explicitLyric, ctx);
+  // Nút Lyric: cần biết nghệ sĩ (tag linkin-park hoặc frontmatter artist); nhạc nền (tag soundtrack) không có lời
+  const noteTags = (note && note.tags) || [];
+  const isLP = noteTags.includes("linkin-park");
+  const artist = isLP || noteTags.includes("soundtrack") ? "" : String(note && note.fm && note.fm.artist || "");
+  if (explicitLyric || (hasYt && (isLP || artist))){
+    const lyr = isLP ? resolveTrackLyric(name, links, explicitLyric, ctx) : resolveArtistLyric(name, links, explicitLyric, artist);
     const btnText = lyr.isInstrumental ? "Instrument only" : "Lyric";
     const btnTitle = lyr.isInstrumental
       ? `Instrument only — xem thông tin trên Genius: ${name}`
@@ -4461,8 +4480,30 @@ $("#view-reader").addEventListener("click", e => {
     return;
   }
   const jh = e.target.closest("[data-jump-heading]");
-  if (jh){
-    const q = jh.dataset.jumpHeading.toLowerCase().trim();
+  if (jh){ jumpToHeading(jh.dataset.jumpHeading); return; }
+  const op = e.target.closest("[data-open]");
+  if (op){
+    Drawer.open(op.dataset.open);
+    if (op.dataset.heading){ jumpToHeading(op.dataset.heading); jumpToTrack(op.dataset.heading, op.textContent); }
+  }
+});
+// Link tới một bài nhạc: chữ hiển thị trùng tên bài trong mục đó thì nhảy thẳng tới bài và mở sẵn link nghe
+function jumpToTrack(heading, label){
+  const plain = s => String(s).replace(/[*_`]/g, "").toLowerCase().trim();
+  const want = plain(label);
+  const h = [...$("#rBody").querySelectorAll("h2,h3,h4")].find(el => plain(el.textContent) === plain(heading));
+  if (!h) return;
+  const end = [...$("#rBody").querySelectorAll("h2")].find(el => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const track = [...$("#rBody").querySelectorAll(".track-wrap")].find(el =>
+    (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)
+    && (!end || (el.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING))
+    && plain(el.querySelector(".track-name").textContent) === want);
+  if (!track) return;
+  track.scrollIntoView({ behavior: "smooth", block: "center" });
+  track.focus({ preventScroll: true });
+}
+function jumpToHeading(heading){
+    const q = String(heading).replace(/[*_`]/g, "").toLowerCase().trim();
     if (Drawer.mode === "chapter"){
       const idx = Drawer.chapters.findIndex(c => c.title.toLowerCase().includes(q) || q.includes(c.title.toLowerCase()));
       if (idx >= 0) Drawer.goChap(idx);
@@ -4473,11 +4514,7 @@ $("#view-reader").addEventListener("click", e => {
       });
       if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    return;
-  }
-  const op = e.target.closest("[data-open]");
-  if (op) Drawer.open(op.dataset.open);
-});
+}
 $("#rBack").onclick = () => Drawer.close();
 $("#rPrev").onclick = () => Drawer.goChap(Drawer.chapIdx - 1);
 $("#rNext").onclick = () => {
@@ -4670,7 +4707,8 @@ const MainMenu = {
       ["30-History-and-Lineages/Genre-Lineages/{index}", "30-History-and-Lineages/Genre-Lineages/", "Tiến hóa Thể loại game"],
       ["30-History-and-Lineages/Auteurs-and-Studios/{index}", "30-History-and-Lineages/Auteurs-and-Studios/", "Studio & Nhà làm game"],
       ["40-Case-Studies-and-Analysis/Game-Case-Studies/{index}", "40-Case-Studies-and-Analysis/Game-Case-Studies/", "Case Study & Phân tích thực tế"],
-      ["50-Synthesis-and-My-Lenses/{index}", "50-Synthesis-and-My-Lenses/", "My Lens & Tổng hợp"]
+      ["50-Synthesis-and-My-Lenses/{index}", "50-Synthesis-and-My-Lenses/", "My Lens & Tổng hợp"],
+      ["70-My-Opinion/{index}", "70-My-Opinion/", "My Opinion & Review"]
     ];
     const soTay = [
       ["10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}", "10-Atoms/11-Game-Concepts/01-Systems-Economy/", "Hệ thống & Kinh tế"],

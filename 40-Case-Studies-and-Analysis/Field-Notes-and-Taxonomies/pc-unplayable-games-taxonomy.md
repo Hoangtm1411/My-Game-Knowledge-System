@@ -26,7 +26,7 @@ updated: 2026-12-26
 
 # Bản đồ những tựa game "Không thể chơi được" trên PC
 
-↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 
 > [!abstract] Phạm vi & Quy ước
 > Tổng hợp có hệ thống các tựa game nổi bật bị gắn mác **"không thể chơi được" (unplayable / unbuyable) một cách chính thống đối với người chơi PC — đặc biệt dưới góc nhìn game thủ tại Việt Nam** (cập nhật đến cuối năm 2026).
@@ -233,7 +233,7 @@ Nhóm cuối cùng mang tính cảnh báo về **bảo tồn trò chơi điện 
 ---
 
 ## 🔗 Liên kết liên quan
-- ↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+- ↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 - ↔ [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls|Case Study – Dark Souls]] *(cùng FromSoftware với Bloodborne, Demon's Souls & The Duskbloods)*
 - ↔ [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]] *(biểu tượng độc quyền Nintendo)*
 - ↔ [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study – Super Mario 64]]

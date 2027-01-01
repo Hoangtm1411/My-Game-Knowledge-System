@@ -22,7 +22,7 @@ updated: 2026-12-11
 ---
 # Case Study – BlazBlue Entropy Effect
 
-↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]] · ↔ [[30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites|Evolution of Roguelikes to Roguelites]]
+↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]] · ↔ [[30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites|Evolution of Roguelikes to Roguelites]]
 
 > [!abstract] Trọng tâm phân tích
 > *BlazBlue Entropy Effect* (91Act) là ví dụ xuất sắc về việc lai ghép **ADN game đối kháng 2D** (moveset sâu, cancel, frame data, game feel sắc bén) vào cấu trúc **Action Roguelite**, đồng thời giải quyết hai bài toán kinh điển của Roguelite bằng hệ thống **Evotype Inheritance** (tiến trình ngang theo tổ hợp build) và **Entropy** (chủ động tái cân bằng đường cong độ khó).
@@ -85,7 +85,7 @@ flowchart LR
 
 ## Liên kết liên quan
 
-- **MOC:** [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+- **MOC:** [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 - **Studio / IP gốc:**
   - [[30-History-and-Lineages/Auteurs-and-Studios/arc-system-works|Arc System Works (Chủ sở hữu IP BlazBlue)]]
 - **Thể loại:**

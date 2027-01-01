@@ -24,7 +24,7 @@ updated: 2026-12-16
 
 # Video Essay — Làm sao game nhồi hàng trăm giờ nội dung mà vẫn cuốn?
 
-↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 
 > [!abstract] Thông tin Video & Luận điểm cốt lõi
 > - **Nguồn:** [How Do Games Get Away With THIS MUCH Content?](https://www.youtube.com/watch?v=Vc9mhbbLptc) — kênh **Orojin** (`25:47`).
@@ -117,7 +117,7 @@ updated: 2026-12-16
 ---
 
 ## 🔗 Liên kết liên quan
-- ↑ [[40-Case-Studies-and-Analysis/{index}|70 · Field Notes & Reviews]]
+- ↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
 - ↔ [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load|Attentional Hierarchy & Cognitive Load]]
 - ↔ [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals|Player Agency & Autotelic Goals]]
 - ↔ [[10-Atoms/11-Game-Concepts/03-Player-Psychology/flow-channel-and-anxiety-boredom-balance|Flow Channel & Anxiety-Boredom Balance]]
