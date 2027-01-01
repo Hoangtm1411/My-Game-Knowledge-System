@@ -59,6 +59,6 @@ graph TD
 - [[10-Atoms/13-Foundational-Sciences/Physics-HCI/cross-modal-sensory-illusions]]
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii]]

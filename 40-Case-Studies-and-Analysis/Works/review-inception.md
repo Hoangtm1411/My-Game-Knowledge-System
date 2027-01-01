@@ -1,7 +1,7 @@
 ---
 title: "Review – Inception"
 type: review
-section: 70-My-Opinion
+section: 40-Case-Studies-and-Analysis
 status: blueprint
 reviewed: false
 medium: film
@@ -12,12 +12,12 @@ tags:
   - review
   - film
   - christopher-nolan
-cover: "https://i.ytimg.com/vi/jgyShFzdB_Q/hqdefault.jpg"
+cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/62/eb/2b62ebd7-aa99-988a-0fee-714162f6fbeb/093624965008.jpg/400x400bb.jpg"
 created: 2027-01-01
 updated: 2027-01-01
 ---
 # Review – Inception
-↑ [[70-My-Opinion/{index}|70 · My Opinion]]
+↑ [[40-Case-Studies-and-Analysis/Works/{index}|Works]]
 
 > [!info] Phim · Christopher Nolan · 2010
 > Đã xem.

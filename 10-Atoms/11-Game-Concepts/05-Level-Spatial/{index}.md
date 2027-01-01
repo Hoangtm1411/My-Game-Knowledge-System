@@ -57,6 +57,6 @@ graph TD
 - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence]]
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste]]

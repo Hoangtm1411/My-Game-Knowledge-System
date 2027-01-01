@@ -50,8 +50,8 @@ graph LR
 | [[30-History-and-Lineages/Genre-Lineages/evolution-of-soulsborne\|Evolution of Soulsborne]] | *King's Field* → *Dark Souls* → *Elden Ring*: độ khó công bằng & thể lực | Sơ đồ tiến trình thế giới FromSoftware |
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-hollow-knight]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-hollow-knight]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-blazblue-entropy-effect]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste]]

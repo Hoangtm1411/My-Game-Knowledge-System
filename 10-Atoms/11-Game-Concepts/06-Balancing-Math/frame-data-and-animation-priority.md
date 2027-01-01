@@ -73,4 +73,4 @@ Khi đòn tấn công chạm đối thủ, đối thủ rơi vào trạng thái 
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/parry-and-deflect|Parry & Deflect]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-latency-chain|Input Latency Chain]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii|Case Study – Street Fighter II]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii|Case Study – Street Fighter II]]

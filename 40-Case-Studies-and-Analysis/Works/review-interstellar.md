@@ -1,7 +1,7 @@
 ---
 title: "Review – Interstellar"
 type: review
-section: 70-My-Opinion
+section: 40-Case-Studies-and-Analysis
 status: blueprint
 reviewed: false
 medium: film
@@ -12,12 +12,12 @@ tags:
   - review
   - film
   - christopher-nolan
-cover: "https://i.ytimg.com/vi/FqlpJUvC15E/hqdefault.jpg"
+cover: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f4/5b/73/f45b735a-8d7a-9713-b217-0f8e1593c28b/794043201943.jpg/400x400bb.jpg"
 created: 2027-01-01
 updated: 2027-01-01
 ---
 # Review – Interstellar
-↑ [[70-My-Opinion/{index}|70 · My Opinion]]
+↑ [[40-Case-Studies-and-Analysis/Works/{index}|Works]]
 
 > [!info] Phim · Christopher Nolan · 2014
 > Đã xem.

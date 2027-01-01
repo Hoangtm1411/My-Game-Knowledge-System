@@ -174,7 +174,7 @@ flowchart TD
 - **Cầu nối Đa ngành:**
   - `[[Complexity Science - Upward and Downward Causality]]`
 - **Case study phân tích:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study: Zelda – Breath of the Wild (Chemistry Engine)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild|Case Study: Zelda – Breath of the Wild (Chemistry Engine)]]
 
 ## Đối chiếu trường phái & Nguồn gốc
 

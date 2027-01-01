@@ -103,8 +103,8 @@ Khác với Sony hay Microsoft, **Nintendo kiên định 100% không phát hành
 | **Mario Kart World** | 2025 | Switch 2 | Tựa game mở màn (06/2025) định hình Switch 2 với đường đua thế giới mở 24 người chơi. |
 | **Donkey Kong Bananza** | 2025 | Switch 2 | Platformer 3D bom tấn (07/2025) khai thác tối đa phần cứng Switch 2. |
 | **The Duskbloods** | 2026 | Switch 2 | **Cú sốc lớn nhất với cộng đồng PC:** game độc quyền Switch 2 do chính **FromSoftware** phát triển, mang đậm không khí gothic kiểu *Bloodborne*. |
-| **The Legend of Zelda: BotW & TotK** | 2017 / 2023 | Switch / Switch 2 | Xem phân tích cơ chế tại [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild\|Case Study – Zelda: BotW]]. |
-| **Super Mario Odyssey / Wonder** | 2017 / 2023 | Switch | Chuẩn mực platformer 3D/2D của Nintendo (nối tiếp di sản [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64\|Super Mario 64]]). |
+| **The Legend of Zelda: BotW & TotK** | 2017 / 2023 | Switch / Switch 2 | Xem phân tích cơ chế tại [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild\|Case Study – Zelda: BotW]]. |
+| **Super Mario Odyssey / Wonder** | 2017 / 2023 | Switch | Chuẩn mực platformer 3D/2D của Nintendo (nối tiếp di sản [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64\|Super Mario 64]]). |
 | **Xenoblade Chronicles (1, 2, 3, X)** | 2017–25 | Switch | Toàn bộ đại sử thi JRPG của Monolith Soft đều bị khóa trong hệ sinh thái Nintendo. |
 | **Bayonetta 2 & Bayonetta 3** | 2014 / 2022 | Wii U / Switch | *Bayonetta 1* có trên PC, nhưng từ phần 2 trở đi do Nintendo tài trợ nên không bao giờ lên PC. |
 | **Marvel Ultimate Alliance 3: The Black Order** | 2019 | Switch | Do Nintendo phát hành (Team Ninja / Koei Tecmo phát triển) nên độc quyền Switch, không có bản PC chính thức (cộng đồng mới có dự án biên dịch tĩnh *static recompilation* `FUA3`). |
@@ -234,6 +234,6 @@ Nhóm cuối cùng mang tính cảnh báo về **bảo tồn trò chơi điện 
 
 ## 🔗 Liên kết liên quan
 - ↑ [[40-Case-Studies-and-Analysis/{index}|40 · Case Studies & Analysis]]
-- ↔ [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls|Case Study – Dark Souls]] *(cùng FromSoftware với Bloodborne, Demon's Souls & The Duskbloods)*
-- ↔ [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]] *(biểu tượng độc quyền Nintendo)*
-- ↔ [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study – Super Mario 64]]
+- ↔ [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls|Case Study – Dark Souls]] *(cùng FromSoftware với Bloodborne, Demon's Souls & The Duskbloods)*
+- ↔ [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]] *(biểu tượng độc quyền Nintendo)*
+- ↔ [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study – Super Mario 64]]

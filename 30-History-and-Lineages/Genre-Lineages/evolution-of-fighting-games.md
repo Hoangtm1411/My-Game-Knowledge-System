@@ -62,4 +62,4 @@ flowchart TD
 ## 🔗 Liên kết liên quan
 - [[30-History-and-Lineages/Genre-Lineages/evolution-of-beat-em-ups-to-stylish-action|Beat 'em Ups → Stylish Action]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii|Case Study: Street Fighter II]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii|Case Study: Street Fighter II]]

@@ -12,7 +12,7 @@ tags:
   - music
   - soundtrack
   - hans-zimmer
-cover: "https://i.ytimg.com/vi/jgyShFzdB_Q/hqdefault.jpg"
+cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/62/eb/2b62ebd7-aa99-988a-0fee-714162f6fbeb/093624965008.jpg/400x400bb.jpg"
 sources:
   - "YouTube Music – trang nghệ sĩ Hans Zimmer"
   - "WaterTower Music – kênh YouTube chính thức"

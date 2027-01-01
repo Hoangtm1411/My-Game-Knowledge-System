@@ -23,7 +23,7 @@ updated: 2027-01-01
 
 | Phân vùng | Nội dung | Cổng vào |
 | :--- | :--- | :--- |
-| `Game-Case-Studies` | 7 bài phân tích game điển hình (*Super Mario 64, Dark Souls, Celeste, Hollow Knight, Street Fighter II, Zelda: BotW, BlazBlue Entropy Effect*) | [[40-Case-Studies-and-Analysis/Game-Case-Studies/{index}\|Game Case Studies MOC]] |
+| `Works` | Review và Analysis theo từng tác phẩm: game, phim, anime (*Super Mario 64, Dark Souls, Hollow Knight, Inception...*) | [[40-Case-Studies-and-Analysis/Works/{index}\|Works MOC]] |
 | `Field-Notes-and-Taxonomies` | Khảo sát thị trường/nền tảng (`pc-unplayable-games-taxonomy`) & template điều khiển (`template-control-layouts`) | [[40-Case-Studies-and-Analysis/Field-Notes-and-Taxonomies/{index}\|Field Notes & Taxonomies MOC]] |
 | `Music-and-Media` | Đối chiếu album & phân tích media ngoài game (*Linkin Park, Ado, Christopher Larkin, Hans Zimmer*) | [[40-Case-Studies-and-Analysis/Music-and-Media/{index}\|Music & Media MOC]] |
 

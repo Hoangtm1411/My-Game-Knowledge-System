@@ -174,4 +174,4 @@ flowchart LR
   - [[10-Atoms/13-Foundational-Sciences/Economics-Markets/economic-stagnation-and-hoarding|Economic Stagnation & Hoarding]]
   - [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/stocks-flows-and-buffer-thresholds|Stocks, Flows & Buffer Thresholds]]
 - **Case study phân tích:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study: Zelda – Breath of the Wild (Weapon Durability Sink)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild|Case Study: Zelda – Breath of the Wild (Weapon Durability Sink)]]

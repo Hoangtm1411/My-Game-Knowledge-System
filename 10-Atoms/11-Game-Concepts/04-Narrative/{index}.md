@@ -60,4 +60,4 @@ graph TD
 - [[20-Sources/Books-and-Courses/robert-mckee-story|Robert McKee – Story]] · [[20-Sources/Books-and-Courses/jesse-schell-the-art-of-game-design|Schell]] · [[20-Sources/Books-and-Courses/module-4-narrative-and-nonlinear-storytelling|Schreiber – Module 4]] · [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays|Tản mạn về Thiết kế Game]]
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls]]

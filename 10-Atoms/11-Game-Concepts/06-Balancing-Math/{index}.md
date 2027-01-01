@@ -81,6 +81,6 @@ $$P(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake]]
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste]]

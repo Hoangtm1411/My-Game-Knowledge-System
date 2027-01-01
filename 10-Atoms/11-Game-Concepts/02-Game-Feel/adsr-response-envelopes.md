@@ -76,4 +76,4 @@ Mở ghi chú này trên **Knowledge Dashboard** để kéo thử 3 tham số (`
 ## 🔗 Liên kết liên quan
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/input-sensitivity-and-filtering|Input Sensitivity & Filtering]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/tactile-metaphors-and-proprioception|Tactile Metaphors & Proprioception]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study – Super Mario 64]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study – Super Mario 64]]

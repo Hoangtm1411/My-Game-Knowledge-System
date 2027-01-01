@@ -59,4 +59,4 @@ Thay vì nhốt người chơi vào phòng tập đánh hình nộm rồi bật 
 ## 🔗 Liên kết liên quan
 - [[10-Atoms/11-Game-Concepts/04-Narrative/indirect-control-and-environmental-storytelling|Indirect Control & Environmental Storytelling]]
 - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/four-step-level-design-kishotenketsu|Four-Step Level Design (Kishōtenketsu)]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]]

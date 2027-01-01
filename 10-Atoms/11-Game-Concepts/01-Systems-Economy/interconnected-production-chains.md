@@ -194,4 +194,4 @@ Hai căn bệnh hay giết chết hệ thống chế tạo nhất là [[#📖 Ch
   - [[10-Atoms/13-Foundational-Sciences/Economics-Markets/price-equilibrium-and-arbitrage|Price Equilibrium & Arbitrage]]
   - [[10-Atoms/13-Foundational-Sciences/Cybernetics-Systems/stocks-flows-and-buffer-thresholds|Stocks, Flows & Buffer Thresholds]]
 - **Case Study minh họa:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild|Case Study – Zelda: Breath of the Wild]]

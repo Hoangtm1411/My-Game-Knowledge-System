@@ -112,5 +112,5 @@ flowchart TD
 - **Cầu nối Đa ngành:**
   - `[[Economics - Fiat Currency and Trust Systems]]`
 - **Case study phân tích:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study: Super Mario 64 (Coin-Star Economy)]]
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls|Case Study: Dark Souls (The Currency of Risk)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study: Super Mario 64 (Coin-Star Economy)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls|Case Study: Dark Souls (The Currency of Risk)]]

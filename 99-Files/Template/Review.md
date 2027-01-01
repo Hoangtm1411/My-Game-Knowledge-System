@@ -1,7 +1,7 @@
 ---
 title: "Review – {{title}}"
 type: review
-section: 70-My-Opinion
+section: 40-Case-Studies-and-Analysis
 status: blueprint
 reviewed: false
 medium: 
@@ -14,9 +14,13 @@ created: {{date}}
 updated: {{date}}
 ---
 # Review – {{title}}
-↑ [[70-My-Opinion/{index}|70 · My Opinion]]
+↑ [[40-Case-Studies-and-Analysis/Works/{index}|Works]]
 
-<!-- medium: game | film | anime -->
+<!--
+medium: game | film | anime
+Lưu thành Works/review-<tên>.md. Muốn có công tắc sang Analysis thì bài phân tích đặt tên case-study-<tên>.md, cùng <tên>.
+Review ngắn gọn, súc tích; phần mổ xẻ cấu trúc để ở Analysis.
+-->
 
 ## Ý kiến của tôi
 

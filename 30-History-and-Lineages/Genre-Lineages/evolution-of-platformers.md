@@ -72,6 +72,6 @@ flowchart LR
 
 ## 🔗 Liên kết liên quan
 - [[30-History-and-Lineages/Genre-Lineages/evolution-of-metroidvania|Evolution of Metroidvania]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study: Super Mario 64]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste|Case Study: Celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study: Super Mario 64]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste|Case Study: Celeste]]
 - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/spatial-metrics-and-avatar-kinetics|Spatial Metrics & Avatar Kinetics]]

@@ -74,4 +74,4 @@ Game mô phỏng quản lý làm chuyện này từ trước, chỉ khác là ng
 ## 🔗 Liên kết liên quan
 - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/immersive-sim-and-spatial-permeability|Immersive Sim & Spatial Permeability]]
 - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|State Space & Emergence]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild|Case Study: Breath of the Wild]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild|Case Study: Breath of the Wild]]

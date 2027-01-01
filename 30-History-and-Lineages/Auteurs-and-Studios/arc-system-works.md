@@ -97,7 +97,7 @@ Các tựa game đối kháng do những studio bên ngoài (French-Bread, Examu
 ---
 ## Phần II · Mảng Game Phi Đối Kháng (Non-Fighting Games, 1988 – 2026)
 
-> [!info] Thông tin về [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] (BBEE)
+> [!info] Thông tin về [[40-Case-Studies-and-Analysis/Works/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] (BBEE)
 > Game được studio **91Act** của Trung Quốc phát triển dưới sự cấp phép bản quyền IP từ ASW, và trên PC/Mobile do 91Act & Astrolabe phát hành, với bối cảnh là vũ trụ song song với Blazblue bản gốc; ASW chỉ tham gia phát hành một số bản console sau này.
 ### 1. Trực tiếp Phát triển (Do Arc System Works trực tiếp làm game)
 ASW khởi đầu là một studio chuyên làm thuê / port game đa thể loại cho Sega, Sammy, Banpresto và sau này tự phát triển nhiều thương hiệu độc đáo.
@@ -122,7 +122,7 @@ ASW khởi đầu là một studio chuyên làm thuê / port game đa thể lo�
 
 #### Thập niên 2020 – 2026: Làm mới các tượng đài & Game Indie nội bộ
 - **2024 (Phiêu lưu giải đố & Party):** **Another Code: Recollection** (Remake 2 phần game giải đố kinh điển của Nintendo trên Switch) và **Umamusume: Pretty Derby – Party Dash** (Game thi đấu mini-game pixel làm cho Cygames).
-- Cũng trong năm 2024, được phát hành trên Steam và cấp phép bản quyền IP thông qua Arc System Works, với sự phát triển của studio **91Act** (Studio Trung Quốc), [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] (BBEE), dưới sự ASW, và trên PC/Mobile do 91Act & Astrolabe phát hành, với bối cảnh là vũ trụ song song với Blazblue bản gốc; ASW chỉ tham gia phát hành một số bản console sau này.
+- Cũng trong năm 2024, được phát hành trên Steam và cấp phép bản quyền IP thông qua Arc System Works, với sự phát triển của studio **91Act** (Studio Trung Quốc), [[40-Case-Studies-and-Analysis/Works/case-study-blazblue-entropy-effect|BlazBlue Entropy Effect]] (BBEE), dưới sự ASW, và trên PC/Mobile do 91Act & Astrolabe phát hành, với bối cảnh là vũ trụ song song với Blazblue bản gốc; ASW chỉ tham gia phát hành một số bản console sau này.
 - **2025 – 2026 (Các dự án nguyên bản mới):** **Dear me, I was...** (2025 – Visual Novel phong cách màu nước), **DAMON and BABY** (2026 – Phiêu lưu hành động), **Goritaire** (2026 – Game thẻ bài), **Donutal** (2026) và **River City Survivors: Downtown of the Dead** (2026).
 ---
 ### 2. Phát hành & Cầu nối Console / Quốc tế
@@ -154,5 +154,5 @@ Bên cạnh việc tự làm game, ASW là một nhà phát hành mát tay cho c
   - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
   - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]
 - **Case Studies:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect]]
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii|Case Study: Street Fighter II]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii|Case Study: Street Fighter II]]

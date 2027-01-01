@@ -17,7 +17,7 @@ steps:
   - 30-History-and-Lineages/Genre-Lineages/evolution-of-metroidvania.md
   - 30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites.md
   - 30-History-and-Lineages/Auteurs-and-Studios/arc-system-works.md
-  - 40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect.md
+  - 40-Case-Studies-and-Analysis/Works/case-study-blazblue-entropy-effect.md
 created: 2026-12-12
 updated: 2026-12-12
 ---

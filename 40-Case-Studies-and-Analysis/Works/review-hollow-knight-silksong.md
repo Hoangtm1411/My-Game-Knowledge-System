@@ -1,7 +1,7 @@
 ---
 title: "Review – Hollow Knight: Silksong"
 type: review
-section: 70-My-Opinion
+section: 40-Case-Studies-and-Analysis
 status: blueprint
 reviewed: false
 medium: game
@@ -13,12 +13,12 @@ tags:
   - game
   - hollow-knight
   - silksong
-cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/1030300/header.jpg"
+cover: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/9d/5c/ce9d5c25-4700-7abf-db05-d00b242f6722/859717033227_cover.jpg/400x400bb.jpg"
 created: 2027-01-01
 updated: 2027-01-01
 ---
 # Review – Hollow Knight: Silksong
-↑ [[70-My-Opinion/{index}|70 · My Opinion]]
+↑ [[40-Case-Studies-and-Analysis/Works/{index}|Works]]
 
 > [!info] Game · Team Cherry · 2025
 > Đã chơi.

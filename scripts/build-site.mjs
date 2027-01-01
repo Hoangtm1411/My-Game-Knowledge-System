@@ -13,7 +13,6 @@ const CONTENT_DIRS = [
   "30-History-and-Lineages",
   "40-Case-Studies-and-Analysis",
   "50-Synthesis-and-My-Lenses",
-  "70-My-Opinion",
 ]
 
 // Explicit public web theme whitelist (never copy dmc5*.css or 99-Files/Fonts)

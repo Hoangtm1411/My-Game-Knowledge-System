@@ -175,6 +175,6 @@ graph TD
   - `[[Mathematics - Stochastic Systems & Markov Chains]]`
   - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/operant-conditioning-and-reward-schedules|Operant Conditioning]]
 - **Case study phân tích:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect (Evotype Inheritance & Fighting-Game Roguelite)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-blazblue-entropy-effect|Case Study: BlazBlue Entropy Effect (Evotype Inheritance & Fighting-Game Roguelite)]]
   - `[[Case Study - Spelunky (The Geometry of Pure Mastery)]]`
   - `[[Case Study - Hades (Narrative Subsidy in Meta-progression)]]`

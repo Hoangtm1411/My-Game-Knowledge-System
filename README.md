@@ -39,14 +39,12 @@ Knowledge System/
 │   └── Eras-and-Turning-Points/
 │
 ├── 40-Case-Studies-and-Analysis/     # ★ LỚP 4: PHÂN TÍCH THỰC ĐỊA & CASE STUDY
-│   ├── Game-Case-Studies/
+│   ├── Works/                        # Mỗi tác phẩm: review-<tên>.md (ý kiến) + case-study-<tên>.md (phân tích)
 │   ├── Field-Notes-and-Taxonomies/
 │   └── Music-and-Media/
 │
 ├── 50-Synthesis-and-My-Lenses/       # ★ LỚP 5: GÓC NHÌN & KHUNG TƯ DUY CÁ NHÂN
 │   └── game-elements-and-core-essence.md
-│
-├── 70-My-Opinion/                    # Ngoài 5 lớp: review cá nhân về game/phim/anime, trỏ tới nhạc trong Music-and-Media
 │
 ├── 99-Files/                         # Tài nguyên nội bộ (Template, Images)
 └── _staging/                         # (chỉ local, KHÔNG commit) dữ liệu thô / UI demo
@@ -60,14 +58,13 @@ Knowledge System/
 | `30-History-and-Lineages` | Phả hệ thể loại game & hồ sơ tác giả/studio | [[30-History-and-Lineages/{index}]] |
 | `40-Case-Studies-and-Analysis` | Case study game, khảo sát thực địa, media | [[40-Case-Studies-and-Analysis/{index}]] |
 | `50-Synthesis-and-My-Lenses` | Khung tư duy & góc nhìn tổng hợp cá nhân | [[50-Synthesis-and-My-Lenses/{index}]] |
-| `70-My-Opinion` | Ý kiến, review cá nhân về game, phim, anime (ngoài 5 lớp) | [[70-My-Opinion/{index}]] |
 
 ## ✍️ Frontmatter chuẩn
 ```yaml
 ---
 title: Tên ghi chú dễ đọc
 type: concept        # concept | mechanic | moc | matrix | case-study | field-note | review | meta | reference
-section: 10-Atoms    # 00-Meta | 10-Atoms | 20-Sources | 30-History-and-Lineages | 40-Case-Studies-and-Analysis | 50-Synthesis-and-My-Lenses | 70-My-Opinion
+section: 10-Atoms    # 00-Meta | 10-Atoms | 20-Sources | 30-History-and-Lineages | 40-Case-Studies-and-Analysis | 50-Synthesis-and-My-Lenses
 status: blueprint    # blueprint | scaffold | landmark
 tags: [game-feel, latency]
 created: 2026-11-29

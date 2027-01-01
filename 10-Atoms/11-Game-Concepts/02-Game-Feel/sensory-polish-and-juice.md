@@ -61,4 +61,4 @@ updated: 2026-12-27
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/screen-shake|Screen Shake]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/tactile-metaphors-and-proprioception|Tactile Metaphors & Proprioception]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste|Case Study – Celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste|Case Study – Celeste]]

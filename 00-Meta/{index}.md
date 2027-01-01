@@ -37,8 +37,6 @@ graph TD
 | **40 · Case Studies & Analysis** | ★ Phân tích thực địa, Case Study game, Khảo sát & Media | [[40-Case-Studies-and-Analysis/{index}\|40 · Case Studies & Analysis MOC]] |
 | **50 · Synthesis & My Lenses** | ★ Góc nhìn, lăng kính & khung tư duy tổng hợp riêng | [[50-Synthesis-and-My-Lenses/{index}\|50 · Synthesis & My Lenses MOC]] |
 
-Ngoài 5 lớp: [[70-My-Opinion/{index}|70 · My Opinion]] — ý kiến, review cá nhân về game, phim, anime và nhạc đi kèm.
-
 ## 🧭 Ghi chú định hướng (Meta)
 
 - [[00-Meta/about-this-garden|Mục đích & Phạm vi]] — Tuyên ngôn tác giả, lý do bắt đầu từ Game Design và lộ trình mở rộng sang các ngành khoa học nền tảng.
@@ -60,7 +58,7 @@ Ngoài 5 lớp: [[70-My-Opinion/{index}|70 · My Opinion]] — ý kiến, review
 ---
 title: Tên ghi chú
 type: concept | mechanic | moc | matrix | case-study | field-note | review | template | meta | reference
-section: 10-Atoms | 20-Sources | 30-History-and-Lineages | 40-Case-Studies-and-Analysis | 50-Synthesis-and-My-Lenses | 70-My-Opinion
+section: 10-Atoms | 20-Sources | 30-History-and-Lineages | 40-Case-Studies-and-Analysis | 50-Synthesis-and-My-Lenses
 status: blueprint | scaffold | landmark
 tags: [tag-1, tag-2]
 created: YYYY-MM-DD

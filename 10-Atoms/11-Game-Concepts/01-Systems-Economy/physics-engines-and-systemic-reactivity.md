@@ -76,4 +76,4 @@ Hầu hết game trộn cả hai: *Bionic Commando* chỉ mô phỏng trọng l�
 - [[10-Atoms/11-Game-Concepts/01-Systems-Economy/state-space-and-emergence|State Space & Emergence]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]]
 - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/immersive-sim-and-spatial-permeability|Immersive Sim & Spatial Permeability]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study: Super Mario 64]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study: Super Mario 64]]

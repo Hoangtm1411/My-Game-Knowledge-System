@@ -65,4 +65,4 @@ updated: 2026-12-27
 ## 🔗 Liên kết liên quan
 - [[30-History-and-Lineages/Genre-Lineages/evolution-of-roguelikes-to-roguelites|Evolution of Roguelikes to Roguelites]]
 - [[30-History-and-Lineages/Genre-Lineages/evolution-of-platformers|Evolution of Platformers]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-celeste|Case Study: Celeste]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-celeste|Case Study: Celeste]]

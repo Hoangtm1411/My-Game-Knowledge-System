@@ -53,7 +53,7 @@ updated: 2026-12-25
 - ***Bionic Commando*** (tr. 229): không có nút nhảy, cú đu dây là chuyển động định sẵn mà vẫn thấy trôi chảy.
 - ***Super Mario 64*** (tr. 247): cú nhảy và khoảng cách giữa các vật được thiết kế cùng lúc, cung nhảy đặc biệt được cố định để người chơi đoán được trong không gian 3D. (tr. 258, 269)
 - ***Raptor Safari*** (tr. 277): xe mô phỏng vật lý nhưng đầy gian lận có chủ đích, như trọng tâm giả và bánh xe chỉ là tia dò. (tr. 283–288)
-- **Liên kết Atom:** [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study – Super Mario 64]] · [[10-Atoms/11-Game-Concepts/01-Systems-Economy/physics-engines-and-systemic-reactivity|Physics Engines]]
+- **Liên kết Atom:** [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study – Super Mario 64]] · [[10-Atoms/11-Game-Concepts/01-Systems-Economy/physics-engines-and-systemic-reactivity|Physics Engines]]
 
 ### Cụm 5 — Nguyên tắc và hướng đi *(Ch. 17 và 19; tr. 297–310, 321–343)*
 - **Bảy nguyên tắc:** kết quả đoán trước được, phản hồi tức thì, dễ học mà sâu, luôn có gì mới, phản hồi hấp dẫn, chuyển động hữu cơ, các phần hài hòa.

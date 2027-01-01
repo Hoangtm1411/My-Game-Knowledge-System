@@ -60,4 +60,4 @@ Khi thiết kế một kỹ năng, vật phẩm hoặc quyết định có sức
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/player-chosen-difficulty|Player-Chosen Difficulty]]
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/loss-aversion-and-endowment-effect|Loss Aversion & Endowment Effect]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/dynamic-difficulty-adjustment-mechanisms|Dynamic Difficulty Adjustment]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls|Case Study – Dark Souls]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls|Case Study – Dark Souls]]

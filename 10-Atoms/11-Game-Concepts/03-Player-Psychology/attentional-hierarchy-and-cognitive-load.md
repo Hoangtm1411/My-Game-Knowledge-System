@@ -281,5 +281,5 @@ flowchart TD
   - [[10-Atoms/13-Foundational-Sciences/Physics-HCI/human-information-processing-thresholds|Human Information Processing Thresholds]]
   - `[[HCI - Norman's Gulf of Execution and Evaluation]]`
 - **Case study phân tích:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study: Super Mario 64 (Natural Mapping)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study: Super Mario 64 (Natural Mapping)]]
   - `[[Case Study - Doom Eternal (Cognitive Management in High-Speed Action)]]`

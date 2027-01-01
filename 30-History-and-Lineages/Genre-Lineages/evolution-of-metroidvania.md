@@ -138,4 +138,4 @@ flowchart TD
   - `[[Architecture - Christopher Alexander's Spatial Patterns]]`
   - [[10-Atoms/13-Foundational-Sciences/Physics-HCI/input-transposition-and-control-mapping|Input Transposition & Control Mapping]]
 - **Case study phân tích:**
-  - [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-hollow-knight|Case Study: Hollow Knight (The Mastery of Interconnected Space)]]
+  - [[40-Case-Studies-and-Analysis/Works/case-study-hollow-knight|Case Study: Hollow Knight (The Mastery of Interconnected Space)]]

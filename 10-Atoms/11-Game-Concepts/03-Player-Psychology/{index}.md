@@ -59,5 +59,5 @@ graph TD
 - [[10-Atoms/13-Foundational-Sciences/Psychology-Cognitive/{index}|Psychology & Cognitive Science MOC]]
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-dark-souls]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-hollow-knight]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-dark-souls]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-hollow-knight]]

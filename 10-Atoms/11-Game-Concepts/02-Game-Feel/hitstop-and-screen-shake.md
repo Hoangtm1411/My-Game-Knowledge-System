@@ -49,4 +49,4 @@ updated: 2026-12-25
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/screen-shake|Screen Shake]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/sensory-polish-and-juice|Sensory Polish & Juice]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii|Case Study – Street Fighter II]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii|Case Study – Street Fighter II]]

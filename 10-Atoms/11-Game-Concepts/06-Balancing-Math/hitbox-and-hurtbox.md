@@ -56,4 +56,4 @@ Thay vì kiểm tra va chạm trên từng đa giác (*polygon*) gây nặng ph�
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/frame-data-and-animation-priority|Frame Data & Animation Priority]]
 - [[10-Atoms/11-Game-Concepts/06-Balancing-Math/parry-and-deflect|Parry & Deflect]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/hitstop-and-screen-shake|Hitstop]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-street-fighter-ii|Case Study – Street Fighter II]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-street-fighter-ii|Case Study – Street Fighter II]]

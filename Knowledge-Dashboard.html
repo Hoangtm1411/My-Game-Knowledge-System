@@ -762,6 +762,19 @@ details.callout[open] > summary.ct::after { content: "▾ Thu gọn"; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px;
   height: 2.5px; background: var(--accent);
 }
+/* Công tắc Review / Analysis của một tác phẩm */
+.side-switch { display: inline-flex; flex: none; border: 1px solid var(--line-2); background: var(--panel-2); padding: 3px; gap: 3px; }
+.side-switch[hidden] { display: none; }
+.side-switch button {
+  background: none !important; border: none !important; clip-path: none !important; box-shadow: none !important;
+  padding: 7px 14px !important; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.side-switch button:hover:not(:disabled) { color: var(--text); }
+.side-switch button[aria-pressed="true"] { background: var(--accent) !important; color: var(--bg) !important; }
+.side-switch button.stub:not([aria-pressed="true"]) { opacity: .65; }
+.side-switch button:disabled { opacity: .35; cursor: not-allowed; }
+.side-switch button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.side-tags { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: middle; }
 .wiki-reader-tools { display: flex; align-items: center; gap: 12px; }
 .wiki-copylink-btn {
   display: inline-flex; align-items: center; gap: 5px;
@@ -2195,10 +2208,11 @@ body.ks-input-gamepad .ks-prompt-bar {
           <div class="reader-shell">
             <div class="reader-head">
               <button id="rBack" title="Quay lại danh sách (Esc)">← Quay lại</button>
-              <img id="rCover" class="reader-cover" alt="" loading="lazy">
+              <img id="rCover" class="reader-cover" alt="" referrerpolicy="no-referrer">
               <div class="reader-head-title">
                 <h2 id="rTitle"></h2>
               </div>
+              <div class="side-switch" id="rSwitch" role="group" aria-label="Chuyển giữa Review và Analysis" hidden></div>
             </div>
             <div class="wiki-reader-toolbar">
               <div class="wiki-reader-tabs">
@@ -2309,7 +2323,6 @@ const SECTION_COLOR_VARS = {      // tên biến màu trong Cyberpunk.css
   "30-History-and-Lineages":"--branch-narratology",
   "40-Case-Studies-and-Analysis":"--branch-field-notes",
   "50-Synthesis-and-My-Lenses":"--branch-psychology",
-  "70-My-Opinion":"--branch-cybernetics",
   "root":"--branch-root"
 };
 const SECTION_LABELS = {
@@ -2319,7 +2332,6 @@ const SECTION_LABELS = {
   "30-History-and-Lineages":"30 · Lịch sử & Phả hệ Game",
   "40-Case-Studies-and-Analysis":"40 · Phân tích & Case Study",
   "50-Synthesis-and-My-Lenses":"50 · Tổng hợp & Góc nhìn riêng",
-  "70-My-Opinion":"70 · My Opinion",
   "root":"Gốc vault"
 };
 const STATUSES = ["blueprint","scaffold","landmark","none"];
@@ -2534,6 +2546,21 @@ function buildIndex(files){
     if (!byBase.has(b)) byBase.set(b, []);
     byBase.get(b).push(n);
   }
+  // review-<tên> và case-study-<tên> cùng thư mục là hai mặt của một tác phẩm: danh sách chỉ hiện một, trang đọc có công tắc
+  const sides = new Map();
+  for (const n of notes){
+    const m = n.base.match(/^(review|case-study)-(.+)$/i); if (!m) continue;
+    n.side = m[1].toLowerCase() === "review" ? "review" : "analysis";
+    n.work = m[2].toLowerCase();
+    const k = n.folder + "/" + n.work;
+    if (!sides.has(k)) sides.set(k, {});
+    sides.get(k)[n.side] = n;
+  }
+  for (const { review, analysis } of sides.values()){
+    if (!review || !analysis) continue;
+    review.pair = analysis; analysis.pair = review;
+    (analysis.isEmpty && !review.isEmpty ? analysis : review).hiddenSide = true;
+  }
   const planned = new Map();
   const resolve = (t, src) => {
     let k = t.replace(/\\/g,"/").replace(/^\.?\//,"").replace(/\.md$/i,"").toLowerCase();
@@ -2746,6 +2773,10 @@ function matchesSearch(n){
   const q = state.search.trim().toLowerCase(); if (!q) return true;
   return n.title.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) || n.tags.some(t=>t.toLowerCase().includes(q));
 }
+/* Mỗi tác phẩm một dòng: bỏ mặt phụ khi mặt kia cũng có trong danh sách */
+function mergeSides(list){ const s = new Set(list); return list.filter(n => !(n.hiddenSide && s.has(n.pair))); }
+const listTitle = n => n.side ? n.title.replace(/^(Review|Case Study)\s*[–—:-]\s*/i, "") : n.title;
+const treeKey = n => n.work || n.base;
 function scopedNotes(){ return state.notes.filter(n=>inScope(n.folder,n.section)); }
 function scopedPlanned(){ return [...state.planned.values()].filter(p=>inScope(p.folder,p.section)); }
 function filteredNotes(){
@@ -2825,7 +2856,7 @@ function applySidebar(){
 function renderAll(){
   applySidebar();
   renderNav(); renderScanInfo(); renderCrumb();
-  $("#bNotes").textContent = filteredNotes().length;
+  $("#bNotes").textContent = mergeSides(filteredNotes()).length;
   const emptyCount = scopedNotes().filter(n=>isContent(n) && n.isEmpty).length;
   $("#bPlan").textContent = scopedPlanned().length + emptyCount;
   if ($("#bTours")) $("#bTours").textContent = state.tours.length;
@@ -2843,16 +2874,17 @@ function renderAll(){
 }
 
 function renderNav(){
-  const all = state.notes.length;
+  const navNotes = mergeSides(state.notes);
+  const all = navNotes.length;
   let html = `<div class="nav-item ${!state.section?"active":""}" data-sec=""><span class="chev"></span><span class="dot" style="background:var(--line-2)"></span><span class="lbl">Tất cả</span><span class="count">${all}</span></div>`;
   const renderFiles = (files, cls) => files
     .filter(n => !isIndexBase(n.base))
-    .sort((a,b) => a.base.localeCompare(b.base))
-    .map(n => `<div class="nav-item file ${cls||""} ${n.isEmpty?"empty-file":""} ${Drawer.current===n.id?"active":""}" data-open="${esc(n.id)}" title="${esc(n.path)}${n.isEmpty?" (trống)":""}"><span class="fdot ${n.isEmpty?"":"filled"}"></span><span class="lbl">${esc(n.title)}</span></div>`)
+    .sort((a,b) => treeKey(a).localeCompare(treeKey(b)))
+    .map(n => `<div class="nav-item file ${cls||""} ${n.isEmpty?"empty-file":""} ${Drawer.current && (Drawer.current===n.id || Drawer.current===n.pair?.id)?"active":""}" data-open="${esc(n.id)}" title="${esc(n.path)}${n.isEmpty?" (trống)":""}"><span class="fdot ${n.isEmpty?"":"filled"}"></span><span class="lbl">${esc(listTitle(n))}</span></div>`)
     .join("");
 
   for (const s of sectionList()){
-    const secNotes = state.notes.filter(n=>n.section===s);
+    const secNotes = navNotes.filter(n=>n.section===s);
     const subs = subList(s);
     const directOther = secNotes.filter(n=>!n.sub && !isIndexBase(n.base));
     const hasKids = subs.length > 0 || directOther.length > 0;
@@ -2901,10 +2933,10 @@ function renderNav(){
 function treeOrder(cur){
   const files = list => list
     .filter(n => !isIndexBase(n.base) && (!n.isEmpty || n === cur))
-    .sort((a,b) => a.base.localeCompare(b.base));
+    .sort((a,b) => treeKey(a).localeCompare(treeKey(b)));
   const out = [];
   for (const s of sectionList()){
-    const secNotes = state.notes.filter(n => n.section === s);
+    const secNotes = mergeSides(state.notes).filter(n => n.section === s);
     for (const ss of subList(s)){
       const subNotes = secNotes.filter(n => n.sub === ss);
       for (const sss of sub2List(s, ss)) out.push(...files(subNotes.filter(n => n.sub2 === sss)));
@@ -2915,6 +2947,7 @@ function treeOrder(cur){
   return out;
 }
 function nextInTree(note){
+  if (note.hiddenSide) note = note.pair;
   const list = treeOrder(note);
   const i = list.indexOf(note);
   return i >= 0 ? list[i + 1] || null : null;
@@ -3264,10 +3297,10 @@ function renderGraphSummary(){
   const notes = scopedNotes(), planned = scopedPlanned();
   const S = statsFor(notes, planned);
   const orphans = notes.filter(n=>n.section!=="root" && !n.in.length && !n.out.length && !n.outPlanned.length);
-  const recent = [...notes].sort((a,b)=>b.modified-a.modified).slice(0,8);
+  const recent = mergeSides(notes).sort((a,b)=>b.modified-a.modified).slice(0,8);
   const tagCount = {}; notes.forEach(n=>n.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
   const tags = Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).slice(0,40);
-  const hubs = [...notes].sort((a,b)=>(b.in.length)-(a.in.length)).filter(n=>n.in.length).slice(0,8);
+  const hubs = mergeSides(notes).sort((a,b)=>(b.in.length)-(a.in.length)).filter(n=>n.in.length).slice(0,8);
 
   // section cards (supports up to 3 levels: district -> sub -> sub2)
   let secs;
@@ -3330,21 +3363,24 @@ $("#graphSummary").addEventListener("click", e => {
   const tg = e.target.closest("[data-tag]"); if (tg){ $("#search").value = tg.dataset.tag; state.search = tg.dataset.tag; switchView("notes"); }
 });
 
+const sideTags = n => [["review","Review"],["analysis","Analysis"]]
+  .filter(([s]) => { const x = n.side === s ? n : n.pair; return x && !x.isEmpty; })
+  .map(([,l]) => `<span class="pill">${l}</span>`).join("");
 function renderNotes(){
   const types = [...new Set(state.notes.map(n=>n.type))].sort();
   const fType = $("#fType"); const cur = state.type;
   fType.innerHTML = `<option value="">Mọi loại</option>` + types.map(t=>`<option ${t===cur?"selected":""} value="${esc(t)}">${esc(t)}</option>`).join("");
   if (!state.notes.length){ $("#notesTable").innerHTML = onboarding(); $("#notesCount").textContent=""; return; }
-  const rows = filteredNotes();
+  const rows = mergeSides(filteredNotes());
   const k = state.sortKey, dir = state.sortAsc ? 1 : -1;
-  const val = n => ({title:n.title.toLowerCase(), section:n.id.toLowerCase(), status:STATUSES.indexOf(n.status), reviewed:n.reviewed?1:0, type:n.type,
+  const val = n => ({title:listTitle(n).toLowerCase(), section:n.id.toLowerCase(), status:STATUSES.indexOf(n.status), reviewed:n.reviewed?1:0, type:n.type,
                      in:n.in.length, out:n.out.length+n.outPlanned.length, words:n.words, modified:n.modified})[k];
   rows.sort((a,b)=> (val(a)>val(b)?1:val(a)<val(b)?-1:0)*dir);
   const cols = [["title","Tiêu đề"],["section","Nhánh"],["status","Trạng thái"],["reviewed","Duyệt"],["type","Loại"],["tags","Tags"],["in","↙ In"],["out","↗ Out"],["words","Từ"],["modified","Cập nhật"]];
-  $("#notesCount").textContent = `${rows.length} / ${state.notes.length} ghi chú`;
+  $("#notesCount").textContent = `${rows.length} / ${mergeSides(state.notes).length} ghi chú`;
   $("#notesTable").innerHTML = `<table><thead><tr>${cols.map(([c,l])=>`<th data-sort="${c}" class="${k===c?"sorted"+(state.sortAsc?" asc":""):""}">${l}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(n=>`<tr data-open="${esc(n.id)}">
-    <td><b>${esc(n.title)}</b><span class="path">${esc(n.path)}</span></td>
+    <td><b>${esc(listTitle(n))}</b>${n.side?`<span class="side-tags">${sideTags(n)}</span>`:""}<span class="path">${esc(n.path)}</span></td>
     <td><span class="dot" style="background:${colorOf(n.section)};display:inline-block;margin-right:6px"></span>${esc(labelOf(n.section))}${n.sub?`<span class="path">${esc(prettify(n.sub))}</span>`:""}</td>
     <td>${pill(n.status)}</td>
     <td>${reviewPill(n.reviewed)}</td>
@@ -4303,11 +4339,13 @@ const Drawer = {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-reader"));
 
-    $("#rTitle").innerHTML = `${esc(n.title)}<span class="path">${esc(n.path)}</span>`;
+    $("#rTitle").innerHTML = `${esc(listTitle(n))}<span class="path">${esc(n.path)}</span>`;
+    this.renderSwitch(n);
     const rCover = $("#rCover");
-    const coverUrl = String(n.fm.cover || "").trim();
+    const coverUrl = String(n.fm.cover || n.pair?.fm.cover || "").trim();
     if (coverUrl && /^(https?:\/\/|\/|\.)/i.test(coverUrl)){
-      rCover.src = coverUrl; rCover.alt = n.title; rCover.classList.add("show");
+      rCover.onerror = () => rCover.classList.remove("show"); // link ảnh hỏng thì ẩn khung, không để ô vỡ
+      rCover.src = coverUrl; rCover.alt = ""; rCover.classList.add("show");
     } else {
       rCover.removeAttribute("src"); rCover.classList.remove("show");
     }
@@ -4328,6 +4366,17 @@ const Drawer = {
     renderCrumb();
     Tours.renderBar();
     if (window.MainMenu) MainMenu.render();
+  },
+
+  renderSwitch(n){
+    const box = $("#rSwitch");
+    box.hidden = !n.side;
+    if (!n.side){ box.innerHTML = ""; return; }
+    box.innerHTML = [["review","Review"],["analysis","Analysis"]].map(([side, label]) => {
+      const x = n.side === side ? n : n.pair;
+      const tip = !x ? `Chưa có bài ${label} cho tác phẩm này` : x.isEmpty ? `${label}: chưa viết` : `Xem ${label}`;
+      return `<button type="button" data-side="${side}" aria-pressed="${x === n}" title="${tip}" class="${x && x.isEmpty ? "stub" : ""}" ${x ? "" : "disabled"}>${label}</button>`;
+    }).join("");
   },
 
   renderPage(n, scrollTop){
@@ -4438,7 +4487,7 @@ function extractChapterArt(md){
     const next = atEnd && !inTour ? nextInTree(note) : null;
     box.style.display = next ? "" : "none";
     box.innerHTML = next
-      ? `<button type="button" class="next-note-btn" data-next-note="${esc(next.id)}" title="${esc(next.path)}"><small>Bài kế tiếp →</small><b>${esc(next.title)}</b></button>`
+      ? `<button type="button" class="next-note-btn" data-next-note="${esc(next.id)}" title="${esc(next.path)}"><small>Bài kế tiếp →</small><b>${esc(listTitle(next))}</b></button>`
       : "";
   },
 
@@ -4515,6 +4564,13 @@ function jumpToHeading(heading){
       if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 }
+$("#rSwitch").addEventListener("click", e => {
+  const b = e.target.closest("[data-side]");
+  const n = Drawer.current && state.byId.get(Drawer.current.toLowerCase());
+  if (!b || !n || !n.pair || b.dataset.side === n.side) return;
+  Drawer.open(n.pair.id, false, false, true);
+  $("#rSwitch").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+});
 $("#rBack").onclick = () => Drawer.close();
 $("#rPrev").onclick = () => Drawer.goChap(Drawer.chapIdx - 1);
 $("#rNext").onclick = () => {
@@ -4661,9 +4717,9 @@ const MainMenu = {
   showFlyout(anchorEl, prefix, label, indexId){
     clearTimeout(this.flyoutTimer);
     const fly = $("#menuFlyout");
-    const children = state.notes
+    const children = mergeSides(state.notes)
       .filter(n => n.id.toLowerCase().startsWith(prefix.toLowerCase()) && !isIndexBase(n.base))
-      .sort((a, b) => (a.isEmpty ? 1 : 0) - (b.isEmpty ? 1 : 0) || a.title.localeCompare(b.title));
+      .sort((a, b) => (a.isEmpty ? 1 : 0) - (b.isEmpty ? 1 : 0) || listTitle(a).localeCompare(listTitle(b)));
     const curId = (Drawer.current || "").toLowerCase();
     fly.innerHTML = `
       <div class="wiki-flyout-head">
@@ -4671,9 +4727,9 @@ const MainMenu = {
         <a href="#" data-fly-id="${esc(indexId)}" style="font-size:11px;text-transform:none">Trang tổng quan ↗</a>
       </div>
       ${children.map(n => {
-        const isReading = n.id.toLowerCase() === curId;
+        const isReading = n.id.toLowerCase() === curId || (!!curId && n.pair?.id.toLowerCase() === curId);
         return `<a href="#" class="wiki-flyout-item ${isReading ? "is-reading" : ""} ${n.isEmpty ? "is-stub" : ""}" data-fly-id="${esc(n.id)}">
-          <span>${esc(n.title)}</span>${isReading ? `<span class="wiki-flyout-badge">Đang đọc</span>` : ""}
+          <span>${esc(listTitle(n))}</span>${isReading ? `<span class="wiki-flyout-badge">Đang đọc</span>` : ""}
         </a>`;
       }).join("") || `<div style="font-size:12px;color:var(--faint)">Chưa có bài viết</div>`}
     `;
@@ -4706,9 +4762,8 @@ const MainMenu = {
     const gocNhin = [
       ["30-History-and-Lineages/Genre-Lineages/{index}", "30-History-and-Lineages/Genre-Lineages/", "Tiến hóa Thể loại game"],
       ["30-History-and-Lineages/Auteurs-and-Studios/{index}", "30-History-and-Lineages/Auteurs-and-Studios/", "Studio & Nhà làm game"],
-      ["40-Case-Studies-and-Analysis/Game-Case-Studies/{index}", "40-Case-Studies-and-Analysis/Game-Case-Studies/", "Case Study & Phân tích thực tế"],
-      ["50-Synthesis-and-My-Lenses/{index}", "50-Synthesis-and-My-Lenses/", "My Lens & Tổng hợp"],
-      ["70-My-Opinion/{index}", "70-My-Opinion/", "My Opinion & Review"]
+      ["40-Case-Studies-and-Analysis/Works/{index}", "40-Case-Studies-and-Analysis/Works/", "Review & Analysis tác phẩm"],
+      ["50-Synthesis-and-My-Lenses/{index}", "50-Synthesis-and-My-Lenses/", "My Lens & Tổng hợp"]
     ];
     const soTay = [
       ["10-Atoms/11-Game-Concepts/01-Systems-Economy/{index}", "10-Atoms/11-Game-Concepts/01-Systems-Economy/", "Hệ thống & Kinh tế"],

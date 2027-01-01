@@ -57,4 +57,4 @@ graph TD
 - [[10-Atoms/13-Foundational-Sciences/Economics-Markets/price-equilibrium-and-arbitrage|Price Equilibrium & Arbitrage]]
 
 ## 🎯 Case study liên quan
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-zelda-breath-of-the-wild]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-zelda-breath-of-the-wild]]

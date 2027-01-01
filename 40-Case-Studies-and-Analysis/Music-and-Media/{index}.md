@@ -29,4 +29,4 @@ updated: 2027-01-01
 - [[40-Case-Studies-and-Analysis/Music-and-Media/christopher-larkin-soundtracks|Christopher Larkin – Nhạc Hollow Knight & Silksong]] — Bốn album thuộc thế giới Hollow Knight.
 - [[40-Case-Studies-and-Analysis/Music-and-Media/hans-zimmer-soundtracks|Hans Zimmer – Nhạc Inception & Interstellar]] — Nhạc của những phim tôi đã xem.
 
-Ý kiến về game, phim, anime có nhạc ở trên nằm trong [[70-My-Opinion/{index}|70 · My Opinion]].
+Ý kiến về game, phim, anime có nhạc ở trên nằm trong [[40-Case-Studies-and-Analysis/Works/{index}|Works]].

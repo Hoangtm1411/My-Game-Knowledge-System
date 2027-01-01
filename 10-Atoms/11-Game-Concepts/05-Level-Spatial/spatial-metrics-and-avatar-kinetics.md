@@ -72,4 +72,4 @@ Trong *Super Mario Bros.*, Mario nhảy cao gần năm ô nhưng vật thể th�
 ## 🔗 Liên kết liên quan
 - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/visual-landmarks-and-weaning-guidance|Visual Landmarks & Weaning]]
 - [[10-Atoms/11-Game-Concepts/02-Game-Feel/adsr-response-envelopes|ADSR Response Envelopes]]
-- [[40-Case-Studies-and-Analysis/Game-Case-Studies/case-study-super-mario-64|Case Study: Super Mario 64]]
+- [[40-Case-Studies-and-Analysis/Works/case-study-super-mario-64|Case Study: Super Mario 64]]

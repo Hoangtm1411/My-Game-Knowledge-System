@@ -80,4 +80,4 @@ graph TD
 ## 🔗 Liên kết sang các Lớp khác
 - **Cơ chế Nguyên tử (nối về đây):** [[10-Atoms/12-Atomic-Mechanics/{index}|12 · Atomic Mechanics MOC]]
 - **Lý thuyết Game Design:** [[10-Atoms/11-Game-Concepts/{index}|11 · Game Concepts MOC]]
-- **Case Studies thực địa:** [[40-Case-Studies-and-Analysis/Game-Case-Studies/{index}|Game Case Studies MOC]]
+- **Case Studies thực địa:** [[40-Case-Studies-and-Analysis/Works/{index}|Game Case Studies MOC]]

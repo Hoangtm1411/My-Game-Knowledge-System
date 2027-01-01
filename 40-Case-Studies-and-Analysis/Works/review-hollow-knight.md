@@ -1,7 +1,7 @@
 ---
 title: "Review – Hollow Knight"
 type: review
-section: 70-My-Opinion
+section: 40-Case-Studies-and-Analysis
 status: blueprint
 reviewed: false
 medium: game
@@ -12,12 +12,12 @@ tags:
   - review
   - game
   - hollow-knight
-cover: "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
+cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d0/02/e3/d002e325-299d-f87f-a737-7d7ad3c628ae/840095520225.jpg/400x400bb.jpg"
 created: 2027-01-01
 updated: 2027-01-01
 ---
 # Review – Hollow Knight
-↑ [[70-My-Opinion/{index}|70 · My Opinion]]
+↑ [[40-Case-Studies-and-Analysis/Works/{index}|Works]]
 
 > [!info] Game · Team Cherry · 2017
 > Đã chơi, 360 giờ.
@@ -38,4 +38,4 @@ updated: 2027-01-01
 
 ## Liên kết liên quan
 
-- [[70-My-Opinion/review-hollow-knight-silksong|Review – Hollow Knight: Silksong]] — phần tiếp theo.
+- [[40-Case-Studies-and-Analysis/Works/review-hollow-knight-silksong|Review – Hollow Knight: Silksong]] — phần tiếp theo.
