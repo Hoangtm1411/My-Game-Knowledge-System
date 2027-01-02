@@ -20,7 +20,7 @@ sources:
   - "Michael Sellers – Advanced Game Design (2018)"
   - "Ian Schreiber – Game Design Concepts, Level 7 (2009)"
 created: 2026-11-29
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # Player Agency & Autotelic Goals
@@ -98,3 +98,4 @@ Mục tiêu được giao dễ hiểu nhưng cạn nhanh: hết danh sách là h
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/replayability|Replayability]]
 - [[10-Atoms/11-Game-Concepts/05-Level-Spatial/immersive-sim-and-spatial-permeability|Immersive Sim & Spatial Permeability]]
 - [[10-Atoms/11-Game-Concepts/04-Narrative/indirect-control-and-environmental-storytelling|Indirect Control]]
+- [[50-Synthesis-and-My-Lenses/appeal-loop-and-user-story|Vòng lặp Cuốn hút & Câu chuyện của Người dùng]]

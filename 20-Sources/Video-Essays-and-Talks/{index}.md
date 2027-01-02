@@ -12,7 +12,7 @@ tags:
   - sources
   - video-essay
 created: 2026-12-19
-updated: 2026-12-28
+updated: 2027-01-02
 ---
 
 # 🎬 Video Essays & Talks
@@ -33,3 +33,4 @@ updated: 2026-12-28
 | [[20-Sources/Video-Essays-and-Talks/small-creators-game-design-essays\|Tản mạn về Thiết kế Game – 18 video của các kênh nhỏ]] | 16 kênh & diễn giả | 18 video về độ khó, công bằng, oẳn tù tì, trùm, chơi lại, thiết kế màn, kể chuyện phi tuyến và cách viết GDD, chia 7 cụm (kèm timestamp) |
 | [[20-Sources/Video-Essays-and-Talks/game-makers-toolkit-video-series\|Game Maker's Toolkit – 31 video của Mark Brown]] | Mark Brown (GMTK) | 31 video 2015–2026 về bí ẩn, trinh thám, may rủi, thất bại, kinh tế, chiến đấu, immersive sim, quy trình và lịch sử thể loại, chia 6 cụm (kèm timestamp) |
 | [[20-Sources/Video-Essays-and-Talks/sea-leaf-dojo-frame-data-basics\|Sea Leaf Dojo – Frame Data Basics]] | Sea Leaf Dojo | Giải phẫu toán học của Frame Data: Startup/Active/Recovery, Blockstun/Hitstun, Frame Advantage (`+`/`-`), Links và Counter Hit |
+| [[20-Sources/Video-Essays-and-Talks/das-ux-ui-masterclass-sun-hung\|DAS – UX/UI Masterclass của Sun Hung]] | Sun Hung (DAS), Khanh Nimal review | Viết câu chuyện trước khi thiết kế: hình ảnh, cảm giác, giọng; styleboard, ẩn dụ thị giác và hero section (kèm timestamp) |
