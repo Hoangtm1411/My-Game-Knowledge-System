@@ -15,7 +15,7 @@ sources:
   - "TheChiptide – Why You Do (Or Don't) Hate Hard Games (YouTube, 2025)"
   - "Game Maker's Toolkit – How to Keep Players Engaged (Without Being Evil) (YouTube, 2018)"
 created: 2026-11-29
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # Flow Channel
@@ -90,3 +90,4 @@ flowchart LR
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/self-determination-theory-in-games|Self-Determination Theory in Games]]
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/attentional-hierarchy-and-cognitive-load|Attentional Hierarchy & Cognitive Load]]
 - [[10-Atoms/11-Game-Concepts/03-Player-Psychology/player-agency-and-autotelic-goals|Player Agency & Autotelic Goals]]
+- [[50-Synthesis-and-My-Lenses/appeal-loop-and-user-story|Vòng lặp Cuốn hút & Câu chuyện của Người dùng]]
