@@ -6,7 +6,7 @@ status: scaffold
 reviewed: false
 tags: [moc, meta, home, zettelkasten]
 created: 2026-11-29
-updated: 2026-12-28
+updated: 2027-01-02
 ---
 
 # 🏙️ Cổng chào – Bản đồ Đô thị Tri thức (Zettelkasten 5 Lớp)
@@ -42,6 +42,7 @@ graph TD
 - [[00-Meta/about-this-garden|Mục đích & Phạm vi]] — Tuyên ngôn tác giả, lý do bắt đầu từ Game Design và lộ trình mở rộng sang các ngành khoa học nền tảng.
 - [[00-Meta/digital-gardening-philosophy|Triết lý quy hoạch Đô thị Tri thức]] — Quy ước tiến độ công trình ghi chú: `#blueprint` → `#scaffold` → `#landmark`.
 - [[00-Meta/taxonomy-and-reading-guide|Hướng dẫn đọc & điều hướng]] — Cách dùng Backlinks, luồng liên kết 5 lớp và lộ trình đọc gợi ý.
+- [[00-Meta/world-fields-map|Bản đồ các ngành lớn của thế giới]] — 43 ngành lớn chia 5 nhóm theo cách kiểm chứng đúng sai, kèm liên hệ với game design.
 - [[00-Meta/ludo-books-catalog-and-licenses|Danh mục Sách & Chính sách Bản quyền – Ludo Books]] — Tổng hợp 69 nguồn sách/tư liệu từ `alexchristine/ludo-books` kèm 6 mức bản quyền (`A`, `B1`, `B2`, `E`, `C`, `D`).
 
 ## 🏗️ Quy ước tiến độ công trình

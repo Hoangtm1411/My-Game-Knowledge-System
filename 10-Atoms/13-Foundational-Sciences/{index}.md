@@ -12,7 +12,7 @@ tags:
   - foundational-sciences
   - interdisciplinary
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # 🔬 13 · Foundational Sciences — Khoa học Nền tảng
@@ -36,5 +36,6 @@ updated: 2026-12-25
 | **Physics, Ergonomics & HCI** | Ngưỡng xử lý giác quan, Input Mapping, Cross-modal Illusions | [[10-Atoms/13-Foundational-Sciences/Physics-HCI/{index}\|Physics & HCI MOC]] |
 
 ## 🔗 Liên kết
+- ↑ [[00-Meta/world-fields-map|Bản đồ các ngành lớn của thế giới]] — vị trí của 5 ngành này trong toàn cảnh
 - ↔ [[10-Atoms/11-Game-Concepts/{index}|11 · Game Concepts MOC]]
 - ↔ [[10-Atoms/12-Atomic-Mechanics/{index}|12 · Atomic Mechanics MOC]]
