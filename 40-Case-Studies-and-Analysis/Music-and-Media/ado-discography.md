@@ -51,7 +51,7 @@ updated: 2027-01-01
 
 > [!note]- Chú thích âm Hán Việt (2 chữ có nhiều âm)
 > - **喜** đọc **hỉ (vui mừng)**. Âm khác: hí, hi (ưa thích); hỷ, hý là cách viết khác của hỉ, hí. Có trong: *Kigeki*.
-> - **横** đọc **hoành (ngang)**. Âm khác: hoạnh (ngang ngược, bất ngờ), quáng (ít dùng). Có trong: *Profile of Mona Lisa*.
+> - **横** đọc **hoành (ngang)**. Âm khác: hoạnh (ngang ngược), quáng (hăng hái). Có trong: *Profile of Mona Lisa*.
 
 ---
 
@@ -112,10 +112,11 @@ updated: 2027-01-01
 7. Where the Wind Blows (風のゆくえ) [Phong] — [Official MV](https://youtu.be/YO-rXgQKlF8) | [YouTube Audio](https://youtu.be/3HuyRf6tV4E) | [My Show Version](https://youtu.be/4WJVXooek7U)
 8. Binks' Sake (ビンクスの酒) [Tửu] — [YouTube Audio](https://youtu.be/Z-WdGYi9Pv4)
 
-> [!note]- Chú thích âm Hán Việt (4 chữ có nhiều âm)
+> [!note]- Chú thích âm Hán Việt (5 chữ có nhiều âm)
 > - **時** đọc **thời**. Âm khác: thì (cùng nghĩa). Có trong: *New Genesis*.
 > - **強** đọc **cường (mạnh)**. Âm khác: cưỡng (gượng ép). Có trong: *I'm Invincible*.
 > - **逆** đọc **nghịch (ngược)**. Âm khác: nghịnh (đón). Có trong: *Backlight*.
+> - **界** đọc **giới (cõi, ranh giới)**. Âm khác: giái (âm cũ, chỉ thấy ở Wiktionary). Có trong: *The World's Continuation*.
 > - **風** đọc **phong (gió)**. Âm khác: phúng (châm biếm), phóng (ít dùng). Có trong: *Where the Wind Blows*.
 
 ---
@@ -141,8 +142,9 @@ updated: 2027-01-01
 9. Buriki no Dance (ブリキノダンス) — [Cover Video](https://youtu.be/iL7uoLCbJoc) | [YouTube Audio](https://youtu.be/DNapSDRWMlE)
 10. Dawn and Fireflies (夜明けと蛍) [Dạ minh · huỳnh] — [YouTube Audio](https://youtu.be/1T6b26DTQy4)
 
-> [!note]- Chú thích âm Hán Việt (3 chữ có nhiều âm)
+> [!note]- Chú thích âm Hán Việt (4 chữ có nhiều âm)
 > - **涙** đọc **lệ (nước mắt)**. Âm khác: luỵ (cùng nghĩa). Có trong: *Kazari ja Nai no yo Namida wa*.
+> - **愛** đọc **ái (yêu)**. Âm khác: áy (âm cũ, chỉ thấy ở Wiktionary). Có trong: *Aishite Aishite Aishite*, *Kawaikute Gomen*.
 > - **可** đọc **khả (có thể)**. Âm khác: khắc (trong "Khắc Hàn", tức khả hãn). Có trong: *Kawaikute Gomen*.
 > - **夜** đọc **dạ (đêm)**. Âm khác: dịch (ít dùng). Có trong: *Dawn and Fireflies*.
 
@@ -176,10 +178,10 @@ updated: 2027-01-01
 16. 0 — [Official MV](https://youtu.be/8vm3Tkv43jw) | [YouTube Audio](https://youtu.be/E9UPr5SesCM)
 
 > [!note]- Chú thích âm Hán Việt (12 chữ có nhiều âm)
-> - **夢** đọc **mộng (giấc mơ)**. Âm khác: mông (lờ mờ). Có trong: *Zanmu*.
+> - **夢** đọc **mộng (giấc mơ)**. Âm khác: mông (lờ mờ), mống (ít dùng). Có trong: *Zanmu*.
 > - **抜** đọc **bạt (nhổ, rút ra)**. Âm khác: bội (cành lá đâm chồi). Có trong: *Nukegara*.
-> - **空** đọc **không (trống)**. Âm khác: khống (thiếu, bỏ trống), khổng (lỗ hổng). Có trong: *Nukegara*.
-> - **行** đọc **hành (đi)**. Âm khác: hàng (hàng lối), hạnh (nết), hạng, hãng (ít dùng). Có trong: *Missing*.
+> - **空** đọc **không (trống)**. Âm khác: khống (thiếu thốn), khổng (lỗ, như chữ 孔). Có trong: *Nukegara*.
+> - **行** đọc **hành (đi)**. Âm khác: hàng (hàng lối), hạnh (nết), hạng (thứ bậc), hãng (ít dùng). Có trong: *Missing*.
 > - **方** đọc **phương (hướng, nơi)**. Âm khác: bàng (ít dùng). Có trong: *Missing*.
 > - **知** đọc **tri (biết)**. Âm khác: trí (trí khôn). Có trong: *Missing*.
 > - **題** đọc **đề**. Âm khác: đệ (ít dùng). Có trong: *I'm a Controversy*.
@@ -254,7 +256,7 @@ updated: 2027-01-01
 
 > [!note]- Chú thích âm Hán Việt (3 chữ có nhiều âm)
 > - **妄** đọc **vọng (càn, hão)**. Âm khác: vong, vô (ít dùng). Có trong: *Mousou Shikkan Yami Girl*.
-> - **夏** đọc **hạ (mùa hè)**. Âm khác: giạ, giá (ít dùng). Có trong: *Natsuyo no Magic*.
+> - **夏** đọc **hạ (mùa hè)**. Âm khác: giá (trong "giá sở", roi phạt học trò), giạ (ít dùng). Có trong: *Natsuyo no Magic*.
 > - **夜** đọc **dạ (đêm)**. Âm khác: dịch (ít dùng). Có trong: *Natsuyo no Magic*.
 
 ---
@@ -334,18 +336,18 @@ updated: 2027-01-01
 > - Suki de Ite — [Instrumental Video](https://youtu.be/dYVa9J45Duk)
 
 > [!note]- Chú thích âm Hán Việt (13 chữ có nhiều âm)
-> - **夏** đọc **hạ (mùa hè)**. Âm khác: giạ, giá (ít dùng). Có trong: *Shoka*.
+> - **夏** đọc **hạ (mùa hè)**. Âm khác: giá (trong "giá sở", roi phạt học trò), giạ (ít dùng). Có trong: *Shoka*.
 > - **日** đọc **nhật (mặt trời, ngày)**. Âm khác: nhựt (cùng nghĩa, giọng miền Nam). Có trong: *Sakura Biyori and Time Machine with Hatsune Miku*.
 > - **和** đọc **hòa (êm, hợp)**. Âm khác: họa (hát hoặc làm thơ đáp lại), hồ (ù bài). Có trong: *Sakura Biyori and Time Machine with Hatsune Miku*.
 > - **音** đọc **âm (âm thanh)**. Âm khác: ấm (ít dùng). Có trong: *Sakura Biyori and Time Machine with Hatsune Miku*.
 > - **花** đọc **hoa**. Âm khác: huê (cùng nghĩa, giọng miền Nam). Có trong: *Bouquet for Me*.
-> - **束** đọc **thúc (bó lại)**. Âm khác: thú (ít dùng). Có trong: *Bouquet for Me*.
+> - **束** đọc **thúc (bó lại)**. Âm khác: thú (hạn chế). Có trong: *Bouquet for Me*.
 > - **風** đọc **phong (gió)**. Âm khác: phúng (châm biếm), phóng (ít dùng). Có trong: *The Story of the Wind and I*.
 > - **語** đọc **ngữ (lời nói)**. Âm khác: ngứ (bảo cho biết), ngự (ít dùng). Có trong: *The Story of the Wind and I*.
 > - **綺** đọc **ỷ (lụa hoa, đẹp)**. Âm khác: khỉ (cùng nghĩa). Có trong: *KIRA*.
 > - **好** đọc **hiếu (thích)**. Âm khác: hảo (tốt). Có trong: *Suki de Ite*.
-> - **本** đọc **bản (gốc)**. Âm khác: bổn (cùng nghĩa, giọng miền Nam), bôn (ít dùng). Có trong: *Senbonzakura*.
-> - **禁** đọc **cấm (ngăn cấm)**. Âm khác: câm, cầm (chịu được). Có trong: *Tachiirikinshi*.
+> - **本** đọc **bản (gốc)**. Âm khác: bổn (cùng nghĩa, giọng miền Nam), bôn (chạy, như chữ 奔). Có trong: *Senbonzakura*.
+> - **禁** đọc **cấm (ngăn cấm)**. Âm khác: câm, cầm (đương nổi, chịu được). Có trong: *Tachiirikinshi*.
 > - **止** đọc **chỉ (dừng)**. Âm khác: chi (ít dùng). Có trong: *Tachiirikinshi*.
 
 ---
@@ -403,12 +405,14 @@ updated: 2027-01-01
 > [!note]- Phantom Siita (ファントムシータ)
 > Nhóm nhạc do Ado sản xuất, Ado không hát chính nên không liệt kê từng bài: [YouTube Playlist](https://www.youtube.com/playlist?list=PLaxauk3chSWj6JFKvQ37mgw5E2KGsw_4U)
 
-> [!note]- Chú thích âm Hán Việt (14 chữ có nhiều âm)
-> - **洒** đọc **sái (vẩy nước)**. Âm khác: tẩy (rửa), tiển, thối (ít dùng). Có trong: *Oshare Banchō*.
-> - **番** đọc **phiên (lượt)**. Âm khác: phan, bà (chủ yếu trong tên riêng), ba (ít dùng). Có trong: *Oshare Banchō*.
-> - **長** đọc **trưởng (người đứng đầu)**. Âm khác: trường, tràng (dài), trướng, trượng (ít dùng). Có trong: *Oshare Banchō*.
+> [!note]- Chú thích âm Hán Việt (16 chữ có nhiều âm)
+> - **犀** đọc **tê**. Âm khác: tây (ít dùng, chỉ thấy ở Wiktionary). Có trong: *Kinmokusei / Osmanthus*.
+> - **洒** đọc **sái (vẩy nước)**. Âm khác: tẩy (rửa), tiển, thối, si (ít dùng). Có trong: *Oshare Banchō*.
+> - **番** đọc **phiên (lượt)**. Âm khác: phan (tên huyện Phan Ngu), ba (khỏe mạnh), bà (tóc bạc, già). Có trong: *Oshare Banchō*.
+> - **長** đọc **trưởng (người đứng đầu)**. Âm khác: trường, tràng (dài), trướng (chiều dài, thừa), trượng (ít dùng). Có trong: *Oshare Banchō*.
 > - **蝸** đọc **oa (ốc sên)**. Âm khác: qua (cùng nghĩa). Có trong: *Rasen*.
-> - **旋** đọc **toàn (xoay vòng)**. Âm khác: tuyền (cùng nghĩa). Có trong: *Rasen*.
+> - **旋** đọc **toàn (xoay vòng)**. Âm khác: tuyền (hâm nóng). Có trong: *Rasen*.
+> - **愛** đọc **ái (yêu)**. Âm khác: áy (âm cũ, chỉ thấy ở Wiktionary). Có trong: *Aikyuu Okuu*, *Fukan, Ai wo Odoru.*.
 > - **少** đọc **thiếu (trẻ)**. Âm khác: thiểu (ít). Có trong: *Shoujo Keshigomu / Eraser Girl*.
 > - **女** đọc **nữ (con gái)**. Âm khác: nhữ (ngươi), nứ (gả con gái), nự (ít dùng). Có trong: *Shoujo Keshigomu / Eraser Girl*.
 > - **躍** đọc **dược (nhảy lên)**. Âm khác: thích (ít dùng). Có trong: *Fukan, Ai wo Odoru.*.
@@ -503,30 +507,34 @@ updated: 2027-01-01
 10. BRAIN (2026-11-14) — [Cover Video](https://youtu.be/wodpaLwL7II)
 11. Bad Apple!!, mừng Niconico 20 năm (2026-12-12) — [Cover Video](https://www.nicovideo.jp/watch/sm47153146#thumb=https%3A%2F%2Fnicovideo.cdn.nimg.jp%2Fthumbnails%2F47153146%2F47153146.30076801.L)
 
-> [!note]- Chú thích âm Hán Việt (25 chữ có nhiều âm)
+> [!note]- Chú thích âm Hán Việt (29 chữ có nhiều âm)
 > - **妄** đọc **vọng (càn, hão)**. Âm khác: vong, vô (ít dùng). Có trong: *Mousou Kanshou Daishou Renmei*.
 > - **感** đọc **cảm (cảm thấy)**. Âm khác: hám (giận, như chữ 憾). Có trong: *Mousou Kanshou Daishou Renmei*, *Hashitairo no Kanshou*.
 > - **連** đọc **liên (nối liền)**. Âm khác: liễn (ít dùng). Có trong: *Mousou Kanshou Daishou Renmei*.
 > - **内** đọc **nội (bên trong)**. Âm khác: nạp (thu vào). Có trong: *Nounai Kakumei Girl*.
 > - **革** đọc **cách (thay đổi)**. Âm khác: cức (nguy cấp). Có trong: *Nounai Kakumei Girl*.
-> - **命** đọc **mệnh**. Âm khác: mạng (cùng nghĩa). Có trong: *Nounai Kakumei Girl*.
+> - **命** đọc **mệnh**. Âm khác: mạng (cùng nghĩa), mạnh, mịnh (ít dùng). Có trong: *Nounai Kakumei Girl*.
+> - **愛** đọc **ái (yêu)**. Âm khác: áy (âm cũ, chỉ thấy ở Wiktionary). Có trong: *Ren'ai Saiban*, *Katsuairon II*.
 > - **女** đọc **nữ (con gái)**. Âm khác: nhữ (ngươi), nứ (gả con gái), nự (ít dùng). Có trong: *Otome Kaibou*.
 > - **解** đọc **giải (cởi ra, hiểu)**. Âm khác: giái (áp giải), giới (trong "giới trãi", tên một con thú). Có trong: *Otome Kaibou*.
 > - **剖** đọc **phẫu (mổ)**. Âm khác: phẩu (cùng nghĩa). Có trong: *Otome Kaibou*.
 > - **邪** đọc **tà (lệch, xấu)**. Âm khác: da (trợ từ để hỏi, tên đất), từ (chậm rãi). Có trong: *Jama*.
 > - **体** đọc **thể (thân mình)**. Âm khác: bổn (ít dùng). Có trong: *Kimi no Taion*.
-> - **温** đọc **ôn (ấm)**. Âm khác: uẩn (ít dùng). Có trong: *Kimi no Taion*.
-> - **争** đọc **tranh (giành nhau)**. Âm khác: tránh (ít dùng). Có trong: *Koi wa Sensou*.
+> - **温** đọc **ôn (ấm)**. Âm khác: uẩn (tích chứa, như chữ 蘊). Có trong: *Kimi no Taion*.
+> - **争** đọc **tranh (giành nhau)**. Âm khác: tránh (can ngăn). Có trong: *Koi wa Sensou*.
 > - **呼** đọc **hô (gọi to)**. Âm khác: há (thét mắng), hao (ít dùng). Có trong: *Aa, Subarashiki Nyansei*.
 > - **生** đọc **sinh (sống)**. Âm khác: sanh (cùng nghĩa, giọng miền Nam). Có trong: *Aa, Subarashiki Nyansei*.
 > - **人** đọc **nhân (người)**. Âm khác: nhơn (cùng nghĩa, giọng miền Nam). Có trong: *Shinjinrui*.
 > - **夜** đọc **dạ (đêm)**. Âm khác: dịch (ít dùng). Có trong: *Yoru no Kujira*.
-> - **渇** đọc **khát**. Âm khác: kiệt (cạn), hạt (ít dùng). Có trong: *Katsuairon II*.
+> - **渇** đọc **khát**. Âm khác: kiệt (cạn), hạt (dòng nước chảy ngược). Có trong: *Katsuairon II*.
 > - **論** đọc **luận (bàn)**. Âm khác: luân (ít dùng). Có trong: *Katsuairon II*.
+> - **六** đọc **lục (sáu)**. Âm khác: lúc (ít dùng, chỉ thấy ở Wiktionary). Có trong: *Totemo Suteki na Rokugatsu deshita*.
 > - **月** đọc **nguyệt (trăng, tháng)**. Âm khác: ngoạt (cùng nghĩa). Có trong: *Totemo Suteki na Rokugatsu deshita*.
-> - **従** đọc **tòng (theo)**. Âm khác: tùng (cùng nghĩa), thung (thong dong). Có trong: *Juuzoku Fritter*.
-> - **属** đọc **thuộc (phụ thuộc)**. Âm khác: chúc (liền, nối), chú (ít dùng). Có trong: *Juuzoku Fritter*.
+> - **従** đọc **tòng (theo)**. Âm khác: tùng (cùng nghĩa), thung (thong dong), tụng (người theo hầu), túng (như chữ 縱), tung (chiều dọc). Có trong: *Juuzoku Fritter*.
+> - **属** đọc **thuộc (phụ thuộc)**. Âm khác: chúc (liền, nối), chú (rót). Có trong: *Juuzoku Fritter*.
 > - **橙** đọc **chanh (cam, màu cam)**. Âm khác: tranh (cùng nghĩa), đắng, sập (cái ghế, cái sập). Có trong: *Daidai Genome*.
+> - **対** đọc **đối**. Âm khác: đôi, tội (ít dùng, chỉ thấy ở Wiktionary). Có trong: *Kaitou Kubozono Chiyoko wa Zettai Misuranai*.
+> - **気** đọc **khí**. Âm khác: khất (ít dùng). Có trong: *Yuuki no Reason*.
 > - **車** đọc **xa (xe)**. Âm khác: cư (cùng nghĩa). Có trong: *Suisei Ressha no Bell ga Naru*.
 > - **鳴** đọc **minh (hót, kêu)**. Âm khác: ô (ít dùng). Có trong: *Suisei Ressha no Bell ga Naru*.
 
